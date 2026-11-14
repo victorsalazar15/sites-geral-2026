@@ -1,0 +1,288 @@
+/* =========================================================
+   RESET BÁSICO
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   🔵 ESTILO VISUAL (TELA / PREVIEW)
+   👉 usado antes de gerar o PDF
+========================================================= */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f5;
+  color: #000;
+}
+
+/* ===================== TOOLBAR ===================== */
+.toolbar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  padding: 12px 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.toolbar .left,
+.toolbar .right {
+  display: flex;
+  gap: 10px;
+}
+
+/* ===================== BOTÕES ===================== */
+.btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #111;
+  color: #111;
+}
+
+.btn-outline:hover {
+  background: #111;
+  color: #fff;
+}
+
+/* ===================== DOCUMENTO ===================== */
+.documento {
+  width: 210mm;
+  min-height: 297mm;
+
+  margin: 40px auto;
+  padding: 25mm;
+
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* =========================================================
+   HEADER (TOPO)
+========================================================= */
+.topo {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* LOGO */
+.logo-box {
+  margin-bottom: 10px;
+}
+
+.logo-box img {
+  max-width: 130px;
+  margin-bottom: 40px;
+}
+
+/* TEXTO TOPO */
+.instituicao {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.endereco {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+.titulo {
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin: 35px 0;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   TEXTO PRINCIPAL
+========================================================= */
+.texto {
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.texto p {
+  margin-bottom: 18px;
+}
+
+.mec {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+.lei {
+  font-size: 11px;
+}
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+.rodape {
+  margin-top: 50px;
+}
+
+.local-data {
+  margin-bottom: 35px;
+}
+
+.assinatura {
+  margin-top: 60px;
+}
+
+.linha {
+  width: 280px;
+  border-top: 1px solid #000;
+}
+
+.cargo {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* VALIDAÇÃO */
+.validacao {
+  margin-top: 35px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* QR */
+.qr img {
+  width: 90px;
+  margin-top: 15px;
+}
+
+/* =========================================================
+   🔴 MODO PDF (GERAÇÃO REAL)
+   👉 aqui NÃO pode ter sombra, toolbar, etc
+========================================================= */
+body.pdf-mode {
+  background: #fff;
+}
+
+/* REMOVE ELEMENTOS VISUAIS */
+body.pdf-mode .toolbar {
+  display: none !important;
+}
+
+body.pdf-mode .documento {
+  width: 210mm;
+  min-height: 297mm;
+
+  margin: 0;
+  padding: 25mm 20mm;
+
+  box-shadow: none;
+}
+
+/* =========================================================
+   🔴 IMPRESSÃO FINAL (FORÇA A4)
+========================================================= */
+@media print {
+
+  body {
+    background: #fff;
+  }
+
+  .toolbar {
+    display: none !important;
+  }
+
+  .documento {
+    width: 210mm;
+    height: 297mm;
+
+    margin: 0;
+    padding: 25mm 20mm;
+
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+}
+
+
+/* =========================================================
+   DETALHES DE ESTILO
+   👉 ajustes finos para garantir boa aparência no PDF
+========================================================= */
+.assinatura {
+  margin-top: 30px;
+}
+
+.img-assinatura img {
+  max-width: 100px;
+  height: auto;
+  display: block;
+}
+
+.nome {
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.cargo {
+  font-size: 12px;
+  color: #333;
+}
+
+/* =========================================================
+   CONFIGURAÇÃO DE PÁGINA PARA PDF
+   👉 usado pelo html2pdf para garantir A4 sem margens 
+========================================================= */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.documento {
+  width: 210mm;
+  height: 297mm;
+  padding: 20mm;
+  box-sizing: border-box;
+  page-break-after: avoid;
+}
+
+html, body {
+  height: 297mm;
+  overflow: hidden;
+}

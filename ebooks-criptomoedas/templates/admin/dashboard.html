@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de Leads</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <span class="brand-text">Painel de Leads</span>
+      <div class="admin-actions">
+        <a class="btn btn-sm btn-ghost" href="{{ url_for('admin_export') }}">Exportar CSV</a>
+        <a class="btn btn-sm btn-ghost" href="{{ url_for('admin_logout') }}">Sair</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+
+    <div class="admin-stats">
+      <div class="stat"><span class="stat-n">{{ total }}</span><span class="stat-l">Total</span></div>
+      <div class="stat"><span class="stat-n">{{ counts.get('novo', 0) }}</span><span class="stat-l">Novos</span></div>
+      <div class="stat"><span class="stat-n">{{ counts.get('contatado', 0) }}</span><span class="stat-l">Contatados</span></div>
+      <div class="stat"><span class="stat-n">{{ counts.get('cliente', 0) }}</span><span class="stat-l">Clientes</span></div>
+    </div>
+
+    <form class="admin-filter" method="get" action="{{ url_for('admin_dashboard') }}">
+      <div class="filter-tabs">
+        <a class="chip {{ 'on' if status == '' }}" href="{{ url_for('admin_dashboard') }}">Todos</a>
+        <a class="chip {{ 'on' if status == 'novo' }}" href="{{ url_for('admin_dashboard', status='novo') }}">Novos</a>
+        <a class="chip {{ 'on' if status == 'contatado' }}" href="{{ url_for('admin_dashboard', status='contatado') }}">Contatados</a>
+        <a class="chip {{ 'on' if status == 'cliente' }}" href="{{ url_for('admin_dashboard', status='cliente') }}">Clientes</a>
+        <a class="chip {{ 'on' if status == 'descartado' }}" href="{{ url_for('admin_dashboard', status='descartado') }}">Descartados</a>
+      </div>
+      <input type="search" name="q" value="{{ q }}" placeholder="Buscar nome, e-mail ou telefone">
+      <button class="btn btn-sm" type="submit">Buscar</button>
+    </form>
+
+    {% if leads %}
+    <div class="table-wrap">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Data</th><th>Contato</th><th>Assunto</th><th>Origem</th>
+            <th>Status</th><th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for l in leads %}
+          <tr>
+            <td class="muted small">{{ l.id }}</td>
+            <td class="muted small nowrap">{{ l.created_at[:10] }}<br>{{ l.created_at[11:16] }}</td>
+            <td>
+              <strong>{{ l.nome }}</strong><br>
+              <a href="mailto:{{ l.email }}">{{ l.email }}</a><br>
+              <a href="https://wa.me/{{ l.telefone|replace(' ','')|replace('(','')|replace(')','')|replace('-','') }}" target="_blank" rel="noopener">{{ l.telefone }}</a>
+              {% if l.mensagem %}<details class="msg"><summary class="muted small">Ver mensagem</summary><p>{{ l.mensagem }}</p></details>{% endif %}
+            </td>
+            <td class="small">{{ l.servico or '-' }}</td>
+            <td class="muted small">{{ l.origem or '-' }}</td>
+            <td><span class="badge badge-{{ l.status }}">{{ l.status }}</span></td>
+            <td class="nowrap">
+              <form method="post" action="{{ url_for('admin_status', lead_id=l.id) }}" class="inline-form">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <select name="novo_status" onchange="this.form.submit()">
+                  <option value="novo" {{ 'selected' if l.status=='novo' }}>Novo</option>
+                  <option value="contatado" {{ 'selected' if l.status=='contatado' }}>Contatado</option>
+                  <option value="cliente" {{ 'selected' if l.status=='cliente' }}>Cliente</option>
+                  <option value="descartado" {{ 'selected' if l.status=='descartado' }}>Descartado</option>
+                </select>
+              </form>
+              <form method="post" action="{{ url_for('admin_delete', lead_id=l.id) }}" class="inline-form"
+                    onsubmit="return confirm('Remover este lead?');">
+                <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+                <button class="btn-icon" type="submit" title="Remover">&times;</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="aside-card empty-state">
+      <p>Nenhum lead encontrado{% if q or status %} com esse filtro{% endif %}.</p>
+    </div>
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,241 @@
+{% extends "publico/base_publico.html" %}
+{% block titulo %}{{ empresa.nome }} - Emprestimo pessoal com parcelas que cabem no bolso{% endblock %}
+
+{% block conteudo %}
+
+<section class="hero">
+    <div class="container">
+        <div>
+            <span class="selo">Taxa a partir de {{ empresa.taxa | taxa }}% ao mes</span>
+            <h1>Emprestimo pessoal sem letra miuda</h1>
+            <p class="chamada">
+                Simule agora, envie sua proposta em dois minutos e receba um retorno com o valor
+                exato das parcelas. Sem taxa de cadastro e sem nenhuma cobranca antecipada.
+            </p>
+            <ul class="lista-beneficios">
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Voce ve o total a pagar antes de enviar a proposta</span>
+                </li>
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>De R$ {{ empresa.valor_min | moeda }} a R$ {{ empresa.valor_max | moeda }}, em ate {{ empresa.parcelas_max }}x</span>
+                </li>
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Analise feita por pessoas, nao por robo</span>
+                </li>
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Quitacao antecipada com desconto proporcional dos juros</span>
+                </li>
+            </ul>
+            <div class="acoes-hero">
+                <a href="#simulador" class="botao botao-principal">Simular agora</a>
+                <a href="#como-funciona" class="botao botao-contorno">Como funciona</a>
+            </div>
+        </div>
+
+        <div class="caixa-simulador" id="simulador">
+            <h2>Simule sua parcela</h2>
+            <p class="aviso-sim">Arraste para ver o valor exato antes de solicitar.</p>
+
+            <div class="campo-slider">
+                <div class="topo-campo">
+                    <label for="sim-valor">Quanto voce precisa</label>
+                    <span class="valor-atual" id="saida-valor"></span>
+                </div>
+                <input type="range" id="sim-valor"
+                       min="{{ empresa.valor_min }}" max="{{ empresa.valor_max }}" step="100"
+                       value="{{ valor_inicial }}" data-taxa="{{ empresa.taxa }}"
+                       data-logado="{{ 1 if logado else 0 }}">
+                <div class="extremos">
+                    <span>R$ {{ empresa.valor_min | moeda }}</span>
+                    <span>R$ {{ empresa.valor_max | moeda }}</span>
+                </div>
+            </div>
+
+            <div class="campo-slider">
+                <div class="topo-campo">
+                    <label for="sim-parcelas">Em quantas vezes</label>
+                    <span class="valor-atual" id="saida-parcelas"></span>
+                </div>
+                <input type="range" id="sim-parcelas"
+                       min="1" max="{{ empresa.parcelas_max }}" step="1" value="12">
+                <div class="extremos">
+                    <span>1x</span>
+                    <span>{{ empresa.parcelas_max }}x</span>
+                </div>
+            </div>
+
+            <div class="resultado-sim">
+                <div class="linha-resultado">
+                    <span class="rotulo">Total a pagar</span>
+                    <span class="numero" id="saida-total"></span>
+                </div>
+                <div class="linha-resultado">
+                    <span class="rotulo">Juros do periodo</span>
+                    <span class="numero" id="saida-juros"></span>
+                </div>
+                <div class="linha-resultado destaque">
+                    <span class="rotulo">Parcela mensal</span>
+                    <span class="numero" id="saida-prestacao"></span>
+                </div>
+            </div>
+
+            <a href="#" id="btn-continuar" class="botao botao-principal botao-bloco">Continuar</a>
+            <p class="aviso-conta">
+                No proximo passo voce cria sua conta para acompanhar a proposta.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="secao secao-alt" id="como-funciona">
+    <div class="container">
+        <div class="titulo-secao">
+            <h2>Como funciona</h2>
+            <p>Quatro etapas, sem burocracia e sem custo para solicitar.</p>
+        </div>
+        <div class="grade-passos">
+            <div class="passo">
+                <div class="numero-passo">1</div>
+                <h3>Simule</h3>
+                <p>Escolha o valor e o prazo no simulador e veja quanto fica a parcela.</p>
+            </div>
+            <div class="passo">
+                <div class="numero-passo">2</div>
+                <h3>Envie a proposta</h3>
+                <p>Preencha o formulario com seus dados. Leva menos de dois minutos.</p>
+            </div>
+            <div class="passo">
+                <div class="numero-passo">3</div>
+                <h3>Receba o retorno</h3>
+                <p>Analisamos a proposta e entramos em contato com as condicoes por escrito.</p>
+            </div>
+            <div class="passo">
+                <div class="numero-passo">4</div>
+                <h3>Receba o dinheiro</h3>
+                <p>Aceitando as condicoes, o valor e transferido e o carne fica disponivel.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="secao" id="condicoes">
+    <div class="container">
+        <div class="titulo-secao">
+            <h2>Condicoes</h2>
+            <p>Tudo definido antes da contratacao, sem surpresa na fatura.</p>
+        </div>
+        <div class="grade-condicoes">
+            <div class="condicao">
+                <div class="numero-grande">R$ {{ empresa.valor_min | moeda }}</div>
+                <div class="descricao">Valor minimo</div>
+            </div>
+            <div class="condicao">
+                <div class="numero-grande">R$ {{ empresa.valor_max | moeda }}</div>
+                <div class="descricao">Valor maximo</div>
+            </div>
+            <div class="condicao">
+                <div class="numero-grande">{{ empresa.parcelas_max }}x</div>
+                <div class="descricao">Prazo maximo</div>
+            </div>
+            <div class="condicao">
+                <div class="numero-grande">{{ empresa.taxa | taxa }}%</div>
+                <div class="descricao">Taxa ao mes, a partir de</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="secao secao-alt" id="solicitar">
+    <div class="container">
+        <div class="titulo-secao">
+            <h2>Pronto para solicitar</h2>
+            <p>Crie sua conta para enviar a proposta e acompanhar tudo em um so lugar.</p>
+        </div>
+
+        <div class="bloco-chamada">
+            <ul class="lista-beneficios">
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Acompanhe o andamento da analise em tempo real</span>
+                </li>
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Leia e assine o contrato pelo proprio site</span>
+                </li>
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Receba o valor no saldo e transfira para seu PIX ou conta</span>
+                </li>
+                <li>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                    <span>Consulte parcelas, vencimentos e comprovantes quando quiser</span>
+                </li>
+            </ul>
+
+            <div class="acoes-chamada">
+                {% if logado %}
+                    <a href="/conta/solicitar" class="botao botao-principal">Enviar minha proposta</a>
+                    <a href="/conta" class="botao botao-contorno">Ir para minha conta</a>
+                {% else %}
+                    <a href="/conta/criar?proximo=%2Fconta%2Fsolicitar" id="btn-criar-conta"
+                       class="botao botao-principal">Criar conta e solicitar</a>
+                    <a href="/conta/entrar?proximo=%2Fconta%2Fsolicitar" class="botao botao-contorno">
+                        Ja tenho conta
+                    </a>
+                {% endif %}
+            </div>
+            <p class="nota-form">
+                Criar a conta e gratuito. Dados bancarios e chave PIX so sao pedidos depois da
+                aprovacao, ja dentro da sua conta.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="secao" id="duvidas">
+    <div class="container">
+        <div class="titulo-secao">
+            <h2>Duvidas frequentes</h2>
+        </div>
+        <div class="faq">
+            <details open>
+                <summary>Solicitar tem algum custo?</summary>
+                <p>Nao. A simulacao e o envio da proposta sao gratuitos, e nao cobramos nada
+                    antecipadamente para liberar credito. Se alguem pedir deposito previo em nosso
+                    nome, desconfie e entre em contato conosco pelos canais do rodape.</p>
+            </details>
+            <details>
+                <summary>Em quanto tempo recebo o retorno?</summary>
+                <p>As propostas entram na fila de analise assim que sao enviadas e o retorno e
+                    feito pelo telefone ou e-mail informado no formulario.</p>
+            </details>
+            <details>
+                <summary>Como sao calculados os juros?</summary>
+                <p>Pelo sistema Price, com juros compostos sobre o saldo devedor e parcela fixa
+                    do inicio ao fim. A tabela completa, com juros e amortizacao de cada mes, e
+                    apresentada antes da assinatura.</p>
+            </details>
+            <details>
+                <summary>Posso quitar antes do prazo?</summary>
+                <p>Pode, a qualquer momento, com desconto proporcional dos juros que ainda nao
+                    correram. Tambem e possivel antecipar parcelas isoladas.</p>
+            </details>
+            <details>
+                <summary>O valor simulado e o valor final?</summary>
+                <p>O simulador usa a taxa de {{ empresa.taxa | taxa }}% ao mes como referencia. A
+                    taxa efetiva da sua proposta depende da analise e e informada por escrito
+                    antes de qualquer contratacao.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/simulador-publico.js"></script>
+{% endblock %}

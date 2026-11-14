@@ -1,0 +1,241 @@
+/* =====================================================
+   🔹 ESTILO GERAL - DESIGN MODERNO E FUNDO ESCURO
+   ===================================================== */
+   body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+/* 🔹 Container principal */
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 🔹 Título */
+h2 {
+    text-align: center;
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =====================================================
+   🔹 FORMULÁRIO - GRID MODERNO (2 COLUNAS NO DESKTOP)
+   ===================================================== */
+#registroForm {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    width: 100%;
+}
+
+/* 🔹 Alinhamento dos rótulos */
+label {
+    font-weight: bold;
+    color: #ddd;
+    margin-bottom: 5px;
+    display: block;
+    font-size: 15px;
+}
+
+/* 🔹 Estilo dos inputs, selects e textareas */
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #262626;
+    color: #ffffff;
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: inset 0px 0px 5px rgba(255, 255, 255, 0.1);
+}
+
+/* 🔹 Efeito de foco */
+input:focus, select:focus, textarea:focus {
+    border-color: #10c000;
+    outline: none;
+    box-shadow: 0px 0px 8px rgba(0, 255, 64, 0.5);
+}
+
+/* 🔹 Botões personalizados de upload */
+.file-upload-container {
+    position: relative;
+    width: 100%;
+}
+
+.file-upload-container input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #343a40;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+    border: 2px dashed #555;
+}
+
+.file-upload-label:hover {
+    background: #444;
+    border-color: #10c000;
+    transform: scale(1.02);
+}
+
+/* 🔹 Estilização do botão principal */
+button {
+    grid-column: span 2;
+    background: linear-gradient(45deg, #10c000, #00b318);
+    color: white;
+    font-size: 18px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0px 4px 8px rgba(0, 255, 13, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(45deg, #00b318, #1c8d00);
+    transform: scale(1.02);
+}
+
+/* =====================================================
+   🔹 RESPONSIVIDADE - MOBILE (1 COLUNA)
+   ===================================================== */
+@media (max-width: 768px) {
+    #registroForm {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    button {
+        grid-column: span 1;
+    }
+}
+
+
+/* 🔔 Estilização da Notificação */
+.notification {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    padding: 15px 20px;
+    background-color: #28a745; /* Verde para sucesso */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.notification.error {
+    background-color: #dc3545; /* Vermelho para erro */
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* 🔹 Estilos do Popup --------------------------------------------------------------------------------------------*/
+/* 🔹 Estilos do Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+}
+
+.popup.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.popup h3 {
+    color: #00db30;
+    margin-bottom: 10px;
+}
+
+.popup p {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.popup-buttons {
+    display: flex;
+    justify-content: space-around;
+}
+
+.btn-confirm {
+    background: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.btn-confirm:hover {
+    background: #218838;
+}
+
+.btn-cancel {
+    background: #dc3545;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.btn-cancel:hover {
+    background: #c82333;
+}

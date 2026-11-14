@@ -1,0 +1,196 @@
+{% extends "core/iphone_base.html" %}
+{% block title %}{{ device.name }}{% endblock %}
+{% block container_class %}page page-with-cta{% endblock %}
+{% block content %}
+<a href="{% url 'iphone_dashboard' %}" class="back-link">
+    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Meus iPhones
+</a>
+
+<div class="detail-header">
+    <div>
+        <div class="eyebrow">Aparelho</div>
+        <h1>{{ device.name }}</h1>
+    </div>
+    <span class="status-pill {% if device.is_online %}status-active{% else %}status-pending{% endif %}" id="deviceStatusPill" style="font-size:13px; padding:6px 14px 6px 10px;">
+        <span class="dot"></span><span id="deviceStatusLabel">{% if device.is_online %}Ativo{% else %}Aguardando instalação{% endif %}</span>
+    </span>
+</div>
+
+<div class="card">
+    {% if device.is_online %}
+        <h2>
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color:var(--success);"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6"/><path d="m8.3 12.3 2.3 2.3 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Módulo de assinatura ativo neste iPhone
+        </h2>
+        <p class="subtitle" style="margin:6px 0 0;">
+            Última atividade registrada há {{ device.last_seen|timesince }}. A instalação foi concluída e o módulo está em funcionamento.
+        </p>
+    {% else %}
+        <h2>Instalação do módulo de assinatura</h2>
+        <p class="subtitle" style="margin:6px 0 16px;">
+            Baixe o módulo de assinatura diretamente neste iPhone, pelo Safari, e conclua a instalação.
+            Assim que o aparelho for ativado, o status será atualizado automaticamente para "Ativo".
+        </p>
+        <a href="{% url 'iphone_device_profile_public' device.device_identifier %}" class="btn btn-primary" id="downloadBtn">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.5v12M12 15.5 7.5 11M12 15.5 16.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5v1.8A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Baixar módulo de assinatura
+        </a>
+
+        <ol class="install-steps">
+            <li>Acesse este link pelo Safari <strong>do iPhone</strong> e toque em "Instalar".</li>
+            <li>Em seguida, acesse <strong>Ajustes → Perfil Baixado</strong> e toque em <strong>Instalar</strong> novamente (informe a senha do aparelho, se solicitado).</li>
+            <li class="step-highlight">
+                Ainda em Ajustes, acesse <strong>Geral → Sobre → Confiança de Certificado</strong>.
+                Encontre <span class="setting-tag">Security Root CA</span> na lista e <strong>ative a chave</strong> ao lado dele.
+            </li>
+        </ol>
+        <p class="subtitle" style="margin:14px 0 0; font-size:12.5px;">
+            O módulo ainda não possui certificação verificada pela Apple; por isso, o iPhone poderá exibir "Não verificado" durante a instalação — isso é esperado e não impede a conclusão do processo.
+        </p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <h2 style="margin:0;">Certificado de segurança</h2>
+        <span class="status-pill status-pending" id="certTrustPill" style="font-size:12.5px; padding:6px 14px 6px 10px;">
+            <span class="dot"></span><span id="certTrustLabel">Verificando</span>
+        </span>
+    </div>
+    <p class="subtitle" id="certTrustDetail" style="margin:8px 0 0;">
+        Estamos checando se o certificado já está confiado neste aparelho...
+    </p>
+    <div class="cert-instruction is-hidden" id="certInstruction">
+        Vá em <strong>Ajustes → Geral → Sobre → Confiança de Certificado</strong>.
+        Encontre <span class="setting-tag">Security Root CA</span> na lista e <strong>ative a chave</strong> ao lado dele — depois volte pra essa página.
+    </div>
+</div>
+
+<div class="sticky-cta">
+    <div class="sticky-cta-inner">
+        <button type="button" class="btn btn-primary btn-block" id="signBtn" data-locked="true">
+            Continuar com a Assinatura
+        </button>
+        <p class="sticky-cta-hint is-hidden" id="signHint">É necessário instalar o módulo e confiar no certificado de segurança para continuar.</p>
+    </div>
+</div>
+<script>
+(function () {
+    var deviceStatusPill = document.getElementById('deviceStatusPill');
+    var deviceStatusLabel = document.getElementById('deviceStatusLabel');
+    var certPill = document.getElementById('certTrustPill');
+    var certLabel = document.getElementById('certTrustLabel');
+    var certDetail = document.getElementById('certTrustDetail');
+    var signBtn = document.getElementById('signBtn');
+    var signHint = document.getElementById('signHint');
+    var downloadBtn = document.getElementById('downloadBtn');
+    var certInstruction = document.getElementById('certInstruction');
+
+    var moduleActive = {% if device.is_online %}true{% else %}false{% endif %};
+    var certTrusted = null; // null = ainda nao verificado nenhuma vez
+
+    function updateDeviceStatusUI() {
+        if (!deviceStatusPill) return;
+        deviceStatusPill.className = 'status-pill ' + (moduleActive ? 'status-active' : 'status-pending');
+        deviceStatusLabel.textContent = moduleActive ? 'Ativo' : 'Aguardando instalação';
+    }
+
+    function updateCertUI(state) {
+        if (!certPill) return;
+        if (state === 'ok') {
+            certPill.className = 'status-pill status-active';
+            certLabel.textContent = 'Ativo';
+            certDetail.textContent = 'O certificado de segurança está confiado neste aparelho — tudo certo.';
+            if (certInstruction) certInstruction.classList.add('is-hidden');
+        } else if (state === 'warn') {
+            certPill.className = 'status-pill status-pending';
+            certLabel.textContent = 'Pendente';
+            certDetail.textContent = 'O certificado ainda não foi confiado neste aparelho:';
+            if (certInstruction) certInstruction.classList.remove('is-hidden');
+        } else {
+            certPill.className = 'status-pill status-pending';
+            certLabel.textContent = 'Verificando';
+            certDetail.textContent = 'Estamos checando se o certificado já está confiado neste aparelho...';
+            if (certInstruction) certInstruction.classList.add('is-hidden');
+        }
+    }
+
+    function updateSignButton() {
+        if (!signBtn) return;
+        var unlocked = moduleActive && certTrusted === true;
+        signBtn.dataset.locked = unlocked ? 'false' : 'true';
+    }
+
+    function pollDeviceStatus() {
+        fetch("{% url 'iphone_device_status_json' device.id %}", { cache: 'no-store' })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                moduleActive = !!data.is_online;
+                updateDeviceStatusUI();
+                updateSignButton();
+            })
+            .catch(function () {});
+    }
+
+    function probeUrl() {
+        // subdominio aleatorio a cada chamada -- forca conexao/handshake TLS novo
+        // sempre, sem reaproveitar uma conexao ja validada antes.
+        var rand = Math.random().toString(36).slice(2) + Date.now().toString(36);
+        return 'https://' + rand + '.probe.controle.confiaro.com/';
+    }
+
+    function checkCertTrust(isFirstCheck) {
+        if (isFirstCheck) updateCertUI('checking');
+        fetch(probeUrl(), { mode: 'no-cors', cache: 'no-store' })
+            .then(function () {
+                certTrusted = true;
+                updateCertUI('ok');
+                updateSignButton();
+            })
+            .catch(function () {
+                certTrusted = false;
+                updateCertUI('warn');
+                updateSignButton();
+            });
+        // Verificacoes seguintes rodam sozinhas, sem mostrar "verificando" de
+        // novo -- so troca o texto quando o resultado realmente muda.
+    }
+
+    if (signBtn) {
+        signBtn.addEventListener('click', function () {
+            if (signBtn.dataset.locked === 'true') {
+                var missing = [];
+                if (!moduleActive) missing.push('instalar o módulo de assinatura');
+                if (certTrusted !== true) missing.push('ativar a confiança do certificado de segurança');
+                signHint.textContent = 'Ainda falta: ' + missing.join(' e ') + '.';
+                signHint.classList.remove('is-hidden');
+                if (downloadBtn && !moduleActive) {
+                    downloadBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    downloadBtn.classList.add('pulse-highlight');
+                    setTimeout(function () { downloadBtn.classList.remove('pulse-highlight'); }, 1100);
+                } else if (moduleActive && certTrusted !== true && certPill) {
+                    certPill.parentElement.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+            window.location.href = "{% url 'iphone_signature_step1' device.device_identifier %}";
+        });
+    }
+
+    updateDeviceStatusUI();
+    updateSignButton();
+    checkCertTrust(true);
+
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkCertTrust(false);
+    });
+    setInterval(function () {
+        if (!document.hidden) {
+            pollDeviceStatus();
+            checkCertTrust(false);
+        }
+    }, 4000);
+})();
+</script>
+{% endblock %}

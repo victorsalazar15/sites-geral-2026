@@ -1,0 +1,337 @@
+/* ==========================================================================
+   FASPEC - Consulta de Diplomados - CSS Responsivo Completo
+   ========================================================================== */
+
+:root {
+    --primary: #0066b6;          /* Azul FASPEC principal */
+    --primary-dark: #004d8c;
+    --accent: #ff943f;           /* Laranja/destaque */
+    --text: #333333;
+    --text-light: #555555;
+    --bg: #ffffff;
+    --bg-light: #f8f9fa;
+    --border: #e0e0e0;
+    --shadow: 0 8px 30px rgba(0,0,0,0.08);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Container Geral
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+header {
+    background: var(--primary);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo img {
+    max-height: clamp(50px, 8vw, 80px);
+    width: auto;
+    display: block;
+}
+
+.top-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.top-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    transition: var(--transition);
+}
+
+.top-nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Banner Hero
+   ========================================================================== */
+.banner {
+    background: linear-gradient(rgba(0, 102, 182, 0.85), rgba(0, 102, 182, 0.85)),
+                url('https://cdn.awsli.com.br/1920x1920/2167/2167030/banner/bannerdesktop-urvev2t0cx.jpg') center/cover no-repeat;
+    color: white;
+    padding: clamp(4rem, 12vw, 8rem) 0 clamp(3rem, 8vw, 5rem);
+    text-align: center;
+    position: relative;
+}
+
+.banner-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.banner-text h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.banner-text p {
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    max-width: 800px;
+    opacity: 0.95;
+    margin: 0 auto;
+}
+
+/* Banner image (se quiser manter) */
+.banner-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+/* ==========================================================================
+   Seção de Consulta
+   ========================================================================== */
+.consulta-section {
+    padding: clamp(3rem, 8vw, 5rem) 0;
+    background: var(--bg-light);
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: clamp(1.5rem, 5vw, 3rem);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card h2 {
+    color: var(--primary);
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.card p {
+    text-align: center;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-size: clamp(1rem, 3vw, 1.1rem);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+
+input[type="text"] {
+    width: 100%;
+    max-width: 500px;
+    padding: 1rem 1.5rem;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    text-transform: uppercase;
+    text-align: center;
+    transition: var(--transition);
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0,102,182,0.15);
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,102,182,0.2);
+}
+
+/* ==========================================================================
+   Resultado
+   ========================================================================== */
+.result {
+    margin-top: 2.5rem;
+    padding: 1.8rem;
+    border-radius: 12px;
+    text-align: left;
+    font-size: clamp(1rem, 3vw, 1.1rem);
+}
+
+.result.success {
+    background: #e6f7ff;
+    border: 1px solid var(--primary);
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.8rem;
+}
+
+.result-grid p {
+    margin: 0;
+    padding: 0.8rem;
+    background: rgba(0,102,182,0.05);
+    border-radius: 8px;
+}
+
+.result-grid strong {
+    color: var(--primary);
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+    background: var(--primary);
+    color: white;
+    text-align: center;
+    padding: clamp(2rem, 6vw, 3rem) 0;
+    margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+footer p {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    margin: 0.5rem 0;
+}
+
+/* ==========================================================================
+   WhatsApp Flutuante
+   ========================================================================== */
+.floater-whatsapp {
+    position: fixed;
+    bottom: clamp(15px, 4vw, 25px);
+    right: clamp(15px, 4vw, 25px);
+    z-index: 9999;
+}
+
+.floater-whatsapp button {
+    background: #25D366;
+    border: none;
+    border-radius: 50%;
+    width: clamp(60px, 15vw, 80px);
+    height: clamp(60px, 15vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.floater-whatsapp button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.floater-whatsapp svg {
+    width: 55%;
+    height: 55%;
+}
+
+/* ==========================================================================
+   Media Queries - Responsividade
+   ========================================================================== */
+
+/* Mobile pequeno (até ~480px) */
+@media (max-width: 480px) {
+    .container { padding: 0 1rem; }
+    .banner { padding: 4rem 0 3rem; }
+    .banner h1 { font-size: clamp(1.8rem, 9vw, 2.4rem); }
+    .card { padding: 1.5rem; }
+    .btn { padding: 0.9rem 1.8rem; font-size: 1rem; }
+    .result-grid { gap: 1rem; }
+}
+
+/* Tablets e mobile médio (481px - 768px) */
+@media (max-width: 768px) {
+    .header-inner { flex-direction: column; gap: 1rem; text-align: center; }
+    .top-nav { justify-content: center; flex-wrap: wrap; }
+    .banner-content { flex-direction: column; gap: 2rem; }
+    .banner-image img { max-width: 90%; }
+    .card { padding: 2rem 1.5rem; }
+    .form-group { align-items: stretch; }
+    input[type="text"] { max-width: none; }
+}
+
+/* Tablets maiores / desktop pequeno (769px - 1024px) */
+@media (max-width: 1024px) {
+    .banner h1 { font-size: clamp(2.2rem, 6vw, 3rem); }
+    .banner p { font-size: clamp(1.1rem, 3.5vw, 1.3rem); }
+    .result-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Desktop grande (>1024px) - mantido como base */
+@media (min-width: 1025px) {
+    .banner { padding: 8rem 0 6rem; }
+    .card { padding: 3.5rem; }
+}

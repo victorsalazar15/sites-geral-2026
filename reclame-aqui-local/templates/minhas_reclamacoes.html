@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block titulo %}Minhas reclamações - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<h1 class="secao-titulo">Minhas reclamações</h1>
+
+{% if reclamacoes %}
+    <div class="grade">
+        {% for r in reclamacoes %}
+            <article class="cartao reclamacao-item">
+                <span class="status status-{{ r['status'] }}">{{ STATUS_LABELS[r['status']] }}</span>
+                <h3><a href="{{ url_for('ver_reclamacao', reclamacao_id=r['id']) }}">{{ r['titulo'] }}</a></h3>
+                <p class="reclamacao-meta">Contra <strong>{{ r['empresa_nome'] }}</strong> em {{ r['criado_em'][:10] }}</p>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="vazio">
+        Você ainda não fez nenhuma reclamação.
+        <a href="{{ url_for('nova_reclamacao') }}">Fazer a primeira</a>
+    </p>
+{% endif %}
+{% endblock %}

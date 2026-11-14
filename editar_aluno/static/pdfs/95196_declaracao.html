@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>Declaração</title>
+
+<link rel="stylesheet" href="/aluno/static/css/declaracoes.css">
+
+</head>
+
+<body>
+
+<!-- TOOLBAR -->
+<header class="toolbar no-print">
+  <div class="left">
+    <button id="btnVoltar" class="btn btn-outline">Voltar</button>
+  </div>
+
+  <div class="right">
+    <button id="btnUpload" class="btn">Gerar agora</button>
+  </div>
+</header>
+
+<main class="documento" id="doc" data-user-id="">
+
+  <!-- 🔥 LOGO + HEADER -->
+  <div class="topo">
+
+    <div class="logo-box">
+      <img id="logo_ies" src="/aluno/static/img/estacio-logo.webp" alt="Logo">
+    </div>
+
+    <div class="instituicao" id="instituicao">—</div>
+    <div class="endereco" id="endereco_universidade">—</div>
+  </div>
+
+  <!-- TÍTULO -->
+  <div class="titulo">DECLARAÇÃO</div>
+
+  <!-- TEXTO -->
+  <div class="texto" id="texto_principal"></div>
+
+  <!-- RODAPÉ -->
+  <div class="rodape">
+
+    <div class="local-data" id="local_data"></div>
+
+    <div class="assinatura">
+      <div class="linha"></div>
+      <div class="cargo">SECRETÁRIA SETORIAL DE ALUNOS</div>
+    </div>
+
+    <!-- 🔥 VALIDAÇÃO CORRIGIDA -->
+    <div class="validacao">
+      <p>
+        Para verificação da autenticidade deste documento, informe o código abaixo nos canais oficiais da instituição.
+      </p>
+
+      <p>
+        Código de validação: <strong id="codigo_consulta"></strong>
+      </p>
+    </div>
+
+    <div class="qr">
+      <img id="qr_img">
+    </div>
+
+  </div>
+
+</main>
+
+<script src="/aluno/static/js/declaracoes.js" defer></script>
+
+</body>
+</html>

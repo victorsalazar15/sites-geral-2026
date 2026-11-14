@@ -1,0 +1,526 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Painel Admin — Segurança — CRBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <style>
+    /* ── Layout base ── */
+    .adm-wrap    { max-width: 1300px; margin: 0 auto; padding: 28px 20px 80px; }
+    .adm-topbar  { display:flex; align-items:center; justify-content:space-between; margin-bottom:28px; flex-wrap:wrap; gap:12px; }
+    .adm-title   { font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--teal-dark); margin:0; }
+    .adm-subtitle{ font-size:.82rem; color:#6b8a92; margin-top:2px; }
+    .adm-nav     { display:flex; gap:10px; }
+    .adm-nav-btn { display:inline-flex; align-items:center; gap:5px; padding:7px 16px; border-radius:7px; border:1.5px solid #d0e4ea; background:#fff; color:var(--teal-dark); font-size:.8rem; font-weight:700; text-decoration:none; transition:all .18s; }
+    .adm-nav-btn:hover { background:var(--teal-light,#e0f5f6); border-color:var(--teal); }
+    .adm-nav-btn.active { background:var(--teal); border-color:var(--teal); color:#fff; }
+
+    /* Flash */
+    .adm-flash-list { list-style:none; padding:0; margin:0 0 16px; }
+    .adm-flash { padding:10px 16px; border-radius:7px; font-size:.85rem; font-weight:600; margin-bottom:8px; }
+    .adm-flash--success { background:#dcfce7; color:#15803d; }
+    .adm-flash--danger  { background:#fee2e2; color:#b91c1c; }
+    .adm-flash--warning { background:#fef3c7; color:#b45309; }
+
+    /* ── Stats row ── */
+    .seg-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:28px; }
+    .seg-stat  { background:#fff; border:1px solid #deedf2; border-radius:12px; padding:18px 20px; text-align:center; }
+    .seg-stat-val { font-family:var(--font-display); font-size:2rem; font-weight:800; color:var(--teal-dark); line-height:1; }
+    .seg-stat-lbl { font-size:.75rem; font-weight:700; color:#6b8a92; text-transform:uppercase; letter-spacing:.06em; margin-top:4px; }
+
+    /* ── Seções ── */
+    .seg-section { background:#fff; border:1px solid #deedf2; border-radius:12px; margin-bottom:24px; overflow:hidden; }
+    .seg-section-hd { display:flex; align-items:center; justify-content:space-between; padding:14px 20px; border-bottom:1px solid #eef4f6; background:#f8fbfc; flex-wrap:wrap; gap:8px; }
+    .seg-section-title { font-family:var(--font-display); font-size:.95rem; font-weight:800; color:var(--teal-dark); margin:0; }
+    .seg-section-body { padding:20px; }
+
+    /* ── Toggles de bloqueio ── */
+    .seg-toggles { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .seg-toggle-card {
+      border:1.5px solid #deedf2;
+      border-radius:10px;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      transition:border-color .2s, box-shadow .2s;
+    }
+    .seg-toggle-card.on  { border-color:#00969f; box-shadow:0 0 0 3px rgba(0,150,160,.07); }
+    .seg-toggle-card.off { border-color:#e5e7eb; }
+    .seg-toggle-icon { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .seg-toggle-icon--bot  { background:#fef3c7; }
+    .seg-toggle-icon--geral{ background:#fee2e2; }
+    .seg-toggle-icon svg { width:22px; height:22px; }
+    .seg-toggle-info { flex:1; min-width:0; }
+    .seg-toggle-name { font-size:.9rem; font-weight:800; color:#1e3a3e; margin-bottom:3px; }
+    .seg-toggle-desc { font-size:.75rem; color:#6b8a92; line-height:1.4; }
+    /* Switch visual */
+    .seg-switch { position:relative; width:48px; height:26px; flex-shrink:0; }
+    .seg-switch input { opacity:0; width:0; height:0; position:absolute; }
+    .seg-switch-track {
+      position:absolute; inset:0;
+      background:#d1d5db;
+      border-radius:13px;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .seg-switch-track::before {
+      content:'';
+      position:absolute;
+      width:20px; height:20px;
+      border-radius:50%;
+      background:#fff;
+      top:3px; left:3px;
+      transition:transform .2s;
+      box-shadow:0 1px 4px rgba(0,0,0,.2);
+    }
+    .seg-switch input:checked + .seg-switch-track { background:var(--teal); }
+    .seg-switch input:checked + .seg-switch-track::before { transform:translateX(22px); }
+
+    /* ── Tabela de logs ── */
+    .seg-table-wrap { overflow-x:auto; }
+    .seg-table { width:100%; border-collapse:collapse; font-size:.79rem; }
+    .seg-table th {
+      padding:9px 12px;
+      text-align:left;
+      font-size:.69rem;
+      font-weight:800;
+      letter-spacing:.07em;
+      color:#6b8a92;
+      text-transform:uppercase;
+      border-bottom:2px solid #e5eef2;
+      background:#f8fbfc;
+      white-space:nowrap;
+    }
+    .seg-table td {
+      padding:9px 12px;
+      border-bottom:1px solid #f0f5f7;
+      vertical-align:middle;
+      white-space:nowrap;
+    }
+    .seg-table tr:last-child td { border-bottom:none; }
+    .seg-table tr:hover td { background:#f5fbfc; }
+    .seg-table td.ua-cell { max-width:220px; overflow:hidden; text-overflow:ellipsis; font-size:.72rem; color:#6b8a92; }
+    .seg-table td.path-cell { max-width:180px; overflow:hidden; text-overflow:ellipsis; font-family:monospace; font-size:.76rem; }
+
+    /* Pills */
+    .seg-pill { display:inline-block; padding:2px 8px; border-radius:9px; font-size:.68rem; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+    .seg-pill--bot  { background:#fef3c7; color:#b45309; }
+    .seg-pill--human{ background:#dcfce7; color:#15803d; }
+    .seg-pill--bloq { background:#fee2e2; color:#b91c1c; }
+    .seg-pill--pass { background:#e0f2fe; color:#0369a1; }
+
+    /* Botão whitelist inline */
+    .seg-wl-btn {
+      display:inline-flex; align-items:center; gap:4px;
+      padding:3px 9px; border-radius:6px; font-size:.7rem; font-weight:700;
+      background:#e0f5f6; color:var(--teal-dark); border:1px solid #b2dde0;
+      cursor:pointer; text-decoration:none; white-space:nowrap;
+      transition:background .15s;
+    }
+    .seg-wl-btn:hover { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .seg-wl-btn--remove { background:#fee2e2; color:#b91c1c; border-color:#fca5a5; }
+    .seg-wl-btn--remove:hover { background:#b91c1c; color:#fff; border-color:#b91c1c; }
+    .seg-wl-btn[disabled] { background:#f3f4f6; color:#9ca3af; border-color:#e5e7eb; cursor:default; pointer-events:none; }
+
+    /* Geo badge */
+    .seg-geo { display:inline-flex; align-items:center; gap:5px; font-size:.74rem; color:#374151; }
+    .seg-geo-flag { font-size:.95rem; }
+    .seg-geo-loading { color:#9ca3af; font-style:italic; font-size:.72rem; }
+
+    /* ── Whitelist table ── */
+    .seg-wl-empty { padding:28px; text-align:center; color:#9ca3af; font-size:.85rem; }
+
+    /* ── Formulário adicionar IP ── */
+    .seg-add-ip { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+    .seg-add-ip .seg-field { display:flex; flex-direction:column; gap:4px; flex:1; min-width:160px; }
+    .seg-add-ip label { font-size:.75rem; font-weight:700; color:#6b8a92; text-transform:uppercase; letter-spacing:.05em; }
+    .seg-add-ip input {
+      padding:8px 12px; border:1.5px solid #c8d8e4; border-radius:7px;
+      font-size:.85rem; font-family:inherit; outline:none;
+      transition:border-color .2s;
+    }
+    .seg-add-ip input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,150,160,.1); }
+    .seg-add-ip-btn {
+      padding:9px 20px; background:var(--teal); color:#fff; border:none;
+      border-radius:7px; font-size:.85rem; font-weight:700; cursor:pointer;
+      font-family:inherit; white-space:nowrap; transition:background .15s;
+    }
+    .seg-add-ip-btn:hover { background:var(--teal-dark); }
+
+    /* ── Navbar reutilizada ── */
+    .adm-navbar {
+      position:sticky; top:0; z-index:100;
+      background:#fff; border-bottom:1px solid #deedf2;
+      padding:10px 20px;
+      display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    }
+    .adm-navbar-logo { font-family:var(--font-display); font-size:1.1rem; font-weight:800; color:var(--teal-dark); text-decoration:none; }
+    .adm-navbar-logo span { color:var(--teal); }
+    .adm-navbar-links { display:flex; gap:6px; margin-left:auto; flex-wrap:wrap; }
+    .adm-navbar-link {
+      padding:6px 14px; border-radius:7px; font-size:.8rem; font-weight:700;
+      color:var(--teal-dark); text-decoration:none; border:1.5px solid transparent;
+      transition:all .15s;
+    }
+    .adm-navbar-link:hover { background:#e0f5f6; border-color:#b2dde0; }
+    .adm-navbar-link.active { background:var(--teal); color:#fff; border-color:var(--teal); }
+    .adm-navbar-logout { color:#b91c1c; }
+    .adm-navbar-logout:hover { background:#fee2e2; border-color:#fca5a5; }
+
+    /* Auto-refresh indicator */
+    .seg-refresh-info { font-size:.72rem; color:#9bb3b8; }
+  </style>
+</head>
+<body class="pcw-body">
+
+<!-- ── Navbar Admin ── -->
+<nav class="adm-navbar">
+  <a class="adm-navbar-logo" href="{{ url_for('admin.index') }}">crbm<span>1</span> &nbsp;<small style="font-size:.65rem;font-weight:600;letter-spacing:.04em;opacity:.7">ADMIN</small></a>
+  <div class="adm-navbar-links">
+    <a href="{{ url_for('admin.pre_cadastros_lista') }}" class="adm-navbar-link">Pré-Cadastros</a>
+    <a href="{{ url_for('admin.seguranca') }}"           class="adm-navbar-link active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" style="vertical-align:middle;margin-right:4px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      Segurança
+    </a>
+    <a href="{{ url_for('auth.logout') }}"               class="adm-navbar-link adm-navbar-logout">Sair</a>
+  </div>
+</nav>
+
+<!-- ── Conteúdo ── -->
+<div class="adm-wrap">
+
+  <!-- Topo -->
+  <div class="adm-topbar">
+    <div>
+      <h1 class="adm-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" style="vertical-align:middle;margin-right:7px"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Painel de Segurança
+      </h1>
+      <p class="adm-subtitle">Controle de acesso, bots, whitelist e geolocalização de IPs</p>
+    </div>
+    <span class="seg-refresh-info">Página atualizada em {{ now.strftime('%d/%m/%Y %H:%M:%S') if now is defined else '' }}</span>
+  </div>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="adm-flash-list">
+        {% for category, message in messages %}
+          <li class="adm-flash adm-flash--{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Stats -->
+  <div class="seg-stats">
+    <div class="seg-stat">
+      <div class="seg-stat-val">{{ total_acessos }}</div>
+      <div class="seg-stat-lbl">Acessos Registrados</div>
+    </div>
+    <div class="seg-stat">
+      <div class="seg-stat-val">{{ total_bots }}</div>
+      <div class="seg-stat-lbl">Identificados como Bot</div>
+    </div>
+    <div class="seg-stat">
+      <div class="seg-stat-val">{{ total_bloqueados }}</div>
+      <div class="seg-stat-lbl">Requisições Bloqueadas</div>
+    </div>
+    <div class="seg-stat">
+      <div class="seg-stat-val">{{ whitelist|length }}</div>
+      <div class="seg-stat-lbl">IPs na Whitelist</div>
+    </div>
+    <div class="seg-stat">
+      <div class="seg-stat-val {% if bloq_bots %}" style="color:#b45309{% endif %}">{{ 'ON' if bloq_bots else 'OFF' }}</div>
+      <div class="seg-stat-lbl">Bloqueio de Bots</div>
+    </div>
+    <div class="seg-stat">
+      <div class="seg-stat-val {% if bloq_geral %}" style="color:#b91c1c{% endif %}">{{ 'ON' if bloq_geral else 'OFF' }}</div>
+      <div class="seg-stat-lbl">Bloqueio Geral</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ TOGGLES ═════════════════════════ -->
+  <div class="seg-section">
+    <div class="seg-section-hd">
+      <h2 class="seg-section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="vertical-align:middle;margin-right:5px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M4.93 4.93l1.41 1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        Controles de Acesso
+      </h2>
+    </div>
+    <div class="seg-section-body">
+      <div class="seg-toggles">
+
+        <!-- Bloqueio de Bots -->
+        <div class="seg-toggle-card {{ 'on' if bloq_bots else 'off' }}">
+          <div class="seg-toggle-icon seg-toggle-icon--bot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div class="seg-toggle-info">
+            <div class="seg-toggle-name">Bloqueio de Bots</div>
+            <div class="seg-toggle-desc">Crawlers, scrapers e agentes automáticos são redirecionados para a página de manutenção (HTTP 200).</div>
+          </div>
+          <form method="POST" action="{{ url_for('admin.seguranca_toggle') }}" style="display:contents">
+            <input type="hidden" name="chave" value="bloqueio_bots"/>
+            <label class="seg-switch" title="{{ 'Clique para desativar' if bloq_bots else 'Clique para ativar' }}">
+              <input type="checkbox" onchange="this.form.submit()" {{ 'checked' if bloq_bots }}/>
+              <span class="seg-switch-track"></span>
+            </label>
+          </form>
+        </div>
+
+        <!-- Bloqueio Geral -->
+        <div class="seg-toggle-card {{ 'on' if bloq_geral else 'off' }}">
+          <div class="seg-toggle-icon seg-toggle-icon--geral">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+          </div>
+          <div class="seg-toggle-info">
+            <div class="seg-toggle-name">Bloqueio Geral</div>
+            <div class="seg-toggle-desc">Bloqueia <strong>todos</strong> os visitantes (incluindo humanos). Apenas IPs na whitelist e administradores autenticados passam.</div>
+          </div>
+          <form method="POST" action="{{ url_for('admin.seguranca_toggle') }}" style="display:contents">
+            <input type="hidden" name="chave" value="bloqueio_geral"/>
+            <label class="seg-switch" title="{{ 'Clique para desativar' if bloq_geral else 'Clique para ativar' }}">
+              <input type="checkbox" onchange="this.form.submit()" {{ 'checked' if bloq_geral }}/>
+              <span class="seg-switch-track"></span>
+            </label>
+          </form>
+        </div>
+
+      </div>
+      {% if bloq_geral %}
+      <div style="margin-top:14px;padding:10px 14px;background:#fee2e2;border-radius:7px;font-size:.8rem;color:#b91c1c;font-weight:700;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="vertical-align:middle;margin-right:5px;flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3.5"/></svg>
+        BLOQUEIO GERAL ATIVO — todos os visitantes estão sendo bloqueados, exceto IPs na whitelist e você (admin logado).
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ WHITELIST ════════════════════════ -->
+  <div class="seg-section">
+    <div class="seg-section-hd">
+      <h2 class="seg-section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="vertical-align:middle;margin-right:5px"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Whitelist de IPs
+      </h2>
+      <span style="font-size:.78rem;color:#6b8a92;">IPs liberados mesmo com bloqueio ativo</span>
+    </div>
+    <div class="seg-section-body">
+
+      <!-- Formulário para adicionar -->
+      <form method="POST" action="{{ url_for('admin.seguranca_whitelist_add') }}">
+        <div class="seg-add-ip">
+          <div class="seg-field">
+            <label for="wl-ip">Endereço IP</label>
+            <input type="text" id="wl-ip" name="ip" placeholder="ex: 177.53.10.12" maxlength="45" required/>
+          </div>
+          <div class="seg-field" style="flex:2">
+            <label for="wl-desc">Descrição (opcional)</label>
+            <input type="text" id="wl-desc" name="descricao" placeholder="ex: Escritório CRBM" maxlength="200"/>
+          </div>
+          <button type="submit" class="seg-add-ip-btn">+ Adicionar à Whitelist</button>
+        </div>
+      </form>
+
+      <!-- Tabela de whitelist -->
+      {% if whitelist %}
+      <div class="seg-table-wrap" style="margin-top:18px;">
+        <table class="seg-table">
+          <thead>
+            <tr>
+              <th>IP</th>
+              <th>Descrição</th>
+              <th>Adicionado por</th>
+              <th>Data</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for w in whitelist %}
+            <tr>
+              <td><code style="font-size:.82rem;">{{ w.ip }}</code></td>
+              <td style="color:#4a7a84;">{{ w.descricao or '—' }}</td>
+              <td style="color:#6b8a92;font-size:.76rem;">{{ w.adicionado_por or '—' }}</td>
+              <td style="color:#9ca3af;font-size:.74rem;">{{ w.data_adicao.strftime('%d/%m/%Y %H:%M') }}</td>
+              <td>
+                <form method="POST" action="{{ url_for('admin.seguranca_whitelist_remove', wid=w.id) }}"
+                      onsubmit="return confirm('Remover IP {{ w.ip }} da whitelist?')">
+                  <button type="submit" class="seg-wl-btn seg-wl-btn--remove">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="11" height="11" style="vertical-align:middle;margin-right:3px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Remover
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="seg-wl-empty">Nenhum IP na whitelist. Adicione IPs acima para liberar acesso permanente.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ LOG DE ACESSOS ══════════════════ -->
+  <div class="seg-section">
+    <div class="seg-section-hd">
+      <h2 class="seg-section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="vertical-align:middle;margin-right:5px"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Log de Acessos
+      </h2>
+      <span style="font-size:.78rem;color:#6b8a92;">Últimos 200 registros &nbsp;·&nbsp; clique no ícone de localização para ver geolocalização</span>
+    </div>
+
+    {% if logs %}
+    <div class="seg-table-wrap">
+      <table class="seg-table" id="log-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>IP</th>
+            <th>Geo</th>
+            <th>Tipo</th>
+            <th>Bloqueado</th>
+            <th>Método</th>
+            <th class="path-cell">Path</th>
+            <th class="ua-cell">User-Agent</th>
+            <th>Data/Hora</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          {% set ja_wl = log.ip in whitelist_ips %}
+          <tr id="row-{{ log.id }}">
+            <td style="color:#9ca3af;font-size:.72rem;">{{ log.id }}</td>
+            <td>
+              <code style="font-size:.8rem;">{{ log.ip }}</code>
+            </td>
+            <td id="geo-{{ log.id }}">
+              {% if log.geo_ok %}
+                <span class="seg-geo">
+                  {% if log.pais %}
+                    <span class="seg-geo-flag" id="flag-{{ log.id }}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" title="{{ log.pais }}"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </span>
+                  {% endif %}
+                  <span>{{ log.cidade or '' }}{% if log.cidade and log.pais %}, {% endif %}{{ log.pais or '' }}</span>
+                </span>
+              {% else %}
+                <button class="seg-wl-btn" onclick="loadGeo({{ log.id }}, '{{ log.ip }}')" title="Buscar geolocalização">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                </button>
+              {% endif %}
+            </td>
+            <td>
+              {% if log.is_bot %}
+                <span class="seg-pill seg-pill--bot">BOT</span>
+              {% else %}
+                <span class="seg-pill seg-pill--human">HUMANO</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if log.bloqueado %}
+                <span class="seg-pill seg-pill--bloq">BLOQUEADO</span>
+              {% else %}
+                <span class="seg-pill seg-pill--pass">PASSOU</span>
+              {% endif %}
+            </td>
+            <td style="font-size:.74rem;color:#6b8a92;">{{ log.metodo or 'GET' }}</td>
+            <td class="path-cell" title="{{ log.path }}">{{ log.path }}</td>
+            <td class="ua-cell" title="{{ log.user_agent }}">{{ log.user_agent or '—' }}</td>
+            <td style="color:#6b8a92;font-size:.74rem;white-space:nowrap;">{{ log.data.strftime('%d/%m %H:%M:%S') }}</td>
+            <td>
+              {% if ja_wl %}
+                <span class="seg-wl-btn" disabled title="Já na whitelist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="11" height="11" style="vertical-align:middle;margin-right:3px"><polyline points="20 6 9 17 4 12"/></svg>
+                  Whitelist
+                </span>
+              {% else %}
+                <form method="POST" action="{{ url_for('admin.seguranca_whitelist_add') }}" style="display:inline">
+                  <input type="hidden" name="ip" value="{{ log.ip }}"/>
+                  <input type="hidden" name="descricao" value="Adicionado via log de acessos"/>
+                  <button type="submit" class="seg-wl-btn" title="Adicionar {{ log.ip }} à whitelist">+ Whitelist</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="seg-wl-empty" style="padding:48px 20px;">
+      <div style="margin-bottom:10px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M22 13V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h8"/><path d="M22 13l-3 3 3 3m0-3h-6"/></svg>
+      </div>
+      Nenhum acesso registrado ainda.
+    </div>
+    {% endif %}
+  </div>
+
+</div><!-- /adm-wrap -->
+
+<script>
+/* ── Geolocalização on-demand ── */
+function loadGeo(logId, ip) {
+  const cell = document.getElementById('geo-' + logId);
+  if (!cell) return;
+  cell.innerHTML = '<span class="seg-geo-loading">buscando...</span>';
+
+  fetch('/admin/seguranca/geo/' + encodeURIComponent(ip))
+    .then(r => r.json())
+    .then(data => {
+      if (data.status === 'success') {
+        const flag = countryFlag(data.countryCode || '');
+        const loc  = [data.city, data.country].filter(Boolean).join(', ');
+        const isp  = data.isp ? `<br/><span style="font-size:.69rem;color:#9ca3af;">${escHtml(data.isp)}</span>` : '';
+        cell.innerHTML = `<span class="seg-geo">${flag ? '<span class="seg-geo-flag">'+flag+'</span>' : ''}${escHtml(loc)}${isp}</span>`;
+        // Atualiza todas as células com o mesmo IP
+        document.querySelectorAll('[data-ip="'+escHtml(ip)+'"]').forEach(el => {
+          el.innerHTML = cell.innerHTML;
+        });
+      } else {
+        cell.innerHTML = '<span style="font-size:.7rem;color:#9ca3af;">indisponível</span>';
+      }
+    })
+    .catch(() => {
+      cell.innerHTML = '<span style="font-size:.7rem;color:#9ca3af;">erro</span>';
+    });
+}
+
+function countryFlag(code) {
+  if (!code || code.length !== 2) return '';
+  const offset = 127397;
+  return String.fromCodePoint(code.charCodeAt(0) + offset) +
+         String.fromCodePoint(code.charCodeAt(1) + offset);
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* Marcar IPs para atualização em lote */
+document.querySelectorAll('[id^="geo-"]').forEach(el => {
+  const btn = el.querySelector('button');
+  if (btn) {
+    const ip = btn.getAttribute('onclick').match(/'([^']+)'/)?.[1];
+    if (ip) el.setAttribute('data-ip', ip);
+  }
+});
+</script>
+
+</body>
+</html>

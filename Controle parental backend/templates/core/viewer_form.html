@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Editar usuário{% else %}Novo usuário{% endif %} — Controle Parental{% endblock %}
+{% block content %}
+
+<a href="{% url 'viewer_list' %}" class="small">&larr; Voltar aos usuários</a>
+<h1 class="h4 mt-2 mb-3">{% if editing %}Editar usuário de visualização{% else %}Novo usuário de visualização{% endif %}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                {{ form.username }}
+                {% if form.username.errors %}<div class="text-danger small mt-1">{{ form.username.errors }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                {{ form.password }}
+                {% if form.password.help_text %}<div class="form-text">{{ form.password.help_text }}</div>{% endif %}
+                {% if form.password.errors %}<div class="text-danger small mt-1">{{ form.password.errors }}</div>{% endif %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label d-block">{{ form.blocked_owners.label }}</label>
+                <p class="text-muted small mb-2">
+                    Marque quem este usuário <strong>NÃO</strong> pode ver. Quem estiver
+                    marcado fica invisível para ele; todo o resto ele vê. Pessoa ou
+                    aparelho novo aparece automaticamente até você marcá-lo aqui.
+                </p>
+                {% if form.blocked_owners.field.queryset %}
+                <div class="border rounded p-2" style="max-height: 320px; overflow-y: auto;">
+                    {{ form.blocked_owners }}
+                </div>
+                {% else %}
+                <p class="text-muted small">Nenhuma pessoa com aparelho cadastrado ainda.</p>
+                {% endif %}
+                {% if form.blocked_owners.errors %}<div class="text-danger small mt-1">{{ form.blocked_owners.errors }}</div>{% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">{% if editing %}Salvar alterações{% else %}Criar usuário{% endif %}</button>
+            <a href="{% url 'viewer_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

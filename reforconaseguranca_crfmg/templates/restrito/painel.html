@@ -1,0 +1,246 @@
+{% extends "restrito/_base.html" %}
+{% block title %}Área Restrita - Farmacêutico - CRF/MG{% endblock %}
+
+{% block hero_header %}
+<div class="mt-3">
+    <div class="fw-bold" style="font-size:22px;color:#0f172a;font-weight:800;">Área Restrita - Farmacêutico</div>
+    <div class="text-secondary" style="font-size:14px;">Área exclusiva para profissionais farmacêuticos e estabelecimentos registrados no CRF/MG</div>
+</div>
+{% endblock %}
+
+{% block hero %}
+<section class="restrito-hero">
+    <div class="container">
+        <h2 class="mb-2">Bem-vindo(a), {{ nome }}!</h2>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="restrito-tag"><i class="fa-solid fa-user" aria-hidden="true"></i> {{ tipo_label }}</span>
+            {% if crfmg_numero %}
+            <small class="opacity-75">|</small>
+            <small class="opacity-90"><strong>CRFMG:</strong> {{ crfmg_numero }}</small>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="restrito-crumbs d-flex align-items-center gap-2 flex-wrap">
+    <i class="fa-solid fa-house text-primary" aria-hidden="true"></i>
+    <span class="text-secondary">&rsaquo;</span>
+    <span>Área Restrita - Farmacêutico</span>
+</div>
+
+<section class="progresso-restrito">
+    <div class="progresso-restrito__cabecalho">
+        <h2 class="progresso-restrito__titulo"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Acompanhamento</h2>
+        {% if total_etapas %}
+        <span class="progresso-restrito__contagem">{{ etapas_concluidas }} de {{ total_etapas }} etapas concluídas</span>
+        {% endif %}
+    </div>
+    {% if andamentos %}
+    <ol class="progresso-restrito__lista">
+        {% for item in andamentos %}
+        <li class="progresso-restrito__item {{ 'is-concluido' if item.concluido else 'is-aguardando' }}">
+            <span class="progresso-restrito__bolha" aria-hidden="true">
+                {% if item.concluido %}<i class="fas fa-check"></i>{% else %}<i class="fas fa-clock"></i>{% endif %}
+            </span>
+            <div class="progresso-restrito__texto">{{ item.texto }}</div>
+            <div class="progresso-restrito__status">{{ 'Concluído' if item.concluido else 'Aguardando confirmação' }}</div>
+        </li>
+        {% endfor %}
+    </ol>
+    {% else %}
+    <p class="progresso-restrito__vazio">Nenhuma etapa de acompanhamento registrada até o momento.</p>
+    {% endif %}
+</section>
+
+<div data-services-menu>
+    <div class="restrito-toolbar">
+        <div class="restrito-toolbar__titulo">
+            <span class="restrito-toolbar__icone"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <div>
+                <strong>Serviços disponíveis</strong>
+                <small>Encontre rapidamente o que precisa</small>
+            </div>
+        </div>
+        <div class="restrito-search" role="search">
+            <div class="restrito-search__campo">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" class="restrito-search__input" placeholder="Pesquisar serviço..." autocomplete="off" data-services-input aria-label="Pesquisar serviço">
+                <div class="restrito-autocomplete" data-services-options hidden></div>
+            </div>
+            <button type="button" class="restrito-search__limpar" data-services-clear hidden aria-label="Limpar pesquisa">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="restrito-search__botao" data-services-button>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                Pesquisar
+            </button>
+        </div>
+    </div>
+    <div class="restrito-vazio" data-services-empty hidden>
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        Nenhum serviço encontrado para a pesquisa informada.
+    </div>
+
+    <h2 class="restrito-section-title">Declarações</h2>
+    <div class="restrito-cards-row">
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Declaração de Inscrição<br>Regular</div>
+            <div class="restrito-card__desc">Acesse sua declaração de inscrição profissional</div>
+            <a href="https://restrito.crfmg.org.br/pf/declaracao/inscricao-regular" class="restrito-btn-soft" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download me-2" aria-hidden="true"></i>Baixar declaração
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Declaração de Conduta<br>Ética</div>
+            <div class="restrito-card__desc">Acesse sua declaração de conduta ética profissional</div>
+            <a href="https://restrito.crfmg.org.br/pf/declaracao/conduta-etica" class="restrito-btn-soft" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download me-2" aria-hidden="true"></i>Baixar declaração
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Declaração Negativa de<br>Débitos</div>
+            <div class="restrito-card__desc">Acesse sua declaração negativa de débitos</div>
+            <a href="https://restrito.crfmg.org.br/pf/declaracao/certidao-negativa-debitos" class="restrito-btn-soft" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-download me-2" aria-hidden="true"></i>Baixar declaração
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Declaração de<br>PGRSS</div>
+            <div class="restrito-card__desc">Solicite a declaração PGRSS</div>
+            <a href="https://restrito.crfmg.org.br/pf/declaracao/pgrss" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card d-none" data-service-active="0">
+            <div class="restrito-card__icone"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Declaração de<br>Atividade Profissional</div>
+            <div class="restrito-card__desc">Solicite a DAP</div>
+            <a href="#" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+    </div>
+
+    <h2 class="restrito-section-title">Responsabilidade(s) Técnica(s)</h2>
+    <div class="restrito-cards-row">
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-clipboard-user" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Consultar Responsabilidades<br>Técnicas</div>
+            <div class="restrito-card__desc">Consulte suas responsabilidades técnicas</div>
+            <a href="https://restrito.crfmg.org.br/pf/resp-tecnica" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-building-circle-check" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Aceite Responsabilidades<br>Técnicas</div>
+            <div class="restrito-card__desc">Aprove ou rejeite solicitações de CRT que mencionam você como responsável</div>
+            <a href="https://restrito.crfmg.org.br/pf/aceite-crt" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-file-circle-minus" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Baixa de Responsabilidades<br>Técnicas</div>
+            <div class="restrito-card__desc">Solicite a baixa da responsabilidade técnica</div>
+            <a href="https://restrito.crfmg.org.br/pf/baixa-resp-tecnica" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+    </div>
+
+    <h2 class="restrito-section-title">Títulos</h2>
+    <div class="restrito-cards-row">
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Averbação de Títulos</div>
+            <div class="restrito-card__desc">Solicite a averbação de títulos junto a sua inscrição</div>
+            <a href="https://restrito.crfmg.org.br/pf/averbacao-titulo" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card d-none" data-service-active="0">
+            <div class="restrito-card__icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Requerimento AAPF</div>
+            <div class="restrito-card__desc">Requerimento para Certidão de Anotação de Atividade Profissional Farmacêutica</div>
+            <a href="#" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card d-none" data-service-active="0">
+            <div class="restrito-card__icone"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Requerimento AAPF - Telefarmácia</div>
+            <div class="restrito-card__desc">Requerimento para Certidão de Anotação de Atividade Profissional Farmacêutica</div>
+            <a href="#" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+    </div>
+
+    <h2 class="restrito-section-title">Inscrição</h2>
+    <div class="restrito-cards-row">
+        <div class="restrito-card d-none" data-service-active="0">
+            <div class="restrito-card__icone"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Solicitar Inscrição Remida</div>
+            <div class="restrito-card__desc">Para obter inscrição remida, o profissional deverá estar quite com todas as obrigações financeiras perante o CRF, não estar suspenso ou respondendo processo ético-disciplinar</div>
+            <a href="#" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-refresh" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Solicitar Transferência de Inscrição para outro Estado</div>
+            <div class="restrito-card__desc">Faça a solicitação de transferência da sua inscrição para outro Estado</div>
+            <a href="https://restrito.crfmg.org.br/pf/transferencia-inscricao" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card d-none" data-service-active="0">
+            <div class="restrito-card__icone"><i class="fa-solid fa-ban" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Solicitar Cancelamento de Inscrição</div>
+            <div class="restrito-card__desc">Faça a solicitação de cancelamento da sua inscrição</div>
+            <a href="https://restrito.crfmg.org.br/pf/cancelamento-inscricao" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+    </div>
+
+    <h2 class="restrito-section-title">Fiscalização</h2>
+    <div class="restrito-cards-row">
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Comunicação de Ausência<br><small>(antes inspeção)</small></div>
+            <div class="restrito-card__desc">Comunique sua ausência temporária do estabelecimento farmacêutico</div>
+            <a href="https://restrito.crfmg.org.br/pf/comunicado-ausencia" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-file-pen" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Justificativa de Ausência<br><small>(pós inspeção)</small></div>
+            <div class="restrito-card__desc">Apresente justificativa para ausências não comunicadas previamente</div>
+            <a href="https://restrito.crfmg.org.br/pf/justificativa-ausencia" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+        <div class="restrito-card" data-service-active="1">
+            <div class="restrito-card__icone"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+            <div class="restrito-card__titulo">Inspeções de Fiscalização</div>
+            <div class="restrito-card__desc">Visualize e baixe os relatórios de inspeções de fiscalização realizadas nos últimos 24 meses</div>
+            <a href="https://restrito.crfmg.org.br/pf/termos-inspecao" class="restrito-btn-soft">
+                <i class="fa-solid fa-arrow-right me-2" aria-hidden="true"></i>Acessar Serviço
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/restrito_painel.js') }}"></script>
+{% endblock %}

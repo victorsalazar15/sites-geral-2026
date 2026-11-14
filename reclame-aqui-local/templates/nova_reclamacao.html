@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nova reclamação - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<h1 class="secao-titulo">Fazer uma reclamação</h1>
+
+<form class="formulario" method="post" action="{{ url_for('nova_reclamacao') }}">
+    <div class="campo">
+        <label for="empresa_id">Empresa</label>
+        <select name="empresa_id" id="empresa_id" required>
+            <option value="">Selecione a empresa</option>
+            {% for e in empresas %}
+                <option value="{{ e['id'] }}"
+                    {% if (form.get('empresa_id')|int if form.get('empresa_id') else empresa_id) == e['id'] %}selected{% endif %}>
+                    {{ e['nome'] }} - {{ e['cidade'] }}
+                </option>
+            {% endfor %}
+        </select>
+        <span class="campo-dica">Não encontrou a empresa? Ela precisa criar uma conta na plataforma.</span>
+    </div>
+
+    <div class="campo">
+        <label for="titulo">Título da reclamação</label>
+        <input type="text" name="titulo" id="titulo" required minlength="5"
+               placeholder="Resuma o problema em uma frase" value="{{ form.get('titulo', '') }}">
+    </div>
+
+    <div class="campo">
+        <label for="descricao">Descreva o que aconteceu</label>
+        <textarea name="descricao" id="descricao" required minlength="20"
+                  placeholder="Conte os detalhes: o que comprou, quando, o que deu errado e o que espera da empresa.">{{ form.get('descricao', '') }}</textarea>
+    </div>
+
+    <div>
+        <button type="submit" class="btn btn-primario">Registrar reclamação</button>
+    </div>
+</form>
+{% endblock %}

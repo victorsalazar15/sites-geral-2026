@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Anexos - Inscrição CRF/MG{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page py-4 py-md-5">
+<div class="container container-narrow">
+    <h1 class="fw-bold text-center mb-4">Anexe todos os documentos necessarios para sua inscricao</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for categoria, mensagem in messages %}
+    <div class="alert alert-{{ 'danger' if categoria == 'danger' else 'warning' }}" role="alert">{{ mensagem }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="anexos-orientacoes">
+        <h2><i class="fas fa-circle-info"></i> Orientações importantes</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <strong>Formatos aceitos</strong>
+                <ul>
+                    <li>PDF recomendado</li>
+                    <li>PNG</li>
+                    <li>JPEG/JPG</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <strong>Digitalização</strong>
+                <ul>
+                    <li>Documento legível e completo</li>
+                    <li>Boa iluminação</li>
+                    <li>Tamanho máximo: 10MB por arquivo</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" novalidate id="formAnexos">
+        {{ form.hidden_tag() }}
+
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <strong>Documentos obrigatórios</strong>
+            <span id="contadorObrigatorios">{{ enviados_obrigatorios }} de {{ total_obrigatorios }} anexados</span>
+        </div>
+        <div class="anexos-progresso-bar mb-4">
+            <div class="anexos-progresso-bar__fill" id="barraProgresso" style="width: {{ (enviados_obrigatorios / total_obrigatorios * 100) | round(0, 'floor') | int }}%;"></div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            {% for doc in documentos %}
+            {% set campo = form[doc.campo] %}
+            {% set ja_enviados = uploads_por_tipo.get(doc.tipo, []) %}
+            <div class="col-md-6">
+                <div class="anexo-card" data-obrigatorio="{{ 'true' if doc.obrigatorio else 'false' }}" data-satisfeito="{{ 'true' if ja_enviados else 'false' }}">
+                    <div class="anexo-card__icone"><i class="fas {{ doc.icone }}"></i></div>
+                    <div class="anexo-card__titulo">{{ doc.label }}</div>
+                    <span class="badge {{ 'badge-obrigatorio' if doc.obrigatorio else 'badge-opcional' }}">
+                        {{ 'Anexo obrigatório' if doc.obrigatorio else 'Anexo opcional' }}
+                    </span>
+
+                    {% if ja_enviados %}
+                    <div class="anexo-card__arquivo-atual">
+                        {% for up in ja_enviados %}
+                        <div><i class="fas fa-paperclip"></i> {{ up.nome_original }}</div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="anexo-card__arquivo-atual">Nenhum arquivo selecionado</p>
+                    {% endif %}
+
+                    {{ campo(class="form-control form-control-sm" + (" is-invalid" if campo.errors else "")) }}
+                    <div class="invalid-feedback">{{ campo.errors[0] if campo.errors }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success">Enviar Solicitação Para Análise</button>
+            <a href="{{ url_for('inscricao.passo01') }}" class="btn btn-secondary">Revisar Dados</a>
+        </div>
+    </form>
+
+    <div class="mt-4">
+        <h2 class="h5">Arquivos anexados</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr><th>Tipo de Documento</th><th>Arquivo</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                    {% if not uploads_por_tipo %}
+                    <tr><td colspan="3" class="text-center text-muted">Os arquivos selecionados aparecerão aqui.</td></tr>
+                    {% else %}
+                        {% for doc in documentos %}
+                            {% for up in uploads_por_tipo.get(doc.tipo, []) %}
+                            <tr>
+                                <td>{{ doc.label }}</td>
+                                <td>{{ up.nome_original }}</td>
+                                <td>
+                                    <form method="post" action="{{ url_for('inscricao.remover_anexo', upload_id=up.id) }}">
+                                        {{ form.csrf_token }}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Remover</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% endfor %}
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inscricao_anexos.js') }}"></script>
+{% endblock %}

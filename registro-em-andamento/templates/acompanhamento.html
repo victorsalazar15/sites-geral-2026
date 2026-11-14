@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block titulo %}Protocolo {{ protocolo }}{% endblock %}
+
+{% block conteudo %}
+<section class="wrap pagina-acomp"
+         data-protocolo="{{ protocolo }}"
+         data-atualizado="{{ s.atualizado_em }}">
+
+  <a class="voltar" href="{{ url_for('index') }}">
+    <svg viewBox="0 0 20 20" class="ico" aria-hidden="true" focusable="false">
+      <path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Consultar outro protocolo</span>
+  </a>
+
+  <!-- Cartao de dados + status geral (o status aparece uma unica vez aqui) -->
+  <article class="cartao">
+    <header class="cartao-topo">
+      <div class="cartao-topo-info">
+        <p class="cartao-etiqueta">Protocolo <span class="mono">{{ protocolo }}</span></p>
+        <h1 class="cartao-titulo">{{ s.profissional }}</h1>
+      </div>
+      <span class="status-badge badge-{{ status.classe }}" aria-label="Status geral: {{ status.rotulo }}">
+        <span class="status-ponto"></span>{{ status.rotulo }}
+      </span>
+    </header>
+
+    <dl class="dados">
+      {% if s.curso %}<div class="dado dado-largo"><dt>Curso</dt><dd>{{ s.curso }}</dd></div>{% endif %}
+      {% if s.cpf %}<div class="dado"><dt>CPF</dt><dd class="mono">{{ s.cpf | mascarar_cpf }}</dd></div>{% endif %}
+      {% if s.rg %}<div class="dado"><dt>RG</dt><dd class="mono">{{ s.rg | mascarar_rg }}{% if s.rg_uf %} <span class="rg-uf">{{ s.rg_uf }}</span>{% endif %}</dd></div>{% endif %}
+      {% if s.data_nascimento %}<div class="dado"><dt>Data de nascimento</dt><dd>{{ s.data_nascimento }}</dd></div>{% endif %}
+      {% if s.data_conclusao %}<div class="dado"><dt>Conclusão do curso</dt><dd>{{ s.data_conclusao }}</dd></div>{% endif %}
+      <div class="dado"><dt>cab</dt><dd>{{ s.cab }}</dd></div>
+      <div class="dado"><dt>Crea responsável</dt><dd>{{ s.responsavel }}</dd></div>
+      <div class="dado"><dt>Tipo de solicitação</dt><dd>{{ s.tipo }}</dd></div>
+      <div class="dado"><dt>Data da solicitação</dt><dd>{{ s.data_solicitacao }}</dd></div>
+    </dl>
+  </article>
+
+  <!-- Cartao do progresso -->
+  <article class="cartao cartao-progresso">
+    <header class="progresso-topo">
+      <h2>Progresso da solicitação</h2>
+      <span class="progresso-etapa">Etapa atual: <strong>{{ etapa }}</strong></span>
+    </header>
+
+    <ol class="stepper" style="--pct: {{ pct }}%;" aria-label="Etapas da solicitação">
+      {% for f in fases %}
+      <li class="step step-{{ f.estado }}">
+        <span class="step-no">
+          {% if f.estado == 'concluida' %}
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"
+                 fill="none" stroke="currentColor" stroke-width="2.6"
+                 stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {% else %}
+            <span class="step-num">{{ f.numero }}</span>
+          {% endif %}
+        </span>
+        <span class="step-texto">
+          <span class="step-titulo">{{ f.titulo }}</span>
+          <span class="step-descricao">{{ f.descricao }}</span>
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+  </article>
+
+  <!-- Mensagem contextual conforme o status geral -->
+  <article class="cartao cartao-mensagem msg-{{ status.classe }}">
+    {% if s.status == 'analise' %}
+      <div class="mensagem-faixa aviso-prazo">
+        <svg viewBox="0 0 24 24" class="aviso-ico" aria-hidden="true"><path d="M12 3l9 16H3L12 3z"
+             fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 9v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg>
+        <p><strong>Atenção:</strong> o prazo estimado para análise do seu pedido de registro
+           profissional é de até 15 dias úteis.</p>
+      </div>
+      <div class="mensagem-corpo">
+        <div class="mensagem-icone girando" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none"
+               stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+               stroke-dasharray="42 16"/></svg>
+        </div>
+        <h3>Solicitação em análise</h3>
+        <p>Sua solicitação está em análise. Você será comunicado quando a análise for finalizada.</p>
+      </div>
+    {% elif s.status == 'deferido' %}
+      <div class="mensagem-corpo">
+        <div class="mensagem-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M8 12.5l2.6 2.6L16 9.5" fill="none" stroke="currentColor" stroke-width="2.4"
+                  stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Solicitação deferida</h3>
+        <p>Seu registro profissional foi deferido. A carteira profissional será liberada para emissão.</p>
+      </div>
+    {% else %}
+      <div class="mensagem-corpo">
+        <div class="mensagem-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M9 9l6 6M15 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Solicitação indeferida</h3>
+        <p>Seu pedido de registro foi indeferido. Verifique as exigências no sistema ou procure o Crea responsável.</p>
+      </div>
+    {% endif %}
+  </article>
+
+  <p class="carimbo">Consulta realizada em {{ consultado_em }}. Atualizado em {{ s.atualizado_em }}.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/acompanhar.js') }}" defer></script>
+{% endblock %}

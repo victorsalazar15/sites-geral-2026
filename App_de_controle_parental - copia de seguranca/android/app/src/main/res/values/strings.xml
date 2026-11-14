@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Controle Parental</string>
+
+    <string name="hint_email">E-mail</string>
+    <string name="hint_password">Senha</string>
+    <string name="hint_server_url">Endereço do servidor (ex: https://meupainel.com)</string>
+    <string name="button_login">Entrar</string>
+    <string name="button_create_account">Criar conta</string>
+
+    <string name="server_settings_title">Endereço do servidor</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="error_fields_required">Preencha o e-mail e a senha.</string>
+    <string name="error_server_not_recognized">Esse endereço não parece ser um servidor do Controle Parental. Confira a URL e tente de novo.</string>
+    <string name="error_auth_failed">Não foi possível entrar: %1$s</string>
+
+    <string name="status_active">Este aparelho está sendo monitorado como \"%1$s\". Não é necessário fazer mais nada.</string>
+
+    <string name="button_enable_accessibility">Ativar bloqueio/redirecionamento de sites</string>
+    <string name="accessibility_status_active">Bloqueio/redirecionamento de sites: ativo</string>
+    <string name="accessibility_status_inactive">Bloqueio/redirecionamento de sites: inativo</string>
+    <string name="accessibility_service_description">Usado para bloquear ou redirecionar automaticamente o navegador quando a criança tenta abrir um site marcado no painel de controle parental.</string>
+
+    <string name="button_enable_sms">Ativar leitura de SMS</string>
+    <string name="sms_status_active">Leitura de SMS: ativa</string>
+    <string name="sms_status_inactive">Leitura de SMS: inativa</string>
+
+    <string name="button_enable_notification_access">Ativar leitura de notificações</string>
+    <string name="notification_access_status_active">Leitura de notificações (e-mail, WhatsApp etc.): ativa</string>
+    <string name="notification_access_status_inactive">Leitura de notificações (e-mail, WhatsApp etc.): inativa</string>
+</resources>

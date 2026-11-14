@@ -1,0 +1,3 @@
+Flask>=3.0
+gunicorn>=21.2
+# SQLite usa o modulo sqlite3 da biblioteca padrao do Python (sem dependencia extra).

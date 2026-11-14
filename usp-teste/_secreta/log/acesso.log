@@ -1,0 +1,40 @@
+[2026-09-14 20:50:31] ip=127.0.0.1 tipo=BLOQUEADO motivo=automacao (curl); cabecalhos de navegador ausentes (4/5) ua=curl/8.15.0
+[2026-09-14 20:50:40] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/120.0 safari/537.36
+[2026-09-14 20:50:40] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/120.0 safari/537.36
+[2026-09-14 20:50:56] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 chrome/120.0 safari/537.36
+[2026-09-14 21:01:29] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 chrome/120.0 safari/537.36
+[2026-09-14 21:12:46] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 21:12:46] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 electron/44.2.0 safar
+[2026-09-14 21:12:47] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 21:22:55] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64; rv:155.0) gecko/20100101 firefox/155.0
+[2026-09-14 21:24:01] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 electron/44.2.0 safar
+[2026-09-14 21:24:01] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 21:26:14] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 electron/44.2.0 safar
+[2026-09-14 21:26:14] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 21:26:23] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 21:28:41] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64; rv:155.0) gecko/20100101 firefox/155.0
+[2026-09-14 21:29:57] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 electron/44.2.0 safar
+[2026-09-14 21:29:58] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 21:47:13] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 electron/44.2.0 safar
+[2026-09-14 21:47:13] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/1.52386.6 chrome/152.0.7977.76 safari/537.36 msix
+[2026-09-14 23:00:49] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64; rv:155.0) gecko/20100101 firefox/155.0
+[2026-09-25 00:20:24] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/2.9939.2 chrome/152.0.7977.130 safari/537.36 msix
+[2026-09-25 00:21:23] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/153.0.0.0 safari/537.36
+[2026-09-25 00:24:58] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/153.0.0.0 safari/537.36
+[2026-09-25 00:28:30] ip=127.0.0.1 tipo=BLOQUEADO motivo=automacao (curl); cabecalhos de navegador ausentes (4/5) ua=curl/8.15.0
+[2026-10-20 21:03:18] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-20 21:08:40] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-20 21:12:30] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/2.42304.2 chrome/152.0.7977.149 safari/537.36 msix
+[2026-10-20 21:12:41] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/2.42304.2 chrome/152.0.7977.149 safari/537.36 msix
+[2026-10-20 21:21:50] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-20 21:26:21] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-20 21:27:01] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/2.42304.2 chrome/152.0.7977.149 safari/537.36 msix
+[2026-10-20 21:27:12] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/2.42304.2 chrome/152.0.7977.149 safari/537.36 msix
+[2026-10-20 21:28:26] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-20 21:28:44] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-20 21:29:14] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/2.42304.2 chrome/152.0.7977.149 safari/537.36 msix
+[2026-10-20 22:13:43] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/155.0.0.0 safari/537.36
+[2026-10-26 20:10:29] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/3.6556.2 chrome/152.0.7977.167 safari/537.36 msix
+[2026-10-26 20:11:32] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) claude/3.6556.2 chrome/152.0.7977.167 safari/537.36 msix
+[2026-10-27 00:48:12] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/154.0.0.0 safari/537.36 opr/138.0.0.0
+[2026-10-27 00:51:17] ip=127.0.0.1 tipo=OK motivo=- ua=mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/154.0.0.0 safari/537.36 opr/138.0.0.0

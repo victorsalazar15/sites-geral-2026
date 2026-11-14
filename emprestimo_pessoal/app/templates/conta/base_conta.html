@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Minha conta - {{ empresa.nome }}{% endblock %}</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="/static/css/publico.css">
+    <link rel="stylesheet" href="/static/css/conta.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="container">
+        <a href="{{ '/conta' if cliente else '/' }}" class="logo" style="text-decoration:none">
+            <span class="logo-nome">{{ empresa.nome }}</span>
+            <span class="logo-sub">{{ 'Minha conta' if cliente else empresa.slogan }}</span>
+        </a>
+        <nav class="menu">
+            {% if cliente %}
+                <a href="/">Site</a>
+                <a href="/conta/sair" class="botao botao-contorno botao-pequeno">Sair</a>
+            {% else %}
+                <a href="/">Voltar ao site</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+{% if cliente %}
+<div class="nav-conta">
+    <div class="container">
+        <a href="/conta" class="{{ 'ativo' if secao == 'inicio' }}">Inicio</a>
+        <a href="/conta/solicitar" class="{{ 'ativo' if secao == 'solicitar' }}">Solicitar credito</a>
+        <a href="/conta/extrato" class="{{ 'ativo' if secao == 'extrato' }}">Extrato</a>
+        <a href="/conta/sacar" class="{{ 'ativo' if secao == 'sacar' }}">Sacar</a>
+        <a href="/conta/recebimento" class="{{ 'ativo' if secao == 'recebimento' }}">Dados de recebimento</a>
+    </div>
+</div>
+{% endif %}
+
+<main class="{% block classe_area %}area-conta{% endblock %}">
+    <div class="container">
+        {% for msg in mensagens %}
+            <div class="flash flash-{{ msg.categoria }}">{{ msg.texto }}</div>
+        {% endfor %}
+        {% block conteudo %}{% endblock %}
+    </div>
+</main>
+
+<footer class="rodape">
+    <div class="container">
+        <div>
+            <div class="marca-rodape">{{ empresa.nome }}</div>
+            <p style="margin:0;max-width:32em">Duvidas sobre sua conta ou seu contrato? Fale com a
+                gente pelos canais ao lado.</p>
+        </div>
+        <div>
+            <h4>Contato</h4>
+            <ul>
+                <li>{{ empresa.telefone }}</li>
+                <li><a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
+                {% if empresa.whatsapp %}
+                    <li><a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <div>
+            <h4>Navegacao</h4>
+            <ul>
+                <li><a href="/">Pagina inicial</a></li>
+                {% if cliente %}
+                    <li><a href="/conta">Minha conta</a></li>
+                    <li><a href="/conta/extrato">Extrato</a></li>
+                {% else %}
+                    <li><a href="/conta/entrar">Entrar</a></li>
+                    <li><a href="/conta/criar">Criar conta</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <div class="aviso-legal">
+            Nunca cobramos nenhum valor antecipado para liberar credito e nunca pedimos sua senha
+            por telefone, e-mail ou mensagem. O saldo da conta so pode ser transferido para chave
+            PIX ou conta bancaria de titularidade do proprio cliente.
+        </div>
+    </div>
+</footer>
+
+<script src="/static/js/mascaras.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

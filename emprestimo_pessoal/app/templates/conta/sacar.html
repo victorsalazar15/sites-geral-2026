@@ -1,0 +1,69 @@
+{% extends "conta/base_conta.html" %}
+{% block titulo %}Sacar - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="saudacao">
+    <h1>Sacar saldo</h1>
+    <p>Transfira o saldo da sua conta para o seu PIX ou conta bancaria.</p>
+</div>
+
+<div class="cartao-saldo">
+    <div>
+        <div class="rotulo-saldo">Saldo disponivel</div>
+        <div class="valor-saldo">R$ {{ saldo | moeda }}</div>
+    </div>
+    <div class="acoes-saldo">
+        <a href="/conta/extrato" class="botao botao-claro botao-pequeno">Ver extrato</a>
+    </div>
+</div>
+
+{% if not contas %}
+    <div class="aviso-acao aviso-info">
+        <p>
+            <strong>Cadastre um destino primeiro</strong>
+            Voce precisa informar uma chave PIX ou conta bancaria antes de sacar.
+        </p>
+        <a href="/conta/recebimento" class="botao botao-principal botao-pequeno">Cadastrar destino</a>
+    </div>
+{% elif saldo < minimo %}
+    <div class="aviso-acao aviso-info">
+        <p>
+            <strong>Saldo abaixo do minimo</strong>
+            O valor minimo para saque e R$ {{ minimo | moeda }}.
+        </p>
+    </div>
+{% else %}
+<div class="caixa-formulario" style="margin:0">
+    <form method="post" action="/conta/sacar">
+        <div class="campo-form" style="margin-bottom:18px">
+            <label for="valor">Quanto voce quer sacar</label>
+            <input type="text" id="valor" name="valor" data-mascara="moeda" required
+                   inputmode="numeric" placeholder="0,00">
+            <span class="ajuda">
+                Minimo de R$ {{ minimo | moeda }}. Disponivel: R$ {{ saldo | moeda }}.
+            </span>
+        </div>
+
+        <div class="campo-form" style="margin-bottom:18px">
+            <label for="conta_bancaria_id">Receber em</label>
+            <select id="conta_bancaria_id" name="conta_bancaria_id" required>
+                {% for c in contas %}
+                    <option value="{{ c.id }}" {{ 'selected' if c.principal }}>
+                        {{ c.apelido or c.tipo.rotulo }} - {{ c.resumo }}
+                    </option>
+                {% endfor %}
+            </select>
+            <span class="ajuda">
+                <a href="/conta/recebimento">Cadastrar outro destino</a>
+            </span>
+        </div>
+
+        <button type="submit" class="botao botao-principal botao-bloco">Solicitar saque</button>
+        <p class="nota-form">
+            O valor sai do saldo assim que voce solicita e e transferido apos a conferencia.
+            Se o pedido for recusado, o valor volta integralmente para o seu saldo.
+        </p>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

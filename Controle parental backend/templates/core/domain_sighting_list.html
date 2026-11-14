@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Dominios detectados — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar para {{ device.name }}</a>
+<h1 class="h4 mt-2 mb-2">Dominios detectados — {{ device.name }}</h1>
+<p class="text-muted small mb-3">
+    Dominios encontrados nos bancos de cookies dos navegadores do PC.
+    Clique em "Liberar" para adicionar a
+    <a href="{% url 'cookie_whitelist_list' %}">whitelist de captura de cookies</a>.
+</p>
+
+<form method="get" class="mb-3">
+    <div class="input-group input-group-sm" style="max-width:400px;">
+        <input type="text" name="q" class="form-control" placeholder="Filtrar dominios..."
+               value="{{ q }}">
+        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
+        {% if q %}<a href="{% url 'domain_sighting_list' device.id %}" class="btn btn-outline-secondary">Limpar</a>{% endif %}
+    </div>
+</form>
+
+{% if not page_obj %}
+<p class="text-muted">Nenhum dominio detectado ainda. O agente envia no proximo ciclo (ate ~5 min).</p>
+{% else %}
+<table class="table table-bordered bg-white align-middle">
+    <thead>
+        <tr>
+            <th>Dominio</th>
+            <th>Cookies</th>
+            <th>Ultima vez visto</th>
+            <th>Status</th>
+            <th>Acoes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in page_obj %}
+        <tr>
+            <td class="small">{{ s.domain }}</td>
+            <td class="small text-center">{{ s.cookie_count }}</td>
+            <td class="small text-nowrap">{{ s.last_seen|date:"d/m/Y H:i" }}</td>
+            <td>
+                {% if s.domain in whitelisted %}
+                    <span class="badge bg-success">Liberado</span>
+                {% else %}
+                    <span class="badge bg-secondary">Nao liberado</span>
+                {% endif %}
+            </td>
+            <td class="text-nowrap">
+                {% if s.domain not in whitelisted %}
+                <form method="post" class="d-inline">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="whitelist">
+                    <input type="hidden" name="domain" value="{{ s.domain }}">
+                    <button type="submit" class="btn btn-sm btn-outline-success">Liberar</button>
+                </form>
+                {% else %}
+                <span class="text-muted small">ja liberado</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% if page_obj.has_other_pages %}
+<nav>
+    <ul class="pagination pagination-sm">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if q %}&q={{ q }}{% endif %}">&laquo;</a>
+        </li>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+            <a class="page-link" href="?page={{ num }}{% if q %}&q={{ q }}{% endif %}">{{ num }}</a>
+        </li>
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if q %}&q={{ q }}{% endif %}">&raquo;</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endif %}
+{% endblock %}

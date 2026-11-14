@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}{{ empresa.nome }}{% endblock %}</title>
+    <meta name="description" content="{% block descricao %}{{ empresa.slogan }}. Simule seu emprestimo pessoal e receba uma proposta sem compromisso.{% endblock %}">
+    <link rel="stylesheet" href="/static/css/publico.css">
+</head>
+<body>
+
+<header class="cabecalho">
+    <div class="container">
+        <a href="/" class="logo" style="text-decoration:none">
+            <span class="logo-nome">{{ empresa.nome }}</span>
+            <span class="logo-sub">{{ empresa.slogan }}</span>
+        </a>
+        <nav class="menu">
+            <a href="/#como-funciona">Como funciona</a>
+            <a href="/#condicoes">Condicoes</a>
+            <a href="/#duvidas">Duvidas</a>
+            {% if logado %}
+                <a href="/conta" class="botao botao-principal botao-pequeno">Minha conta</a>
+            {% else %}
+                <a href="/conta/entrar">Entrar</a>
+                <a href="/#solicitar" class="botao botao-principal botao-pequeno">Solicitar</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+{% block conteudo %}{% endblock %}
+
+<footer class="rodape">
+    <div class="container">
+        <div>
+            <div class="marca-rodape">{{ empresa.nome }}</div>
+            <p style="margin:0;max-width:32em">{{ empresa.slogan }}. Analise individual de cada
+                proposta, condicoes apresentadas por escrito antes da contratacao.</p>
+        </div>
+        <div>
+            <h4>Contato</h4>
+            <ul>
+                <li>{{ empresa.telefone }}</li>
+                <li><a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a></li>
+                {% if empresa.whatsapp %}
+                    <li><a href="https://wa.me/{{ empresa.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        <div>
+            <h4>Navegacao</h4>
+            <ul>
+                <li><a href="/#como-funciona">Como funciona</a></li>
+                <li><a href="/#condicoes">Condicoes</a></li>
+                <li><a href="/#solicitar">Solicitar credito</a></li>
+                <li><a href="/conta/entrar">Acessar minha conta</a></li>
+                <li><a href="/login">Area administrativa</a></li>
+            </ul>
+        </div>
+        <div class="aviso-legal">
+            Os valores exibidos no simulador sao estimativas calculadas pelo sistema Price com a
+            taxa de {{ empresa.taxa | taxa }}% ao mes e servem apenas como referencia. A taxa
+            efetiva, o prazo e a aprovacao dependem da analise de cada proposta e sao informados
+            antes da assinatura do contrato. O envio do formulario nao garante a concessao do
+            credito. Nao cobramos nenhum valor antecipado para liberar emprestimo.
+        </div>
+    </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

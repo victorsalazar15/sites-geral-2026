@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Marcela</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    form {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 32px;
+      width: 100%;
+      max-width: 320px;
+    }
+    h1 {
+      font-size: 1.1rem;
+      margin: 0 0 20px;
+      color: #f1f5f9;
+      text-align: center;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .error {
+      background: #7f1d1d;
+      color: #fecaca;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <form method="post" action="{{ url_for('admin_login') }}" autocomplete="off">
+    <h1>Acesso restrito</h1>
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="password">Senha</label>
+    <input type="password" id="password" name="password" maxlength="200" required autofocus>
+    <button type="submit">Entrar</button>
+  </form>
+</body>
+</html>

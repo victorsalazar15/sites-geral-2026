@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Área Restrita - CRF/MG{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo_crfmg.png') }}">
+
+    <link href="{{ url_for('static', filename='vendor/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/all.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/restrito.css') }}" rel="stylesheet">
+
+    {% block head %}{% endblock %}
+</head>
+<body class="restrito-page d-flex flex-column min-vh-100">
+<header class="restrito-topbar">
+    <div class="container py-3">
+        <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3">
+            <a href="{{ url_for('restrito.selecionar') }}" class="restrito-topbar__brand-link text-decoration-none">
+                <img
+                    src="{{ url_for('static', filename='img/marca-estendida.png') }}"
+                    class="d-none d-md-block"
+                    style="max-width: 380px; width: 100%; height: auto;"
+                    alt="CRF/MG"
+                >
+                <img
+                    src="{{ url_for('static', filename='img/marca-horizontal-extenso.png') }}"
+                    class="d-block d-md-none"
+                    style="max-width: 220px; width: 100%; height: auto;"
+                    alt="CRF/MG"
+                >
+            </a>
+
+            <div class="d-flex flex-column gap-2 align-items-end ms-md-auto">
+                <a href="https://portal.crfmg.org.br/" target="_blank" rel="noopener noreferrer" class="restrito-btn-institucional">
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    <span>Voltar para o site institucional</span>
+                </a>
+
+                {% if session.get('restrito_autenticado') %}
+                <div class="dropdown restrito-dropdown-user">
+                    <button type="button"
+                        class="restrito-pill-select d-flex align-items-center gap-2 px-4 py-2"
+                        id="dropdownUsuarioRestrito"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        <i class="fa-solid fa-circle-user" aria-hidden="true"></i>
+                        <span>Olá, {{ nome }}!</span>
+                        <i class="fa-solid fa-chevron-down ms-1" style="font-size:11px;" aria-hidden="true"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="dropdownUsuarioRestrito">
+                        <li>
+                            <form method="post" action="{{ url_for('restrito.sair') }}" class="mb-0">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="dropdown-item sair border-0 bg-transparent w-100">
+                                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                                    <span>Sair</span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% block hero_header %}{% endblock %}
+    </div>
+</header>
+
+{% block hero %}{% endblock %}
+
+<main class="container mb-5 flex-grow-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for categoria, mensagem in messages %}
+            <div class="alert alert-{{ categoria }} alert-dismissible fade show mt-3" role="alert">
+                {{ mensagem }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="restrito-footer">
+    <div class="restrito-footer__conteudo">
+        <img
+            src="{{ url_for('static', filename='img/marca-horizontal-extenso-negativo.png') }}"
+            alt="CRF/MG - Conselho Regional de Farmácia do Estado de Minas Gerais"
+            class="restrito-footer__logo"
+            loading="lazy"
+        >
+        <p class="restrito-footer__copy">CRF/MG &copy; {{ ano_atual or '' }} | Todos os direitos reservados</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='vendor/js/bootstrap.bundle.min.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

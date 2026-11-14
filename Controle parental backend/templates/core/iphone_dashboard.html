@@ -1,0 +1,50 @@
+{% extends "core/iphone_base.html" %}
+{% block title %}Meus iPhones{% endblock %}
+{% block content %}
+<div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <div>
+        <div class="eyebrow">Painel do Assinador</div>
+        <h1>Meus iPhones</h1>
+        <p class="subtitle" style="margin:0;">Instale o filtro em cada aparelho e acompanhe o status por aqui.</p>
+    </div>
+    <a href="{% url 'iphone_device_add' %}" class="btn btn-primary">
+        <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Adicionar iPhone
+    </a>
+</div>
+
+{% if not devices %}
+    <div class="card empty-state">
+        <div class="glyph">
+            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h2 style="margin-bottom:6px;">Nenhum iPhone cadastrado ainda</h2>
+        <p class="subtitle" style="margin:0 0 16px;">Adicione o primeiro aparelho para gerar o link de instalação.</p>
+        <a href="{% url 'iphone_device_add' %}" class="btn btn-primary">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            Adicionar iPhone
+        </a>
+    </div>
+{% else %}
+    <div class="device-grid">
+        {% for device in devices %}
+            <a href="{% url 'iphone_device_detail' device.id %}" class="device-card">
+                <div class="device-card-top">
+                    <div class="device-icon">
+                        <svg class="icon" width="19" height="19" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.2h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                    </div>
+                    {% if device.is_online %}
+                        <span class="status-pill status-active"><span class="dot"></span>Ativo</span>
+                    {% else %}
+                        <span class="status-pill status-pending"><span class="dot"></span>Aguardando instalação</span>
+                    {% endif %}
+                </div>
+                <div class="device-name">{{ device.name }}</div>
+                <div class="device-meta">
+                    {% if device.last_seen %}Ativo pela última vez {{ device.last_seen|timesince }} atrás{% else %}Perfil ainda não instalado{% endif %}
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% endif %}
+{% endblock %}

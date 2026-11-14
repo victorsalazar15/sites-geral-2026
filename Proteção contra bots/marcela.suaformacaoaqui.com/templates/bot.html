@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursos Estácio - Graduação Reconhecida pelo MEC</title>
+  <meta name="description" content="Encontre seu curso de graduação Estácio: presencial, semipresencial ou EAD. Diploma reconhecido pelo MEC.">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0b1220;
+      --bg-alt: #111c31;
+      --card: #16223a;
+      --border: #223256;
+      --text: #eef2ff;
+      --text-dim: #9fb0d0;
+      --brand: #3b82f6;
+      --brand-dark: #1d4ed8;
+      --accent: #22c55e;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    header .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--brand); }
+    header nav a {
+      text-decoration: none;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-left: 24px;
+    }
+    header nav a:hover { color: var(--text); }
+    .btn {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59,130,246,0.18), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(34,197,94,0.12), transparent 45%);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 800;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 .hl { color: var(--brand); }
+    .hero p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--brand); }
+
+    /* Trust strip */
+    .trust {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+    .trust .wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 24px 20px;
+    }
+    .trust-item {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+    .trust-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    /* Courses section */
+    .courses {
+      padding: 56px 0 72px;
+    }
+    .courses h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    .courses .sub {
+      color: var(--text-dim);
+      margin: 0 0 28px;
+      font-size: 0.95rem;
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .search:focus { outline: none; border-color: var(--brand); }
+    .count-label {
+      align-self: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.featured {
+      border-color: var(--brand);
+      background: linear-gradient(180deg, rgba(59,130,246,0.10), var(--card) 60%);
+    }
+    .card .badge {
+      align-self: flex-start;
+      background: rgba(59,130,246,0.15);
+      color: var(--brand);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      flex: 1;
+    }
+    .card a.cta {
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .card a.cta:hover { color: #fff; }
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--text-dim);
+      padding: 40px 0;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    .pagination button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .pagination button:hover:not(:disabled) { border-color: var(--brand); }
+    .pagination button:disabled { opacity: 0.35; cursor: default; }
+    .pagination button.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    footer p { margin: 0 0 6px; }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .trust .wrap { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="logo">Cursos <span>Estácio</span></div>
+      <nav>
+        <a href="#cursos">Cursos</a>
+        <a href="https://estacio.br" target="_blank" rel="noopener">Site oficial</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Formação completa com a <span class="hl">Estácio</span></h1>
+      <p>Cursos de graduação reconhecidos pelo MEC, com opções presenciais, semipresenciais e 100% EAD. Encontre o curso certo para o seu momento.</p>
+      <div class="hero-actions">
+        <a href="#cursos" class="btn">Ver todos os cursos</a>
+        <a href="https://estacio.br" target="_blank" rel="noopener" class="btn-outline">Conhecer a Estácio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap">
+      <div class="trust-item"><strong>Diploma reconhecido</strong>Cursos avaliados pelo MEC</div>
+      <div class="trust-item"><strong>+120 opções</strong>De graduação em diversas áreas</div>
+      <div class="trust-item"><strong>3 modalidades</strong>Presencial, semipresencial e EAD</div>
+      <div class="trust-item"><strong>Rede nacional</strong>Uma das maiores do ensino superior no Brasil</div>
+    </div>
+  </section>
+
+  <section class="courses" id="cursos">
+    <div class="wrap">
+      <h2>Escolha seu curso</h2>
+      <p class="sub">{{ cursos|length }} cursos de graduação disponíveis. Use a busca para encontrar mais rápido.</p>
+
+      <div class="toolbar">
+        <input type="text" class="search" id="searchInput" placeholder="Buscar curso (ex: enfermagem, direito, engenharia...)">
+        <span class="count-label" id="countLabel"></span>
+      </div>
+
+      <div class="grid" id="courseGrid">
+        {% for c in cursos %}
+        <div class="card{{ ' featured' if c.nome in destaque else '' }}" data-nome="{{ c.nome|lower }}">
+          {% if c.nome in destaque %}<span class="badge">Em alta</span>{% endif %}
+          <h3>{{ c.nome }}</h3>
+          <p>Graduação reconhecida pelo MEC. Consulte modalidade e unidades disponíveis.</p>
+          <a class="cta" href="{{ c.url }}" target="_blank" rel="noopener">Saiba mais &rarr;</a>
+        </div>
+        {% endfor %}
+      </div>
+
+      <p class="no-results" id="noResults">Nenhum curso encontrado com esse termo.</p>
+
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>Página de divulgação de cursos Estácio. Valores, unidades e modalidades podem variar — confirme os detalhes de cada curso no site oficial.</p>
+      <p>&copy; <span id="year"></span> Cursos Estácio</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var PAGE_SIZE = 12;
+      var grid = document.getElementById('courseGrid');
+      var cards = Array.prototype.slice.call(grid.children);
+      var pagination = document.getElementById('pagination');
+      var searchInput = document.getElementById('searchInput');
+      var noResults = document.getElementById('noResults');
+      var countLabel = document.getElementById('countLabel');
+
+      var currentPage = 1;
+      var filtered = cards;
+
+      function applyFilter() {
+        var term = searchInput.value.trim().toLowerCase();
+        filtered = cards.filter(function (card) {
+          return card.getAttribute('data-nome').indexOf(term) !== -1;
+        });
+        currentPage = 1;
+        render();
+      }
+
+      function render() {
+        cards.forEach(function (card) { card.style.display = 'none'; });
+
+        var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        var start = (currentPage - 1) * PAGE_SIZE;
+        var pageItems = filtered.slice(start, start + PAGE_SIZE);
+        pageItems.forEach(function (card) { card.style.display = ''; });
+
+        noResults.style.display = filtered.length === 0 ? 'block' : 'none';
+        countLabel.textContent = filtered.length + ' curso(s) encontrados';
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        pagination.innerHTML = '';
+        if (totalPages <= 1) return;
+
+        var prev = document.createElement('button');
+        prev.textContent = 'Anterior';
+        prev.disabled = currentPage === 1;
+        prev.onclick = function () { currentPage--; render(); scrollToGrid(); };
+        pagination.appendChild(prev);
+
+        var maxButtons = 7;
+        var startPage = Math.max(1, currentPage - 3);
+        var endPage = Math.min(totalPages, startPage + maxButtons - 1);
+        startPage = Math.max(1, endPage - maxButtons + 1);
+
+        for (var p = startPage; p <= endPage; p++) {
+          (function (page) {
+            var btn = document.createElement('button');
+            btn.textContent = page;
+            if (page === currentPage) btn.classList.add('active');
+            btn.onclick = function () { currentPage = page; render(); scrollToGrid(); };
+            pagination.appendChild(btn);
+          })(p);
+        }
+
+        var next = document.createElement('button');
+        next.textContent = 'Próxima';
+        next.disabled = currentPage === totalPages;
+        next.onclick = function () { currentPage++; render(); scrollToGrid(); };
+        pagination.appendChild(next);
+      }
+
+      function scrollToGrid() {
+        document.getElementById('cursos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      searchInput.addEventListener('input', applyFilter);
+      render();
+    })();
+  </script>
+
+</body>
+</html>

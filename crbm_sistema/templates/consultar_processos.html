@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Consulta de Processos — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}"                class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"                      class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"                  class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"                         class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}"     class="nav-link active nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}"                class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"                      class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"                  class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"                         class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}"     class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="cpr-hero">
+  <div class="cpr-hero-watermark" aria-hidden="true">CRBM</div>
+  <div class="cpr-shape cpr-shape--1" aria-hidden="true"></div>
+  <div class="cpr-shape cpr-shape--2" aria-hidden="true"></div>
+
+  <div class="cpr-breadcrumb">
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3l-5 5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Protocolos, Processos e Recursos
+    </a>
+    <span class="cpr-bc-sep">/</span>
+    <span>Consulta de Processos</span>
+  </div>
+
+  <div class="cpr-hero-content">
+    <div class="cpr-hero-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 14a4 4 0 014-4h8l4 6h12a4 4 0 014 4v14a4 4 0 01-4 4H14a4 4 0 01-4-4V14z" stroke="white" stroke-width="2.2" fill="rgba(255,255,255,.12)"/>
+        <path d="M20 28l4 4 8-8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="cpr-hero-title">Consulta de Processos</h1>
+      <p class="cpr-hero-subtitle">Utilize os filtros abaixo para consultar os processos cadastrados no conselho</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTEÚDO
+════════════════════════════════════════ -->
+<main class="cpr-main">
+
+  <div class="cpr-card">
+
+    <div class="cpr-card-header">
+      <div class="cpr-card-icon" style="background:var(--blue-bg);color:var(--blue)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5l4 4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="cpr-card-title">Buscar Processo</h2>
+        <p class="cpr-card-subtitle">Preencha ao menos um campo para realizar a consulta</p>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.consultar_processos') }}" id="formProcessos">
+
+      <div class="cpr-fields" style="grid-template-columns: repeat(3, 1fr)">
+        <div class="cpr-field">
+          <label class="cpr-label" for="num_processo">Nº do Processo</label>
+          <input class="cpr-input" type="text" id="num_processo" name="num_processo"
+                 placeholder="Ex.: 2025/000123"
+                 value="{{ form_data.get('num_processo','') }}" />
+        </div>
+        <div class="cpr-field">
+          <label class="cpr-label" for="nome">Nome das Partes do Processo</label>
+          <input class="cpr-input" type="text" id="nome" name="nome"
+                 placeholder="Nome completo ou parcial"
+                 value="{{ form_data.get('nome','') }}" />
+        </div>
+        <div class="cpr-field">
+          <label class="cpr-label" for="cpf_cnpj">CPF / CNPJ das Partes do Processo</label>
+          <input class="cpr-input cpr-input--mask" type="text" id="cpf_cnpj" name="cpf_cnpj"
+                 placeholder="000.000.000-00"
+                 maxlength="18"
+                 value="{{ form_data.get('cpf_cnpj','') }}" />
+        </div>
+      </div>
+
+      <div class="cpr-actions-row">
+        <div class="cpr-actions">
+          <button type="button" class="cpr-btn cpr-btn--ghost" onclick="limparForm()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            Limpar
+          </button>
+          <button type="submit" class="cpr-btn cpr-btn--primary" id="btnConsultar"
+                  style="background:var(--blue)">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <span id="btnText">Consultar</span>
+          </button>
+        </div>
+        <span class="cpr-limit-note">Por questões de segurança, a consulta retorna no máximo <strong>100 registros</strong>.</span>
+      </div>
+
+    </form>
+
+    <!-- ── Resultados ─────────────────────────── -->
+    {% if pesquisado %}
+    <div class="cpr-divider"></div>
+
+    {% if resultados and resultados|length > 0 %}
+      <div class="cpr-results-header">
+        <span class="cpr-results-title">Resultados encontrados</span>
+        <span class="cpr-count-badge" style="background:var(--blue-bg);color:var(--blue-dark)">
+          <svg viewBox="0 0 16 16" fill="currentColor" style="width:12px;height:12px"><path d="M2 4a1 1 0 011-1h10a1 1 0 110 2H3a1 1 0 01-1-1zM2 8a1 1 0 011-1h10a1 1 0 110 2H3a1 1 0 01-1-1zM2 12a1 1 0 011-1h4a1 1 0 110 2H3a1 1 0 01-1-1z"/></svg>
+          {{ resultados|length }} registro{{ 's' if resultados|length != 1 else '' }}
+        </span>
+      </div>
+      <div class="cpr-table-wrap">
+        <table class="cpr-table">
+          <thead>
+            <tr>
+              <th>Nº Processo</th>
+              <th>Partes</th>
+              <th>CPF / CNPJ</th>
+              <th>Abertura</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in resultados %}
+            <tr>
+              <td><span class="cpr-code">{{ row.numero }}</span></td>
+              <td>{{ row.partes }}</td>
+              <td><span class="cpr-code">{{ row.cpf_cnpj }}</span></td>
+              <td>{{ row.data.strftime('%d/%m/%Y') }}</td>
+              <td>
+                <span class="cpr-status-pill cpr-status-pill--{{ row.status.lower() }}">
+                  {{ row.status }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    {% else %}
+      <div class="cpr-empty" id="resultado">
+        <div class="cpr-empty-icon" style="background:var(--blue-bg);color:var(--blue)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 7a2 2 0 012-2h4l2 3h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+            <path d="M9 13l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/>
+          </svg>
+        </div>
+        <p class="cpr-empty-title">Nenhum processo encontrado</p>
+        <p class="cpr-empty-sub">Não encontramos processos com os dados informados.<br>Verifique as informações e tente novamente.</p>
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="cpr-btn cpr-btn--ghost" onclick="limparForm()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            Nova Busca
+          </button>
+          <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="cpr-btn cpr-btn--outline">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+            Voltar
+          </a>
+        </div>
+      </div>
+    {% endif %}
+    {% endif %}
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+
+  const cpfCnpjEl = document.getElementById("cpf_cnpj");
+  if (cpfCnpjEl) {
+    cpfCnpjEl.addEventListener("input", () => {
+      let v = cpfCnpjEl.value.replace(/\D/g, "");
+      if (v.length <= 11) {
+        v = v.slice(0,11).replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+      } else {
+        v = v.slice(0,14).replace(/(\d{2})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1/$2").replace(/(\d{4})(\d{1,2})$/,"$1-$2");
+      }
+      cpfCnpjEl.value = v;
+    });
+  }
+
+  function limparForm() {
+    document.getElementById("num_processo").value = "";
+    document.getElementById("nome").value          = "";
+    document.getElementById("cpf_cnpj").value      = "";
+  }
+
+  document.getElementById("formProcessos")?.addEventListener("submit", () => {
+    const t = document.getElementById("btnText");
+    if (t) t.textContent = "Consultando...";
+    document.getElementById("btnConsultar").disabled = true;
+  });
+
+  const res = document.getElementById("resultado");
+  if (res) setTimeout(() => res.scrollIntoView({ behavior: "smooth", block: "nearest" }), 200);
+</script>
+
+</body>
+</html>

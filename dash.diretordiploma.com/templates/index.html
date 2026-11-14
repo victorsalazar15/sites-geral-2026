@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="meta.title">...</title>
+
+  <!-- 1) Tema: aplica ANTES de pintar (evita flash); não adiciona listeners aqui -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme"); // "theme-light" | "theme-dark" | "theme-auto"
+        var cls = saved || "theme-light";
+        document.documentElement.classList.add(cls);
+      } catch (e) {
+        document.documentElement.classList.add("theme-light");
+      }
+    })();
+  </script>
+
+  <!-- 2) CSS -->
+  <link rel="stylesheet" href="/static/intl-tel-input/build/css/intlTelInput.css">
+  <link rel="stylesheet" href="/static/styles.css">
+
+  <!-- 3) Anti-flicker i18n: esconde somente os nós data-i18n até hidratar -->
+  <style>
+    html:not(.i18n-ready) [data-i18n],
+    html:not(.i18n-ready) [data-i18n-attr] { visibility: hidden; }
+
+    .share-box {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 12px;
+  background: var(--card-bg, #fafafa);
+}
+.share-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.share-row input {
+  flex: 1;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.6rem;
+}
+.share-row button {
+  white-space: nowrap;
+}
+
+  </style>
+
+  <!-- 4) i18n bootstrap: decide locale ANTES do body e hidrata imediatamente -->
+  <script>
+    (function () {
+      try {
+        var savedLocale  = localStorage.getItem("locale") || "";
+        var savedCountry = (localStorage.getItem("lead_pais") || "").toUpperCase();
+        var navLang = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+
+        var byCountry = {
+          "BR": "pt-BR", "PT": "pt-PT",
+          "ES": "es-ES", "PE": "es-PE", "EC": "es-EC", "CO": "es-CO", "DO":"es-DO",
+          "US": "en", "GB":"en", "AU":"en"
+        };
+        function norm(l) {
+          if (!l) return "";
+          if (l.startsWith("pt")) return l.includes("pt-pt") ? "pt-PT" : "pt-BR";
+          if (l.startsWith("es")) return "es-ES";
+          if (l.startsWith("en")) return "en";
+          return "";
+        }
+
+        // locale inicial: salvo → por país salvo → por navegador → en
+        window.__LOCALE_PREF__ = savedLocale || byCountry[savedCountry] || norm(navLang) || "en";
+      } catch (e) {
+        window.__LOCALE_PREF__ = "en";
+      }
+    })();
+  </script>
+  <!-- Carrega engine i18n; ela deve expor I18N.setLocale / setLocaleByCountry / autoInit -->
+  <script src="/static/i18n.js"></script>
+  <script>
+    (function () {
+      // Hidrata JÁ no head (evita “...”); marca html.i18n-ready quando terminar
+      try {
+        if (window.I18N) {
+          if (window.__LOCALE_PREF__ && I18N.setLocale) {
+            I18N.setLocale(window.__LOCALE_PREF__);
+          }
+          if (I18N.autoInit) I18N.autoInit();
+        }
+      } finally {
+        document.documentElement.classList.add('i18n-ready');
+      }
+    })();
+  </script>
+
+  <!-- 5) Preloads: aceleram utilitários da intl-tel-input e possíveis dicionários -->
+  <link rel="preload" href="/static/intl-tel-input/build/js/utils.js" as="script">
+  <!-- Opcional: pré-carregue seus JSONs mais comuns
+  <link rel="preload" href="/static/i18n/pt-BR.json" as="fetch" crossorigin>
+  <link rel="preload" href="/static/i18n/es-ES.json" as="fetch" crossorigin>
+  -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <div class="brand">
+        <div class="logo-orb" aria-hidden="true"></div>
+        <div class="brand-text">
+          <strong data-i18n="brand.name">...</strong><span data-i18n="brand.tagline">...</span>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Acesso rápido">
+        <a href="#" class="nav-link is-active" data-i18n="nav.signup">...</a>
+        <a href="#" class="nav-link" data-i18n="nav.privacy">...</a>
+        <a href="#" class="nav-link" data-i18n="nav.help">...</a>
+      </nav>
+
+      <!-- Toggle de tema (o listener fica no app.js) -->
+      <button id="themeToggle" class="theme-toggle" type="button"
+              aria-pressed="false" data-i18n-attr="aria-label:actions.toggleTheme">
+        <span class="icon sun" aria-hidden="true">☀</span>
+        <span class="knob" aria-hidden="true"></span>
+        <span class="icon moon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- Caixa de compartilhamento - só aparece para admin logado -->
+<section id="shareBox" class="share-box card" hidden>
+  <h3 class="card-title">Compartilhar com o cliente</h3>
+  <p class="card-subtitle">Copie o link abaixo e envie para o cliente acessar o formulário.</p>
+
+  <div class="share-row">
+    <input id="shareUrl" type="text" readonly value="" class="input" />
+    <button id="copyShare" class="btn primary">Copiar URL</button>
+  </div>
+
+  <p id="copyMsg" class="note" hidden>✅ Link copiado!</p>
+</section>
+
+    <section class="panel hero">
+      <div class="hero-info">
+        <h1 class="title-xl" data-i18n="hero.title">...</h1>
+        <p class="subtitle" data-i18n="hero.subtitle">...</p>
+      </div>
+      <div class="hero-ambient" aria-hidden="true"></div>
+    </section>
+
+    <section class="panel">
+      <div class="progress" data-i18n-attr="aria-label:progress.label">
+        <div id="progressBar" class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+      <p id="toast" class="note" aria-live="polite"></p>
+
+      <!-- Etapa 0 -->
+      <section id="step0" class="step is-current" data-step="0" aria-labelledby="step0-title">
+        <h2 id="step0-title" class="step-title" data-i18n="steps.0.title">...</h2>
+
+        <form id="form-step0" class="form-grid" novalidate>
+          <input type="hidden" id="lead_id" name="id" />
+          <!-- País do formulário -->
+          <div class="field">
+            <label for="pais" data-i18n="form.country.label">...</label>
+            <select id="pais" name="pais" required>
+              <option value="" data-i18n="form.country.placeholder">...</option>
+              <option value="BR" data-i18n="countries.BR">...</option>
+              <option value="PT" data-i18n="countries.PT">...</option>
+              <option value="ES" data-i18n="countries.ES">...</option>
+              <option value="PE" data-i18n="countries.PE">...</option>
+              <option value="EC" data-i18n="countries.EC">...</option>
+              <option value="CO" data-i18n="countries.CO">...</option>
+              <option value="US" data-i18n="countries.US">...</option>
+              <option value="DO" data-i18n="countries.DO">...</option>
+            </select>
+            <p class="hint" data-i18n="form.country.hint">...</p>
+            <!-- Não mostramos IP do usuário por privacidade; badge fica vazio/oculto se não usado -->
+            <span id="ipbadge" class="badge" aria-live="polite" hidden></span>
+          </div>
+
+          <!-- E-mail -->
+          <div class="field">
+            <label for="email" data-i18n="form.email.label">...</label>
+            <input id="email" name="email" type="email" autocomplete="email" required
+                   data-i18n-attr="placeholder:form.email.placeholder" />
+          </div>
+
+          <!-- Telefone com intl-tel-input -->
+          <div class="field tel-field">
+            <label for="tel" data-i18n="form.phone.label">...</label>
+
+            <!-- .iti envolverá este input -->
+            <input id="tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel" required
+                   data-i18n-attr="placeholder:form.phone.placeholder" />
+
+            <!-- metadados para backend; preenchidos pelo JS -->
+            <input type="hidden" id="tel_iso2" name="tel_iso2" />
+            <input type="hidden" id="tel_ddi"  name="tel_ddi" />
+
+            <p class="hint" data-i18n="form.phone.hint">...</p>
+          </div>
+
+          <!-- Nome do país livre (opcional) -->
+          <div class="field">
+            <label for="country_name" data-i18n="form.countryName.label">...</label>
+            <input id="country_name" name="country_name" type="text"
+                   data-i18n-attr="placeholder:form.countryName.placeholder" />
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-step0-next" type="button" class="btn primary" data-action="step0-next" data-i18n="actions.next">...</button>
+          </div>
+        </form>
+      </section>
+
+<!-- Etapa 1 -->
+<section id="step1" class="step" data-step="1" aria-labelledby="step1-title" hidden>
+  <h2 id="step1-title" class="step-title" data-i18n="steps.1.title">...</h2>
+
+  <form id="form-step1" class="form-grid" novalidate>
+    <div class="field">
+      <label for="nome_completo" data-i18n="form.fullName.label">...</label>
+      <input id="nome_completo" name="nome_completo" type="text" required
+             data-i18n-attr="placeholder:form.fullName.placeholder" />
+    </div>
+
+    <div class="field">
+      <label for="data_nascimento" data-i18n="form.birthDate.label">...</label>
+      <input id="data_nascimento" name="data_nascimento" type="date" required />
+    </div>
+
+    <div class="field">
+      <label for="cidade_nascimento" data-i18n="form.birthCity.label">...</label>
+      <input id="cidade_nascimento" name="cidade_nascimento" type="text" required
+             data-i18n-attr="placeholder:form.birthCity.placeholder" />
+    </div>
+
+    <!-- 🔽 DOCUMENTOS: totalmente controlados via JS -->
+    <div class="field">
+      <label for="doc_tipo" data-i18n="form.document.type.label">...</label>
+      <select id="doc_tipo" name="documento_tipo" required></select>
+      <p class="hint" data-i18n="form.document.type.hint">...</p>
+    </div>
+
+    <!-- O JS injeta aqui um ou mais campos de documento conforme o país/tipo -->
+    <div id="doc_fields"></div>
+
+    <div class="form-actions">
+      <button type="button" class="btn ghost" data-action="back" data-target="0" data-i18n="actions.back">...</button>
+      <button id="btn-step1-next" type="button" class="btn primary" data-action="step-next" data-step="1" data-i18n="actions.next">...</button>
+    </div>
+  </form>
+</section>
+
+      <!-- Etapa 2 -->
+      <section id="step2" class="step" data-step="2" aria-labelledby="step2-title" hidden>
+        <h2 id="step2-title" class="step-title" data-i18n="steps.2.title">...</h2>
+        <form id="form-step2" class="form-grid" novalidate>
+          <div class="field">
+            <label for="orgao_emissor" data-i18n="form.issuer.label">...</label>
+            <input id="orgao_emissor" name="orgao_emissor" type="text"
+                   data-i18n-attr="placeholder:form.issuer.placeholder" />
+          </div>
+          <div class="field">
+            <label for="nome_pai" data-i18n="form.fatherName.label">...</label>
+            <input id="nome_pai" name="nome_pai" type="text"
+                   data-i18n-attr="placeholder:form.fatherName.placeholder" />
+          </div>
+          <div class="field">
+            <label for="nome_mae" data-i18n="form.motherName.label">...</label>
+            <input id="nome_mae" name="nome_mae" type="text"
+                   data-i18n-attr="placeholder:form.motherName.placeholder" />
+          </div>
+          <div class="field">
+            <label for="nome_curso" data-i18n="form.courseName.label">...</label>
+            <input id="nome_curso" name="nome_curso" type="text"
+                   data-i18n-attr="placeholder:form.courseName.placeholder" />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn ghost" data-action="back" data-target="1" data-i18n="actions.back">...</button>
+            <button id="btn-step2-next" type="button" class="btn primary" data-action="step-next" data-step="2" data-i18n="actions.next">...</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Etapa 3 -->
+      <section id="step3" class="step" data-step="3" aria-labelledby="step3-title" hidden>
+        <h2 id="step3-title" class="step-title" data-i18n="steps.3.title">...</h2>
+        <form id="form-step3" class="form-grid" novalidate>
+          <div class="field">
+            <label for="data_fim_curso_superior" data-i18n="form.higherEndDate.label">...</label>
+            <input id="data_fim_curso_superior" name="data_fim_curso_superior" type="date" />
+          </div>
+          <div class="field">
+            <label for="cidade_fim_curso" data-i18n="form.higherEndCity.label">...</label>
+            <input id="cidade_fim_curso" name="cidade_fim_curso" type="text"
+                   data-i18n-attr="placeholder:form.higherEndCity.placeholder" />
+          </div>
+          <div class="field">
+            <label for="instituto_secundaria" data-i18n="form.secondaryInstitute.label">...</label>
+            <input id="instituto_secundaria" name="instituto_secundaria" type="text"
+                   data-i18n-attr="placeholder:form.secondaryInstitute.placeholder" />
+          </div>
+            <div class="field">
+              <label for="data_fim_secundaria" data-i18n="form.secondaryEndYear.label">...</label>
+              <input id="data_fim_secundaria" name="data_fim_secundaria"
+                     type="number" inputmode="numeric" pattern="\d{4}"
+                     min="1900" max="2100" placeholder="AAAA" />
+              <p class="hint" data-i18n="form.secondaryEndYear.hint">...</p>
+            </div>
+          <div class="form-actions">
+            <button type="button" class="btn ghost" data-action="back" data-target="2" data-i18n="actions.back">...</button>
+            <button id="btn-step3-next" type="button" class="btn primary" data-action="step-next" data-step="3" data-i18n="actions.next">...</button>
+          </div>
+        </form>
+      </section>
+
+<!-- Etapa 4 -->
+<section id="step4" class="step" data-step="4" aria-labelledby="step4-title" hidden>
+  <h2 id="step4-title" class="step-title" data-i18n="steps.4.title">...</h2>
+
+  <form id="form-step4" class="form-grid" enctype="multipart/form-data" novalidate>
+
+    <div class="field">
+      <label for="up_carnet" data-i18n="form.photoId.label">...</label>
+      <input id="up_carnet" name="up_carnet" type="file" accept="image/jpeg,image/png" />
+    </div>
+
+    <div class="field">
+      <label for="up_sign" data-i18n="form.signaturePhoto.label">...</label>
+      <input id="up_sign" name="up_sign" type="file" accept="image/jpeg,image/png" />
+    </div>
+
+    <div class="field">
+      <label for="up_doc_f" data-i18n="form.docFront.label">...</label>
+      <input id="up_doc_f" name="up_doc_f" type="file" accept="image/jpeg,image/png,application/pdf" />
+    </div>
+
+    <div class="field">
+      <label for="up_doc_b" data-i18n="form.docBack.label">...</label>
+      <input id="up_doc_b" name="up_doc_b" type="file" accept="image/jpeg,image/png,application/pdf" />
+    </div>
+
+    <div class="field check">
+      <label>
+        <input id="consent" name="consent" type="checkbox" checked />
+        <span data-i18n="form.consent.label">...</span>
+      </label>
+    </div>
+
+    <!-- PROGRESSO DE UPLOAD -->
+    <div id="uploadProgressBox" class="upload-progress" hidden>
+
+      <div class="upload-circle">
+
+        <svg viewBox="0 0 36 36">
+          <path
+            class="upload-bg"
+            d="M18 2 a 16 16 0 0 1 0 32 a 16 16 0 0 1 0 -32"
+          />
+
+          <path
+            id="uploadProgressCircle"
+            class="upload-progress"
+            stroke-dasharray="0,100"
+            d="M18 2 a 16 16 0 0 1 0 32 a 16 16 0 0 1 0 -32"
+          />
+        </svg>
+
+        <div id="uploadPercent">0%</div>
+
+      </div>
+
+      <p data-i18n="upload.sending">Enviando documentos...</p>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn ghost" data-action="back" data-target="3" data-i18n="actions.back">...</button>
+      <button id="btn-confirm" type="button" class="btn success" data-action="confirm-submit" data-i18n="actions.confirmAndSend">...</button>
+    </div>
+
+    <p id="confirm_ok" class="note" aria-live="polite"></p>
+
+  </form>
+</section>
+
+<!-- Etapa 5 -->
+<section id="step5" class="step" data-step="5" aria-labelledby="step5-title" hidden>
+  <h2 id="step5-title" class="step-title" data-i18n="steps.5.title">...</h2>
+  <form id="form-address" class="form-grid" novalidate>
+
+    <!-- CEP primeiro -->
+    <div class="field">
+      <label for="postal" data-i18n="form.postal.label">...</label>
+      <input id="postal" name="postal_code" type="text" required
+             data-i18n-attr="placeholder:form.postal.placeholder"
+             inputmode="numeric" autocomplete="postal-code" />
+      <p class="hint" data-i18n="form.postal.hint">Digite o CEP e aguarde o preenchimento automático.</p>
+    </div>
+
+    <!-- Rua / Endereço principal -->
+    <div class="field">
+      <label for="addr1" data-i18n="form.addr1.label">...</label>
+      <input id="addr1" name="address_line1" type="text" required
+             data-i18n-attr="placeholder:form.addr1.placeholder"
+             autocomplete="address-line1" />
+    </div>
+
+<!-- Número (obrigatório) -->
+<div class="field">
+  <label for="addr_number" data-i18n="form.addrNumber.label">...</label>
+  <input id="addr_number" name="address_number" type="text" required
+         data-i18n-attr="placeholder:form.addrNumber.placeholder"
+         autocomplete="address-line2" inputmode="text" />
+  <p class="hint" data-i18n="form.addrNumber.hint">...</p>
+</div>
+
+    <!-- Complemento -->
+    <div class="field">
+      <label for="addr2" data-i18n="form.addr2.label">...</label>
+      <input id="addr2" name="address_line2" type="text"
+             data-i18n-attr="placeholder:form.addr2.placeholder"
+             autocomplete="address-line2" />
+    </div>
+
+    <!-- Cidade -->
+    <div class="field">
+      <label for="city" data-i18n="form.city.label">...</label>
+      <input id="city" name="city" type="text" required
+             data-i18n-attr="placeholder:form.city.placeholder"
+             autocomplete="address-level2" />
+    </div>
+
+    <!-- Estado / Província -->
+    <div class="field">
+      <label for="state_region" data-i18n="form.stateRegion.label">...</label>
+      <input id="state_region" name="state_region" type="text" required
+             data-i18n-attr="placeholder:form.stateRegion.placeholder"
+             autocomplete="address-level1" />
+    </div>
+
+    <!-- Código administrativo opcional -->
+    <div class="field">
+      <label for="province_code" data-i18n="form.provinceCode.label">...</label>
+      <input id="province_code" name="province_code" type="text"
+             data-i18n-attr="placeholder:form.provinceCode.placeholder"
+             autocomplete="region" />
+    </div>
+
+    <!-- Ações -->
+    <div class="form-actions">
+      <button type="button" class="btn ghost" data-action="back" data-target="4" data-i18n="actions.back">...</button>
+      <button id="btn-save-address" type="button" class="btn primary" data-action="save-address" data-i18n="actions.saveAddress">...</button>
+    </div>
+
+    <p id="addr_ok" class="note" aria-live="polite"></p>
+  </form>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <small>© <span id="yr"></span> <span data-i18n="brand.legal">...</span></small>
+    </div>
+  </footer>
+<script>
+async function mountShareBox() {
+  try {
+    const r = await fetch('/__ref/share?path=/registration', { credentials: 'include' });
+    const j = await r.json();
+    if (!j.ok) return;
+    const box = document.getElementById('shareBox');
+    const input = document.getElementById('shareUrl');
+    const btn = document.getElementById('copyShare');
+    const msg = document.getElementById('copyMsg');
+    input.value = j.url;
+    box.hidden = false;
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(input.value);
+      msg.hidden = false; setTimeout(() => (msg.hidden = true), 2500);
+    });
+  } catch (err) {
+    console.warn('Share box error:', err);
+  }
+}
+document.addEventListener('DOMContentLoaded', mountShareBox);
+</script>
+  <!-- JS da biblioteca -->
+  <script src="/static/intl-tel-input/build/js/intlTelInput.min.js"></script>
+
+  <!-- Seu JS principal (deferred) -->
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

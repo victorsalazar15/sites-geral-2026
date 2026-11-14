@@ -1,0 +1,378 @@
+/* resultado.css — versão responsiva */
+
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:'Montserrat',Arial,sans-serif;
+background:#f9f9f9;
+color:#333;
+margin:0;
+padding:0;
+line-height:1.6;
+}
+
+/* HEADER */
+
+.header{
+background:#F94D12;
+padding:18px 20px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.header img{
+max-height:70px;
+width:auto;
+filter:brightness(0) invert(1);
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:20px;
+}
+
+.result-container{
+background:#fff;
+border-radius:12px;
+box-shadow:0 8px 30px rgba(0,0,0,.08);
+padding:40px;
+margin-top: 30px;
+}
+
+/* STUDENT INFO */
+
+.student-info{
+display:flex;
+gap:40px;
+justify-content:space-between;
+align-items:flex-start;
+flex-wrap:wrap;
+margin-bottom:40px;
+}
+
+.student-details{
+flex:1;
+min-width:260px;
+}
+
+.student-details h1{
+color:#F94D12;
+margin:0 0 15px;
+font-size:2rem;
+word-break:break-word;
+}
+
+.student-details p{
+margin:6px 0;
+font-size:1rem;
+}
+
+/* STATUS */
+
+.status-diploma{
+padding:20px 25px;
+border-radius:12px;
+font-size:1.2rem;
+font-weight:700;
+text-align:center;
+min-width:220px;
+}
+
+.status-diploma.ativo{
+background:#e8f5e9;
+color:#2e7d32;
+border:2px solid #a5d6a7;
+}
+
+.status-diploma.inativo{
+background:#ffebee;
+color:#c62828;
+border:2px solid #ef9a9a;
+}
+
+/* BUTTONS */
+
+.buttons-section {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 3px;
+    margin: 30px 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.xml-button,
+.rvdd-button,
+.validate-button{
+padding:12px 24px;
+border-radius:40px;
+font-weight:600;
+text-decoration:none;
+font-size:.95rem;
+transition:.25s;
+cursor:pointer;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-width:160px;
+text-align:center;
+}
+
+.xml-button{
+background:#1976d2;
+color:#fff;
+}
+
+.xml-button:hover{
+background:#1565c0;
+}
+
+.rvdd-button{
+background:#388e3c;
+color:#fff;
+}
+
+.rvdd-button:hover{
+background:#2e7d32;
+}
+
+.validate-button{
+background:#f57c00;
+color:#fff;
+}
+
+.validate-button:hover{
+background:#ef6c00;
+}
+
+/* DETAILS */
+
+.details-button{
+background:#F94D12;
+color:#fff;
+border:none;
+padding:14px 20px;
+border-radius:40px;
+font-weight:600;
+cursor:pointer;
+margin:15px 0 10px;
+width:100%;
+text-align:left;
+font-size:1rem;
+}
+
+.details-content{
+background:#f5f5f5;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+display:none;
+}
+
+.details-content.show{
+display:block;
+}
+
+.details-content p{
+margin:6px 0;
+font-size:.95rem;
+}
+
+/* ERROR */
+
+.error-message{
+text-align:center;
+color:#c62828;
+font-size:1.3rem;
+margin:60px 0;
+}
+
+.btn{
+display:inline-block;
+background:#F94D12;
+color:#fff;
+padding:12px 24px;
+border-radius:40px;
+text-decoration:none;
+font-weight:600;
+margin-top:20px;
+}
+
+.btn:hover{
+background:#d43c00;
+}
+
+/* TABLET */
+
+@media (max-width:900px){
+
+.result-container{
+padding:30px;
+}
+
+.student-info{
+flex-direction:column;
+gap:25px;
+}
+
+.status-diploma{
+width:100%;
+}
+
+.buttons-section{
+justify-content:center;
+}
+
+}
+
+/* MOBILE */
+
+@media (max-width:600px){
+
+.header img{
+max-height:55px;
+}
+
+.container{
+padding:15px;
+}
+
+.result-container{
+padding:25px 20px;
+}
+
+.student-details h1{
+font-size:1.6rem;
+}
+
+.student-details p{
+font-size:.95rem;
+}
+
+.status-diploma{
+font-size:1rem;
+padding:15px;
+}
+
+.xml-button,
+.rvdd-button,
+.validate-button{
+width:100%;
+min-width:auto;
+font-size:.9rem;
+padding:12px;
+}
+
+.details-button{
+font-size:.95rem;
+padding:12px 16px;
+}
+
+}
+
+/* EXTRA SMALL */
+
+@media (max-width:400px){
+
+.student-details h1{
+font-size:1.4rem;
+}
+
+.student-details p{
+font-size:.9rem;
+}
+
+}
+
+strong {
+  margin: 5px;
+    margin-left: 5px;
+  margin-left: 5px;
+}
+
+
+/* ================================
+AVISO DOCUMENTO INDISPONÍVEL
+================================ */
+
+.doc-indisponivel{
+
+display:inline-block;
+margin-top:5px;
+
+padding:8px 14px;
+
+font-size:14px;
+font-weight:500;
+
+color:#fff;
+background:#ffafa7;
+
+border-radius:6px;
+
+box-shadow:0 3px 10px rgba(0,0,0,0.15);
+
+opacity:0;
+transform:translateY(-5px);
+
+animation:aparecerDoc 0.25s ease forwards;
+
+}
+
+/* animação entrada */
+
+@keyframes aparecerDoc{
+
+from{
+opacity:0;
+transform:translateY(-5px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* animação saída */
+
+.doc-indisponivel.sumindo{
+
+animation:sumirDoc 0.4s ease forwards;
+
+}
+
+@keyframes sumirDoc{
+
+from{
+opacity:1;
+transform:translateY(0);
+}
+
+to{
+opacity:0;
+transform:translateY(-5px);
+}
+
+}
+
+
+/* responsivo */
+
+@media(max-width:768px){
+
+.doc-indisponivel{
+
+font-size:13px;
+padding:7px 12px;
+
+}
+
+}

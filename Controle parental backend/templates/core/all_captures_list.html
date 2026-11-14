@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Todas as capturas (request/response){% endblock %}
+{% block content %}
+<a href="{% url 'dashboard' %}" class="small">&larr; Voltar ao painel</a>
+<div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+    <h1 class="h4 mb-0">Todas as capturas — todos os aparelhos</h1>
+    <a href="{% url 'saved_rules_list' %}" class="btn btn-outline-secondary btn-sm">Ver regras salvas</a>
+</div>
+<p class="text-muted small mb-3">Request e response completos, de qualquer aparelho que tenha "capturar conteúdo" ligado em alguma regra — misturado, sem separar por dono. Clique numa linha pra ver e editar aqui mesmo, sem sair da página.</p>
+
+{% if not captured_available %}
+<div class="alert alert-warning">A captura ainda não foi encontrada neste servidor. Verifique se o serviço de sincronização (sync-captured-content) está rodando.</div>
+{% else %}
+
+<form method="get" class="mb-3">
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" name="q" class="form-control" placeholder="Buscar domínio" value="{{ query }}">
+        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+    </div>
+</form>
+
+{% if not page.object_list %}
+<p class="text-muted">Nenhuma captura registrada ainda. Ligue "capturar conteúdo" numa regra do tipo "Só observar" pra começar.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Data/Hora (UTC)</th>
+            <th>Aparelho</th>
+            <th>Domínio</th>
+            <th>Página</th>
+            <th>Método</th>
+            <th>Status HTTP</th>
+            <th>Situação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in page.object_list %}
+        <tr class="capture-row" data-entry-id="{{ entry.id }}" style="cursor:pointer;">
+            <td class="text-nowrap">{{ entry.ts }}</td>
+            <td>{{ entry.device_name }}</td>
+            <td>{{ entry.domain }}</td>
+            <td>{{ entry.path|default:"—" }}</td>
+            <td>{{ entry.method|default:"—" }}</td>
+            <td>{{ entry.response_status|default:"—" }}</td>
+            <td>
+                {% if entry.status == "pinning_suspected" %}
+                    <span class="badge bg-danger">⚠ falhou (pinning?)</span>
+                {% elif entry.status == "ok" %}
+                    <span class="badge bg-success">ok</span>
+                {% else %}
+                    <span class="badge bg-secondary">erro</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        {% if page.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}&q={{ query }}">Anterior</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Página {{ page.number }} de {{ page.paginator.num_pages }}</span></li>
+        {% if page.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&q={{ query }}">Próxima</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endif %}
+
+<div id="capture-panel-wrap" style="display:none;">
+    <hr class="my-4">
+    <div id="capture-panel" class="border rounded p-3 bg-white"></div>
+</div>
+
+<script>
+(function () {
+    var wrap = document.getElementById('capture-panel-wrap');
+    var panel = document.getElementById('capture-panel');
+
+    function loadPanel(url, options) {
+        fetch(url, options).then(function (r) { return r.text(); }).then(function (html) {
+            panel.innerHTML = html;
+            wrap.style.display = 'block';
+            wireForms();
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    function wireForms() {
+        panel.querySelectorAll('[data-panel-form]').forEach(function (form) {
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                loadPanel(form.action, { method: 'POST', body: new FormData(form) });
+            });
+        });
+    }
+
+    document.querySelectorAll('.capture-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+            var id = row.getAttribute('data-entry-id');
+            loadPanel('/captures/' + id + '/panel/');
+        });
+    });
+
+    window.closeCapturePanel = function () {
+        wrap.style.display = 'none';
+        panel.innerHTML = '';
+    };
+})();
+</script>
+{% endblock %}

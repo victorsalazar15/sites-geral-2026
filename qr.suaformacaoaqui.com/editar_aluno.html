@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Usuário</title>
+    <link rel="stylesheet" href="/aluno/static/css/styles_detalhes.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="shortcut icon" href="https://diretordiploma.com/assets/images/favicon.png" type="image/png">
+<style>
+/* =================== POPUP DE PÁGINAS =================== */
+.page-popover {
+  position: absolute !important;
+  z-index: 9999 !important;
+  background: #2b2b2b !important;
+  border: 1px solid #ddd !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+  padding: 8px !important;
+  min-width: 220px !important;
+}
+.page-popover h4 {
+  margin: 6px 8px 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.page-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow: auto;
+}
+.page-list li {
+  margin: 0;
+}
+.page-list button {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  background: #fafafa;
+  border-radius: 6px;
+  margin: 4px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.page-list button:hover {
+  background: #f0f0f0;
+}
+
+/* =================== BOTÕES DE DOCUMENTOS =================== */
+
+/* Container dos botões dentro de cada form-group */
+.form-group .btn-view,
+.form-group .btn-copiar-imagem,
+.form-group .btn-desativar,
+.form-group .btn-ativar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #f7f7f7;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  font-size: 13px;
+  margin-right: 6px; /* espaçamento horizontal */
+  margin-bottom: 4px; /* espaçamento vertical leve (mobile) */
+}
+
+/* Cores diferentes para facilitar distinção */
+.btn-view {
+  background-color: #f0f8ff;
+  border-color: #b3d4fc;
+}
+.btn-view:hover {
+  background-color: #e2f0ff;
+}
+
+.btn-copiar-imagem {
+  background-color: #f9f9f9;
+  border-color: #ccc;
+}
+.btn-copiar-imagem:hover {
+  background-color: #f0f0f0;
+}
+
+.btn-desativar {
+  background-color: #ffeaea;
+  border-color: #f5baba;
+  color: #000000;
+}
+.btn-desativar:hover {
+  background-color: #ffdede;
+  color: #fff;
+}
+
+.btn-ativar {
+  background-color: #e9fbea;
+  border-color: #a9d7ab;
+  color: #000000;
+}
+.btn-ativar:hover {
+  background-color: #dff5e0;
+  color: #fff;
+}
+
+/* =================== RESPONSIVIDADE =================== */
+@media (max-width: 600px) {
+  .form-group .btn-view,
+  .form-group .btn-copiar-imagem,
+  .form-group .btn-desativar,
+  .form-group .btn-ativar {
+    width: 100%;
+    margin-bottom: 6px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="notification-container"></div>
+
+<div class="container">
+    <a href="javascript:history.back()">
+        <button class="btn-voltar">← Voltar</button>
+    </a>
+
+    <h1>📄 Detalhes do Usuário - {{ user['nome'] }}</h1>
+
+    <form id="editUserForm" enctype="multipart/form-data">
+        <input type="hidden" name="user_id" value="{{ user['id'] }}">
+
+<!-- Bloco: Dados Pessoais -->
+<fieldset class="section-block">
+    <legend><h2>👤 Dados Pessoais</h2></legend>
+    <div class="section-grid">
+        {% for campo, label in [
+            ('nome', 'Nome'),
+            ('cpf', 'CPF'),
+            ('data_nascimento', 'Nascimento'),
+            ('rg', 'RG'),
+            ('orgao_expedidor', 'Órgão Expedidor do RG'),
+            ('naturalidade', 'Naturalidade'),
+            ('nacionalidade', 'Nacionalidade'),
+            ('sexo', 'Sexo'),
+            ('status_diploma', 'Status do Diploma')
+        ] %}
+        <div class="form-group">
+            <label>{{ label }}</label>
+            
+            {# Define o valor exibido: para orgao_expedidor vem de user_details #}
+            {% set valor_campo = user_details[campo] if campo == 'orgao_expedidor' else 
+                                 (user[campo] or ('Brasileira' if campo == 'nacionalidade' else '')) %}
+            <span class="field-value">{{ valor_campo }}</span>
+
+            {# Campos especiais #}
+            {% if campo == 'sexo' %}
+            <select name="sexo" class="edit-field hidden">
+                <option value="Masculino" {% if user['sexo'] == 'Masculino' %}selected{% endif %}>Masculino</option>
+                <option value="Feminino" {% if user['sexo'] == 'Feminino' %}selected{% endif %}>Feminino</option>
+            </select>
+
+            {% elif campo == 'data_nascimento' %}
+            <input type="date" name="data_nascimento" value="{{ user['data_nascimento'] }}" class="edit-field hidden">
+
+            {% elif campo == 'status_diploma' %}
+            <input type="text" value="{{ user['status_diploma'] }}" class="edit-field hidden" disabled>
+            <input type="hidden" name="status_diploma" value="{{ user['status_diploma'] }}">
+
+            {% elif campo == 'nome' %}
+            <!-- Nome sempre em maiúsculo -->
+            <input type="text" name="nome" 
+                   value="{{ valor_campo }}" 
+                   class="edit-field hidden" 
+                   style="text-transform: uppercase;" 
+                   oninput="this.value = this.value.toUpperCase()"
+                   onblur="this.value = this.value.toUpperCase()"
+                   onchange="this.value = this.value.toUpperCase()">
+
+            {% elif campo == 'orgao_expedidor' %}
+            <!-- Novo campo: Órgão Expedidor -->
+            <input type="text" name="orgao_expedidor" 
+                   value="{{ user_details.orgao_expedidor or '' }}" 
+                   class="edit-field hidden" 
+                   placeholder="Ex: SSP-SP, PC-MG, SDS-PE, DETRAN-RJ, SRF-SP">
+
+            {% else %}
+            <input type="text" name="{{ campo }}" value="{{ valor_campo }}" class="edit-field hidden">
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<!-- Bloco documentos pessoais -->
+<fieldset class="section-block">
+    <legend><h2>📂 Documentos Pessoais</h2></legend>
+    <div class="section-grid">
+        {% for campo, label in [
+            ('foto_3x4', 'Foto 3x4'),
+            ('assinatura', 'Assinatura'),
+            ('rg_frente', 'RG - Frente'),
+            ('rg_verso', 'RG - Verso')
+        ] %}
+        <div class="form-group">
+            <label>{{ label }}</label>
+            {% if user_details[campo] %}
+            <img src="https://painel.diretordiploma.com/public/{{ user_details[campo] }}" alt="{{ label }}" class="thumbnail" onclick="abrirImagem('https://painel.diretordiploma.com/public/{{ user_details[campo] }}')">
+            {% else %}
+                <span class="text-muted">Não enviado</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<!-- Modal fullscreen -->
+<div id="imagemModal" class="imagem-modal hidden">
+    <span class="fechar" onclick="fecharImagem()">×</span>
+    <img class="imagem-modal-conteudo" id="imagemExibida">
+    <a id="downloadBtn" download class="botao-download" target="_blank">Baixar</a>
+</div>
+
+<!-- Bloco: Dados do Diploma -->
+<fieldset class="section-block">
+  <legend><h2>📜 Dados do Diploma</h2></legend>
+
+  <div class="section-grid">
+    {% for campo, label in [('numero_registro','Número de Registro'), ('codigo_consulta','Código de Consulta'), ('instituicao','Instituição')] %}
+    <div class="form-group">
+      <label>{{ label }}</label>
+      <span class="field-value">{{ user[campo] or 'Inativo' }}</span>
+      {% if campo == 'instituicao' %}
+      <select name="instituicao" class="edit-field hidden">
+        {% for inst in instituicoes %}
+        <option value="{{ inst['nome'] }}" {% if user['instituicao'] == inst['nome'] %}selected{% endif %}>{{ inst['nome'] }}</option>
+        {% endfor %}
+      </select>
+      {% else %}
+      <input type="text" name="{{ campo }}" value="{{ user[campo] }}" class="edit-field hidden" {% if not user[campo] %}disabled{% endif %}>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="form-group">
+      <label>Nome do Reitor</label>
+      <span class="field-value">{{ user['reitor'] or 'FLÁVIO MURILO OLIVEIRA GOUVÊA' }}</span>
+      <input type="text" name="reitor" value="{{ user['reitor'] or 'FLÁVIO MURILO OLIVEIRA GOUVÊA' }}" class="edit-field hidden">
+    </div>
+  </div>
+
+  <div class="section-grid">
+    {% for campo, label in [
+      ('data_colacao', 'Data da Colação'),
+      ('data_registro_diploma', 'Data de Registro'),
+      ('livro_registro', 'Livro do Registro'),
+      ('folha_diploma', 'Folha do Diploma'),
+      ('sequencia_diploma', 'Sequência do Diploma'),
+      ('processo_diploma', 'Processo do Diploma')
+    ] %}
+    <div class="form-group">
+      <label>{{ label }}</label>
+      <span class="field-value">{{ user[campo] }}</span>
+      <input type="{{ 'date' if 'data' in campo else 'text' }}" name="{{ campo }}" value="{{ user[campo] }}" class="edit-field hidden">
+    </div>
+    {% endfor %}
+  </div>
+
+<!-- === QR Code (com base Estácio por-usuário) ============================= -->
+<div class="form-group" id="qr-admin-block">
+  <label>QR Code de Validação</label>
+
+  <div class="qr-admin-row" style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+    <div class="qr-thumb" style="width:132px; height:132px; border:1px solid #ddd; display:flex; align-items:center; justify-content:center; background:#fff;">
+      {% set qr_src = user.get('url_validacao_qr_img_local') or '/aluno/diplomas/qr_img/' ~ user['id'] ~ '.png' %}
+
+      <img id="qrPreview"
+           src="{{ qr_src }}?v={{ user.get('qr_png_updated_at','') }}"
+           alt="QR Code"
+           style="max-width:100%; max-height:100%; object-fit:contain;"
+           onerror="this.style.display='none'; document.getElementById('qrFallbackMsg').style.display='inline';">
+
+    </div>
+
+    <div class="qr-actions" style="display:flex; flex-direction:column; gap:8px; min-width:320px;">
+      <label style="font-size:0.95em;">URL base (Estácio) deste registro</label>
+      <input id="siteEstacioInput" name="site_estacio" type="text" class="form-control"
+             value="{{ user.get('site_estacio') or '' }}"
+             placeholder="https://estacio.br.consultadiploma.digital/registro/" />
+
+            <button type="button" id="gerarQrBtn" style="
+            padding:6px 12px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            background:#f5f5f5;
+            cursor:pointer;
+            width:160px;">
+            Gerar QR Code
+            </button>
+
+      <small id="qrFallbackMsg" style="display:none; color:#b00;">QR não disponível no momento.</small>
+
+      {% if user['qr_validation_url'] %}
+        <small id="qrUrlText">Conteúdo do QR: {{ user['qr_validation_url'] }}</small>
+      {% else %}
+        <small id="qrUrlText" style="display:none;"></small>
+      {% endif %}
+    </div>
+  </div>
+</div>
+  <!-- ===================================================================== -->
+<!-- === Assinatura do diplomado(a) ======================================= -->
+<div class="form-group" id="signature-block">
+  <label>Assinatura do diplomado(a)</label>
+
+  <div id="signDrop"
+       class="dropzone"
+       data-user-id="{{ user['id'] }}"
+       data-upload-url="/aluno/diplomas/api/signature/upload"
+       data-delete-url="/aluno/diplomas/api/signature/delete">
+    <!-- Preview (mostra só quando existir assinatura) -->
+    <img id="signPreview"
+         src="{{ user.get('assinatura_formando_url') or '' }}"
+         alt="Assinatura do diplomado(a)"
+         style="{% if not user.get('assinatura_formando_url') %}display:none{% endif %}; max-height:120px; max-width:100%; object-fit:contain;">
+    <!-- Instruções (somem quando há preview) -->
+    <div class="dz-instructions"
+         style="{% if user.get('assinatura_formando_url') %}display:none{% endif %}">
+      Solte a imagem aqui, cole (Ctrl+V) ou
+      <button type="button" class="linklike" id="signPickBtn">escolha um arquivo</button><br>
+      <small>PNG/JPG/WebP, até 4 MB. Fundo transparente recomendado.</small>
+    </div>
+  </div>
+
+  <input type="file" id="signFile" accept="image/*" style="display:none">
+
+  <div class="dz-actions" style="margin-top:8px; display:flex; gap:8px;">
+    <button type="button" id="signRemoveBtn" class="btn btn-outline"
+            {% if not user.get('assinatura_formando_url') %}disabled{% endif %}>
+      Remover
+    </button>
+  </div>
+
+  <small id="signMsg" class="muted"></small>
+</div>
+<!-- ====================================================================== -->
+
+</fieldset>
+
+<!-- Bloco: Instituição Emissora -->
+<fieldset class="section-block">
+  <legend><h2>🏛️ Instituição Emissora</h2></legend>
+  <div class="section-grid">
+
+    <!-- Nome da instituição (somente exibido) -->
+    <div class="form-group">
+      <label>Instituição</label>
+      <span class="field-value">{{ user['instituicao'] or 'Inativo' }}</span>
+      <!-- select removido; edição agora é pelo código MEC abaixo -->
+    </div>
+
+    <!-- Código MEC da IES (ex.: 163) -->
+    <div class="form-group">
+      <label>Código MEC da IES</label>
+      <span class="field-value">{{ user['ies_codigo_mec'] or '—' }}</span>
+      <input type="text"
+             name="ies_codigo_mec"
+             value="{{ user['ies_codigo_mec'] or '' }}"
+             class="edit-field hidden"
+             inputmode="numeric"
+             pattern="[0-9]*"
+             placeholder="ex.: 163">
+    </div>
+
+    <div class="form-group">
+      <label>CNPJ da IES</label>
+      <span class="field-value">
+        {{ user['ies_cnpj'] if user['ies_cnpj'] and user['ies_cnpj'] != 'None' else '34.075.739/0001-84' }}
+      </span>
+      <input type="text" name="ies_cnpj"
+             value="{{ user['ies_cnpj'] if user['ies_cnpj'] and user['ies_cnpj'] != 'None' else '34.075.739/0001-84' }}"
+             class="edit-field hidden">
+    </div>
+
+    <div class="form-group">
+      <label>Código do Município</label>
+      <span class="field-value">{{ user['codigo_municipio'] or 'Não informado' }}</span>
+      <input type="text" name="codigo_municipio" value="{{ user['codigo_municipio'] }}" class="edit-field hidden">
+    </div>
+
+    <div class="form-group">
+      <label>Cidade</label>
+      <span class="field-value">{{ user_details['cidade_conclusao_superior'] }}</span>
+      <select name="cidade_conclusao_superior" class="edit-field hidden">
+        {% for cidade in cidades_usuario %}
+          <option value="{{ cidade.nome }}" {% if cidade.nome == user_details['cidade_conclusao_superior'] %}selected{% endif %}>{{ cidade.nome }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Estado</label>
+      <span class="field-value">
+        {{ estado.estado_nome }} ({{ estado.estado_sigla }})
+      </span>
+      <select name="estado" class="edit-field hidden">
+        {% for est in estados %}
+            <option value="{{ est.id }}" {% if est.id|string == user_details['estado']|string %}selected{% endif %}>
+              {{ est.nome }} ({{ est.sigla }})
+            </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Endereço da Universidade</label>
+      <span class="field-value">{{ user['endereco_universidade'] }}</span>
+      <input type="text" name="endereco_universidade" value="{{ user['endereco_universidade'] }}" class="edit-field hidden">
+    </div>
+
+  </div>
+</fieldset>
+
+<!-- Bloco: Informações do Curso -->
+<fieldset class="section-block">
+    <legend><h2>📘 Informações do Curso</h2></legend>
+    <div class="section-grid">
+        <div class="form-group">
+            <label>Curso Superior</label>
+            <span class="field-value">{{ user_details['curso_superior'] }}</span>
+            <select name="curso_superior" class="edit-field hidden">
+                <option value="">Selecione um curso</option>
+                {% for curso in cursos %}
+                    <option value="{{ curso['nome_completo'] }}" {% if curso['nome_completo'] == user_details['curso_superior'] %}selected{% endif %}>
+                        {{ curso['nome_completo'] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Data de Conclusão</label>
+            <span class="field-value">{{ user_details['data_conclusao_superior'] }}</span>
+            <input type="date" name="data_conclusao_superior" value="{{ user_details['data_conclusao_superior'] }}" class="edit-field hidden">
+        </div>
+        <div class="form-group">
+            <label>Código Curso EMEC</label>
+            <span class="field-value">{{ user['codigo_curso_emec'] or 'Não informado' }}</span>
+            <input type="text" name="codigo_curso_emec" value="{{ user['codigo_curso_emec'] }}" class="edit-field hidden">
+        </div>
+        <!-- Novo campo: Carga Horária -->
+        <div class="form-group">
+            <label>Carga Horária</label>
+            <span class="field-value">{{ user['carga_horaria'] or '—' }}</span>
+            <input type="text" name="carga_horaria" 
+                   value="{{ user['carga_horaria'] or '' }}" 
+                   class="edit-field hidden" 
+                   placeholder="ex.: 2400 horas">
+        </div>
+
+        <!-- Bloco: Reconhecimento MEC (mantido exatamente como estava) -->
+        <div class="form-group">
+          <label>Reconhecimento e Credenciamento (formatação automática)</label>
+          <span class="field-value" id="previewReconhecimento">{{ user['reconhecimento_mec'] }}</span>
+          <textarea name="reconhecimento_mec"
+                    id="inputReconhecimento"
+                    class="edit-field hidden"
+                    rows="6"
+                    placeholder="Cole aqui os dados brutos...">{{ user['reconhecimento_mec'] }}</textarea>
+          <div class="mec-controls" style="margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <label for="autoFmtToggle" style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:500;">
+                  <input type="checkbox" id="autoFmtToggle">
+                  <span id="autoFmtLabel">Autoformatação MEC (INATIVA)</span>
+              </label>
+              <button type="button"
+                      id="btnFormatarAgora"
+                      style="padding:4px 10px; border:1px solid #ccc; border-radius:4px; cursor:pointer; background:#f7f7f7;">
+                  Formatar agora
+              </button>
+          </div>
+        </div>
+    </div>
+</fieldset>
+
+        <!-- Bloco: Ensino Médio -->
+        <fieldset class="section-block">
+            <legend><h2>🏫 Ensino Médio</h2></legend>
+            <div class="section-grid">
+                <div class="form-group">
+                    <label>Escola</label>
+                    <span class="field-value">{{ user_details['escola_medio'] }}</span>
+                    <input type="text" name="escola_medio" value="{{ user_details['escola_medio'] }}" class="edit-field hidden">
+                </div>
+                <div class="form-group">
+                    <label>Ano de Conclusão</label>
+                    <span class="field-value">{{ user_details['data_conclusao_medio'] }}</span>
+                    <select name="data_conclusao_medio" class="edit-field hidden">
+                        {% for ano in range(1980, 2030) %}
+                        <option value="{{ ano }}" {% if ano == user_details['data_conclusao_medio']|int %}selected{% endif %}>{{ ano }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Bloco: Registro do Diploma -->
+
+<!-- Bloco: Título e Modalidade -->
+<fieldset class="section-block">
+    <legend><h2>📑 Grau, Título e Modalidade</h2></legend>
+    <div class="section-grid">
+        {% for campo, label in [
+            ('titulo_conferido', 'Título Conferido'),
+            ('modalidade_curso', 'Modalidade'),
+            ('grau_conferido', 'Grau Conferido')
+        ] %}
+        <div class="form-group">
+            <label>{{ label }}</label>
+            <span class="field-value">{{ user[campo] }}</span>
+            <input type="text" name="{{ campo }}" value="{{ user[campo] }}" class="edit-field hidden">
+        </div>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<!-- Bloco: Responsável pelo Registro -->
+<fieldset class="section-block">
+    <legend><h2>👤 Responsável pelo Registro</h2></legend>
+    <div class="section-grid">
+        {% for campo, label in [
+            ('responsavel_nome', 'Nome do Responsável'),
+            ('responsavel_cpf', 'CPF do Responsável')
+        ] %}
+        <div class="form-group">
+            <label>{{ label }}</label>
+            <span class="field-value">
+                {% if campo == 'responsavel_nome' and not user[campo] %}
+                    ADRIANA SILVA ARAÚJO
+                {% else %}
+                    {{ user[campo] }}
+                {% endif %}
+            </span>
+            <input type="text" name="{{ campo }}"
+                   value="{% if campo == 'responsavel_nome' and not user[campo] %}ADRIANA SILVA ARAÚJO{% else %}{{ user[campo] }}{% endif %}"
+                   class="edit-field hidden">
+        </div>
+        {% endfor %}
+    </div>
+</fieldset>
+
+<!-- Bloco: Contato do Aluno -->
+<fieldset class="section-block">
+    <legend><h2>📱 Contato do Aluno</h2></legend>
+    <div class="section-grid">
+        <div class="form-group">
+            <label>WhatsApp</label>
+            <span class="field-value">
+                {{ user_details['whatsapp'] }}
+                {% if user_details['whatsapp'] %}
+                <a href="https://wa.me/{{ user_details['whatsapp']|replace('(', '')|replace(')', '')|replace('-', '')|replace(' ', '') }}" target="_blank" class="contact-btn whatsapp">
+                    <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor">
+                        <path d="M16 0C7.164 0 0 6.954 0 15.529c0 2.737.754 5.305 2.062 7.531L0 32l9.185-2.981C11.354 30.012 13.648 31 16 31c8.837 0 16-6.955 16-15.471C32 6.954 24.837 0 16 0zm0 29.059c-2.08 0-4.096-.58-5.824-1.682l-.418-.26-5.44 1.76 1.782-5.197-.273-.438C4.558 20.223 4 17.891 4 15.529 4 8.494 9.924 2.94 16 2.94c6.076 0 12 5.554 12 12.589 0 7.036-5.924 12.53-12 12.53zm7.553-8.855c-.271-.14-1.601-.793-1.848-.882-.247-.089-.427-.132-.607.14s-.7.883-.859 1.063c-.157.178-.31.2-.58.067-.271-.132-1.146-.42-2.18-1.34-.806-.718-1.349-1.603-1.507-1.874-.157-.273-.017-.42.118-.552.122-.12.271-.31.405-.466.135-.157.18-.267.271-.445.09-.178.045-.334-.022-.466-.066-.133-.607-1.472-.832-2.018-.219-.528-.444-.456-.607-.464-.157-.006-.337-.006-.518-.006s-.478.068-.729.334c-.251.267-.958.934-.958 2.276 0 1.343.981 2.641 1.118 2.82.135.178 1.935 2.94 4.688 4.121 2.752 1.18 2.752.789 3.244.74.495-.045 1.601-.653 1.828-1.284.226-.63.226-1.173.158-1.284-.068-.11-.251-.177-.523-.311z"/>
+                    </svg>
+                </a>
+                {% endif %}
+            </span>
+            <input type="text" name="whatsapp" value="{{ user_details['whatsapp'] }}" class="edit-field hidden">
+        </div>
+
+        <div class="form-group">
+            <label>Telegram</label>
+            <span class="field-value">
+                {{ user_details['telegram'] }}
+                {% if user_details['telegram'] %}
+                <a href="https://t.me/{{ user_details['telegram']|replace('@', '') }}" target="_blank" class="contact-btn telegram">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path d="M9.75 14.727 9.5 18c.363 0 .521-.156.719-.344l1.719-1.656 3.594 2.625c.66.363 1.125.172 1.281-.594l2.297-10.86c.234-.937-.344-1.375-.938-1.14l-15 5.782c-1.031.406-1.016.984-.187 1.235l3.844 1.188 8.906-5.61c.422-.282.812-.125.5.157z"/>
+                    </svg>
+                </a>
+                {% endif %}
+            </span>
+            <input type="text" name="telegram" value="{{ user_details['telegram'] }}" class="edit-field hidden">
+        </div>
+    </div>
+</fieldset>
+
+<!-- Bloco: Upload de Documentos -->
+<fieldset class="section-block">
+  <legend><h2>📎 Envio de Documentos</h2></legend>
+  <div class="section-grid">
+    {% for doc in ['diploma', 'historico', 'declaracao_conclusao', 'certidao_colacao'] %}
+    <div class="form-group">
+      <label>{{ doc.replace('_',' ').title() }}</label>
+
+      {% if user[doc] %}
+        <a href="/public/documentos/{{ user[doc] }}" class="btn-view" target="_blank">Ver Documento</a>
+
+        {# Copiar imagem com marca d'água:
+           - Somente diploma/historico/declaracao_conclusao
+           - Orientação: diploma=horizontal; demais=vertical
+           - O JS abrirá o seletor de páginas #}
+        {% if doc in ['diploma', 'historico', 'declaracao_conclusao'] %}
+          <button
+            type="button"
+            class="btn-copiar-imagem"
+            data-pdf="/public/documentos/{{ user[doc] }}"
+            data-doc="{{ doc }}"
+            data-wm="{{ 'horizontal' if doc == 'diploma' else 'vertical' }}"
+            title="Copiar imagem com marca d'água"
+          >
+            Copiar imagem (marca d'água)
+          </button>
+        {% endif %}
+
+        <button type="button" onclick="alterarStatusDocumento('{{ user['id'] }}', '{{ doc }}', 'desativar')" class="btn-desativar">Desativar</button>
+
+      {% elif user[doc + '_inativa'] %}
+        <a href="/public/documentos/{{ user[doc + '_inativa'] }}" class="btn-view" target="_blank">Ver Documento (Inativo)</a>
+
+        {% if doc in ['diploma', 'historico', 'declaracao_conclusao'] %}
+          <button
+            type="button"
+            class="btn-copiar-imagem"
+            data-pdf="/public/documentos/{{ user[doc + '_inativa'] }}"
+            data-doc="{{ doc }}"
+            data-wm="{{ 'horizontal' if doc == 'diploma' else 'vertical' }}"
+            title="Copiar imagem com marca d'água"
+          >
+            Copiar imagem (marca d'água)
+          </button>
+        {% endif %}
+
+        <button type="button" onclick="alterarStatusDocumento('{{ user['id'] }}', '{{ doc }}', 'ativar')" class="btn-ativar">Ativar</button>
+
+      {% else %}
+        <span class="text-muted">Nenhum arquivo enviado</span>
+      {% endif %}
+
+      <input type="file" id="{{ doc }}-file" class="upload-field" onchange="ativarBotao('{{ doc }}')">
+      <button type="button" class="botao" id="btn-upload-{{ doc }}" onclick="uploadDocumento('{{ user['id'] }}', '{{ doc }}')" disabled>
+        Enviar {{ doc.replace('_',' ').title() }}
+      </button>
+
+      {# Geradores automáticos (somente digitais imprimíveis, não XML) #}
+      {% if doc in ['diploma', 'historico', 'declaracao_conclusao'] %}
+        <div class="doc-actions" style="margin-top:8px;">
+          {% if doc == 'diploma' %}
+            <button type="button" class="botao gerar-xml" onclick="gerarDiploma('{{ user['id'] }}')">Gerar Diploma</button>
+          {% elif doc == 'historico' %}
+            <button type="button" class="botao gerar-xml" onclick="gerarHistorico('{{ user['id'] }}')">Gerar Histórico</button>
+          {% elif doc == 'declaracao_conclusao' %}
+            <button type="button" class="botao gerar-xml" onclick="gerarDeclaracaoConclusao('{{ user['id'] }}')">Gerar Declaração de Conclusão</button>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- BLOCO EXCLUSIVO DO XML (inalterado) -->
+    <div class="form-group group-xml">
+      <label>XML DO DIPLOMA</label>
+      {% if user['diploma_xml'] %}
+          <a href="/aluno/download_xml/{{ user['id'] }}" class="download-xml" download="{{ user['diploma_xml'] }}">⬇️ Baixar XML</a>
+          <button type="button" onclick="alterarStatusDocumento('{{ user['id'] }}', 'xml', 'desativar')" class="btn-desativar">Desativar</button>
+      {% elif user['xml_inativa'] %}
+          <a href="/aluno/download_xml/{{ user['id'] }}?inativa=1" class="download-xml" download="{{ user['xml_inativa'] }}">⬇️ Baixar XML (Inativo)</a>
+          <button type="button" onclick="alterarStatusDocumento('{{ user['id'] }}', 'xml', 'ativar')" class="btn-ativar">Ativar</button>
+      {% else %}
+          <span class="text-muted">Nenhum XML gerado ou enviado</span>
+      {% endif %}
+
+      <div class="xml-actions">
+        <input type="file" id="xml-file" class="upload-field" accept="application/xml" onchange="ativarBotao('xml')">
+        <button type="button" class="botao" id="btn-upload-xml" onclick="uploadDocumento('{{ user['id'] }}', 'xml')" disabled>Enviar XML</button>
+        <button type="button" class="botao gerar-xml" onclick="gerarXml('{{ user['id'] }}')">Gerar XML</button>
+      </div>
+    </div>
+  </div>
+</fieldset>
+
+        <!-- Botões -->
+        <div class="form-actions">
+            <button type="button" id="editBtn" class="btn-save">Editar</button>
+            <button type="button" id="saveChanges" class="btn-save hidden">Salvar Alterações</button>
+        </div>
+    </form>
+
+    <!-- Popup -->
+    <div id="confirmPopup" class="popup hidden">
+        <div class="popup-content">
+            <h3>Tem certeza que deseja salvar as modificações?</h3>
+            <p>Digite o código de confirmação abaixo:</p>
+            <input type="text" id="confirmCode" maxlength="4" placeholder="Digite 1234" />
+            <div class="popup-buttons">
+                <button id="confirmYes" class="btn-confirm" disabled>Sim</button>
+                <button id="confirmNo" class="btn-cancel">Não</button>
+            </div>
+        </div>
+    </div>
+    <div id="popupOverlay" class="popup-overlay hidden"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+</script>
+<script src="/aluno/static/js/print.js"></script>
+<script src="/aluno/static/js/dados_geral.js"></script>
+
+<script>
+function gerarQRCode(){
+const user_id=$("input[name=user_id]").val()
+const url=$("#siteEstacioInput").val().trim()
+if(!user_id){alert("user_id não encontrado");return}
+if(!url){alert("Informe a URL base antes de gerar o QR Code");return}
+
+fetch("/aluno/diplomas/api/qr/set_user_url",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({user_id:user_id,site_estacio:url})
+})
+.then(r=>{if(!r.ok)throw new Error("Erro HTTP "+r.status);return r.json()})
+.then(resp=>{
+if(!resp.success)throw new Error("API erro")
+if(resp.qr_img)$("#qrPreview").show().attr("src",resp.qr_img+"?v="+Date.now())
+if(resp.qr_target)$("#qrUrlText").show().text("Conteúdo do QR: "+resp.qr_target)
+})
+.catch(err=>{console.error(err);alert("Erro ao gerar QR Code")})
+}
+
+function carregarInfoQR(){
+const user_id=$("input[name=user_id]").val()
+if(!user_id)return
+
+fetch("/aluno/diplomas/api/qr/url_info?user_id="+user_id)
+.then(r=>r.json())
+.then(resp=>{
+if(!resp.success||!resp.data)return
+const d=resp.data
+const base=d.user_base||d.default_base||""
+$("#siteEstacioInput").val(base)
+
+if(d.qr_img)$("#qrPreview").show().attr("src",d.qr_img+"?v="+Date.now())
+if(d.effective_target)$("#qrUrlText").show().text("Conteúdo do QR: "+d.effective_target)
+})
+.catch(err=>console.error("Erro ao carregar QR:",err))
+}
+
+$(document).ready(function(){
+carregarInfoQR()
+$("#gerarQrBtn").on("click",gerarQRCode)
+})
+</script>
+</body>
+</html>

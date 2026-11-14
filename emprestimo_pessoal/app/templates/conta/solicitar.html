@@ -1,0 +1,67 @@
+{% extends "conta/base_conta.html" %}
+{% block titulo %}Solicitar credito - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="saudacao">
+    <h1>Solicitar credito</h1>
+    <p>Confirme os valores da sua simulacao e envie a proposta para analise.</p>
+</div>
+
+<div class="caixa-formulario" style="margin:0">
+    {% if erro %}<div class="erro-form">{{ erro }}</div>{% endif %}
+
+    <div class="passos-resumo">
+        Solicitando como <strong>{{ cliente.nome }}</strong> - CPF {{ cliente.cpf }}.
+    </div>
+
+    <form method="post" action="/conta/solicitar">
+        <div class="grade-form">
+            <div class="campo-form">
+                <label for="valor_desejado">Valor desejado (R$)</label>
+                <input type="number" id="valor_desejado" name="valor_desejado" step="1"
+                       min="{{ limites.valor_min }}" max="{{ limites.valor_max }}" required
+                       value="{{ valor }}">
+                <span class="ajuda">
+                    De R$ {{ limites.valor_min | moeda }} a R$ {{ limites.valor_max | moeda }}.
+                </span>
+            </div>
+            <div class="campo-form">
+                <label for="parcelas_desejadas">Numero de parcelas</label>
+                <select id="parcelas_desejadas" name="parcelas_desejadas" required>
+                    {% for n in range(1, limites.parcelas_max + 1) %}
+                        <option value="{{ n }}" {{ 'selected' if (parcelas | int) == n }}>{{ n }}x</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="campo-form">
+                <label for="renda_mensal">Renda mensal (R$)</label>
+                <input type="text" id="renda_mensal" name="renda_mensal" data-mascara="moeda"
+                       inputmode="numeric" placeholder="0,00">
+                <span class="ajuda">Opcional, mas ajuda na analise.</span>
+            </div>
+            <div class="campo-form">
+                <label for="finalidade">Finalidade</label>
+                <select id="finalidade" name="finalidade">
+                    <option value="">Prefiro nao informar</option>
+                    {% for opcao in finalidades %}
+                        <option value="{{ opcao }}">{{ opcao }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="campo-form inteiro">
+                <label for="observacoes">Observacoes</label>
+                <textarea id="observacoes" name="observacoes" maxlength="1000"
+                          placeholder="Conte o que for util para a analise."></textarea>
+            </div>
+        </div>
+
+        <div style="margin-top:24px">
+            <button type="submit" class="botao botao-principal botao-bloco">Enviar proposta</button>
+        </div>
+        <p class="nota-form">
+            A taxa de referencia e de {{ limites.taxa | taxa }}% ao mes. A taxa efetiva depende da
+            analise e aparece no contrato antes de voce assinar.
+        </p>
+    </form>
+</div>
+{% endblock %}

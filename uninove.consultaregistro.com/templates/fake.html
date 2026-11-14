@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Diplomados UNINOVE</title>
+    <meta name="description" content="Consulte informações de registro de diplomas emitidos pela UNINOVE.">
+    <link rel="shortcut icon" href="/static/img/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/faspec.css') }}">
+    <meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <img src="/static/img/logo-uninove.svg" alt="UNINOVE">
+            </a>
+            <nav class="top-nav">
+                <a href="#">Portal do Aluno</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="banner">
+        <div class="container">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h1>Consulta de Diplomados UNINOVE</h1>
+                    <p>Consulte aqui informações sobre diplomas físicos, diplomas digitais e certificações emitidas pela UNINOVE.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="consulta">
+        <div class="container">
+            <div class="card">
+                <h2>Consulta de Diploma e Certificado</h2>
+                <p>Informe o código de validação localizado no canto inferior direito do documento.</p>
+
+                <form action="{{ url_for('resultado') }}" method="get" autocomplete="off">
+                    <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px">
+                    <input type="hidden" name="js_challenge" id="js_challenge">
+
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="codigo"
+                            name="codigo"
+                            placeholder="Código de validação"
+                            required
+                            pattern="[A-Za-z0-9]+"
+                            maxlength="20"
+                            inputmode="latin"
+                            autocomplete="off"
+                            spellcheck="false"
+                            style="text-transform: uppercase;">
+                        <button type="submit" class="btn outlined">Consultar Documento</button>
+                    </div>
+                </form>
+
+                <div id="resultado" class="form-default text-center" style="margin-top:30px;min-height:120px;">
+                    {% if error %}
+                    <div class="result error">{{ error }}</div>
+                    {% elif aluno %}
+                    <div class="result success">
+                        <strong>Documento encontrado (código {{ code }})</strong>
+                        <div class="result-grid">
+                            <p><strong>Nome:</strong> {{ aluno.nome }}</p>
+                            <p><strong>CPF:</strong> {{ aluno.cpf }}</p>
+                            <p><strong>RG:</strong> {{ aluno.rg or '—' }}</p>
+                            <p><strong>Curso:</strong> {{ aluno.nome_curso }}</p>
+                            <p><strong>Status:</strong> {{ aluno.status_registro }}</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="hint">Digite o código acima e clique em consultar para validar o documento.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 UNINOVE – Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<div class="floater-whatsapp">
+    <button id="whatsapp-btn" aria-label="Fale conosco pelo WhatsApp">
+        <svg width="32" height="32" viewBox="0 0 32 32">
+            <path fill="#FFFFFF" d="M16 2C8.28 2 2 8.28 2 16c0 2.96 1.02 5.68 2.72 7.84L2 30l6.16-2.72C10.32 28.98 13.04 30 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2z"/>
+        </svg>
+    </button>
+</div>
+
+<script defer>
+    (function(){
+        const btn = document.getElementById("whatsapp-btn");
+        if(btn){
+            btn.addEventListener("click", function(){
+                window.open("https://wa.me/5511999999999?text=Olá,%20quero%20consultar%20meu%20diploma%20na%20UNINOVE.", "_blank");
+            });
+        }
+        const token = "{{ anti_bot_token }}";
+        const field = document.getElementById("js_challenge");
+        if(field){
+            field.value = token + "_" + Date.now() + "_" + Math.random().toString(36).slice(2);
+        }
+    })();
+</script>
+
+</body>
+</html>

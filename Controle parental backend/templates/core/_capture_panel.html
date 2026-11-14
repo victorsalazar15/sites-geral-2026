@@ -1,0 +1,101 @@
+<div class="d-flex justify-content-between align-items-start mb-2">
+    <div>
+        <h2 class="h6 mb-1">{{ entry.domain }}{{ entry.path }}</h2>
+        <p class="text-muted small mb-0">
+            {{ entry.ts }} (UTC) · {{ entry.method|default:"—" }}
+            {% if entry.status == "pinning_suspected" %}
+                <span class="badge bg-danger">⚠ falhou (provável pinning)</span>
+            {% elif entry.status == "ok" %}
+                <span class="badge bg-success">ok</span>
+            {% else %}
+                <span class="badge bg-secondary">erro</span>
+            {% endif %}
+        </p>
+    </div>
+    <button type="button" class="btn-close" onclick="closeCapturePanel()" aria-label="Fechar"></button>
+</div>
+
+{% if saved_message %}<div class="alert alert-success py-2 small">{{ saved_message }}</div>{% endif %}
+
+{% if entry.status == "pinning_suspected" %}
+<div class="alert alert-danger small">Conexão caiu logo após o certificado de inspeção — provável proteção do app (certificate pinning). Não tem request/response de verdade pra mostrar.</div>
+{% endif %}
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header py-1"><strong class="small">Requisição (editável — pra Reenviar)</strong></div>
+            <div class="card-body p-2">
+                <form data-panel-form method="post" action="{% url 'capture_panel' entry.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="repeat">
+                    <textarea name="raw_request" class="form-control font-monospace small" rows="12" style="white-space: pre;">{{ raw_request }}</textarea>
+                    <button type="submit" class="btn btn-sm btn-primary mt-2">Reenviar (Repeater)</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header py-1 d-flex justify-content-between">
+                <strong class="small">Resposta{% if repeat_result %} do reenvio{% elif entry.response_status %} — {{ entry.response_status }}{% endif %}</strong>
+            </div>
+            <div class="card-body p-2">
+                {% if repeat_error %}
+                    <div class="alert alert-danger small mb-0">Falha ao reenviar: {{ repeat_error }}</div>
+                {% elif repeat_result %}
+                    <p class="mb-1"><span class="badge bg-{% if repeat_result.status < 400 %}success{% else %}danger{% endif %}">{{ repeat_result.status }} {{ repeat_result.reason }}</span></p>
+                    <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ repeat_result.headers }}</pre>
+                    <hr class="my-1">
+                    <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ repeat_result.body }}</pre>
+                {% else %}
+                    <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ entry.response_headers|default:"—" }}</pre>
+                    {% if entry.response_body %}<hr class="my-1"><pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ entry.response_body }}</pre>{% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header py-1"><strong class="small">Substituir na resposta (ao vivo, sem pausar nada)</strong></div>
+            <div class="card-body p-2">
+                <form data-panel-form method="post" action="{% url 'capture_panel' entry.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="save_replace">
+                    <label class="form-label small mb-0">Buscar</label>
+                    <textarea name="find_text" class="form-control font-monospace small mb-1" rows="2">{{ rule.replace_response_find|default:"" }}</textarea>
+                    <label class="form-label small mb-0">Substituir por</label>
+                    <textarea name="with_text" class="form-control font-monospace small mb-2" rows="2">{{ rule.replace_response_with|default:"" }}</textarea>
+                    <button type="submit" class="btn btn-sm btn-warning">Salvar</button>
+                    {% if rule.replace_response_find %}<span class="badge bg-success ms-2">ativa</span>{% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header py-1"><strong class="small">Resposta fixa permanente (tipo Charles Proxy — não contata o servidor real)</strong></div>
+            <div class="card-body p-2">
+                <form data-panel-form method="post" action="{% url 'capture_panel' entry.id %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="save_mock">
+                    <div class="form-check mb-1">
+                        <input type="checkbox" name="mock_enabled" value="1" class="form-check-input" id="mock_enabled_{{ entry.id }}" {% if rule.mock_response_enabled %}checked{% endif %}>
+                        <label class="form-check-label small" for="mock_enabled_{{ entry.id }}">Ativar resposta fixa (desliga o contato com o servidor de verdade)</label>
+                    </div>
+                    <label class="form-label small mb-0">Status HTTP</label>
+                    <input type="number" name="mock_status" class="form-control form-control-sm mb-1" style="max-width:120px" value="{{ rule.mock_response_status|default:200 }}">
+                    <label class="form-label small mb-0">Cabeçalhos salvos</label>
+                    <textarea name="mock_headers" class="form-control font-monospace small mb-1" rows="3">{{ rule.mock_response_headers|default:"Content-Type: text/plain" }}</textarea>
+                    <label class="form-label small mb-0">Corpo salvo</label>
+                    <textarea name="mock_body" class="form-control font-monospace small mb-2" rows="4">{{ rule.mock_response_body|default:"" }}</textarea>
+                    <button type="submit" class="btn btn-sm btn-danger">Salvar</button>
+                    {% if rule.mock_response_enabled %}<span class="badge bg-danger ms-2">resposta fixa ATIVA</span>{% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

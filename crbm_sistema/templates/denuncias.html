@@ -1,0 +1,486 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Denúncias — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}" class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"       class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"   class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"          class="nav-link active">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}" class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"       class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"   class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"          class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="dn-hero">
+  <div class="dn-hero-watermark" aria-hidden="true">CRBM</div>
+  <div class="dn-shape dn-shape--1" aria-hidden="true"></div>
+  <div class="dn-shape dn-shape--2" aria-hidden="true"></div>
+  <div class="dn-hero-content">
+    <div class="dn-hero-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 6l-16 6v12c0 10 7 19.3 16 21.5C33 43.3 40 34 40 24V12L24 6z"
+              fill="rgba(255,255,255,.15)" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 18v8M24 30v.5" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="dn-hero-title">Registro de Denúncia</h1>
+    <p class="dn-hero-subtitle">Área para realização de denúncia identificada ao CRBM 1ª Região (MS e SP)</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTEÚDO
+════════════════════════════════════════ -->
+<main class="dn-main">
+
+{% if protocolo %}
+<!-- ══════════════════════════════════════
+     TELA FINAL — PROTOCOLO GERADO
+═══════════════════════════════════════ -->
+<div class="dn-card dn-success-card">
+  <div class="dn-success-icon">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="28" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+      <path d="M20 32l9 9 15-15" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h2 class="dn-success-title">Denúncia registrada com sucesso!</h2>
+  <p class="dn-success-sub">Sua denúncia foi recebida e será analisada pelo Conselho Regional de Biomedicina 1ª Região com total sigilo.</p>
+
+  <div class="dn-protocolo-box">
+    <span class="dn-protocolo-label">Número do Protocolo</span>
+    <span class="dn-protocolo-num" id="protocoloNum">{{ protocolo }}</span>
+    <button type="button" class="dn-copy-btn" onclick="copiarProtocolo()" title="Copiar">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/><path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/></svg>
+      Copiar
+    </button>
+  </div>
+
+  <div class="dn-next-steps">
+    <h4 class="dn-next-title">Próximos passos</h4>
+    <div class="dn-step-item">
+      <span class="dn-step-dot dn-step-dot--1">1</span>
+      <span>Guarde o número do protocolo acima para acompanhar sua denúncia</span>
+    </div>
+    <div class="dn-step-item">
+      <span class="dn-step-dot dn-step-dot--2">2</span>
+      <span>Você poderá receber contato pelo e-mail informado, se necessário</span>
+    </div>
+    <div class="dn-step-item">
+      <span class="dn-step-dot dn-step-dot--3">3</span>
+      <span>O processo será analisado em caráter sigiloso até decisão definitiva</span>
+    </div>
+  </div>
+
+  <a href="{{ url_for('auth.index') }}" class="dn-btn dn-btn--outline" style="margin-top:8px; display:inline-flex">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+    Voltar ao Portal
+  </a>
+</div>
+
+{% else %}
+<!-- ══════════════════════════════════════
+     WIZARD (3 steps)
+═══════════════════════════════════════ -->
+
+<!-- Indicador de etapas -->
+<div class="dn-stepper">
+  <div class="dn-step-node dn-step-node--done" id="node1">
+    <span class="dn-step-circle">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8l4 4 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="dn-step-name">Instruções</span>
+  </div>
+  <div class="dn-step-line" id="line12"></div>
+  <div class="dn-step-node" id="node2">
+    <span class="dn-step-circle">2</span>
+    <span class="dn-step-name">Identificação</span>
+  </div>
+  <div class="dn-step-line" id="line23"></div>
+  <div class="dn-step-node" id="node3">
+    <span class="dn-step-circle">3</span>
+    <span class="dn-step-name">Denúncia</span>
+  </div>
+</div>
+
+{% if erros %}
+<div class="dn-error-box">
+  <div class="dn-error-icon">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>
+  </div>
+  <div>
+    <strong>Corrija os erros abaixo:</strong>
+    <ul class="dn-error-list">
+      {% for e in erros %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('main.denuncias') }}" id="formDenuncia">
+
+  <!-- ══════════════════════
+       STEP 1 — INSTRUÇÕES
+  ══════════════════════ -->
+  <div class="dn-card" id="step1" {% if erros %}style="display:none"{% endif %}>
+
+    <div class="dn-card-header">
+      <div class="dn-card-icon dn-card-icon--blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="dn-card-title">Instruções Iniciais</h2>
+        <p class="dn-card-subtitle">Leia atentamente antes de prosseguir</p>
+      </div>
+    </div>
+
+    <div class="dn-info-block">
+      <p>Qualquer cidadão que tenha utilizado serviços que envolvam a atuação do profissional biomédico e tenham indícios de ilegalidade, irregularidade ou falha do profissional que apontem <strong>conduta antiética</strong> ou o exercício ilegal da profissão de biomédico podem oferecer denúncia ao Conselho Regional de Biomedicina 1ª Região, cuja jurisdição é SP e MS.</p>
+      <p style="margin-top:10px">A denúncia deverá conter o <strong>nome do denunciante</strong>, sua qualificação, endereço — sendo facultado o sigilo dos dados pessoais, desde que requerido na descrição da denúncia — e estar acompanhada de indício relacionado à irregularidade ou ilegalidade denunciada.</p>
+      <p style="margin-top:10px">Solicita-se mencionar as informações com a maior clareza e riqueza de dados para que a apuração dos fatos seja efetiva.</p>
+    </div>
+
+    <div class="dn-sigilo-box">
+      <div class="dn-sigilo-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round"/>
+        </svg>
+        <h3>Orientações sobre a Preservação do Sigilo</h3>
+      </div>
+      <div class="dn-sigilo-body">
+        <p>Este Conselho garante a proteção de seus dados cadastrais (nome, CPF e contatos), que serão mantidos em prontuário apartado e de acesso restrito. Contudo, é fundamental que o denunciante esteja ciente de que o teor do relato e as evidências anexadas (como fotografias, documentos ou <em>prints</em> de conversas) podem conter elementos contextuais que permitam a dedução da autoria pela parte denunciada.</p>
+        <p style="margin-top:8px">Para garantir a eficácia do seu pedido de sigilo, recomendamos cautela na redação e na seleção de provas. Antes de protocolar, revise seu texto e as evidências anexadas.</p>
+        <p style="margin-top:8px"><strong>Ao prosseguir, você declara ciência de que poderá ocorrer identificação por dedução contextual</strong> e confirma o desejo de manter a denúncia sob estas condições.</p>
+      </div>
+    </div>
+
+    <div class="dn-lgpd-note">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+      O CRBM poderá encaminhar os dados pessoais dos denunciantes a outros órgãos públicos, nos casos previstos na <strong>Lei nº 13.709/2018 — LGPD</strong>.
+    </div>
+
+    <div class="dn-card-footer">
+      <div></div>
+      <button type="button" class="dn-btn dn-btn--primary" onclick="goStep(2)">
+        Próximo
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       STEP 2 — IDENTIFICAÇÃO
+  ══════════════════════ -->
+  <div class="dn-card" id="step2" style="display:none" {% if erros %}style="display:block"{% endif %}>
+
+    <div class="dn-card-header">
+      <div class="dn-card-icon dn-card-icon--teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="dn-card-title">Identificação do Denunciante</h2>
+        <p class="dn-card-subtitle">Dados pessoais — mantidos em sigilo pelo CRBM</p>
+      </div>
+    </div>
+
+    <!-- Badge tipo denúncia -->
+    <div class="dn-tipo-badge">
+      <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a1 1 0 00-1 1v1a1 1 0 002 0V3a1 1 0 00-1-1zM4 4h3a3 3 0 006 0h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm2.5 7a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm2.45 4a2.5 2.5 0 10-4.9 0h4.9zM12 9a1 1 0 100 2h3a1 1 0 100-2h-3zm-1 4a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1z"/></svg>
+      Denúncia Identificada
+    </div>
+
+    <div class="dn-form-grid">
+      <div class="dn-field dn-field--lg">
+        <label class="dn-label" for="nome_denunciante">Nome Completo <span class="dn-req">*</span></label>
+        <input class="dn-input" type="text" id="nome_denunciante" name="nome_denunciante"
+               placeholder="Seu nome completo"
+               value="{{ form_data.get('nome_denunciante','') }}" required />
+      </div>
+      <div class="dn-field">
+        <label class="dn-label" for="cpf_denunciante">CPF <span class="dn-req">*</span></label>
+        <input class="dn-input dn-input--mask" type="text" id="cpf_denunciante" name="cpf_denunciante"
+               placeholder="000.000.000-00" maxlength="14"
+               value="{{ form_data.get('cpf_denunciante','') }}" required />
+      </div>
+      <div class="dn-field dn-field--full">
+        <label class="dn-label" for="email_denunciante">E-mail <span class="dn-req">*</span></label>
+        <input class="dn-input" type="email" id="email_denunciante" name="email_denunciante"
+               placeholder="seu@email.com"
+               value="{{ form_data.get('email_denunciante','') }}" required />
+      </div>
+      <div class="dn-field dn-field--full">
+        <label class="dn-label" for="endereco">Endereço</label>
+        <input class="dn-input" type="text" id="endereco" name="endereco"
+               placeholder="Rua, número, bairro, cidade/UF"
+               value="{{ form_data.get('endereco','') }}" />
+      </div>
+      <div class="dn-field">
+        <label class="dn-label" for="telefone_celular">Telefone Celular</label>
+        <input class="dn-input dn-input--tel" type="tel" id="telefone_celular" name="telefone_celular"
+               placeholder="(00) 00000-0000"
+               value="{{ form_data.get('telefone_celular','') }}" />
+      </div>
+      <div class="dn-field">
+        <label class="dn-label" for="telefone_fixo">Telefone Fixo</label>
+        <input class="dn-input dn-input--tel2" type="tel" id="telefone_fixo" name="telefone_fixo"
+               placeholder="(00) 0000-0000"
+               value="{{ form_data.get('telefone_fixo','') }}" />
+      </div>
+    </div>
+
+    <div class="dn-card-footer">
+      <button type="button" class="dn-btn dn-btn--ghost" onclick="goStep(1)">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+        Anterior
+      </button>
+      <button type="button" class="dn-btn dn-btn--primary" onclick="goStep(3)">
+        Próximo
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       STEP 3 — DETALHES
+  ══════════════════════ -->
+  <div class="dn-card" id="step3" style="display:none">
+
+    <div class="dn-card-header">
+      <div class="dn-card-icon dn-card-icon--red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="dn-card-title">Detalhes da Denúncia</h2>
+        <p class="dn-card-subtitle">Informe sobre o denunciado e descreva os fatos</p>
+      </div>
+    </div>
+
+    <!-- Denunciado -->
+    <div class="dn-section-label">Sobre o Denunciado</div>
+    <div class="dn-form-grid">
+      <div class="dn-field dn-field--lg">
+        <label class="dn-label" for="nome_denunciado">Nome / Razão Social <span class="dn-req">*</span></label>
+        <input class="dn-input" type="text" id="nome_denunciado" name="nome_denunciado"
+               placeholder="Nome do profissional ou empresa"
+               value="{{ form_data.get('nome_denunciado','') }}" required />
+      </div>
+      <div class="dn-field">
+        <label class="dn-label">Tipo</label>
+        <div class="dn-radio-group">
+          <label class="dn-radio">
+            <input type="radio" name="tipo_denunciado" value="profissional"
+                   {% if form_data.get('tipo_denunciado','profissional') == 'profissional' %}checked{% endif %} />
+            <span class="dn-radio-mark"></span>
+            Profissional
+          </label>
+          <label class="dn-radio">
+            <input type="radio" name="tipo_denunciado" value="empresa"
+                   {% if form_data.get('tipo_denunciado') == 'empresa' %}checked{% endif %} />
+            <span class="dn-radio-mark"></span>
+            Empresa
+          </label>
+        </div>
+      </div>
+      <div class="dn-field dn-field--full">
+        <label class="dn-label" for="registro_denunciado">Nº de Registro no Conselho (se souber)</label>
+        <input class="dn-input" type="text" id="registro_denunciado" name="registro_denunciado"
+               placeholder="Ex.: 12345"
+               value="{{ form_data.get('registro_denunciado','') }}" />
+      </div>
+    </div>
+
+    <!-- Descrição -->
+    <div class="dn-section-label" style="margin-top:8px">Descrição dos Fatos</div>
+    <div class="dn-field dn-field--full" style="margin-top:6px">
+      <label class="dn-label" for="descricao">Descreva detalhadamente a ocorrência <span class="dn-req">*</span></label>
+      <textarea class="dn-input dn-textarea" id="descricao" name="descricao"
+                placeholder="Descreva com clareza os fatos, datas, locais e qualquer informação relevante. Mínimo de 30 caracteres."
+                rows="6" required minlength="30">{{ form_data.get('descricao','') }}</textarea>
+      <span class="dn-char-count" id="charCount">0 caracteres</span>
+    </div>
+
+    <!-- Aceite dos termos -->
+    <label class="dn-aceite">
+      <input type="checkbox" name="aceite_termos" id="aceiteTermos"
+             {% if form_data.get('aceite_termos') %}checked{% endif %} required />
+      <span class="dn-aceite-box"></span>
+      <span class="dn-aceite-text">
+        Li e concordo com os termos acima. Declaro ciência de que poderá ocorrer identificação por dedução contextual e confirmo o desejo de manter a denúncia sob estas condições, em conformidade com a <strong>Lei nº 13.709/2018 (LGPD)</strong>.
+      </span>
+    </label>
+
+    <div class="dn-card-footer">
+      <button type="button" class="dn-btn dn-btn--ghost" onclick="goStep(2)">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+        Anterior
+      </button>
+      <button type="submit" class="dn-btn dn-btn--danger" id="btnEnviar">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+        Enviar Denúncia
+      </button>
+    </div>
+  </div>
+
+</form>
+{% endif %}
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // ── Mobile menu ───────────────────────────────
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+
+  // ── Wizard navigation ─────────────────────────
+  let currentStep = {{ '3' if erros else '1' }};
+
+  function goStep(n) {
+    if (n > currentStep && !validateStep(currentStep)) return;
+    document.getElementById("step" + currentStep).style.display = "none";
+    document.getElementById("step" + n).style.display = "block";
+    currentStep = n;
+    updateStepper(n);
+    window.scrollTo({ top: document.querySelector(".dn-stepper").offsetTop - 20, behavior: "smooth" });
+  }
+
+  function updateStepper(active) {
+    [1, 2, 3].forEach(i => {
+      const node = document.getElementById("node" + i);
+      const circle = node.querySelector(".dn-step-circle");
+      node.classList.remove("dn-step-node--active", "dn-step-node--done");
+      if (i < active) {
+        node.classList.add("dn-step-node--done");
+        circle.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 8l4 4 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      } else if (i === active) {
+        node.classList.add("dn-step-node--active");
+        circle.textContent = i;
+      } else {
+        circle.textContent = i;
+      }
+    });
+    [12, 23].forEach(pair => {
+      const line = document.getElementById("line" + pair);
+      if (!line) return;
+      const [a] = String(pair).split("").map(Number);
+      line.classList.toggle("dn-step-line--done", active > a);
+    });
+  }
+
+  function validateStep(n) {
+    if (n === 2) {
+      const nome  = document.getElementById("nome_denunciante").value.trim();
+      const cpf   = document.getElementById("cpf_denunciante").value.trim();
+      const email = document.getElementById("email_denunciante").value.trim();
+      if (!nome || !cpf || !email) {
+        alert("Preencha Nome, CPF e E-mail para continuar.");
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // Inicializa stepper
+  updateStepper(currentStep);
+  if ({{ 'true' if erros else 'false' }}) {
+    document.getElementById("step3").style.display = "block";
+  }
+
+  // ── Máscaras ──────────────────────────────────
+  function maskCPF(el) {
+    el.addEventListener("input", () => {
+      let v = el.value.replace(/\D/g,"").slice(0,11);
+      v = v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+      el.value = v;
+    });
+  }
+  function maskTel(el, celular) {
+    el.addEventListener("input", () => {
+      let v = el.value.replace(/\D/g,"").slice(0, celular ? 11 : 10);
+      if (celular && v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4})/,"($1) $2-$3");
+      else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,"($1) $2-$3");
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,"($1) $2");
+      el.value = v;
+    });
+  }
+
+  maskCPF(document.getElementById("cpf_denunciante"));
+  maskTel(document.getElementById("telefone_celular"), true);
+  maskTel(document.getElementById("telefone_fixo"),    false);
+
+  // ── Contador de caracteres ────────────────────
+  const textarea  = document.getElementById("descricao");
+  const charCount = document.getElementById("charCount");
+  if (textarea && charCount) {
+    function updateCount() {
+      const n = textarea.value.length;
+      charCount.textContent = n + " caractere" + (n !== 1 ? "s" : "");
+      charCount.style.color = n >= 30 ? "var(--green)" : "var(--gray-400)";
+    }
+    textarea.addEventListener("input", updateCount);
+    updateCount();
+  }
+
+  // ── Copiar protocolo ──────────────────────────
+  window.copiarProtocolo = function() {
+    const txt = document.getElementById("protocoloNum")?.textContent;
+    if (txt) navigator.clipboard.writeText(txt).then(() => {
+      const btn = document.querySelector(".dn-copy-btn");
+      const orig = btn.innerHTML;
+      btn.innerHTML = "Copiado!";
+      btn.style.color = "var(--green)";
+      setTimeout(() => { btn.innerHTML = orig; btn.style.color = ""; }, 2000);
+    });
+  };
+</script>
+</body>
+</html>

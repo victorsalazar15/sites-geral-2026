@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Editar regra geral{% else %}Nova regra geral{% endif %}{% endblock %}
+{% block content %}
+<a href="{% url 'dashboard' %}" class="small">&larr; Voltar ao painel</a>
+<h1 class="h4 mt-2 mb-3">{% if editing %}Editar regra geral{% else %}Nova regra geral{% endif %}</h1>
+
+<div class="col-md-6">
+    <form method="post">
+        {% csrf_token %}
+        {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+        <div class="mb-3">
+            <label class="form-label">{{ form.domain.label }}</label>
+            {{ form.domain }}
+            {% for error in form.domain.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.path.label }}</label>
+            {{ form.path }}
+            <div class="form-text">{{ form.path.help_text }}</div>
+            {% for error in form.path.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.rule_type.label }}</label>
+            {{ form.rule_type }}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.redirect_to.label }}</label>
+            {{ form.redirect_to }}
+            {% for error in form.redirect_to.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ form.redirect_to_path.label }}</label>
+            {{ form.redirect_to_path }}
+            <div class="form-text">{{ form.redirect_to_path.help_text }}</div>
+            {% for error in form.redirect_to_path.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="form-check mb-3">
+            {{ form.is_active }}
+            <label class="form-check-label">{{ form.is_active.label }}</label>
+        </div>
+        <div class="form-check mb-1">
+            {{ form.capture_body }}
+            <label class="form-check-label">{{ form.capture_body.label }}</label>
+        </div>
+        <div class="form-text mb-3">{{ form.capture_body.help_text }}</div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="{% if next_url %}{{ next_url }}{% else %}{% url 'dashboard' %}{% endif %}" class="btn btn-link">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

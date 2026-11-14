@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Editar QR Code - CapCoach QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+
+<body class="dark">
+
+<header class="topbar">
+<div class="logo">CapCoach <span>QR</span></div>
+<nav>
+<a href="/painel" class="btn">⬅ Voltar</a>
+<a href="/logout" class="btn sair">Sair</a>
+</nav>
+</header>
+
+<main>
+
+<section class="formulario">
+
+<h2>✏️ Editar QR Code</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Nome identificador</label>
+<input type="text" name="nome" id="nome" value="{{ qr.nome }}" required>
+
+<label>Link de destino</label>
+<input type="url" name="link" id="link" value="{{ qr.link }}" required>
+
+<label>Cor do QR</label>
+<input type="color" name="cor" id="cor" value="{{ qr.cor if qr.cor else '#000000' }}">
+
+<label>Cor de fundo</label>
+<input type="color" name="fundo" id="fundo" value="{{ qr.fundo if qr.fundo else '#ffffff' }}">
+
+<label for="logo" class="file-label">📂 Logo central</label>
+<input type="file" name="logo" id="logo" accept="image/*">
+
+<img id="previewImage" style="max-width:120px;margin-top:10px;display:none;">
+
+<label class="checkbox">
+<input type="checkbox" name="remover_imagem">
+Remover imagem central
+</label>
+
+<label>Formato do QR</label>
+<select name="formato" id="formato">
+<option value="padrao" {% if qr.formato == 'padrao' %}selected{% endif %}>Padrão</option>
+<option value="arredondado" {% if qr.formato == 'arredondado' %}selected{% endif %}>Arredondado</option>
+<option value="circulo" {% if qr.formato == 'circulo' %}selected{% endif %}>Circular</option>
+</select>
+
+<h3>🔍 Prévia</h3>
+
+<canvas id="qrPreview"
+style="background:white;padding:10px;border-radius:12px;max-width:280px;">
+</canvas>
+
+<button type="submit" class="btn salvar">
+💾 Salvar Alterações
+</button>
+
+</form>
+
+</section>
+
+</main>
+
+<script>
+const imagemAntigaURL="{{ url_for('static', filename='qrs/' + qr.imagem_central) if qr.imagem_central else '' }}";
+</script>
+
+<script src="{{ url_for('static', filename='js/editar.js') }}"></script>
+
+</body>
+</html>

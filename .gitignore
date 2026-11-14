@@ -1,0 +1,57 @@
+# Dependencias e ambientes virtuais
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build outputs
+dist/
+build/
+.next/
+.nuxt/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Arquivos grandes (GeoIP, videos, executaveis, compactados)
+*.mmdb
+*.mp4
+*.MP4
+*.exe
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Git backups temporarios (nested repos desabilitados para push)
+.git.bak/
+
+# Arquivos avulsos da raiz (nao fazem parte dos projetos)
+/*.pdf
+/*.cdr
+/*.py
+/*.ps1
+/*.txt
+/*.png
+/*.jpg
+/*.mp4
+/*.xml
+/*.zip
+/*.7z
+/*.gz
+/*.webp
+/*.svg
+/*.docx

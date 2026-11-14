@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block titulo %}Painel - Emprestimo Pessoal{% endblock %}
+{% block cabecalho %}Painel{% endblock %}
+{% block acoes %}
+<a href="/emprestimos/novo" class="btn btn-primario">Novo emprestimo</a>
+{% endblock %}
+
+{% block conteudo %}
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Clientes</div>
+        <div class="valor">{{ resumo.total_clientes }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Emprestimos ativos</div>
+        <div class="valor">{{ resumo.emprestimos_ativos }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Capital emprestado</div>
+        <div class="valor">R$ {{ resumo.total_emprestado | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Ja recebido</div>
+        <div class="valor pos">R$ {{ resumo.total_recebido | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">A receber</div>
+        <div class="valor aviso">R$ {{ resumo.a_receber | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Em atraso ({{ resumo.parcelas_em_atraso }})</div>
+        <div class="valor neg">R$ {{ resumo.valor_em_atraso | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Propostas novas</div>
+        <div class="valor {{ 'aviso' if solicitacoes_novas }}">{{ solicitacoes_novas }}</div>
+    </div>
+</div>
+
+{% if ultimas_solicitacoes %}
+<div class="painel">
+    <div class="painel-titulo">
+        <h2>Propostas aguardando analise</h2>
+        <a href="/solicitacoes" class="btn btn-mini">Ver todas</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>Protocolo</th>
+            <th>Recebida</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th class="num">Valor</th>
+            <th class="num">Prazo</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for s in ultimas_solicitacoes %}
+            <tr>
+                <td>#{{ '%05d' % s.id }}</td>
+                <td>{{ s.criado_em | data }}</td>
+                <td>{{ s.nome }}</td>
+                <td>{{ s.telefone }}</td>
+                <td class="num">R$ {{ s.valor_desejado | moeda }}</td>
+                <td class="num">{{ s.parcelas_desejadas }}x</td>
+                <td><span class="tag tag-{{ s.status.value }}">{{ s.status.rotulo }}</span></td>
+                <td class="num"><a href="/solicitacoes/{{ s.id }}" class="btn btn-mini">Analisar</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<div class="painel">
+    <div class="painel-titulo">
+        <h2>Parcelas em atraso</h2>
+        <a href="/cobrancas" class="btn btn-mini">Ver todas</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Emprestimo</th>
+            <th>Parcela</th>
+            <th>Vencimento</th>
+            <th class="num">Atraso</th>
+            <th class="num">Em aberto</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for parcela in atrasadas %}
+            <tr>
+                <td>{{ parcela.emprestimo.cliente.nome }}</td>
+                <td><a href="/emprestimos/{{ parcela.emprestimo.id }}">#{{ parcela.emprestimo.id }}</a></td>
+                <td>{{ parcela.numero }}/{{ parcela.emprestimo.num_parcelas }}</td>
+                <td>{{ parcela.vencimento | data }}</td>
+                <td class="num"><span class="tag tag-atrasada">{{ parcela.dias_atraso }} dias</span></td>
+                <td class="num">R$ {{ parcela.saldo_a_pagar | moeda }}</td>
+                <td class="num"><a href="/emprestimos/{{ parcela.emprestimo.id }}" class="btn btn-mini">Abrir</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7" class="vazio">Nenhuma parcela em atraso.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="painel">
+    <h2>Proximos vencimentos</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Emprestimo</th>
+            <th>Parcela</th>
+            <th>Vencimento</th>
+            <th class="num">Valor</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for parcela in proximas %}
+            <tr>
+                <td>{{ parcela.emprestimo.cliente.nome }}</td>
+                <td><a href="/emprestimos/{{ parcela.emprestimo.id }}">#{{ parcela.emprestimo.id }}</a></td>
+                <td>{{ parcela.numero }}/{{ parcela.emprestimo.num_parcelas }}</td>
+                <td>{{ parcela.vencimento | data }}</td>
+                <td class="num">R$ {{ parcela.saldo_a_pagar | moeda }}</td>
+                <td class="num"><a href="/emprestimos/{{ parcela.emprestimo.id }}" class="btn btn-mini">Abrir</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="vazio">Nenhum vencimento futuro.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

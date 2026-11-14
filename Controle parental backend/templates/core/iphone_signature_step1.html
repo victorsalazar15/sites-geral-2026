@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#312e81">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="color-scheme" content="light dark">
+    <title>Dados para assinatura · Assinador Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%2224%22 y2=%2224%22 gradientUnits=%22userSpaceOnUse%22><stop offset=%220%22 stop-color=%22%234f46e5%22/><stop offset=%221%22 stop-color=%22%237c3aed%22/></linearGradient></defs><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22url(%23g)%22/><path d=%22M8.3 5h6l4 4V18a1.2 1.2 0 0 1-1.2 1.2H8.3A1.2 1.2 0 0 1 7.1 18V6.2A1.2 1.2 0 0 1 8.3 5Z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/><path d=%22M14.3 5v3.3c0 .5.4.9.9.9h3.4%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/><path d=%22M9.8 13.8l1.7 1.7 4-4.1%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand: #4f46e5; --brand-dark: #4338ca; --brand-light: #eef2ff; --brand-2: #7c3aed;
+            --ink: #0f172a; --ink-soft: #475569; --ink-faint: #94a3b8; --line: #e6e9f0;
+            --bg: #f4f6fb; --card: #fff; --radius: 20px; --radius-sm: 12px;
+            --danger: #dc2626; --danger-light: #fef2f2;
+            --shadow: 0 6px 14px rgba(15,23,42,.06), 0 24px 48px -20px rgba(15,23,42,.22);
+            --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --brand: #818cf8; --brand-dark: #a5b4fc; --brand-light: rgba(129,140,248,.14); --brand-2: #a78bfa;
+                --ink: #f1f5f9; --ink-soft: #b6c0cf; --ink-faint: #7c8aa0; --line: #262c3a;
+                --bg: #0b0e16; --card: #141824; --danger: #f87171; --danger-light: rgba(248,113,113,.12);
+                --shadow: 0 6px 14px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.6);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(1100px 460px at 50% -160px, var(--brand-light), transparent 60%), var(--bg);
+            color: var(--ink); -webkit-font-smoothing: antialiased; min-height: 100vh;
+            padding: calc(24px + var(--safe-t)) 18px calc(24px + var(--safe-b));
+        }
+        .page { max-width: 460px; margin: 0 auto; }
+        svg.icon { width: 1em; height: 1em; display: inline-block; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(24px, 7vw, 34px); animation: rise .35s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+        .mark {
+            width: 50px; height: 50px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            display: flex; align-items: center; justify-content: center; color: #fff;
+            margin: 0 auto 16px; box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--brand) 65%, transparent);
+        }
+        .eyebrow { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); margin-bottom: 6px; }
+        h1 { text-align: center; font-size: 20px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
+        .subtitle { text-align: center; color: var(--ink-soft); font-size: 14px; line-height: 1.55; margin: 0 0 26px; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+        .field .error { font-size: 12.5px; color: var(--danger); margin-top: 5px; font-weight: 500; }
+        .field .error.is-hidden { display: none; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        input[type=text], input[type=date] {
+            display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+            padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+            font-size: 16px; font-family: inherit; color: var(--ink); background: var(--card);
+            transition: border-color .15s ease, box-shadow .15s ease; min-height: 46px;
+        }
+        input[type=date] {
+            -webkit-appearance: none; appearance: none;
+        }
+        input::placeholder { color: var(--ink-faint); }
+        input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-light); }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: none; border-radius: var(--radius-sm); min-height: 50px; padding: 13px 20px;
+            font-size: 15.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff;
+            width: 100%; margin-top: 6px;
+            box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--brand) 70%, transparent);
+            transition: transform .12s ease, filter .15s ease; -webkit-tap-highlight-color: transparent;
+        }
+        .btn:hover { filter: brightness(1.06); }
+        .btn:active { transform: scale(.98); }
+        .note { text-align: center; font-size: 12px; color: var(--ink-faint); margin-top: 18px; line-height: 1.5; }
+        footer { text-align: center; color: var(--ink-faint); font-size: 12px; margin-top: 22px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <div class="mark">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.5h7l5 5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8a1 1 0 0 0 1 1h4.3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.3 14.2 2.1 2.1 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="eyebrow">Etapa 1 de 2</div>
+            <h1>Dados para a assinatura</h1>
+            <p class="subtitle">Confirme os dados abaixo antes de prosseguir para a assinatura eletrônica.</p>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="field">
+                    <label for="full_name">Nome completo</label>
+                    <input type="text" id="full_name" name="full_name" value="{{ form_data.full_name }}" placeholder="Nome completo" required autocomplete="name">
+                    {% if errors.full_name %}<div class="error">{{ errors.full_name }}</div>{% endif %}
+                </div>
+                <div class="field">
+                    <label for="birth_date">Data de nascimento</label>
+                    <input type="date" id="birth_date" name="birth_date" value="{{ form_data.birth_date }}" max="{{ max_birth_date }}" required>
+                    <div class="error is-hidden" id="ageError">É necessário ter 18 anos ou mais para continuar.</div>
+                    {% if errors.birth_date %}<div class="error">{{ errors.birth_date }}</div>{% endif %}
+                </div>
+                <div class="field-row">
+                    <div class="field" style="margin-bottom:0;">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" name="cpf" value="{{ form_data.cpf }}" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" autocomplete="off" required>
+                        {% if errors.cpf %}<div class="error">{{ errors.cpf }}</div>{% endif %}
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                        <label for="rg">RG</label>
+                        <input type="text" id="rg" name="rg" value="{{ form_data.rg }}" placeholder="00.000.000-0" maxlength="20" required>
+                        {% if errors.rg %}<div class="error">{{ errors.rg }}</div>{% endif %}
+                    </div>
+                </div>
+                <div class="field" style="margin-top:16px;">
+                    <label for="issuing_agency">Órgão emissor</label>
+                    <input type="text" id="issuing_agency" name="issuing_agency" value="{{ form_data.issuing_agency }}" placeholder="Ex.: SSP/MG" maxlength="20" required>
+                    {% if errors.issuing_agency %}<div class="error">{{ errors.issuing_agency }}</div>{% endif %}
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    Continuar
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </form>
+            <p class="note">Na próxima etapa, você desenhará sua assinatura com o dedo diretamente na tela.</p>
+        </div>
+        <footer>Assinador Digital &copy; {% now "Y" %}</footer>
+    </div>
+
+    <script>
+        (function () {
+            var cpfInput = document.getElementById('cpf');
+            cpfInput.addEventListener('input', function () {
+                var digits = cpfInput.value.replace(/\D/g, '').slice(0, 11);
+                var formatted = digits;
+                if (digits.length > 9) {
+                    formatted = digits.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+                } else if (digits.length > 6) {
+                    formatted = digits.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+                } else if (digits.length > 3) {
+                    formatted = digits.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+                }
+                cpfInput.value = formatted;
+            });
+
+            var birthInput = document.getElementById('birth_date');
+            var ageError = document.getElementById('ageError');
+
+            function isAtLeast18(value) {
+                var parts = (value || '').split('-');
+                if (parts.length !== 3) return true;
+                var birth = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+                if (isNaN(birth.getTime())) return true;
+                var today = new Date();
+                var age = today.getFullYear() - birth.getFullYear();
+                var hadBirthdayThisYear = (today.getMonth() > birth.getMonth()) ||
+                    (today.getMonth() === birth.getMonth() && today.getDate() >= birth.getDate());
+                if (!hadBirthdayThisYear) age -= 1;
+                return age >= 18;
+            }
+
+            function validateAge() {
+                var ok = isAtLeast18(birthInput.value);
+                ageError.classList.toggle('is-hidden', ok);
+                return ok;
+            }
+
+            birthInput.addEventListener('change', validateAge);
+            birthInput.addEventListener('blur', validateAge);
+
+            document.querySelector('form').addEventListener('submit', function (e) {
+                if (!validateAge()) {
+                    e.preventDefault();
+                    birthInput.focus();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

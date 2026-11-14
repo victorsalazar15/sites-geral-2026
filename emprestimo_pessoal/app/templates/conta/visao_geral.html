@@ -1,0 +1,184 @@
+{% extends "conta/base_conta.html" %}
+{% block titulo %}Minha conta - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="saudacao">
+    <h1>Ola, {{ cliente.primeiro_nome }}</h1>
+    <p>Acompanhe aqui suas propostas, contratos e o saldo disponivel.</p>
+</div>
+
+<div class="cartao-saldo">
+    <div>
+        <div class="rotulo-saldo">Saldo disponivel</div>
+        <div class="valor-saldo">R$ {{ saldo | moeda }}</div>
+    </div>
+    <div class="acoes-saldo">
+        {% if saldo > 0 %}
+            <a href="/conta/sacar" class="botao botao-branco botao-pequeno">Sacar</a>
+        {% endif %}
+        <a href="/conta/extrato" class="botao botao-claro botao-pequeno">Ver extrato</a>
+    </div>
+</div>
+
+{% for emprestimo in pendentes_assinatura %}
+    <div class="aviso-acao aviso-destaque">
+        <p>
+            <strong>Contrato do emprestimo #{{ emprestimo.id }} aguardando assinatura</strong>
+            Assine para receber R$ {{ emprestimo.valor_principal | moeda }} no seu saldo.
+        </p>
+        <a href="/conta/emprestimos/{{ emprestimo.id }}/contrato" class="botao botao-principal botao-pequeno">
+            Ler e assinar
+        </a>
+    </div>
+{% endfor %}
+
+{% if saldo > 0 and not tem_conta_recebimento %}
+    <div class="aviso-acao aviso-info">
+        <p>
+            <strong>Cadastre onde quer receber</strong>
+            Informe sua chave PIX ou conta bancaria para poder sacar o saldo.
+        </p>
+        <a href="/conta/recebimento" class="botao botao-principal botao-pequeno">Cadastrar</a>
+    </div>
+{% endif %}
+
+{% if not emprestimos and not solicitacoes %}
+    <div class="bloco" style="text-align:center;padding:44px 24px">
+        <h2 style="margin-bottom:8px">Voce ainda nao tem propostas</h2>
+        <p style="color:var(--tinta-media);margin:0 0 22px">
+            Simule o valor que precisa e envie sua primeira solicitacao.
+        </p>
+        <a href="/conta/solicitar" class="botao botao-principal">Solicitar credito</a>
+    </div>
+{% endif %}
+
+{% if solicitacoes %}
+<div class="bloco">
+    <div class="bloco-titulo">
+        <h2>Minhas propostas</h2>
+        <a href="/conta/solicitar" class="botao botao-contorno botao-pequeno">Nova proposta</a>
+    </div>
+    <div class="rolagem">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Protocolo</th>
+                <th>Enviada</th>
+                <th class="num">Valor</th>
+                <th class="num">Prazo</th>
+                <th>Situacao</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for s in solicitacoes %}
+                <tr>
+                    <td>#{{ '%05d' % s.id }}</td>
+                    <td>{{ s.criado_em | data }}</td>
+                    <td class="num">R$ {{ s.valor_desejado | moeda }}</td>
+                    <td class="num">{{ s.parcelas_desejadas }}x</td>
+                    <td><span class="etiqueta et-{{ s.status.value }}">{{ s.status.rotulo }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+{% if emprestimos %}
+<div class="bloco">
+    <h2>Meus emprestimos</h2>
+    {% for e in emprestimos %}
+        <div class="cartao-emprestimo">
+            <div class="topo">
+                <div>
+                    <div class="titulo">Emprestimo #{{ e.id }}</div>
+                    <div class="subtitulo">
+                        Liberado em {{ e.data_liberacao | data }} - {{ e.sistema.rotulo }}
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                    <span class="etiqueta et-{{ e.status.value }}">{{ e.status.rotulo }}</span>
+                    {% if not e.assinado %}
+                        <span class="etiqueta et-em_analise">Contrato pendente</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="grade-dados">
+                <div class="dado-item">
+                    <div class="rotulo">Valor contratado</div>
+                    <div class="conteudo">R$ {{ e.valor_principal | moeda }}</div>
+                </div>
+                <div class="dado-item">
+                    <div class="rotulo">Total a pagar</div>
+                    <div class="conteudo">R$ {{ e.total_previsto | moeda }}</div>
+                </div>
+                <div class="dado-item">
+                    <div class="rotulo">Ja pago</div>
+                    <div class="conteudo">R$ {{ e.total_pago | moeda }}</div>
+                </div>
+                <div class="dado-item">
+                    <div class="rotulo">Em aberto</div>
+                    <div class="conteudo">R$ {{ e.saldo_aberto | moeda }}</div>
+                </div>
+                <div class="dado-item">
+                    <div class="rotulo">Parcelas</div>
+                    <div class="conteudo">{{ e.parcelas_pagas }}/{{ e.num_parcelas }}</div>
+                </div>
+            </div>
+
+            {% set pct = (e.parcelas_pagas / e.num_parcelas * 100) if e.num_parcelas else 0 %}
+            <div class="barra"><span style="width:{{ pct | round(1) }}%"></span></div>
+            <div class="legenda-barra">{{ pct | round(0) | int }}% do contrato quitado</div>
+
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
+                <a href="/conta/emprestimos/{{ e.id }}" class="botao botao-contorno botao-pequeno">
+                    Ver parcelas
+                </a>
+                <a href="/conta/emprestimos/{{ e.id }}/contrato"
+                   class="botao {{ 'botao-principal' if not e.assinado else 'botao-contorno' }} botao-pequeno">
+                    {{ 'Ler e assinar contrato' if not e.assinado else 'Ver contrato' }}
+                </a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if proximas %}
+<div class="bloco">
+    <h2>Proximos vencimentos</h2>
+    <div class="rolagem">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Emprestimo</th>
+                <th>Parcela</th>
+                <th>Vencimento</th>
+                <th class="num">Valor</th>
+                <th>Situacao</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for p in proximas %}
+                <tr>
+                    <td>#{{ p.emprestimo_id }}</td>
+                    <td>{{ p.numero }}</td>
+                    <td>{{ p.vencimento | data }}</td>
+                    <td class="num">R$ {{ p.saldo_a_pagar | moeda }}</td>
+                    <td>
+                        {% if p.em_atraso %}
+                            <span class="etiqueta et-atrasada">Atrasada {{ p.dias_atraso }}d</span>
+                        {% else %}
+                            <span class="etiqueta et-{{ p.status.value }}">{{ p.status.rotulo }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

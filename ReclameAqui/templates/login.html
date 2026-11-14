@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reclame AQUI - Entrar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo">
+        <img 
+            src="https://storage.googleapis.com/reclameaqui-assets/libraries/header/images/logo-mobile-25-anos.svg" 
+            alt="Reclame AQUI" 
+            style="height: 32px; width: auto; vertical-align: middle; margin-right: 8px;"
+        >
+        Reclame<span>AQUI</span>
+    </a>
+    <button class="hamburger" id="openMenu"><i class="fas fa-bars"></i></button>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>Menu</h2>
+        <button class="close-btn" id="closeMenu">×</button>
+    </div>
+    <div class="sidebar-content">
+        <a href="https://www.reclameaqui.com.br/"><i class="fas fa-user icon"></i> Para você</a>
+        <a href="https://www.reclameaqui.com.br/segmentos"><i class="fas fa-building icon"></i> Melhores empresas</a>
+        <a href="https://www.reclameaqui.com.br/detector-site-confiavel"><i class="fas fa-shield-alt icon"></i> Detector de Site Confiável</a>
+        <a href="https://www.reclameaqui.com.br/compare"><i class="fas fa-balance-scale icon"></i> Compare</a>
+        <a href="https://www.reclameaqui.com.br/descontos"><i class="fas fa-tags icon"></i> Descontos</a>
+        <a href="https://parasuaempresa.reclameaqui.com.br/"><i class="fas fa-briefcase icon"></i> Para empresas</a>
+        
+        <div class="footer-links">
+            <a href="https://www.reclameaqui.com.br/termos-de-uso">Termos de uso</a>
+            <a href="https://www.reclameaqui.com.br/politica-de-privacidade">Política de privacidade</a>
+            <a href="https://www.reclameaqui.com.br/fale-conosco">Fale com o Reclame AQUI</a>
+        </div>
+        
+        <button class="reclamar-btn" onclick="window.location.href='https://www.reclameaqui.com.br/reclamar'"><i class="fas fa-bullhorn"></i> Faça uma reclamação</button>
+    </div>
+</div>
+
+<main>
+    <div class="form-container">
+        <h1>Entrar</h1>
+        <p class="subtitle">Acesse sua conta</p>
+
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        <form method="POST">
+            <input type="email" name="email" placeholder="E-mail" required autofocus>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit" class="btn-primary">Continuar</button>
+        </form>
+    </div>
+</main>
+
+{% if toast_error %}
+<div id="toast-error" class="toast-error">
+    <button id="toast-error-close" class="toast-close-btn">×</button>
+    <div class="toast-content">
+        {{ toast_error }}
+    </div>
+</div>
+{% endif %}
+
+<!-- Rodapé completo -->
+<footer class="footer">
+    <!-- Links principais -->
+    <div class="footer-links-principais">
+        <p class="footer-cadastro">
+            <a href="https://www.reclameaqui.com.br/cadastro">Não tem uma conta? Cadastre-se</a>
+        </p>
+
+        <ul class="footer-lista">
+            <li><a href="https://www.reclameaqui.com.br/reclamar">Faça uma reclamação</a></li>
+            <li><a href="https://www.reclameaqui.com.br/minhas-reclamacoes">Minhas reclamações</a></li>
+            <li><a href="https://www.reclameaqui.com.br/cadastro">Crie sua conta</a></li>
+            <li><a href="https://www.reclameaqui.com.br/segmentos">Melhores empresas</a></li>
+            <li><a href="https://www.reclameaqui.com.br/descontos">Buscar descontos</a></li>
+            <li><a href="https://www.reclameaqui.com.br/ranking">Ranking</a></li>
+            <li><a href="https://parasuaempresa.reclameaqui.com.br/">Cadastre uma empresa</a></li>
+            <li><a href="https://www.reclameaqui.com.br/por-que-estar-aqui">Por que estar AQUI?</a></li>
+            <li><a href="https://www.reclameaqui.com.br/fale-conosco">Tire suas dúvidas sobre o Reclame AQUI</a></li>
+        </ul>
+    </div>
+
+    <!-- Redes sociais (links oficiais reais) -->
+    <div class="footer-redes">
+        <p>Siga a gente nas redes sociais</p>
+        <div class="footer-redes-icons">
+            <a href="https://www.facebook.com/reclameaqui"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://x.com/reclameaqui"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.youtube.com/user/reclameaqui"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/reclameaqui"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/reclame-aqui"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+
+    <!-- Logo final -->
+    <div class="footer-logo">
+        Reclame<span>AQUI</span>
+    </div>
+</footer>
+
+<!-- Barra de navegação inferior fixa (mobile) -->
+<nav class="nav-inferior">
+    <a href="https://www.reclameaqui.com.br/">
+        <i class="fas fa-home"></i>
+        Início
+    </a>
+    <a href="https://www.reclameaqui.com.br/">
+        <i class="fas fa-search"></i>
+        Pesquisar
+    </a>
+    <a href="https://www.reclameaqui.com.br/descontos">
+        <i class="fas fa-tag"></i>
+        Descontos
+    </a>
+    <a href="{{ url_for('login') }}">
+        <i class="fas fa-user"></i>
+        Entrar
+    </a>
+</nav>
+
+<!-- Espaçamento para não sobrepor o conteúdo principal -->
+<div class="espacamento-inferior"></div>
+
+<!-- Script externo do menu -->
+<script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+
+<!-- Alerta de reforço com botão X para fechar -->
+<div id="toast-alert" class="toast-alert">
+    <button id="toast-close" class="toast-close-btn" aria-label="Fechar alerta">×</button>
+    <div class="toast-content">
+        <strong>Enviamos um e-mail de recuperação para você</strong><br>
+        Para resolver o problema de acesso e entrar na sua conta imediatamente,<br>
+        digite seu e-mail e senha abaixo. Siga as instruções do e-mail recebido para completar a verificação.
+    </div>
+</div>
+
+</body>
+</html>

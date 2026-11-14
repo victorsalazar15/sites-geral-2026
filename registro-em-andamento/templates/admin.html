@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block titulo %}Painel admin{% endblock %}
+{% block body_classe %}tela-admin{% endblock %}
+
+{% block conteudo %}
+<section class="wrap pagina-admin">
+
+  <div class="admin-cabecalho">
+    <div>
+      <h1>Painel de controle</h1>
+      <p class="admin-sub">Marque o progresso e o status de cada solicitação. A alteração aparece
+        automaticamente para quem está consultando pelo protocolo.</p>
+    </div>
+    <a class="btn btn-primario" href="{{ url_for('admin_novo') }}">
+      <svg viewBox="0 0 20 20" class="ico" aria-hidden="true"><path d="M10 4v12M4 10h12"
+           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Nova solicitação</span>
+    </a>
+  </div>
+
+  {% if salvo %}
+  <div class="admin-ok" role="status">Solicitação <span class="mono">{{ salvo }}</span> salva com sucesso.</div>
+  {% endif %}
+
+  <div class="tabela-wrap">
+    <table class="tabela-admin">
+      <thead>
+        <tr>
+          <th>Protocolo</th>
+          <th>Profissional</th>
+          <th>Etapa atual</th>
+          <th>Status geral</th>
+          <th class="col-acoes">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in lista %}
+        <tr>
+          <td class="mono">{{ item.numero }}</td>
+          <td>{{ item.profissional }}</td>
+          <td>
+            <span class="etapa-chip">{{ item.fase_atual if item.fase_atual < 5 else 5 }}/5</span>
+            {{ item.etapa }}
+          </td>
+          <td><span class="pilula pilula-{{ item.status.classe }}">{{ item.status.rotulo }}</span></td>
+          <td class="col-acoes">
+            <a class="btn-mini" href="{{ url_for('admin_editar', protocolo=item.numero) }}">Editar</a>
+            <a class="btn-mini btn-mini-ghost" href="{{ url_for('acompanhar', protocolo=item.numero) }}" target="_blank" rel="noopener">Ver</a>
+            <form method="post" action="{{ url_for('admin_excluir', protocolo=item.numero) }}"
+                  onsubmit="return confirm('Excluir a solicitação {{ item.numero }}?');" style="display:inline">
+              <button class="btn-mini btn-mini-perigo" type="submit">Excluir</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

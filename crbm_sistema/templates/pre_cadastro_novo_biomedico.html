@@ -1,0 +1,2394 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Novo Pré-Cadastro — Biomédico — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="pcw-body">
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}"              class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"                    class="nav-link active">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"                class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"                       class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}"   class="nav-link nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}"              class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"                    class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"                class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"                       class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}"   class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     PAGE HEADER STRIP
+════════════════════════════════════════ -->
+<div class="pcw-page-header">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke-linejoin="round"/>
+    <path d="M14 2v6h6M12 11v6M9 14h6" stroke-linecap="round"/>
+  </svg>
+  Pré-cadastro
+  <span class="pcw-page-header-sep">/</span>
+  <span class="pcw-page-header-sub">Biomédico — Novo Registro</span>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════ -->
+<main class="pcw-main" id="pcwMain">
+
+  <div class="pcw-card">
+
+
+    <!-- ── Toolbar: EXCLUIR / SALVAR E SAIR (visível do passo 2 em diante) ── -->
+    <div class="pcw-form-toolbar" id="pcwFormToolbar" style="display:none">
+      <div class="pcw-form-toolbar-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke-linejoin="round"/>
+          <path d="M14 2v6h6M12 11v6M9 14h6" stroke-linecap="round"/>
+        </svg>
+        Pré-cadastro
+      </div>
+      <div class="pcw-form-toolbar-actions">
+        <button type="button" class="pcw-tbtn pcw-tbtn--danger" onclick="confirmarExcluir()">EXCLUIR PRÉ-CADASTRO</button>
+        <button type="button" class="pcw-tbtn pcw-tbtn--save"   onclick="salvarESair()">SALVAR E SAIR</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PASSO 1 — BEM-VINDO
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-1">
+
+      <div class="pcw-welcome-head">
+        <p class="pcw-welcome-label">BEM-VINDO AO ASSISTENTE</p>
+        <h1 class="pcw-welcome-title">CRIAÇÃO DO PRÉ-CADASTRO</h1>
+      </div>
+
+      <p class="pcw-welcome-intro">
+        Seja Bem-vindo (a) ao Conselho Regional de Biomedicina 1ª Região
+      </p>
+
+      <p class="pcw-welcome-notice">
+        Iniciaremos seu processo de registro profissional e para isso solicitamos que leia com
+        atenção as instruções de cada etapa do pré-cadastro e tenha em mãos todos os documentos
+        necessários.
+      </p>
+
+      <div class="pcw-docs-box">
+        <p class="pcw-docs-box-title">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+          </svg>
+          TODOS OS DOCUMENTOS DEVEM SER ANEXADOS NO FORMATO PDF
+        </p>
+
+        <ul class="pcw-docs-list">
+          <li>
+            <strong>► REQUERIMENTO:</strong> baixar no link, imprimir, preencher e digitalizar em
+            PDF devidamente assinado.
+            <ul class="pcw-req-links">
+              <li>
+                <span class="pcw-req-type">Inscrição Provisória:</span>
+                <a href="{{ url_for('static', filename='requerimento/Requerimento Pessoa Física 2026 - CRBM1.pdf') }}"
+                   class="pcw-req-link" target="_blank" download>CLIQUE AQUI PARA BAIXAR O REQUERIMENTO!</a>
+              </li>
+              <li>
+                <span class="pcw-req-type">Inscrição Definitiva:</span>
+                <a href="{{ url_for('static', filename='requerimento/Requerimento Definitivo Pessoa Física 2026 - CRBM1.pdf') }}"
+                   class="pcw-req-link" target="_blank" download>CLIQUE AQUI PARA BAIXAR O REQUERIMENTO!</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="pcw-docs-instructions">
+          <p>A assinatura deverá ser na <strong>COR PRETA</strong> e encaixada dentro do retângulo
+          apropriado, sem atingir ou transpor as bordas. Não será aceito requerimento com falta da
+          assinatura ou em desacordo com o procedimento detalhado.</p>
+
+          <p><strong>► Foto 3x4 atualizada.</strong> A foto 3X4 deve ser obrigatoriamente colada no
+          requerimento — não fixar a foto com grampos ou clipes. <strong>Instruções para a foto:</strong>
+          a foto 3X4 deve ser apropriada para documentos, com o rosto e ombros em posição de frente
+          para a câmera e com maquiagem suave (se for o caso). O fundo da foto deve ser branco ou de
+          cor bem clara, sem sombras ao fundo. Não utilizar fotos recortadas de outras imagens.
+          Utilizar papel fotográfico para impressão da foto. Não serão aceitas fotos com marcas de
+          clipes, rasuras ou visivelmente muito antigas.
+          <em class="pcw-obs-tag">(Apenas Inscrição definitiva de Biomédico).</em></p>
+        </div>
+
+        <p class="pcw-docs-subtitle">Documentos necessários para a inscrição definitiva de Biomédico:</p>
+        <ul class="pcw-docs-checklist">
+          <li>cópia da identidade (RG);</li>
+          <li>cópia do CPF;</li>
+          <li>cópia do título de eleitor;</li>
+          <li>cópia do certificado de reservista (se for o caso);</li>
+          <li>cópia da certidão de casamento (se for o caso);</li>
+          <li>cópia do certificado de conclusão do curso, constando a data da colação de grau;</li>
+          <li>cópia do histórico escolar, no qual deverá constar a(s) área(s) e a(s) carga(s)
+              horária(s) do estágio supervisionado (Mínimo de 500 horas por área);</li>
+          <li>cópia da declaração da instituição de ensino (da coordenação do curso) enunciando a(s)
+              área(s) e a(s) carga(s) horária(s) do estágio supervisionado quando esses dados não
+              puderem ser visualizados no histórico escolar;</li>
+          <li>Caso tenha colado grau há mais de 6(seis) meses, deverá apresentar cópia do protocolo
+              de entrada no diploma com data atualizada.
+              <em class="pcw-obs-tag">(Apenas Inscrição Provisória de Biomédico).</em></li>
+          <li>O boleto com o valor da taxa de inscrição, taxa de expedição da cédula
+              <em class="pcw-obs-tag">(Apenas Inscrição definitiva)</em> e da anuidade proporcional
+              será disponibilizado após análise dos dados e documentação enviada e deferimento do
+              requerimento;</li>
+          <li>Cópia do Diploma, frente e verso (devidamente assinados no campo Diplomado).
+              <em class="pcw-obs-tag">(Apenas Inscrição definitiva de Biomédico).</em></li>
+          <li>Certidão de Regularidade (CRBM da Inscrição Principal). Documentação comprobatória de
+              regularidade cadastral e financeira do CRBM de origem cuja inscrição seja a principal
+              que esteja dentro do prazo de validade.
+              <em class="pcw-obs-tag">(Apenas Inscrição suplementar).</em></li>
+        </ul>
+
+        <div class="pcw-docs-atencao">
+          <strong>ATENÇÃO:</strong> A cédula de identidade profissional será entregue ao interessado
+          de acordo com o modo assinalado no requerimento. São três modos possíveis: pessoalmente
+          (com agendamento), por correio ou a terceiro expressamente autorizado (com agendamento).
+          <strong>Não será confeccionada cédula para o registro provisório.</strong>
+          <br><br>
+          Os prazos para a confecção e a entrega da cédula física dependem prioritariamente da Casa
+          da Moeda do Brasil.
+        </div>
+      </div>
+
+      <!-- Visão geral dos passos -->
+      <div class="pcw-steps-overview">
+        <div class="pcw-so-watermark" aria-hidden="true">CRBM</div>
+        <ol class="pcw-so-list">
+          <li class="pcw-so-item pcw-so-item--active">
+            <div class="pcw-so-num"><span>PASSO</span><strong>01</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Bem-vindo</p>
+              <p class="pcw-so-desc">Primeiras instruções e documentação obrigatória</p>
+            </div>
+          </li>
+          <li class="pcw-so-item">
+            <div class="pcw-so-num"><span>PASSO</span><strong>02</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Inscrição e identificação</p>
+              <p class="pcw-so-desc">Selecione o tipo de inscrição que está realizando, bem como seus dados de identificação.</p>
+            </div>
+          </li>
+          <li class="pcw-so-item">
+            <div class="pcw-so-num"><span>PASSO</span><strong>03</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Dados pessoais</p>
+              <p class="pcw-so-desc">Preencha atentamente todos os campos obrigatórios de identificação e documentos pessoais.</p>
+            </div>
+          </li>
+          <li class="pcw-so-item">
+            <div class="pcw-so-num"><span>PASSO</span><strong>04</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Contato</p>
+              <p class="pcw-so-desc">Informe os seus dados de correspondência, assim como os seus telefones (fixos e/ou celulares) e e-mail(s) para contato.</p>
+            </div>
+          </li>
+          <li class="pcw-so-item">
+            <div class="pcw-so-num"><span>PASSO</span><strong>05</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Formação acadêmica</p>
+              <p class="pcw-so-desc">Insira os dados da Instituição de Ensino que se formou e dados de formação.</p>
+            </div>
+          </li>
+          <li class="pcw-so-item">
+            <div class="pcw-so-num"><span>PASSO</span><strong>06</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Documentos</p>
+              <p class="pcw-so-desc">Anexar documentos pessoais e de formação.</p>
+              <div class="pcw-so-note">
+                <strong>ATENÇÃO!</strong> O CAMPO <strong>DIPLOMA DIGITAL/XML</strong> NA ETAPA 5 DE 7 É OPCIONAL E
+                DEVE SER DEIXADO EM BRANCO CASO SEU DIPLOMA ESTEJA EM FORMATO PDF. PARA REGISTRO
+                PROVISÓRIO DEIXAR O CAMPO <strong>DIPLOMA DIGITAL/XML</strong> EM BRANCO.
+              </div>
+            </div>
+          </li>
+          <li class="pcw-so-item">
+            <div class="pcw-so-num"><span>PASSO</span><strong>07</strong></div>
+            <div class="pcw-so-info">
+              <p class="pcw-so-name">Resumo</p>
+              <p class="pcw-so-desc">Confirme todas as informações preenchidas antes de enviar.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+    </div><!-- /step-1 -->
+
+
+    <!-- ══════════════════════════════════
+         PASSO 2 — INSCRIÇÃO E IDENTIFICAÇÃO
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-2">
+      <h2 class="pcw-step-heading">Pré-cadastro</h2>
+
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">INSCRIÇÃO</h3>
+        <div class="pcw-fields pcw-fields--2col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="categoria">Categoria</label>
+            <input class="pcw-input pcw-input--readonly" type="text" id="categoria"
+                   name="categoria" value="BIOMÉDICO" readonly />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="tipo_inscricao">Tipo de Inscrição <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="tipo_inscricao" name="tipo_inscricao" required>
+              <option value="">— Selecione —</option>
+              <option value="definitivo_principal">DEFINITIVO (PRINCIPAL) / Profissional</option>
+              <option value="definitivo_suplementar">DEFINITIVO (SUPLEMENTAR) / Profissional</option>
+              <option value="provisorio_principal">PROVISÓRIO (PRINCIPAL) / Profissional</option>
+              <option value="provisorio_suplementar">PROVISÓRIO (SUPLEMENTAR) / Profissional</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">IDENTIFICAÇÃO</h3>
+        <div class="pcw-fields pcw-fields--3col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="nome">Nome <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="nome" name="nome"
+                   placeholder="Nome completo" autocomplete="name" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="nome_social">
+              Nome Social
+              <button type="button" class="pcw-tooltip-btn" id="tooltipNomeSocial"
+                      aria-label="O que é nome social?">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                </svg>
+              </button>
+            </label>
+            <input class="pcw-input" type="text" id="nome_social" name="nome_social"
+                   placeholder="Nome social (opcional)" />
+            <div class="pcw-tooltip-text" id="tooltipNomeSocialText" hidden>
+              Nome pelo qual pessoas transgênero desejam ser chamadas.
+            </div>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="cpf">CPF <span class="pcw-required">*</span></label>
+            <input class="pcw-input pcw-input--mask-cpf" type="text" id="cpf" name="cpf"
+                   placeholder="000.000.000-00" maxlength="14" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- reCAPTCHA placeholder -->
+        <div class="pcw-recaptcha-wrap">
+          <label class="pcw-recaptcha-label">
+            <input type="checkbox" id="recaptchaCheck" />
+            <span class="pcw-recaptcha-box">
+              <svg viewBox="0 0 48 48" fill="none" width="32" height="32">
+                <path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4z" fill="#4A90D9" opacity=".15" stroke="#4A90D9" stroke-width="1.5"/>
+                <path d="M16 24l6 6 10-10" stroke="#4A90D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Não sou um robô
+            </span>
+            <span class="pcw-recaptcha-brand">
+              <svg viewBox="0 0 64 64" width="32" height="32">
+                <path d="M32 4C16.536 4 4 16.536 4 32s12.536 28 28 28 28-12.536 28-28S47.464 4 32 4z" fill="#4A90D9"/>
+                <path d="M32 16l-8 14h16L32 16zM32 48l8-14H24l8 14z" fill="white"/>
+              </svg>
+              <span>reCAPTCHA</span>
+              <small>Privacidade · Termos</small>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div><!-- /step-2 -->
+
+
+    <!-- ══════════════════════════════════
+         PASSO 3 — DADOS PESSOAIS
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-3">
+      <h2 class="pcw-step-heading">Dados Pessoais</h2>
+
+      <!-- ── Documento de Identificação ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">DOCUMENTO DE IDENTIFICAÇÃO</h3>
+        <div class="pcw-fields pcw-fields--4col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="doc_numero">Número <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="doc_numero" name="doc_numero" placeholder="Nº do documento" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="doc_orgao">Órgão Expedidor <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="doc_orgao" name="doc_orgao" placeholder="Ex.: SSP, DETRAN" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="doc_uf">UF <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="doc_uf" name="doc_uf">
+              <option value="">Selecione...</option>
+              <option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option>
+              <option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option>
+              <option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option>
+              <option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option>
+              <option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option>
+              <option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option>
+              <option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option>
+              <option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option>
+              <option value="SP" selected>SP</option><option value="SE">SE</option><option value="TO">TO</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="doc_data_emissao">Data Emissão <span class="pcw-required">*</span></label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="doc_data_emissao" name="doc_data_emissao" />
+          </div>
+        </div>
+        <div class="pcw-fields" style="grid-template-columns:220px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="doc_data_validade">Data Validade</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="doc_data_validade" name="doc_data_validade" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Dados Pessoais ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">DADOS PESSOAIS</h3>
+
+        <div class="pcw-checkbox-row" style="margin-bottom:14px">
+          <label class="pcw-check-label">
+            <input type="checkbox" id="estrangeiro" name="estrangeiro" />
+            <span>ESTRANGEIRO</span>
+          </label>
+        </div>
+
+        <div class="pcw-fields pcw-fields--4col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="naturalidade">Naturalidade <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="naturalidade" name="naturalidade">
+              <option value="">Selecione...</option>
+              <option>Acre</option><option>Alagoas</option><option>Amapá</option><option>Amazonas</option>
+              <option>Bahia</option><option>Ceará</option><option>Distrito Federal</option><option>Espírito Santo</option>
+              <option>Goiás</option><option>Maranhão</option><option>Mato Grosso</option><option>Mato Grosso do Sul</option>
+              <option>Minas Gerais</option><option>Pará</option><option>Paraíba</option><option>Paraná</option>
+              <option>Pernambuco</option><option>Piauí</option><option>Rio de Janeiro</option><option>Rio Grande do Norte</option>
+              <option>Rio Grande do Sul</option><option>Rondônia</option><option>Roraima</option><option>Santa Catarina</option>
+              <option>São Paulo</option><option>Sergipe</option><option>Tocantins</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="pais_nasc">País <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="pais_nasc" name="pais_nasc">
+              <option value="">Selecione...</option>
+              <option value="BR" selected>Brasil</option>
+              <option>Argentina</option><option>Bolívia</option><option>Chile</option><option>Colômbia</option>
+              <option>Equador</option><option>Paraguai</option><option>Peru</option><option>Uruguai</option>
+              <option>Venezuela</option><option>Estados Unidos</option><option>Portugal</option><option>Espanha</option>
+              <option>França</option><option>Itália</option><option>Alemanha</option><option>Angola</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="estado_civil">Estado Civil</label>
+            <select class="pcw-select" id="estado_civil" name="estado_civil">
+              <option value=""></option>
+              <option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option>
+              <option>Viúvo(a)</option><option>União Estável</option><option>Separado(a)</option><option>Outros</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_nascimento">Data Nascimento <span class="pcw-required">*</span></label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_nascimento" name="data_nascimento" />
+          </div>
+        </div>
+
+        <div class="pcw-fields pcw-fields--4col" style="margin-top:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="sexo">Sexo <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="sexo" name="sexo">
+              <option value=""></option>
+              <option>Masculino</option><option>Feminino</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="genero">Gênero</label>
+            <select class="pcw-select" id="genero" name="genero">
+              <option value=""></option>
+              <option>Cisgênero Masculino</option><option>Cisgênero Feminino</option>
+              <option>Transgênero Masculino</option><option>Transgênero Feminino</option>
+              <option>Não-binário</option><option>Outro</option><option>Prefiro não declarar</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="doador_orgaos">Doador de Órgãos</label>
+            <select class="pcw-select" id="doador_orgaos" name="doador_orgaos">
+              <option value="">Selecione...</option>
+              <option>Sim</option><option>Não</option><option>Não Declarado</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="orientacao_sexual">Orientação Sexual</label>
+            <select class="pcw-select" id="orientacao_sexual" name="orientacao_sexual">
+              <option value=""></option>
+              <option>Heterossexual</option><option>Homossexual</option><option>Bissexual</option>
+              <option>Pansexual</option><option>Assexual</option><option>Outro</option>
+              <option>Prefiro não declarar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pcw-fields" style="grid-template-columns:1fr;margin-top:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="identidades_genero">Identidades de Gênero</label>
+            <select class="pcw-select" id="identidades_genero" name="identidades_genero">
+              <option value=""></option>
+              <option>Homem Cisgênero</option><option>Mulher Cisgênero</option>
+              <option>Homem Transgênero</option><option>Mulher Transgênero</option>
+              <option>Travesti</option><option>Não-binário</option><option>Gênero Fluido</option>
+              <option>Outro</option><option>Prefiro não declarar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pcw-checkbox-row" style="margin-top:16px">
+          <label class="pcw-check-label">
+            <input type="checkbox" id="autoriza_foto" name="autoriza_foto" checked />
+            <span>AUTORIZO A DIVULGAÇÃO PÚBLICA DA FOTO VINCULADA AO CADASTRO</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- ── Filiação ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">FILIAÇÃO</h3>
+
+        <div class="pcw-checkbox-row" style="margin-bottom:8px">
+          <label class="pcw-check-label">
+            <input type="checkbox" id="pai_nao_declarado" name="pai_nao_declarado"
+                   onchange="toggleField('nome_pai', this.checked)" />
+            <span>Nome do pai não declarado</span>
+          </label>
+        </div>
+        <div class="pcw-fields" style="grid-template-columns:1fr;margin-bottom:10px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="nome_pai">Nome Pai <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="nome_pai" name="nome_pai" placeholder="Nome completo do pai" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="nome_segundo_pai">Nome Segundo Pai</label>
+            <input class="pcw-input" type="text" id="nome_segundo_pai" name="nome_segundo_pai" placeholder="Nome completo do segundo pai (se houver)" />
+          </div>
+        </div>
+
+        <div class="pcw-checkbox-row" style="margin-bottom:8px">
+          <label class="pcw-check-label">
+            <input type="checkbox" id="mae_nao_declarado" name="mae_nao_declarado"
+                   onchange="toggleField('nome_mae', this.checked)" />
+            <span>Nome da mãe não declarado</span>
+          </label>
+        </div>
+        <div class="pcw-fields" style="grid-template-columns:1fr">
+          <div class="pcw-field">
+            <label class="pcw-label" for="nome_mae">Nome Mãe <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="nome_mae" name="nome_mae" placeholder="Nome completo da mãe" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="nome_segunda_mae">Nome Segunda Mãe</label>
+            <input class="pcw-input" type="text" id="nome_segunda_mae" name="nome_segunda_mae" placeholder="Nome completo da segunda mãe (se houver)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Título de Eleitor ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">TÍTULO DE ELEITOR</h3>
+        <div class="pcw-fields pcw-fields--3col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="titulo_numero">Número <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="titulo_numero" name="titulo_numero" placeholder="Número do título" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="titulo_zona">Zona</label>
+            <input class="pcw-input" type="text" id="titulo_zona" name="titulo_zona" placeholder="Zona eleitoral" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="titulo_secao">Seção</label>
+            <input class="pcw-input" type="text" id="titulo_secao" name="titulo_secao" placeholder="Seção eleitoral" />
+          </div>
+        </div>
+        <div class="pcw-fields pcw-fields--2col" style="margin-top:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="titulo_data_emissao">Data Emissão</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="titulo_data_emissao" name="titulo_data_emissao" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="titulo_cidade">Cidade</label>
+            <input class="pcw-input" type="text" id="titulo_cidade" name="titulo_cidade" placeholder="Selecione..." />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Certificado Reservista ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">CERTIFICADO RESERVISTA</h3>
+        <div class="pcw-fields pcw-fields--3col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="reserv_numero">Número <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="reserv_numero" name="reserv_numero" placeholder="Número do certificado" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="reserv_serie">Série</label>
+            <input class="pcw-input" type="text" id="reserv_serie" name="reserv_serie" placeholder="Série" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="reserv_csm">CSM</label>
+            <input class="pcw-input" type="text" id="reserv_csm" name="reserv_csm" placeholder="CSM" />
+          </div>
+        </div>
+        <div class="pcw-fields" style="grid-template-columns:220px;margin-top:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="reserv_data_emissao">Data Emissão</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="reserv_data_emissao" name="reserv_data_emissao" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Passaporte ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">PASSAPORTE</h3>
+        <div class="pcw-fields" style="grid-template-columns:280px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="passaporte_numero">Número</label>
+            <input class="pcw-input" type="text" id="passaporte_numero" name="passaporte_numero" placeholder="Número do passaporte" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Origem do Registro ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">ORIGEM DO REGISTRO</h3>
+        <div class="pcw-fields pcw-fields--3col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="conselho_origem">Conselho Origem da Inscrição</label>
+            <select class="pcw-select" id="conselho_origem" name="conselho_origem">
+              <option value="">Selecione...</option>
+              <option>CRBM1 — 1ª Região (SP, MS)</option>
+              <option>CRBM2 — 2ª Região (RJ, ES)</option>
+              <option>CRBM3 — 3ª Região (MG)</option>
+              <option>CRBM4 — 4ª Região (RS)</option>
+              <option>CRBM5 — 5ª Região (CE, RN, PB, PE, AL, SE, BA)</option>
+              <option>CRBM6 — 6ª Região (PR, SC)</option>
+              <option>CRBM7 — 7ª Região (DF, GO, MT, RO, AC, AM, RR, AP, PA, MA, TO)</option>
+              <option>CRBM8 — 8ª Região (PI, MA)</option>
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="num_registro_origem">Número Registro Origem</label>
+            <input class="pcw-input" type="text" id="num_registro_origem" name="num_registro_origem" placeholder="Nº do registro" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_inscricao_origem">Data Inscrição no Conselho de Origem</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_inscricao_origem" name="data_inscricao_origem" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Áreas de Atuação ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">ÁREAS DE ATUAÇÃO</h3>
+        <div class="pcw-fields" style="grid-template-columns:1fr">
+          <div class="pcw-field">
+            <label class="pcw-label" for="areas_atuacao">Áreas de Atuação</label>
+            <!-- Multi-select com busca e tags -->
+            <div class="pcw-ms-wrap" id="ms-areas-wrap">
+              <div class="pcw-ms-box" id="ms-areas-box" onclick="msBoxClick('areas')">
+                <div class="pcw-ms-tags" id="ms-areas-tags">
+                  <input type="text" class="pcw-ms-search" id="ms-areas-search"
+                         placeholder="Buscar área..."
+                         oninput="msSearch(this,'areas')"
+                         onclick="event.stopPropagation(); msOpen('areas')"
+                         autocomplete="off" />
+                </div>
+                <button type="button" class="pcw-ms-clear" onclick="event.stopPropagation(); msClearAll('areas')" title="Limpar tudo">×</button>
+              </div>
+              <div class="pcw-ms-dropdown" id="ms-areas-dropdown"></div>
+            </div>
+            <!-- Hidden select mantém os valores para o backend -->
+            <select id="areas_atuacao" name="areas_atuacao[]" multiple hidden>
+              <option value="ACUPUNTURA">ACUPUNTURA</option>
+              <option value="ANÁLISE AMBIENTAL">ANÁLISE AMBIENTAL</option>
+              <option value="ANÁLISES BROMATOLÓGICAS">ANÁLISES BROMATOLÓGICAS</option>
+              <option value="AUDITORIA">AUDITORIA</option>
+              <option value="BANCO DE SANGUE">BANCO DE SANGUE</option>
+              <option value="BIOFOTÔNICA">BIOFOTÔNICA</option>
+              <option value="BIOLOGIA MOLECULAR">BIOLOGIA MOLECULAR</option>
+              <option value="BIOMEDICINA ESTÉTICA">BIOMEDICINA ESTÉTICA</option>
+              <option value="BIOQUÍMICA">BIOQUÍMICA</option>
+              <option value="CITOLOGIA ONCÓTICA">CITOLOGIA ONCÓTICA</option>
+              <option value="COMÉRCIO, IMPORTAÇÃO E EXPORTAÇÃO">COMÉRCIO, IMPORTAÇÃO E EXPORTAÇÃO</option>
+              <option value="CONSELHEIRO GENETICISTA">CONSELHEIRO GENETICISTA</option>
+              <option value="DOCÊNCIA E PESQUISA (BIOFÍSICA)">DOCÊNCIA E PESQUISA (BIOFÍSICA)</option>
+              <option value="DOCÊNCIA E PESQUISA (EMBRIOLOGIA)">DOCÊNCIA E PESQUISA (EMBRIOLOGIA)</option>
+              <option value="DOCÊNCIA E PESQUISA (FISIOLOGIA)">DOCÊNCIA E PESQUISA (FISIOLOGIA)</option>
+              <option value="DOCÊNCIA E PESQUISA (HISTOLOGIA HUMANA)">DOCÊNCIA E PESQUISA (HISTOLOGIA HUMANA)</option>
+              <option value="DOCÊNCIA E PESQUISA (PATOLOGIA)">DOCÊNCIA E PESQUISA (PATOLOGIA)</option>
+              <option value="DOCÊNCIA E PESQUISA (PSICOBIOLOGIA)">DOCÊNCIA E PESQUISA (PSICOBIOLOGIA)</option>
+              <option value="DOCÊNCIA E PESQUISA (VIROLOGIA)">DOCÊNCIA E PESQUISA (VIROLOGIA)</option>
+              <option value="ESTÉTICA">ESTÉTICA</option>
+              <option value="FARMACOLOGIA">FARMACOLOGIA</option>
+              <option value="FISIOLOGIA DO ESPORTE E DA PRÁTICA DO EXERCÍCIO FÍSICO">FISIOLOGIA DO ESPORTE E DA PRÁTICA DO EXERCÍCIO FÍSICO</option>
+              <option value="GENÉTICA">GENÉTICA</option>
+              <option value="GERONTOLOGIA BIOMÉDICA">GERONTOLOGIA BIOMÉDICA</option>
+              <option value="GESTÃO DAS TECNOLOGIAS EM SAÚDE">GESTÃO DAS TECNOLOGIAS EM SAÚDE</option>
+              <option value="HEMATOLOGIA">HEMATOLOGIA</option>
+              <option value="HISTOTECNOLOGIA CLÍNICA">HISTOTECNOLOGIA CLÍNICA</option>
+              <option value="IMAGENOLOGIA">IMAGENOLOGIA</option>
+              <option value="IMUNOLOGIA">IMUNOLOGIA</option>
+              <option value="INFORMÁTICA DA SAÚDE">INFORMÁTICA DA SAÚDE</option>
+              <option value="MICROBIOLOGIA">MICROBIOLOGIA</option>
+              <option value="MICROBIOLOGIA DE ALIMENTOS">MICROBIOLOGIA DE ALIMENTOS</option>
+              <option value="MONITORAMENTO NEUROFISIOLÓGICO TRANSOPERATÓRIO">MONITORAMENTO NEUROFISIOLÓGICO TRANSOPERATÓRIO</option>
+              <option value="PARASITOLOGIA">PARASITOLOGIA</option>
+              <option value="PATOLOGIA CLÍNICA (ANÁLISES CLÍNICAS)">PATOLOGIA CLÍNICA (ANÁLISES CLÍNICAS)</option>
+              <option value="PERFUSÃO EXTRACORPÓREA">PERFUSÃO EXTRACORPÓREA</option>
+              <option value="PRÁTICAS INTEGRATIVAS E COMPLEMENTARES EM SAÚDE (PICS)">PRÁTICAS INTEGRATIVAS E COMPLEMENTARES EM SAÚDE (PICS)</option>
+              <option value="RADIOLOGIA">RADIOLOGIA</option>
+              <option value="REPRODUÇÃO HUMANA">REPRODUÇÃO HUMANA</option>
+              <option value="SANITARISTA">SANITARISTA</option>
+              <option value="SAÚDE PÚBLICA">SAÚDE PÚBLICA</option>
+              <option value="TOXICOLOGIA">TOXICOLOGIA</option>
+              <option value="TRANSPORTE RODOVIÁRIO DE CARGA E PRODUTOS PERIGOSOS">TRANSPORTE RODOVIÁRIO DE CARGA E PRODUTOS PERIGOSOS</option>
+              <option value="TRICOLOGIA ESTÉTICA">TRICOLOGIA ESTÉTICA</option>
+              <option value="VISAGISMO">VISAGISMO</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /step-3 -->
+
+
+    <!-- ══════════════════════════════════
+         PASSO 4 — CONTATO
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-4">
+      <h2 class="pcw-step-heading">Contato</h2>
+
+      <!-- ── Correspondência Residencial ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">INFORMAÇÕES DE CORRESPONDÊNCIA RESIDENCIAL</h3>
+
+        <div class="pcw-fields pcw-fields--3col" style="align-items:center;margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_pais">País</label>
+            <select class="pcw-select" id="res_pais" name="res_pais">
+              <option value="">Selecione...</option>
+              <option value="BR" selected>Brasil</option>
+              <option>Argentina</option><option>Estados Unidos</option><option>Portugal</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="pcw-field" style="justify-content:flex-end;padding-top:22px">
+            <label class="pcw-check-label">
+              <input type="checkbox" id="res_is_correspondencia" name="res_is_correspondencia" />
+              <span>Endereço Residencial de correspondência?</span>
+            </label>
+          </div>
+          <div class="pcw-field" style="justify-content:flex-end;padding-top:22px">
+            <label class="pcw-check-label">
+              <input type="checkbox" id="res_autoriza_divulgacao" name="res_autoriza_divulgacao" />
+              <span>AUTORIZO A DIVULGAÇÃO PÚBLICA DO ENDEREÇO VINCULADO AO CADASTRO</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pcw-cep-row">
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_cep">CEP</label>
+            <input class="pcw-input" type="text" id="res_cep" name="res_cep"
+                   placeholder="00000-000" maxlength="9" style="width:180px" />
+          </div>
+          <button type="button" class="pcw-btn-cep" onclick="buscarCep('res')">
+            BUSCA CEP ENDEREÇO RESIDENCIAL
+          </button>
+        </div>
+
+        <div class="pcw-fields" style="grid-template-columns:1fr;margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_logradouro">Logradouro <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="res_logradouro" name="res_logradouro" placeholder="Rua, Av., Travessa..." />
+          </div>
+        </div>
+
+        <div class="pcw-fields pcw-fields--3col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_numero">Número <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="res_numero" name="res_numero" placeholder="Nº" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_complemento">Complemento</label>
+            <input class="pcw-input" type="text" id="res_complemento" name="res_complemento" placeholder="Apto, Bloco..." />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_caixa_postal">Caixa Postal</label>
+            <input class="pcw-input" type="text" id="res_caixa_postal" name="res_caixa_postal" placeholder="Caixa postal" />
+          </div>
+        </div>
+
+        <div class="pcw-fields pcw-fields--2col" style="margin-top:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_cidade">Cidade</label>
+            <input class="pcw-input" type="text" id="res_cidade" name="res_cidade" placeholder="Selecione..." />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="res_bairro">Bairro</label>
+            <input class="pcw-input" type="text" id="res_bairro" name="res_bairro" placeholder="Selecione..." />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Correspondência Comercial ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">INFORMAÇÕES DE CORRESPONDÊNCIA COMERCIAL</h3>
+
+        <div class="pcw-fields pcw-fields--3col" style="align-items:center;margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_pais">País</label>
+            <select class="pcw-select" id="com_pais" name="com_pais">
+              <option value="">Selecione...</option>
+              <option value="BR">Brasil</option>
+              <option>Argentina</option><option>Estados Unidos</option><option>Portugal</option><option>Outro</option>
+            </select>
+          </div>
+          <div class="pcw-field" style="justify-content:flex-end;padding-top:22px">
+            <label class="pcw-check-label">
+              <input type="checkbox" id="com_is_correspondencia" name="com_is_correspondencia" />
+              <span>Endereço Comercial de correspondência?</span>
+            </label>
+          </div>
+          <div class="pcw-field" style="justify-content:flex-end;padding-top:22px">
+            <label class="pcw-check-label">
+              <input type="checkbox" id="com_autoriza_divulgacao" name="com_autoriza_divulgacao" />
+              <span>AUTORIZO A DIVULGAÇÃO PÚBLICA DO ENDEREÇO VINCULADO AO CADASTRO</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pcw-cep-row">
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_cep">CEP</label>
+            <input class="pcw-input" type="text" id="com_cep" name="com_cep"
+                   placeholder="00000-000" maxlength="9" style="width:180px" />
+          </div>
+          <button type="button" class="pcw-btn-cep" onclick="buscarCep('com')">
+            BUSCA CEP ENDEREÇO COMERCIAL
+          </button>
+        </div>
+
+        <div class="pcw-fields" style="grid-template-columns:1fr;margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_logradouro">Logradouro</label>
+            <input class="pcw-input" type="text" id="com_logradouro" name="com_logradouro" placeholder="Rua, Av., Travessa..." />
+          </div>
+        </div>
+
+        <div class="pcw-fields pcw-fields--3col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_numero">Número</label>
+            <input class="pcw-input" type="text" id="com_numero" name="com_numero" placeholder="Nº" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_complemento">Complemento</label>
+            <input class="pcw-input" type="text" id="com_complemento" name="com_complemento" placeholder="Apto, Bloco..." />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_caixa_postal">Caixa Postal</label>
+            <input class="pcw-input" type="text" id="com_caixa_postal" name="com_caixa_postal" placeholder="Caixa postal" />
+          </div>
+        </div>
+
+        <div class="pcw-fields pcw-fields--2col" style="margin-top:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_cidade">Cidade</label>
+            <input class="pcw-input" type="text" id="com_cidade" name="com_cidade" placeholder="Selecione..." />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="com_bairro">Bairro</label>
+            <input class="pcw-input" type="text" id="com_bairro" name="com_bairro" placeholder="Selecione..." />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Sub-região ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">SUB-REGIÃO</h3>
+        <div class="pcw-fields" style="grid-template-columns:280px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="sub_regiao">Sub-Região</label>
+            <select class="pcw-select" id="sub_regiao" name="sub_regiao">
+              <option value="CRBM1" selected>CRBM1</option>
+              <option value="CRBM1-SP">CRBM1 — São Paulo Capital</option>
+              <option value="CRBM1-MS">CRBM1 — Mato Grosso do Sul</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Informações de Contato ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">INFORMAÇÕES DE CONTATO</h3>
+
+        <!-- Tel. Residencial -->
+        <div class="pcw-contact-row">
+          <div class="pcw-field pcw-contact-tel">
+            <label class="pcw-label" for="tel_residencial">Telefone Residencial</label>
+            <input class="pcw-input pcw-input--mask-tel" type="text" id="tel_residencial" name="tel_residencial"
+                   placeholder="(00) 0000-0000" maxlength="15" />
+          </div>
+          <div class="pcw-field pcw-contact-ramal">
+            <label class="pcw-label" for="ramal_residencial">Ramal</label>
+            <input class="pcw-input" type="text" id="ramal_residencial" name="ramal_residencial" placeholder="Ramal" />
+          </div>
+          <div class="pcw-field pcw-contact-check">
+            <label class="pcw-check-label pcw-check-label--box">
+              <input type="checkbox" name="autoriza_tel_residencial" />
+              <span>AUTORIZO A DIVULGAÇÃO PÚBLICA DO TELEFONE VINCULADO AO CADASTRO</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tel. Celular -->
+        <div class="pcw-contact-row">
+          <div class="pcw-field pcw-contact-tel">
+            <label class="pcw-label" for="tel_celular">Telefone Celular <span class="pcw-required">*</span></label>
+            <input class="pcw-input pcw-input--mask-tel" type="text" id="tel_celular" name="tel_celular"
+                   placeholder="(00) 00000-0000" maxlength="16" />
+          </div>
+          <div class="pcw-field pcw-contact-ramal">
+            <label class="pcw-label" for="ramal_celular">Ramal</label>
+            <input class="pcw-input" type="text" id="ramal_celular" name="ramal_celular" placeholder="Ramal" />
+          </div>
+          <div class="pcw-field pcw-contact-check">
+            <label class="pcw-check-label pcw-check-label--box">
+              <input type="checkbox" name="autoriza_tel_celular" />
+              <span>AUTORIZO A DIVULGAÇÃO PÚBLICA DO TELEFONE VINCULADO AO CADASTRO</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tel. Comercial -->
+        <div class="pcw-contact-row">
+          <div class="pcw-field pcw-contact-tel">
+            <label class="pcw-label" for="tel_comercial">Telefone Comercial</label>
+            <input class="pcw-input pcw-input--mask-tel" type="text" id="tel_comercial" name="tel_comercial"
+                   placeholder="(00) 0000-0000" maxlength="15" />
+          </div>
+          <div class="pcw-field pcw-contact-ramal">
+            <label class="pcw-label" for="ramal_comercial">Ramal</label>
+            <input class="pcw-input" type="text" id="ramal_comercial" name="ramal_comercial" placeholder="Ramal" />
+          </div>
+          <div class="pcw-field pcw-contact-check">
+            <label class="pcw-check-label pcw-check-label--box">
+              <input type="checkbox" name="autoriza_tel_comercial" />
+              <span>AUTORIZO A DIVULGAÇÃO PÚBLICA DO TELEFONE VINCULADO AO CADASTRO</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- E-mail -->
+        <div class="pcw-contact-row">
+          <div class="pcw-field pcw-contact-tel">
+            <label class="pcw-label" for="email">E-mail <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="email" id="email" name="email"
+                   placeholder="seu@email.com.br" autocomplete="email" />
+          </div>
+          <div class="pcw-field pcw-contact-ramal" style="align-self:flex-end">
+            <label class="pcw-check-label">
+              <input type="checkbox" id="email_comercial" name="email_comercial" />
+              <span>E-MAIL COMERCIAL</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Preferência de Correspondência ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">PREFERÊNCIA PARA RECEBER CORRESPONDÊNCIA</h3>
+        <div class="pcw-fields" style="grid-template-columns:280px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="tipo_correspondencia">Tipo de Correspondência</label>
+            <select class="pcw-select" id="tipo_correspondencia" name="tipo_correspondencia">
+              <option value="email" selected>RECEBER POR EMAIL</option>
+              <option value="correio">RECEBER POR CORREIO</option>
+              <option value="ambos">RECEBER POR AMBOS</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /step-4 -->
+
+
+    <!-- ══════════════════════════════════
+         PASSO 5 — FORMAÇÃO ACADÊMICA
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-5">
+      <h2 class="pcw-step-heading">Formação Acadêmica</h2>
+
+      <!-- ── Informações Acadêmicas ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">INFORMAÇÕES ACADÊMICAS</h3>
+
+        <!-- Instituição (full width) -->
+        <div class="pcw-fields" style="grid-template-columns:1fr;margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="instituicao">Instituição <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="instituicao" name="instituicao">
+              <option value="">Selecione...</option>
+              <optgroup label="São Paulo">
+                <option>USP — Universidade de São Paulo</option>
+                <option>UNICAMP — Universidade Estadual de Campinas</option>
+                <option>UNESP — Universidade Estadual Paulista</option>
+                <option>UNIFESP — Universidade Federal de São Paulo</option>
+                <option>PUC-SP — Pontifícia Universidade Católica de SP</option>
+                <option>Universidade São Francisco</option>
+                <option>Universidade Anhembi Morumbi</option>
+                <option>Universidade Cruzeiro do Sul</option>
+                <option>UNIP — Universidade Paulista</option>
+              </optgroup>
+              <optgroup label="Mato Grosso do Sul">
+                <option>UFMS — Universidade Federal de Mato Grosso do Sul</option>
+                <option>UEMS — Universidade Estadual de Mato Grosso do Sul</option>
+                <option>UCDB — Universidade Católica Dom Bosco</option>
+              </optgroup>
+              <optgroup label="Rede Estácio">
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DA AMAZÔNIA</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SÁ</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE BELO HORIZONTE</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE BRASÍLIA</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE GOIÁS</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE JI-PARANÁ</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE RIBEIRÃO PRETO</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SANTA CATARINA</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SERGIPE</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SÃO PAULO</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DO CEARÁ</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DO PANTANAL</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO DO RECIFE</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO JUIZ DE FORA</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO META DE RIO BRANCO - ESTÁCIO UNIMETA</option>
+                <option>CENTRO UNIVERSITÁRIO ESTÁCIO SÃO LUÍS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA ALCÂNTARA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA ALEXANDRINO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA ANGRA DOS REIS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA ARACAJU</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA BELÉM</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA BOA VISTA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CABO FRIO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CAMPO GRANDE</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CAMPO GRANDE - MS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CAMPOS DOS GOYTACAZES</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CARAPICUÍBA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CASTANHAL</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CENTRO/CE</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CONCEIÇÃO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA CURITIBA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA DUQUE DE CAXIAS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA ESTAÇÃO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA FAMAP</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA FAPAN</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA FEIRA DE SANTANA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA FLORESTA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA FLORIANÓPOLIS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA FSP</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA ILHA DO GOVERNADOR</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA INTERLAGOS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA JATIÚCA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA JI-PARANÁ</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA JOÃO PESSOA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA JUAZEIRO DO NORTE</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA MACAÉ</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA MADUREIRA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA MANAUS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA MARACANÃ</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA NITERÓI</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA NORTE SHOPPING</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA NOVA AMÉRICA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA NOVA FRIBURGO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA NOVA IGUAÇU</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA PARANGABA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA PETRÓPOLIS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA PIMENTA BUENO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA PORTO ALEGRE</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA PRADO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA PRESIDENTE VARGAS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA QUEIMADOS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA R9 TAQUARA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA RECIFE</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA RECREIO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA RESENDE</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA RIO BRANCO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SALVADOR</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SANTA CRUZ</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SANTO AMARO</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SANTO ANDRÉ</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SEAMA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SULACAP</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SÃO JOSÉ</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SÃO JOÃO MERITI</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA SÃO LUIS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA TAGUATINGA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA TERESINA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA TERESÓPOLIS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA TOM JOBIM</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA UNIMETA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VARGEM PEQUENA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VENDA NOVA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VIA BRASIL</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VIA CORPVS</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VILA VELHA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VITÓRIA</option>
+                <option>ESCOLA ESTÁCIO DE EDUCAÇÃO BÁSICA VOLTA REDONDA</option>
+                <option>FACULDADE BRASÍLIA DE SÃO PAULO</option>
+                <option>FACULDADE DA ACADEMIA BRASILEIRA DE EDUCAÇÃO E CULTURA</option>
+                <option>FACULDADE DE EDUCAÇÃO E CULTURA MONTESSORI</option>
+                <option>FACULDADE DE MEDICINA ESTÁCIO DE CASTANHAL</option>
+                <option>FACULDADE DE MEDICINA ESTÁCIO DE JUAZEIRO DO NORTE</option>
+                <option>FACULDADE DE TECNOLOGIA BRASÍLIA DE SÃO PAULO</option>
+                <option>FACULDADE DE TECNOLOGIA ESTÁCIO DE CURITIBA</option>
+                <option>FACULDADE ESTÁCIO COTIA</option>
+                <option>FACULDADE ESTÁCIO DA PARAÍBA</option>
+                <option>FACULDADE ESTÁCIO DE ALAGOAS</option>
+                <option>FACULDADE ESTÁCIO DE ALAGOINHAS</option>
+                <option>FACULDADE ESTÁCIO DE ANANINDEUA</option>
+                <option>FACULDADE ESTÁCIO DE BELÉM</option>
+                <option>FACULDADE ESTÁCIO DE CANINDÉ</option>
+                <option>FACULDADE ESTÁCIO DE CARAPICUÍBA</option>
+                <option>FACULDADE ESTÁCIO DE CASTANHAL</option>
+                <option>FACULDADE ESTÁCIO DE COTIA</option>
+                <option>FACULDADE ESTÁCIO DE CUIABÁ</option>
+                <option>FACULDADE ESTÁCIO DE CURITIBA</option>
+                <option>FACULDADE ESTÁCIO DE FEIRA DE SANTANA</option>
+                <option>FACULDADE ESTÁCIO DE FLORIANÓPOLIS</option>
+                <option>FACULDADE ESTÁCIO DE GOIÂNIA</option>
+                <option>FACULDADE ESTÁCIO DE IBIÚNA</option>
+                <option>FACULDADE ESTÁCIO DE IMPERATRIZ</option>
+                <option>FACULDADE ESTÁCIO DE JARAGUÁ DO SUL</option>
+                <option>FACULDADE ESTÁCIO DE JUAZEIRO</option>
+                <option>FACULDADE ESTÁCIO DE MACAPÁ</option>
+                <option>FACULDADE ESTÁCIO DE MANAUS</option>
+                <option>FACULDADE ESTÁCIO DE NATAL</option>
+                <option>FACULDADE ESTÁCIO DE PIMENTA BUENO</option>
+                <option>FACULDADE ESTÁCIO DE RIO PRETO</option>
+                <option>FACULDADE ESTÁCIO DE SANTO ANDRÉ</option>
+                <option>FACULDADE ESTÁCIO DE SÁ DE CAMPO GRANDE</option>
+                <option>FACULDADE ESTÁCIO DE SÁ DE OURINHOS</option>
+                <option>FACULDADE ESTÁCIO DE SÁ DE VILA VELHA</option>
+                <option>FACULDADE ESTÁCIO DE SÁ DE VITÓRIA</option>
+                <option>FACULDADE ESTÁCIO DE SÃO JOSÉ DO RIO PRETO</option>
+                <option>FACULDADE ESTÁCIO DE TERESINA</option>
+                <option>FACULDADE ESTÁCIO DO AMAPÁ</option>
+                <option>FACULDADE ESTÁCIO DO AMAZONAS</option>
+                <option>FACULDADE ESTÁCIO DO PARÁ</option>
+                <option>FACULDADE ESTÁCIO DO RIO GRANDE DO NORTE</option>
+                <option>FACULDADE ESTÁCIO DO RIO GRANDE DO SUL</option>
+                <option>FACULDADE ESTÁCIO SÃO PAULO DE RONDÔNIA</option>
+                <option>FACULDADE INTERLAGOS DE EDUCAÇÃO E CULTURA</option>
+                <option>FACULDADE MAGISTER</option>
+                <option>FACULDADES INTEGRADAS ESTÁCIO DE SÁ</option>
+                <option>UNIVERSIDADE ESTÁCIO DE SÁ</option>
+              </optgroup>
+              <optgroup label="Outras IES">
+                <option>UFMG — Universidade Federal de Minas Gerais</option>
+                <option>UFRJ — Universidade Federal do Rio de Janeiro</option>
+                <option>UNB — Universidade de Brasília</option>
+                <option>UFPR — Universidade Federal do Paraná</option>
+                <option>UFSC — Universidade Federal de Santa Catarina</option>
+                <option>UFRGS — Universidade Federal do Rio Grande do Sul</option>
+                <option>Outra instituição</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <!-- Campus | Curso | Nível -->
+        <div class="pcw-fields pcw-fields--3col" style="margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="campus">Campus</label>
+            <div class="pcw-clearable-wrap">
+              <select class="pcw-select" id="campus" name="campus">
+                <option value="nao_informado" selected>NÃO INFORMADO</option>
+                <option>Campus Capital</option>
+                <option>Campus Interior</option>
+                <option>Campus EaD</option>
+              </select>
+              <button type="button" class="pcw-clear-btn" onclick="document.getElementById('campus').value='nao_informado'" title="Limpar">×</button>
+            </div>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="curso">Curso <span class="pcw-required">*</span></label>
+            <input class="pcw-input" type="text" id="curso" name="curso"
+                   placeholder="Nome do curso..." list="cursos-list" />
+            <datalist id="cursos-list">
+              <option>Biomedicina</option>
+              <option>Análises Clínicas</option>
+              <option>Farmácia</option>
+              <option>Medicina</option>
+              <option>Enfermagem</option>
+              <option>Nutrição</option>
+            </datalist>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="nivel_curso">Nível Curso</label>
+            <select class="pcw-select" id="nivel_curso" name="nivel_curso">
+              <option value="">Selecione...</option>
+              <option>Graduação (Bacharelado)</option>
+              <option>Graduação (Tecnólogo)</option>
+              <option>Graduação (Técnico)</option>
+              <option>Pós-Graduação (Lato Sensu)</option>
+              <option>Especialização</option>
+              <option>MBA</option>
+              <option>Mestrado</option>
+              <option>Doutorado</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Data Início | Data Colação | Data Conclusão | A Distância -->
+        <div class="pcw-fields pcw-fields--4col" style="margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_inicio">Data Início</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_inicio" name="data_inicio" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_colacao">Data Colação <span class="pcw-required">*</span></label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_colacao" name="data_colacao" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_conclusao">Data Conclusão <span class="pcw-required">*</span></label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_conclusao" name="data_conclusao" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="a_distancia">A Distância? <span class="pcw-required">*</span></label>
+            <select class="pcw-select" id="a_distancia" name="a_distancia">
+              <option value="">SELECIONE</option>
+              <option value="nao">Não</option>
+              <option value="sim">Sim</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Especialidade | Tipo de Documento -->
+        <div class="pcw-fields pcw-fields--2col" style="margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="especialidade">Especialidade</label>
+            <select class="pcw-select" id="especialidade" name="especialidade">
+              <option value="nao_informado" selected>NÃO INFORMADO</option>
+              {% for esp in ESPECIALIDADES %}
+              <option>{{ esp }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="tipo_documento_acad">Tipo de Documento</label>
+            <select class="pcw-select" id="tipo_documento_acad" name="tipo_documento_acad">
+              <option value=""></option>
+              <option>Diploma</option>
+              <option>Histórico Escolar</option>
+              <option>Certificado de Conclusão</option>
+              <option>Declaração de Colação</option>
+              <option>Protocolo de Entrada</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Livro | Folha | Nº Registro | Data Registro -->
+        <div class="pcw-fields pcw-fields--4col" style="margin-bottom:14px">
+          <div class="pcw-field">
+            <label class="pcw-label" for="livro">Livro</label>
+            <input class="pcw-input" type="text" id="livro" name="livro" placeholder="Livro" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="folha">Folha</label>
+            <input class="pcw-input" type="text" id="folha" name="folha" placeholder="Folha" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="num_registro_acad">Nº de Registro</label>
+            <input class="pcw-input" type="text" id="num_registro_acad" name="num_registro_acad" placeholder="Nº de registro" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_registro">Data de Registro</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_registro" name="data_registro" />
+          </div>
+        </div>
+
+        <!-- Data Expedição | Data Entrega -->
+        <div class="pcw-fields pcw-fields--2col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_expedicao">Data de Expedição</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_expedicao" name="data_expedicao" />
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="data_entrega">Data de Entrega</label>
+            <input class="pcw-input pcw-date" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" id="data_entrega" name="data_entrega" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Diploma Digital/XML ── -->
+      <div class="pcw-section">
+        <h3 class="pcw-section-title">DIPLOMA DIGITAL/XML</h3>
+
+        <div class="pcw-upload-item">
+          <div class="pcw-upload-item-icon">
+            <svg viewBox="0 0 40 40" fill="none" width="28" height="28">
+              <rect x="6" y="4" width="22" height="28" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M22 4v8h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M10 18h12M10 23h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="pcw-upload-item-info">
+            <p class="pcw-upload-item-name">Diploma Digital/XML</p>
+          </div>
+          <div class="pcw-upload-item-actions">
+            <span class="pcw-upload-count" id="xmlCount">QTD. ARQUIVOS <strong>0</strong></span>
+            <label class="pcw-upload-btn" title="Adicionar arquivo XML">
+              <input type="file" accept=".xml" name="diploma_xml" id="diploma_xml"
+                     style="display:none" onchange="updateCount('xmlCount', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22">
+                <polyline points="16 16 12 12 8 16"/>
+                <line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+              </svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="pcw-upload-notes">
+          <div class="pcw-upload-note pcw-upload-note--info">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+              <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+            </svg>
+            Campo destinado para inserir o arquivo XML contendo os dados do diploma digital disponibilizado pelo MEC/Instituição de ensino.
+          </div>
+          <div class="pcw-upload-note pcw-upload-note--warn">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+            </svg>
+            O tamanho máximo do arquivo é de <strong>100MB</strong>. Somente arquivos com a extensão: <strong>XML</strong> são permitidos.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /step-5 -->
+
+
+    <!-- ══════════════════════════════════
+         PASSO 6 — DOCUMENTOS
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-6">
+      <h2 class="pcw-step-heading">Documentos</h2>
+
+      <!-- Nota de tipos de arquivo -->
+      <div class="pcw-upload-note pcw-upload-note--warn" style="margin-bottom:20px">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+        </svg>
+        O tamanho máximo de cada arquivo é de <strong>100MB</strong>. Somente arquivos com as extensões:
+        <strong>GIF/JPG/BMP/PNG/DOC/DOCX/XLS/XLSX/PDF</strong> são permitidos.
+      </div>
+
+      <div class="pcw-doc-list">
+
+        <!-- 1. Certidão de casamento -->
+        <div class="pcw-doc-item" id="docItem_certidao_casamento">
+          <div class="pcw-doc-indicator" id="docInd_certidao_casamento"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name">Certidão de casamento</p>
+            <p class="pcw-doc-desc">Anexar somente a certidão de casamento</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_certidao_casamento">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_certidao_casamento" multiple style="display:none"
+                     onchange="updateCount('cnt_certidao_casamento', this); updateIndicator('docInd_certidao_casamento', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. Certificado de conclusão de curso -->
+        <div class="pcw-doc-item" id="docItem_cert_conclusao">
+          <div class="pcw-doc-indicator" id="docInd_cert_conclusao"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> Certificado de conclusão de curso</p>
+            <p class="pcw-doc-desc">Constando a data da colação de grau.</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_cert_conclusao">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_cert_conclusao" multiple style="display:none"
+                     onchange="updateCount('cnt_cert_conclusao', this); updateIndicator('docInd_cert_conclusao', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Certificado de reservista -->
+        <div class="pcw-doc-item" id="docItem_cert_reservista">
+          <div class="pcw-doc-indicator" id="docInd_cert_reservista"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name">Certificado de reservista</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_cert_reservista">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_cert_reservista" multiple style="display:none"
+                     onchange="updateCount('cnt_cert_reservista', this); updateIndicator('docInd_cert_reservista', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 4. CPF -->
+        <div class="pcw-doc-item" id="docItem_cpf">
+          <div class="pcw-doc-indicator" id="docInd_cpf"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> CPF</p>
+            <p class="pcw-doc-desc">Caso não tenha o CPF, enviar outro documento que tenha o número do CPF.</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_cpf">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_cpf" multiple style="display:none"
+                     onchange="updateCount('cnt_cpf', this); updateIndicator('docInd_cpf', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 5. Declaração estágio supervisionado -->
+        <div class="pcw-doc-item" id="docItem_decl_estagio">
+          <div class="pcw-doc-indicator" id="docInd_decl_estagio"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name">Declaração com a área do estágio supervisionado.</p>
+            <p class="pcw-doc-desc">Declaração da Instituição de Ensino constando área do estágio supervisionado e a carga horária (mínimo 500 horas). Quando não constar no Histórico Escolar.</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_decl_estagio">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_decl_estagio" multiple style="display:none"
+                     onchange="updateCount('cnt_decl_estagio', this); updateIndicator('docInd_decl_estagio', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 6. Diploma frente -->
+        <div class="pcw-doc-item" id="docItem_diploma_frente">
+          <div class="pcw-doc-indicator" id="docInd_diploma_frente"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> Diploma frente</p>
+            <p class="pcw-doc-desc">Constando a data da colação de grau, caso tenha</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_diploma_frente">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_diploma_frente" multiple style="display:none"
+                     onchange="updateCount('cnt_diploma_frente', this); updateIndicator('docInd_diploma_frente', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 7. Diploma verso -->
+        <div class="pcw-doc-item" id="docItem_diploma_verso">
+          <div class="pcw-doc-indicator" id="docInd_diploma_verso"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> Diploma verso</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_diploma_verso">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_diploma_verso" multiple style="display:none"
+                     onchange="updateCount('cnt_diploma_verso', this); updateIndicator('docInd_diploma_verso', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 8. Foto 3x4 -->
+        <div class="pcw-doc-item" id="docItem_foto_3x4">
+          <div class="pcw-doc-indicator" id="docInd_foto_3x4"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> Foto 3x4</p>
+            <p class="pcw-doc-desc">Foto padrão de DOCUMENTO, necessariamente em FUNDO BRANCO.</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_foto_3x4">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png" name="doc_foto_3x4" style="display:none"
+                     onchange="updateCount('cnt_foto_3x4', this); updateIndicator('docInd_foto_3x4', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 9. Histórico Escolar -->
+        <div class="pcw-doc-item" id="docItem_historico">
+          <div class="pcw-doc-indicator" id="docInd_historico"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> Histórico Escolar</p>
+            <p class="pcw-doc-desc">Devem constar a área do estágio supervisionado. — Mínimo 500 horas. Caso não tenha, deverá encaminhar a declaração com a área do estágio supervisionado.</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_historico">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_historico" multiple style="display:none"
+                     onchange="updateCount('cnt_historico', this); updateIndicator('docInd_historico', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 10. Requerimento de Inscrição -->
+        <div class="pcw-doc-item" id="docItem_requerimento">
+          <div class="pcw-doc-indicator" id="docInd_requerimento"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> REQUERIMENTO DE INSCRIÇÃO DE PESSOA FÍSICA</p>
+            <p class="pcw-doc-desc">Faça o Download no link <a href="https://crbm1.gov.br/requerimentos-pessoa-fisica/" target="_blank" class="pcw-doc-link">https://crbm1.gov.br/requerimentos-pessoa-fisica/</a> e em seguida faça o upload do documento preenchido e assinado a próprio punho.</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_requerimento">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_requerimento" style="display:none"
+                     onchange="updateCount('cnt_requerimento', this); updateIndicator('docInd_requerimento', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 11. RG / CIN -->
+        <div class="pcw-doc-item" id="docItem_rg">
+          <div class="pcw-doc-indicator" id="docInd_rg"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> RG / CIN</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_rg">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_rg" multiple style="display:none"
+                     onchange="updateCount('cnt_rg', this); updateIndicator('docInd_rg', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 12. Título de eleitor -->
+        <div class="pcw-doc-item" id="docItem_titulo_eleitor">
+          <div class="pcw-doc-indicator" id="docInd_titulo_eleitor"></div>
+          <div class="pcw-doc-info">
+            <p class="pcw-doc-name"><span class="pcw-doc-obrig">OBRIGATÓRIO</span> Título de eleitor</p>
+            <p class="pcw-doc-desc">Caso não tenha o Título de eleitor, enviar um comprovante do órgão competente constando o número do Título de eleitor</p>
+          </div>
+          <div class="pcw-doc-actions">
+            <span class="pcw-upload-count" id="cnt_titulo_eleitor">QTD. ARQUIVOS <strong>0</strong></span>
+            <span class="pcw-pdf-badge">SOMENTE em PDF</span>
+            <label class="pcw-upload-btn" title="Adicionar">
+              <input type="file" accept=".pdf" name="doc_titulo_eleitor" style="display:none"
+                     onchange="updateCount('cnt_titulo_eleitor', this); updateIndicator('docInd_titulo_eleitor', this)" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+              <span>ADICIONAR</span>
+            </label>
+          </div>
+        </div>
+
+      </div><!-- /pcw-doc-list -->
+    </div><!-- /step-6 -->
+
+
+    <!-- ══════════════════════════════════
+         PASSO 7 — RESUMO + SENHA
+    ═══════════════════════════════════ -->
+    <div class="pcw-step" id="step-7">
+      <h2 class="pcw-step-heading">Resumo do Pré-Cadastro</h2>
+
+      <!-- ── Cards de resumo (preenchidos via JS) ── -->
+      <div class="pcw-summary-grid" id="summaryGrid">
+
+        <div class="pcw-sum-card" id="sum2">
+          <div class="pcw-sum-card-header">
+            <span class="pcw-sum-num">02</span>
+            <span class="pcw-sum-title">Inscrição e Identificação</span>
+            <button type="button" class="pcw-sum-edit" onclick="showStep(1)">Editar</button>
+          </div>
+          <div class="pcw-sum-body" id="sumBody2"></div>
+        </div>
+
+        <div class="pcw-sum-card" id="sum3">
+          <div class="pcw-sum-card-header">
+            <span class="pcw-sum-num">03</span>
+            <span class="pcw-sum-title">Dados Pessoais</span>
+            <button type="button" class="pcw-sum-edit" onclick="showStep(2)">Editar</button>
+          </div>
+          <div class="pcw-sum-body" id="sumBody3"></div>
+        </div>
+
+        <div class="pcw-sum-card" id="sum4">
+          <div class="pcw-sum-card-header">
+            <span class="pcw-sum-num">04</span>
+            <span class="pcw-sum-title">Contato</span>
+            <button type="button" class="pcw-sum-edit" onclick="showStep(3)">Editar</button>
+          </div>
+          <div class="pcw-sum-body" id="sumBody4"></div>
+        </div>
+
+        <div class="pcw-sum-card" id="sum5">
+          <div class="pcw-sum-card-header">
+            <span class="pcw-sum-num">05</span>
+            <span class="pcw-sum-title">Formação Acadêmica</span>
+            <button type="button" class="pcw-sum-edit" onclick="showStep(4)">Editar</button>
+          </div>
+          <div class="pcw-sum-body" id="sumBody5"></div>
+        </div>
+
+        <div class="pcw-sum-card" id="sum6">
+          <div class="pcw-sum-card-header">
+            <span class="pcw-sum-num">06</span>
+            <span class="pcw-sum-title">Documentos</span>
+            <button type="button" class="pcw-sum-edit" onclick="showStep(5)">Editar</button>
+          </div>
+          <div class="pcw-sum-body" id="sumBody6"></div>
+        </div>
+
+      </div><!-- /summaryGrid -->
+
+      <!-- ── Criar Senha ── -->
+      <div class="pcw-section" style="margin-top:32px">
+        <h3 class="pcw-section-title">CRIAR SENHA DE ACESSO</h3>
+        <p style="font-size:13.5px;color:var(--gray-600);margin-bottom:20px;line-height:1.6">
+          Crie uma senha para acessar e acompanhar seu pré-cadastro futuramente, mesmo em outro dispositivo.
+          Mínimo de <strong>8 caracteres</strong>. Guarde em local seguro.
+        </p>
+        <div class="pcw-fields pcw-fields--2col">
+          <div class="pcw-field">
+            <label class="pcw-label" for="senha">Senha <span class="pcw-required">*</span></label>
+            <div class="pcw-pw-wrap">
+              <input class="pcw-input" type="password" id="senha" name="senha"
+                     placeholder="Mínimo 8 caracteres" autocomplete="new-password"
+                     oninput="avaliarSenha(this.value)" />
+              <button type="button" class="pcw-pw-eye" onclick="togglePw('senha')" aria-label="Mostrar senha">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                  <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                </svg>
+              </button>
+            </div>
+            <div class="pcw-strength-bar"><div class="pcw-strength-fill" id="strengthFill"></div></div>
+            <small class="pcw-hint" id="strengthText"></small>
+          </div>
+          <div class="pcw-field">
+            <label class="pcw-label" for="confirma_senha">Confirmar Senha <span class="pcw-required">*</span></label>
+            <div class="pcw-pw-wrap">
+              <input class="pcw-input" type="password" id="confirma_senha" name="confirma_senha"
+                     placeholder="Repita a senha" autocomplete="new-password" />
+              <button type="button" class="pcw-pw-eye" onclick="togglePw('confirma_senha')" aria-label="Mostrar senha">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                  <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                  <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Botão Enviar (substitui o botão da nav-bar no último passo) ── -->
+      <div class="pcw-submit-row">
+        <button type="button" class="pcw-submit-btn" id="btnEnviar" onclick="finalizarCadastro()">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+          ENVIAR PRÉ-CADASTRO
+        </button>
+      </div>
+
+    </div><!-- /step-7 -->
+
+  </div><!-- /pcw-card -->
+
+</main>
+
+<!-- ═══════════════════════════════════════
+     BARRA DE NAVEGAÇÃO (WIZARD)
+════════════════════════════════════════ -->
+<nav class="pcw-nav" id="pcwNav" aria-label="Navegação do formulário">
+  <button class="pcw-nav-btn pcw-nav-btn--prev" id="btnAnterior" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+         width="20" height="20" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    <div>
+      <span>ANTERIOR</span>
+      <strong id="prevStepName"></strong>
+    </div>
+  </button>
+
+  <div class="pcw-nav-counter">
+    <strong id="currentStepNum">1</strong>
+    <span>&nbsp;DE&nbsp;</span>
+    <strong>7</strong>
+  </div>
+
+  <button class="pcw-nav-btn pcw-nav-btn--next" id="btnProximo" type="button">
+    <div>
+      <span id="nextBtnLabel">SALVAR E PRÓXIMO</span>
+      <strong id="nextStepName">INSCRIÇÃO E IDENTIFICAÇÃO</strong>
+    </div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+         width="20" height="20" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18l6-6-6-6"/>
+    </svg>
+  </button>
+</nav>
+
+<footer class="footer" style="margin-bottom:64px">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   WIZARD — PRÉ-CADASTRO BIOMÉDICO
+   • Auto-save por CPF a cada avanço de passo
+   • Auto-fill quando CPF já existe no banco
+   • Validação por passo
+   • Resumo dinâmico no passo 7
+════════════════════════════════════════════════════════════ */
+
+const STEPS = [
+  { id: "step-1", name: "Bem-vindo",                 short: "BEM-VINDO" },
+  { id: "step-2", name: "Inscrição e identificação", short: "INSCRIÇÃO E IDENTIFICAÇÃO" },
+  { id: "step-3", name: "Dados pessoais",            short: "DADOS PESSOAIS" },
+  { id: "step-4", name: "Contato",                   short: "CONTATO" },
+  { id: "step-5", name: "Formação acadêmica",        short: "FORMAÇÃO ACADÊMICA" },
+  { id: "step-6", name: "Documentos",                short: "DOCUMENTOS" },
+  { id: "step-7", name: "Resumo",                    short: "RESUMO" },
+];
+
+let current = 0;
+let _cpfAtual = "";   // CPF limpo usado para todas as operações de banco
+
+/* ── Exibir passo ─────────────────────────────────────────── */
+function showStep(idx) {
+  STEPS.forEach(function(s, i) {
+    const el = document.getElementById(s.id);
+    if (el) el.classList.toggle("active", i === idx);
+  });
+
+  document.getElementById("currentStepNum").textContent = idx + 1;
+
+  // Toolbar (visível do passo 2 em diante)
+  const toolbar = document.getElementById("pcwFormToolbar");
+  if (toolbar) toolbar.style.display = idx > 0 ? "flex" : "none";
+
+  // Botão Anterior
+  const btnAnt  = document.getElementById("btnAnterior");
+  const prevName = document.getElementById("prevStepName");
+  if (idx === 0) {
+    btnAnt.style.visibility = "hidden";
+  } else {
+    btnAnt.style.visibility = "visible";
+    prevName.textContent = STEPS[idx - 1].short;
+  }
+
+  // Botão Próximo / ocultar no último passo
+  const btnPrx   = document.getElementById("btnProximo");
+  const nextName = document.getElementById("nextStepName");
+  const nextLabel = document.getElementById("nextBtnLabel");
+  if (idx === STEPS.length - 1) {
+    // Último passo: o botão ENVIAR está dentro do step-7, ocultar nav-btn
+    btnPrx.style.display = "none";
+  } else {
+    btnPrx.style.display = "";
+    nextLabel.textContent = "SALVAR E PRÓXIMO";
+    nextName.textContent  = STEPS[idx + 1].short;
+  }
+
+  // Atualiza overview do passo 1
+  document.querySelectorAll(".pcw-so-item").forEach(function(item, i) {
+    item.classList.toggle("pcw-so-item--active", i === idx);
+    item.classList.toggle("pcw-so-item--done",   i < idx);
+  });
+
+  // Se entrar no passo 7: preencher resumo
+  if (idx === 6) preencherResumo();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  current = idx;
+}
+
+/* ── Validação por passo ──────────────────────────────────── */
+function validateStep(idx) {
+  if (idx === 1) {
+    const tipo = document.getElementById("tipo_inscricao")?.value;
+    const nome = document.getElementById("nome")?.value.trim();
+    const cpf  = document.getElementById("cpf")?.value.replace(/\D/g, "");
+    if (!tipo) { alertField("tipo_inscricao", "Selecione o Tipo de Inscrição."); return false; }
+    if (!nome) { alertField("nome",           "Informe o Nome completo.");        return false; }
+    if (cpf.length !== 11) { alertField("cpf", "Informe um CPF válido (11 dígitos)."); return false; }
+  }
+  if (idx === 3) {
+    const cel = document.getElementById("tel_celular")?.value.replace(/\D/g, "");
+    const email = document.getElementById("email")?.value.trim();
+    if (!cel || cel.length < 10) { alertField("tel_celular", "Informe o Telefone Celular."); return false; }
+    if (!email) { alertField("email", "Informe o e-mail."); return false; }
+  }
+  if (idx === 4) {
+    const inst   = document.getElementById("instituicao")?.value;
+    const curso  = document.getElementById("curso")?.value.trim();
+    const colacao = document.getElementById("data_colacao")?.value;
+    if (!inst)    { alertField("instituicao",  "Selecione a Instituição."); return false; }
+    if (!curso)   { alertField("curso",        "Informe o Curso.");         return false; }
+    if (!colacao) { alertField("data_colacao", "Informe a Data de Colação."); return false; }
+  }
+  return true;
+}
+
+/* ── Coletar dados do passo atual ─────────────────────────── */
+function coletarDadosPasso(idx) {
+  const stepId = STEPS[idx].id;
+  const stepEl = document.getElementById(stepId);
+  if (!stepEl) return {};
+  const dados = {};
+  stepEl.querySelectorAll("input, select, textarea").forEach(function(el) {
+    if (!el.name || el.type === "file") return;
+    if (el.type === "checkbox") { dados[el.name] = el.checked; return; }
+    if (el.type === "radio")    { if (el.checked) dados[el.name] = el.value; return; }
+    if (el.multiple) {
+      dados[el.name] = Array.from(el.selectedOptions).map(function(o){ return o.value; });
+      return;
+    }
+    dados[el.name] = el.value;
+  });
+  // Inclui sempre o CPF para identificação no backend
+  if (!dados.cpf && _cpfAtual) dados.cpf = _cpfAtual;
+  return dados;
+}
+
+/* ── Auto-save via AJAX ───────────────────────────────────── */
+async function salvarPasso(passo, dados) {
+  try {
+    const r = await fetch("{{ url_for('main.pre_cadastro_salvar_passo') }}", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ passo: passo, dados: dados }),
+    });
+    return await r.json();
+  } catch(e) {
+    console.warn("[auto-save] erro:", e);
+    return { ok: false };
+  }
+}
+
+/* ── Navegar (próximo) ────────────────────────────────────── */
+document.getElementById("btnProximo").addEventListener("click", async function() {
+  if (!validateStep(current)) return;
+
+  const passo = current + 1;   // passos são 1-indexed no backend (passo 2 = idx 1)
+  const dados = coletarDadosPasso(current);
+
+  // Atualiza CPF global a partir do campo
+  const cpfEl = document.getElementById("cpf");
+  if (cpfEl) _cpfAtual = cpfEl.value.replace(/\D/g, "");
+
+  // Salvar apenas se tiver CPF e não for o passo 1 (boas-vindas)
+  if (_cpfAtual && current > 0) {
+    const btnPrx = document.getElementById("btnProximo");
+    const origLabel = document.getElementById("nextBtnLabel").textContent;
+    document.getElementById("nextBtnLabel").textContent = "Salvando...";
+    btnPrx.disabled = true;
+    await salvarPasso(passo, dados);
+    document.getElementById("nextBtnLabel").textContent = origLabel;
+    btnPrx.disabled = false;
+  }
+
+  if (current < STEPS.length - 1) showStep(current + 1);
+});
+
+document.getElementById("btnAnterior").addEventListener("click", function() {
+  if (current > 0) showStep(current - 1);
+});
+
+/* ── Auto-fill: ao sair do campo CPF consultar banco ─────── */
+document.getElementById("cpf")?.addEventListener("blur", async function() {
+  const cpf = this.value.replace(/\D/g, "");
+  if (cpf.length !== 11) return;
+  _cpfAtual = cpf;
+
+  try {
+    const r = await fetch("{{ url_for('main.pre_cadastro_carregar', cpf_raw='00000000000') }}".replace("00000000000", cpf));
+    const data = await r.json();
+    if (!data.encontrado) return;
+    if (data.status === "ENVIADO" || data.status === "APROVADO") {
+      alertToast("Este CPF já possui um pré-cadastro enviado. Número do protocolo: " + (data.protocolo || ""), 6000);
+      return;
+    }
+    if (confirm(
+      "Encontramos um pré-cadastro em andamento para este CPF.\n" +
+      "Deseja continuar de onde parou (passo " + data.passo_atual + ")?"
+    )) {
+      preencherFormulario(data.dados);
+      showStep(Math.min(data.passo_atual, STEPS.length - 1));
+    }
+  } catch(e) {
+    console.warn("[auto-fill] erro:", e);
+  }
+});
+
+/* ── Converte ISO → DD/MM/AAAA ───────────────────────────── */
+function isoParaBR(v) {
+  if (!v) return '';
+  var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? (m[3] + '/' + m[2] + '/' + m[1]) : v;
+}
+
+/* ── Preencher formulário com dados do banco ─────────────── */
+function preencherFormulario(dados) {
+  function fillPasso(passoKey, dados) {
+    if (!dados) return;
+    Object.entries(dados).forEach(function([name, value]) {
+      const els = document.querySelectorAll('[name="' + name + '"]');
+      els.forEach(function(el) {
+        if (el.type === "checkbox") { el.checked = !!value; return; }
+        if (el.type === "file")     return;
+        if (el.multiple && Array.isArray(value)) {
+          Array.from(el.options).forEach(function(opt) {
+            opt.selected = value.includes(opt.value);
+          });
+          return;
+        }
+        // Campos de data: converter ISO → DD/MM/AAAA
+        var v = (value || "");
+        if (el.placeholder === "DD/MM/AAAA") v = isoParaBR(v);
+        el.value = v;
+      });
+    });
+  }
+  fillPasso("p2", dados.p2);
+  fillPasso("p3", dados.p3);
+  fillPasso("p4", dados.p4);
+  fillPasso("p5", dados.p5);
+  if (dados.p2 && dados.p2.cpf) _cpfAtual = dados.p2.cpf.replace(/\D/g, "");
+}
+
+/* ── Resumo dinâmico no passo 7 ──────────────────────────── */
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? (el.value || "—") : "—";
+}
+/* Converte "YYYY-MM-DD" → "DD/MM/YYYY"; outros valores passam sem alteração */
+function fmtDate(v) {
+  if (!v || v === '—') return v;
+  var m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? (m[3] + '/' + m[2] + '/' + m[1]) : v;
+}
+/* Retorna o texto visível de um <select> (não o value) */
+function selText(id) {
+  var el = document.getElementById(id);
+  if (!el || el.tagName !== 'SELECT') return val(id);
+  var idx = el.selectedIndex;
+  return (idx >= 0 && el.options[idx].text) ? el.options[idx].text : '—';
+}
+
+function preencherResumo() {
+  const bodies = {
+    "sumBody2": [
+      ["Categoria",       selText("categoria")],
+      ["Tipo de Inscrição", selText("tipo_inscricao")],
+      ["Nome",            val("nome")],
+      ["Nome Social",     val("nome_social")],
+      ["CPF",             val("cpf")],
+    ],
+    "sumBody3": [
+      ["Documento Nº",    val("doc_numero")],
+      ["Órgão Exp./UF",  val("doc_orgao") + " / " + val("doc_uf")],
+      ["Naturalidade",    val("naturalidade")],
+      ["Data Nascimento", fmtDate(val("data_nascimento"))],
+      ["Sexo",            selText("sexo")],
+      ["Estado Civil",    selText("estado_civil")],
+    ],
+    "sumBody4": [
+      ["E-mail",          val("email")],
+      ["Tel. Celular",    val("tel_celular")],
+      ["Tel. Residencial",val("tel_residencial")],
+      ["Logradouro",      val("res_logradouro")],
+      ["Cidade",          val("res_cidade")],
+      ["Pref. Correspondência", selText("tipo_correspondencia")],
+    ],
+    "sumBody5": [
+      ["Instituição",     val("instituicao")],
+      ["Curso",           val("curso")],
+      ["Nível Curso",     selText("nivel_curso")],
+      ["Data Colação",    fmtDate(val("data_colacao"))],
+      ["Data Conclusão",  fmtDate(val("data_conclusao"))],
+      ["A Distância",     val("a_distancia")],
+    ],
+    "sumBody6": [
+      ["Docs com arquivos",
+        String(document.querySelectorAll(".pcw-doc-indicator--ok").length) +
+        " de 12 itens preenchidos"],
+    ],
+  };
+
+  Object.entries(bodies).forEach(function([bodyId, rows]) {
+    const el = document.getElementById(bodyId);
+    if (!el) return;
+    el.innerHTML = rows.map(function(r) {
+      return '<div class="pcw-sum-row"><span class="pcw-sum-key">' + r[0] +
+             '</span><span class="pcw-sum-val">' + (r[1] || "—") + '</span></div>';
+    }).join("");
+  });
+}
+
+/* ── Finalizar cadastro (passo 7) ─────────────────────────── */
+async function finalizarCadastro() {
+  const senha    = document.getElementById("senha")?.value || "";
+  const confirma = document.getElementById("confirma_senha")?.value || "";
+
+  if (!_cpfAtual) { alertToast("CPF não identificado. Volte ao passo 2."); return; }
+  if (!senha) { alertField("senha", "Crie uma senha para finalizar."); return; }
+  if (senha.length < 8) { alertField("senha", "A senha deve ter pelo menos 8 caracteres."); return; }
+  if (senha !== confirma) { alertField("confirma_senha", "As senhas não conferem."); return; }
+
+  const btn = document.getElementById("btnEnviar");
+  btn.disabled = true;
+  btn.textContent = "Enviando...";
+
+  try {
+    const r = await fetch("{{ url_for('main.pre_cadastro_finalizar') }}", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ cpf: _cpfAtual, senha: senha, confirma_senha: confirma }),
+    });
+    const res = await r.json();
+    if (res.ok) {
+      // Redireciona para página de acompanhamento de status
+      if (res.pre_id) {
+        const statusUrl = "{{ url_for('main.pre_cadastro_status', pre_id='__ID__') }}".replace("__ID__", res.pre_id);
+        window.location.href = statusUrl;
+        return;
+      }
+      // Fallback: mostra protocolo inline
+      document.querySelector(".pcw-card").innerHTML =
+        '<div class="pcw-sucesso" style="text-align:center;padding:60px 20px">' +
+        '<svg viewBox="0 0 80 80" fill="none" width="72" height="72" style="margin:0 auto 20px;display:block">' +
+        '<circle cx="40" cy="40" r="38" stroke="#16a34a" stroke-width="3"/>' +
+        '<path d="M24 40l12 12 20-24" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+        '<h2 style="font-family:var(--font-display);font-size:22px;color:#15803d;margin-bottom:10px">Pré-Cadastro Enviado!</h2>' +
+        '<p style="font-size:15px;color:var(--gray-600);margin-bottom:20px">Seu pré-cadastro foi recebido com sucesso.<br>Guarde seu protocolo:</p>' +
+        '<div style="font-size:28px;font-weight:900;color:var(--teal-dark);letter-spacing:.08em;margin-bottom:24px">' + res.protocolo + '</div>' +
+        '<p style="font-size:13px;color:var(--gray-500)">O CRBM analisará sua documentação e entrará em contato pelo e-mail cadastrado.</p>' +
+        '<a href="/pre-cadastro" style="display:inline-block;margin-top:24px;padding:12px 28px;background:var(--teal);color:white;border-radius:8px;font-weight:700;text-decoration:none">Voltar ao Pré-Cadastro</a>' +
+        '</div>';
+      document.getElementById("pcwNav").style.display = "none";
+    } else {
+      alertToast(res.erro || "Erro ao enviar. Tente novamente.");
+      btn.disabled = false;
+      btn.innerHTML = '<svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> ENVIAR PRÉ-CADASTRO';
+    }
+  } catch(e) {
+    alertToast("Erro de conexão. Verifique sua internet e tente novamente.");
+    btn.disabled = false;
+    btn.textContent = "ENVIAR PRÉ-CADASTRO";
+  }
+}
+
+/* ── Senha: avaliar força ─────────────────────────────────── */
+function avaliarSenha(v) {
+  const fill = document.getElementById("strengthFill");
+  const text = document.getElementById("strengthText");
+  if (!fill || !text) return;
+  let score = 0;
+  if (v.length >= 8)  score++;
+  if (v.length >= 12) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  const levels = [
+    { pct: "0%",   color: "#e5e7eb", label: "" },
+    { pct: "25%",  color: "#ef4444", label: "Muito fraca" },
+    { pct: "50%",  color: "#f97316", label: "Fraca" },
+    { pct: "75%",  color: "#eab308", label: "Média" },
+    { pct: "90%",  color: "#22c55e", label: "Forte" },
+    { pct: "100%", color: "#16a34a", label: "Muito forte" },
+  ];
+  const l = levels[Math.min(score, 5)];
+  fill.style.width       = l.pct;
+  fill.style.background  = l.color;
+  text.textContent       = l.label;
+  text.style.color       = l.color;
+}
+
+function togglePw(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.type = el.type === "password" ? "text" : "password";
+}
+
+/* ── CEP mask ─────────────────────────────────────────────── */
+function maskCep(el) {
+  let v = el.value.replace(/\D/g, "").slice(0,8);
+  el.value = v.length > 5 ? v.slice(0,5) + "-" + v.slice(5) : v;
+}
+document.querySelectorAll("[id$='_cep']").forEach(function(el) {
+  el.addEventListener("input", function() { maskCep(el); });
+});
+
+/* ── Telefone mask ────────────────────────────────────────── */
+function maskTel(el) {
+  let v = el.value.replace(/\D/g, "").slice(0,11);
+  if (v.length === 11) {
+    el.value = "(" + v.slice(0,2) + ") " + v.slice(2,7) + "-" + v.slice(7);
+  } else if (v.length >= 2) {
+    el.value = "(" + v.slice(0,2) + ") " + v.slice(2,6) + (v.length > 6 ? "-" + v.slice(6) : "");
+  } else {
+    el.value = v;
+  }
+}
+document.querySelectorAll(".pcw-input--mask-tel").forEach(function(el) {
+  el.addEventListener("input", function() { maskTel(el); });
+});
+
+/* ── CPF mask ─────────────────────────────────────────────── */
+const cpfEl = document.getElementById("cpf");
+if (cpfEl) {
+  cpfEl.addEventListener("input", function() {
+    let v = cpfEl.value.replace(/\D/g, "").slice(0,11);
+    v = v.replace(/(\d{3})(\d)/, "$1.$2")
+         .replace(/(\d{3})(\d)/, "$1.$2")
+         .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+    cpfEl.value = v;
+  });
+}
+
+/* ── Buscar CEP via ViaCEP ──────────────────────────────── */
+function buscarCep(prefix) {
+  const cepEl = document.getElementById(prefix + "_cep");
+  if (!cepEl) return;
+  const cep = cepEl.value.replace(/\D/g, "");
+  if (cep.length !== 8) { alertField(prefix + "_cep", "Informe um CEP com 8 dígitos."); return; }
+  fetch("https://viacep.com.br/ws/" + cep + "/json/")
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.erro) { alertField(prefix + "_cep", "CEP não encontrado."); return; }
+      function set(id, val) { const e = document.getElementById(id); if (e) e.value = val || ""; }
+      set(prefix + "_logradouro", d.logradouro);
+      set(prefix + "_bairro",     d.bairro);
+      set(prefix + "_cidade",     d.localidade);
+    })
+    .catch(function() { alertField(prefix + "_cep", "Erro ao buscar CEP."); });
+}
+
+/* ── Toggle campo pai/mãe não declarado ──────────────────── */
+function toggleField(fieldId, disabled) {
+  const el = document.getElementById(fieldId);
+  if (!el) return;
+  el.disabled = disabled;
+  const wrap = el.closest(".pcw-field");
+  if (wrap) wrap.style.opacity = disabled ? ".4" : "1";
+  if (disabled) el.value = "";
+}
+
+/* ── Upload: atualiza contador e indicador ───────────────── */
+function updateCount(countId, input) {
+  const el = document.getElementById(countId);
+  if (!el) return;
+  const n = input.files ? input.files.length : 0;
+  el.innerHTML = "QTD. ARQUIVOS <strong>" + n + "</strong>";
+  el.style.background = n > 0 ? "var(--teal)" : "";
+  el.style.color       = n > 0 ? "white" : "";
+}
+function updateIndicator(indId, input) {
+  const el = document.getElementById(indId);
+  if (!el) return;
+  const n = input.files ? input.files.length : 0;
+  el.classList.toggle("pcw-doc-indicator--ok", n > 0);
+}
+
+/* ── Toolbar: confirmar exclusão / salvar e sair ─────────── */
+function confirmarExcluir() {
+  if (confirm("Tem certeza que deseja excluir este pré-cadastro?\nEsta ação não pode ser desfeita.")) {
+    window.location.href = "/pre-cadastro";
+  }
+}
+function salvarESair() {
+  if (_cpfAtual && current > 0) {
+    salvarPasso(current + 1, coletarDadosPasso(current)).then(function() {
+      alertToast("Dados salvos! Você pode continuar depois informando seu CPF.", 4000);
+    });
+  } else {
+    alertToast("Dados salvos! Você pode continuar depois informando seu CPF.", 4000);
+  }
+}
+
+/* ── Toast de alerta ──────────────────────────────────────── */
+function alertToast(msg, ms) {
+  const existing = document.getElementById("pcw-alert-toast");
+  if (existing) existing.remove();
+  const toast = document.createElement("div");
+  toast.id = "pcw-alert-toast";
+  toast.className = "pcw-toast";
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(function() { toast.classList.add("pcw-toast--visible"); }, 50);
+  setTimeout(function() {
+    toast.classList.remove("pcw-toast--visible");
+    setTimeout(function() { toast.remove(); }, 300);
+  }, ms || 3000);
+}
+
+function alertField(fieldId, msg) {
+  const el = document.getElementById(fieldId);
+  if (el) {
+    el.focus();
+    el.classList.add("pcw-input--error");
+    el.addEventListener("input", function() { el.classList.remove("pcw-input--error"); }, { once: true });
+  }
+  alertToast(msg);
+}
+
+/* ── Hamburger ────────────────────────────────────────────── */
+const hamburger  = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener("click", function() { mobileMenu.classList.toggle("open"); });
+}
+
+/* ── Init ─────────────────────────────────────────────────── */
+showStep(0);
+
+/* ── Multi-Select com busca e tags ─────────────────────────────── */
+(function initMultiSelects() {
+  // Normaliza texto para busca (remove acentos, minúsculas)
+  function norm(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  }
+
+  function buildDropdown(msId) {
+    var sel  = document.getElementById(msId);
+    var drop = document.getElementById('ms-' + msId.replace('_atuacao','') + 's-dropdown')
+            || document.getElementById('ms-' + msId.split('_')[0] + 's-dropdown')
+            || document.getElementById('ms-areas-dropdown');
+    if (!sel || !drop) return;
+    drop.innerHTML = '';
+    Array.from(sel.options).forEach(function(opt) {
+      var item = document.createElement('div');
+      item.className = 'pcw-ms-item' + (opt.selected ? ' sel' : '');
+      item.textContent = opt.value;
+      item.dataset.value = opt.value;
+      item.addEventListener('mousedown', function(e) {
+        e.preventDefault();
+        msToggleVal(msId, opt.value);
+      });
+      drop.appendChild(item);
+    });
+    var empty = document.createElement('div');
+    empty.className = 'pcw-ms-empty';
+    empty.id = 'ms-areas-empty';
+    empty.style.display = 'none';
+    empty.textContent = 'Nenhuma área encontrada.';
+    drop.appendChild(empty);
+  }
+
+  function renderTags(msId) {
+    var sel      = document.getElementById(msId);
+    var tagsEl   = document.getElementById('ms-' + msId.split('_')[0] + 's-tags')
+                || document.getElementById('ms-areas-tags');
+    var searchEl = document.getElementById('ms-' + msId.split('_')[0] + 's-search')
+                || document.getElementById('ms-areas-search');
+    if (!sel || !tagsEl) return;
+    // Remove tags antigas (preserva o input)
+    Array.from(tagsEl.querySelectorAll('.pcw-ms-tag')).forEach(function(t){ t.remove(); });
+    // Insere tags para cada opção selecionada
+    Array.from(sel.options).filter(function(o){ return o.selected; }).forEach(function(opt) {
+      var tag = document.createElement('span');
+      tag.className = 'pcw-ms-tag';
+      tag.title = opt.value;
+      var label = document.createElement('span');
+      label.textContent = opt.value;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pcw-ms-tag-x';
+      btn.innerHTML = '&#215;';
+      btn.title = 'Remover ' + opt.value;
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        msToggleVal(msId, opt.value);
+      });
+      tag.appendChild(label);
+      tag.appendChild(btn);
+      tagsEl.insertBefore(tag, searchEl);
+    });
+    // Atualiza itens do dropdown
+    var drop = document.getElementById('ms-areas-dropdown');
+    if (drop) {
+      Array.from(drop.querySelectorAll('.pcw-ms-item')).forEach(function(item) {
+        var opt = sel.querySelector('option[value="' + CSS.escape(item.dataset.value) + '"]');
+        item.classList.toggle('sel', !!(opt && opt.selected));
+      });
+    }
+  }
+
+  window.msToggleVal = function(msId, value) {
+    var sel = document.getElementById(msId);
+    if (!sel) return;
+    var opt = sel.querySelector('option[value="' + value.replace(/"/g,'\"') + '"]');
+    if (opt) opt.selected = !opt.selected;
+    renderTags(msId);
+  };
+
+  window.msSearch = function(input, shortId) {
+    var q    = norm(input.value);
+    var drop = document.getElementById('ms-' + shortId + 's-dropdown')
+            || document.getElementById('ms-areas-dropdown');
+    if (!drop) return;
+    msOpen(shortId);
+    var visible = 0;
+    Array.from(drop.querySelectorAll('.pcw-ms-item')).forEach(function(item) {
+      var match = !q || norm(item.dataset.value || item.textContent).includes(q);
+      item.classList.toggle('hidden', !match);
+      if (match) visible++;
+    });
+    var empty = drop.querySelector('.pcw-ms-empty');
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  };
+
+  window.msOpen = function(shortId) {
+    var box  = document.getElementById('ms-' + shortId + 's-box')
+            || document.getElementById('ms-areas-box');
+    var drop = document.getElementById('ms-' + shortId + 's-dropdown')
+            || document.getElementById('ms-areas-dropdown');
+    if (box)  box.classList.add('open');
+    if (drop) drop.classList.add('open');
+  };
+
+  window.msClose = function(shortId) {
+    var box  = document.getElementById('ms-' + shortId + 's-box')
+            || document.getElementById('ms-areas-box');
+    var drop = document.getElementById('ms-' + shortId + 's-dropdown')
+            || document.getElementById('ms-areas-dropdown');
+    var srch = document.getElementById('ms-' + shortId + 's-search')
+            || document.getElementById('ms-areas-search');
+    if (box)  box.classList.remove('open');
+    if (drop) drop.classList.remove('open');
+    if (srch) { srch.value = ''; msSearch(srch, shortId); }
+  };
+
+  window.msBoxClick = function(shortId) {
+    var drop = document.getElementById('ms-' + shortId + 's-dropdown')
+            || document.getElementById('ms-areas-dropdown');
+    var srch = document.getElementById('ms-' + shortId + 's-search')
+            || document.getElementById('ms-areas-search');
+    if (drop && drop.classList.contains('open')) {
+      msClose(shortId);
+    } else {
+      msOpen(shortId);
+      if (srch) srch.focus();
+    }
+  };
+
+  window.msClearAll = function(shortId) {
+    var msId = shortId === 'areas' ? 'areas_atuacao' : shortId;
+    var sel  = document.getElementById(msId);
+    if (sel) Array.from(sel.options).forEach(function(o){ o.selected = false; });
+    renderTags(msId);
+  };
+
+  // Inicializa o multi-select de áreas
+  buildDropdown('areas_atuacao');
+  renderTags('areas_atuacao');
+
+  // Fecha dropdown ao clicar fora
+  document.addEventListener('click', function(e) {
+    var wrap = document.getElementById('ms-areas-wrap');
+    if (wrap && !wrap.contains(e.target)) msClose('areas');
+  });
+
+  // Patch em preencherFormulario: após preencher o select areas_atuacao, re-renderiza tags
+  var _origPreencher = window.preencherFormulario;
+  if (_origPreencher) {
+    window.preencherFormulario = function(dados) {
+      _origPreencher(dados);
+      // Re-render tags após auto-fill
+      setTimeout(function() {
+        renderTags('areas_atuacao');
+        // (datas já convertidas em fillPasso)
+      }, 50);
+    };
+  }
+})();
+
+/* ── Máscara DD/MM/AAAA para campos de data ─────────────── */
+(function() {
+  document.querySelectorAll('input[placeholder="DD/MM/AAAA"]').forEach(function(el) {
+    el.addEventListener('input', function() {
+      var cur = el.selectionStart;
+      var v = el.value.replace(/\D/g, '').slice(0, 8);
+      var fmt = v;
+      if (v.length >= 5)      fmt = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+      else if (v.length >= 3) fmt = v.slice(0,2) + '/' + v.slice(2);
+      el.value = fmt;
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

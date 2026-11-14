@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Admin — {{ pre_cad.nome or 'Pré-Cadastro' }} — CRBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <style>
+    .adm-wrap    { max-width: 960px; margin: 0 auto; padding: 28px 20px 80px; }
+    .adm-back    { display:inline-flex; align-items:center; gap:6px; font-size:.8rem; font-weight:700; color:#4a7a84; text-decoration:none; margin-bottom:18px; }
+    .adm-back:hover { color:var(--teal); }
+    /* Identity card */
+    .adm-id-card { background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%); border-radius:10px; padding:22px 26px 18px; color:#fff; margin-bottom:20px; }
+    .adm-id-name { font-family:var(--font-display); font-size:1.3rem; font-weight:800; letter-spacing:.04em; margin:0 0 12px; }
+    .adm-id-meta { display:flex; flex-wrap:wrap; gap:18px; }
+    .adm-id-item { display:flex; flex-direction:column; gap:2px; }
+    .adm-id-lbl  { font-size:.66rem; font-weight:700; opacity:.72; letter-spacing:.08em; text-transform:uppercase; }
+    .adm-id-val  { font-size:.86rem; font-weight:600; }
+    /* Status + protocolo row */
+    .adm-status-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+    .adm-badge    { display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:8px; border:2px solid currentColor; }
+    .adm-badge--yellow{ color:#b45309; background:#fef3c7; border-color:#fbbf24; }
+    .adm-badge--blue  { color:#1e40af; background:#dbeafe; border-color:#60a5fa; }
+    .adm-badge--green { color:#15803d; background:#dcfce7; border-color:#4ade80; }
+    .adm-badge--red   { color:#b91c1c; background:#fee2e2; border-color:#f87171; }
+    .adm-badge--gray  { color:#374151; background:#f3f4f6; border-color:#9ca3af; }
+    .adm-badge-icon   { width:22px; height:22px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+    .adm-badge-icon svg { width:20px; height:20px; stroke:currentColor; }
+    .adm-badge-label  { font-family:var(--font-display); font-size:.95rem; font-weight:800; letter-spacing:.05em; }
+    .adm-badge-sub    { font-size:.66rem; font-weight:600; opacity:.7; letter-spacing:.06em; margin-top:1px; }
+    .adm-proto   { font-family:monospace; font-size:1.05rem; font-weight:800; color:var(--teal-dark); }
+    .adm-proto-lbl{ font-size:.68rem; font-weight:700; color:#6b7280; letter-spacing:.06em; display:block; margin-bottom:2px; }
+    /* Seção de mudança de status */
+    .adm-section  { background:#fff; border:1px solid #d6e4ec; border-radius:10px; padding:20px 22px; margin-bottom:20px; }
+    .adm-section-title { font-family:var(--font-display); font-size:.92rem; font-weight:800; color:var(--teal-dark); margin:0 0 14px; display:flex; align-items:center; gap:7px; }
+    .adm-status-btns { display:flex; flex-wrap:wrap; gap:8px; }
+    .adm-status-btn  { padding:8px 16px; border:none; border-radius:6px; font-size:.8rem; font-weight:700; font-family:inherit; cursor:pointer; transition:opacity .2s; }
+    .adm-status-btn--analise { background:#dbeafe; color:#1e40af; }
+    .adm-status-btn--deferir { background:#dcfce7; color:#15803d; }
+    .adm-status-btn--indefir { background:#fee2e2; color:#b91c1c; }
+    .adm-status-btn--envio   { background:#fef3c7; color:#b45309; }
+    .adm-status-btn:hover    { opacity:.8; }
+    .adm-status-btn.current  { outline:2px solid currentColor; outline-offset:2px; }
+    /* Timeline */
+    .adm-timeline { display:flex; flex-direction:column; gap:0; }
+    .adm-tl-item  { display:flex; gap:14px; padding-bottom:18px; position:relative; }
+    .adm-tl-item::before { content:''; position:absolute; left:15px; top:30px; bottom:0; width:2px; background:#e5eef2; }
+    .adm-tl-item:last-child::before { display:none; }
+    .adm-tl-dot   { width:32px; height:32px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; z-index:1; margin-top:2px; }
+    .adm-tl-dot svg { width:14px; height:14px; stroke:currentColor; flex-shrink:0; }
+    .adm-tl-dot--info    { background:#dbeafe; color:#1e40af; }
+    .adm-tl-dot--alerta  { background:#fef3c7; color:#b45309; }
+    .adm-tl-dot--motivo  { background:#fee2e2; color:#b91c1c; }
+    .adm-tl-dot--retorno { background:#dcfce7; color:#15803d; }
+    .adm-tl-body  { flex:1; }
+    .adm-tl-type  { font-size:.7rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+    .adm-tl-msg   { font-size:.85rem; line-height:1.55; color:#1f2937; background:#f8fbfc; border:1px solid #e5eef2; border-radius:7px; padding:10px 13px; }
+    .adm-tl-meta  { font-size:.72rem; color:#6b7280; margin-top:5px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .adm-tl-actions{ display:flex; gap:6px; }
+    .adm-tl-edit-btn{ font-size:.72rem; padding:3px 10px; border-radius:5px; border:1px solid #c8d8e4; background:#fff; color:#4a7a84; cursor:pointer; font-family:inherit; font-weight:600; }
+    .adm-tl-edit-btn:hover { background:#f0f8fa; }
+    .adm-tl-del-btn { font-size:.72rem; padding:3px 10px; border-radius:5px; border:1px solid #fca5a5; background:#fff; color:#b91c1c; cursor:pointer; font-family:inherit; font-weight:600; }
+    .adm-tl-del-btn:hover { background:#fee2e2; }
+    /* Edit form inline */
+    .adm-edit-form { display:none; margin-top:8px; }
+    .adm-edit-form.open { display:block; }
+    .adm-edit-form textarea { width:100%; min-height:70px; padding:8px 10px; border:1.5px solid #c8d8e4; border-radius:6px; font-size:.83rem; font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; }
+    .adm-edit-form textarea:focus { border-color:var(--teal); }
+    .adm-edit-row { display:flex; gap:8px; margin-top:6px; align-items:center; flex-wrap:wrap; }
+    .adm-edit-select { padding:6px 10px; border:1.5px solid #c8d8e4; border-radius:6px; font-size:.8rem; font-family:inherit; outline:none; }
+    .adm-edit-save { padding:6px 14px; background:var(--teal); color:#fff; border:none; border-radius:6px; font-size:.8rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    .adm-edit-cancel { padding:6px 14px; background:#f3f4f6; color:#374151; border:none; border-radius:6px; font-size:.8rem; cursor:pointer; font-family:inherit; }
+    /* Formulário nova notificação */
+    .adm-notif-form textarea { width:100%; min-height:90px; padding:10px 12px; border:1.5px solid #c8d8e4; border-radius:7px; font-size:.85rem; font-family:inherit; resize:vertical; outline:none; box-sizing:border-box; margin-bottom:10px; }
+    .adm-notif-form textarea:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,150,160,.1); }
+    .adm-notif-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .adm-notif-sel { padding:9px 12px; border:1.5px solid #c8d8e4; border-radius:7px; font-size:.83rem; font-family:inherit; outline:none; }
+    .adm-notif-sel:focus { border-color:var(--teal); }
+    .adm-notif-send { padding:9px 22px; background:var(--teal); color:#fff; border:none; border-radius:7px; font-size:.85rem; font-weight:700; cursor:pointer; font-family:inherit; transition:background .2s; }
+    .adm-notif-send:hover { background:var(--teal-dark); }
+    /* Flash */
+    .adm-flash-list { list-style:none; padding:0; margin:0 0 16px; }
+    .adm-flash { padding:10px 16px; border-radius:7px; font-size:.85rem; font-weight:600; margin-bottom:8px; }
+    .adm-flash--success { background:#dcfce7; color:#15803d; }
+    .adm-flash--danger  { background:#fee2e2; color:#b91c1c; }
+    .adm-flash--warning { background:#fef3c7; color:#b45309; }
+    /* Empty timeline */
+    .adm-tl-empty { font-size:.83rem; color:#9ca3af; text-align:center; padding:20px 0; font-style:italic; }
+  </style>
+</head>
+<body class="pcw-body">
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text"><span class="logo-sigla">crbm</span><span class="logo-num">1</span></div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('admin.pre_cadastros_lista') }}" class="nav-link active">Admin — Pré-Cadastros</a>
+      <a href="{{ url_for('main.dashboard') }}"           class="nav-link">Dashboard</a>
+      <a href="{{ url_for('auth.logout') }}"              class="nav-link">Sair</a>
+    </nav>
+  </div>
+</header>
+
+<div class="adm-wrap">
+
+  <!-- Voltar -->
+  <a href="{{ url_for('admin.pre_cadastros_lista') }}" class="adm-back">
+    ← Voltar à lista
+  </a>
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul class="adm-flash-list">
+      {% for cat, msg in messages %}
+      <li class="adm-flash adm-flash--{{ cat }}">{{ msg }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endwith %}
+
+  <!-- ── Cabeçalho identidade ── -->
+  <div class="adm-id-card">
+    <h1 class="adm-id-name">{{ (pre_cad.nome or 'Nome não informado') | upper }}</h1>
+    <div class="adm-id-meta">
+      {% set c = pre_cad.cpf or '' %}
+      <div class="adm-id-item">
+        <span class="adm-id-lbl">CPF</span>
+        <span class="adm-id-val" style="font-family:monospace">
+          {%- if c | length == 11 -%}{{ c[:3] }}.{{ c[3:6] }}.{{ c[6:9] }}-{{ c[9:] }}{%- else -%}{{ c }}{%- endif -%}
+        </span>
+      </div>
+      <div class="adm-id-item">
+        <span class="adm-id-lbl">Categoria</span>
+        <span class="adm-id-val">{{ pre_cad.categoria or '—' }}</span>
+      </div>
+      <div class="adm-id-item">
+        <span class="adm-id-lbl">Tipo de Inscrição</span>
+        <span class="adm-id-val">{{ pre_cad.tipo_inscricao_label }}</span>
+      </div>
+      {% if pre_cad.email %}
+      <div class="adm-id-item">
+        <span class="adm-id-lbl">E-mail</span>
+        <span class="adm-id-val">{{ pre_cad.email }}</span>
+      </div>
+      {% endif %}
+      {% set p5 = dados.get('p5', {}) %}
+      {% if p5.get('curso') %}
+      <div class="adm-id-item">
+        <span class="adm-id-lbl">Curso</span>
+        <span class="adm-id-val">{{ p5.get('curso') }}</span>
+      </div>
+      {% endif %}
+      <div class="adm-id-item">
+        <span class="adm-id-lbl">Passo</span>
+        <span class="adm-id-val">{{ pre_cad.passo_atual or 1 }}/7</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Status + Protocolo ── -->
+  <div class="adm-status-row">
+    <div class="adm-badge adm-badge--{{ status_info.cor }}">
+      <div class="adm-badge-icon">
+        {%- if status_info.cor == 'yellow' -%}
+          <!-- Etiqueta — PENDENTE -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="3.5"/></svg>
+        {%- elif status_info.cor == 'blue' -%}
+          <!-- Relógio — EM ANÁLISE -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        {%- elif status_info.cor == 'green' -%}
+          <!-- Check — DEFERIDO -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {%- elif status_info.cor == 'red' -%}
+          <!-- X — INDEFERIDO -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        {%- else -%}
+          <!-- Documento — EM ANDAMENTO -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        {%- endif -%}
+      </div>
+      <div>
+        <div class="adm-badge-label">{{ status_info.label }}</div>
+        <div class="adm-badge-sub">{% if status_info.cor == 'yellow' %}SITUAÇÃO DO PRÉ-CADASTRO{% else %}SITUAÇÃO DO REGISTRO{% endif %}</div>
+      </div>
+    </div>
+    {% if pre_cad.protocolo %}
+    <div>
+      <span class="adm-proto-lbl">PROTOCOLO</span>
+      <span class="adm-proto">{{ pre_cad.protocolo }}</span>
+    </div>
+    {% endif %}
+    {% if pre_cad.data_atualizacao %}
+    <div>
+      <span class="adm-proto-lbl">ÚLTIMA ATUALIZAÇÃO</span>
+      <span class="adm-proto" style="font-size:.85rem;letter-spacing:.01em">
+        {{ pre_cad.data_atualizacao.strftime('%d/%m/%Y %H:%M') }}
+      </span>
+    </div>
+    {% endif %}
+    <!-- Link para ver página pública -->
+    <a href="{{ url_for('main.pre_cadastro_status', pre_id=pre_cad.id) }}"
+       target="_blank"
+       style="margin-left:auto;font-size:.78rem;font-weight:700;color:var(--teal);text-decoration:none;border:1.5px solid var(--teal);padding:6px 14px;border-radius:6px">
+      Ver página pública ↗
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       MUDAR STATUS
+  ═══════════════════════════════════════════════════ -->
+  <div class="adm-section">
+    <h2 class="adm-section-title">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+      </svg>
+      Alterar Situação
+    </h2>
+    <div class="adm-status-btns">
+
+      <!-- PENDENTE (ENVIADO) -->
+      <form method="POST" action="{{ url_for('admin.pre_cadastro_mudar_status', pre_id=pre_cad.id) }}"
+            style="display:contents">
+        <input type="hidden" name="status" value="ENVIADO"/>
+        <button type="submit" class="adm-status-btn adm-status-btn--envio
+          {{ 'current' if pre_cad.status.value == 'ENVIADO' else '' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" style="margin-right:4px;vertical-align:middle"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="3.5"/></svg>
+          Pendente
+        </button>
+      </form>
+
+      <!-- EM ANÁLISE -->
+      <form method="POST" action="{{ url_for('admin.pre_cadastro_mudar_status', pre_id=pre_cad.id) }}"
+            style="display:contents">
+        <input type="hidden" name="status" value="EM_ANALISE"/>
+        <button type="submit" class="adm-status-btn adm-status-btn--analise
+          {{ 'current' if pre_cad.status.value == 'EM_ANALISE' else '' }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" style="margin-right:4px;vertical-align:middle"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Em Análise
+        </button>
+      </form>
+
+      <!-- DEFERIR -->
+      <button type="button" class="adm-status-btn adm-status-btn--deferir
+        {{ 'current' if pre_cad.status.value == 'APROVADO' else '' }}"
+        onclick="document.getElementById('formDeferir').style.display='block'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" style="margin-right:4px;vertical-align:middle"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        Deferir
+      </button>
+      <div id="formDeferir" style="display:none;width:100%">
+        <form method="POST" action="{{ url_for('admin.pre_cadastro_mudar_status', pre_id=pre_cad.id) }}">
+          <input type="hidden" name="status" value="APROVADO"/>
+          <textarea name="mensagem_auto" class="adm-notif-form" style="width:100%;min-height:60px;padding:8px 10px;border:1.5px solid #c8d8e4;border-radius:6px;font-family:inherit;font-size:.83rem;margin-top:8px;box-sizing:border-box"
+            placeholder="Mensagem automática ao deferir (opcional)..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button type="submit" class="adm-notif-send" style="background:#15803d">Confirmar Deferimento</button>
+            <button type="button" class="adm-edit-cancel" onclick="document.getElementById('formDeferir').style.display='none'">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- INDEFERIR -->
+      <button type="button" class="adm-status-btn adm-status-btn--indefir
+        {{ 'current' if pre_cad.status.value == 'REJEITADO' else '' }}"
+        onclick="document.getElementById('formIndefir').style.display='block'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" style="margin-right:4px;vertical-align:middle"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        Indeferir
+      </button>
+      <div id="formIndefir" style="display:none;width:100%">
+        <form method="POST" action="{{ url_for('admin.pre_cadastro_mudar_status', pre_id=pre_cad.id) }}">
+          <input type="hidden" name="status" value="REJEITADO"/>
+          <textarea name="mensagem_auto" style="width:100%;min-height:60px;padding:8px 10px;border:1.5px solid #c8d8e4;border-radius:6px;font-family:inherit;font-size:.83rem;margin-top:8px;box-sizing:border-box"
+            placeholder="Motivo do indeferimento (opcional)..."></textarea>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button type="submit" class="adm-notif-send" style="background:#b91c1c">Confirmar Indeferimento</button>
+            <button type="button" class="adm-edit-cancel" onclick="document.getElementById('formIndefir').style.display='none'">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       HISTÓRICO DE NOTIFICAÇÕES
+  ═══════════════════════════════════════════════════ -->
+  <div class="adm-section">
+    <h2 class="adm-section-title">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+        <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zm0 16a2 2 0 01-2-2h4a2 2 0 01-2 2z"/>
+      </svg>
+      Histórico de Notificações
+      <span style="background:#e5eef2;border-radius:12px;padding:1px 8px;font-size:.72rem;color:#4a7a84;margin-left:4px">
+        {{ notificacoes | length }}
+      </span>
+    </h2>
+
+    <div class="adm-timeline">
+      {% if notificacoes %}
+        {% for notif in notificacoes %}
+        {% set tipo_l = notif.tipo.value | lower %}
+        <div class="adm-tl-item" id="notif-{{ notif.id }}">
+          <div class="adm-tl-dot adm-tl-dot--{{ tipo_l }}">
+            {%- if tipo_l == 'retorno' -%}
+              <!-- Check — retorno -->
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            {%- elif tipo_l == 'motivo' -%}
+              <!-- Exclamação — motivo/exigência -->
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="4"/></svg>
+            {%- elif tipo_l == 'alerta' -%}
+              <!-- Triângulo — alerta -->
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3.5"/></svg>
+            {%- else -%}
+              <!-- Círculo com i — informação -->
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12.01" y2="8" stroke-width="3.5"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+            {%- endif -%}
+          </div>
+          <div class="adm-tl-body">
+            <div class="adm-tl-type" style="
+              color: {% if tipo_l == 'retorno' %}#15803d{% elif tipo_l == 'motivo' %}#b91c1c{% elif tipo_l == 'alerta' %}#b45309{% else %}#1e40af{% endif %}
+            ">{{ notif.tipo.value }}</div>
+            <div class="adm-tl-msg">{{ notif.mensagem }}</div>
+            <div class="adm-tl-meta">
+              <span>{{ notif.data_envio.strftime('%d/%m/%Y às %H:%M') }}</span>
+              {% if notif.enviado_por %}<span>por <strong>{{ notif.enviado_por }}</strong></span>{% endif %}
+              <div class="adm-tl-actions">
+                <button type="button" class="adm-tl-edit-btn"
+                        onclick="toggleEdit({{ notif.id }})">Editar</button>
+                <form method="POST" style="display:contents"
+                      action="{{ url_for('admin.notificacao_excluir', pre_id=pre_cad.id, nid=notif.id) }}"
+                      onsubmit="return confirm('Remover esta notificação?')">
+                  <button type="submit" class="adm-tl-del-btn">Excluir</button>
+                </form>
+              </div>
+            </div>
+            <!-- Formulário de edição inline -->
+            <div class="adm-edit-form" id="editForm-{{ notif.id }}">
+              <form method="POST"
+                    action="{{ url_for('admin.notificacao_editar', pre_id=pre_cad.id, nid=notif.id) }}">
+                <textarea name="mensagem" rows="3">{{ notif.mensagem }}</textarea>
+                <div class="adm-edit-row">
+                  <select name="tipo" class="adm-edit-select">
+                    {% for t in TipoNotificacao %}
+                    <option value="{{ t.value }}" {% if t == notif.tipo %}selected{% endif %}>{{ t.value }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="adm-edit-save">Salvar</button>
+                  <button type="button" class="adm-edit-cancel" onclick="toggleEdit({{ notif.id }})">Cancelar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="adm-tl-empty">Nenhuma notificação enviada ainda.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       EDITAR DADOS DO REGISTRO
+  ═══════════════════════════════════════════════════ -->
+  <div class="adm-section" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div>
+      <h2 class="adm-section-title" style="margin:0">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+          <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+        </svg>
+        Editar Dados do Registro
+      </h2>
+      <p style="font-size:.78rem;color:#6b7280;margin:6px 0 0">Edite todos os dados do pré-cadastro em uma página dedicada.</p>
+    </div>
+    <a href="{{ url_for('admin.pre_cadastro_editar', pre_id=pre_cad.id) }}"
+       style="display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--teal);color:#fff;border-radius:7px;font-size:.85rem;font-weight:700;text-decoration:none;transition:background .2s;white-space:nowrap">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+        <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+      </svg>
+      Abrir Editor Completo
+    </a>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════
+       ENVIAR NOVA NOTIFICAÇÃO
+  ═══════════════════════════════════════════════════ -->
+  <div class="adm-section">
+    <h2 class="adm-section-title">
+      <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+        <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"/>
+      </svg>
+      Enviar Notificação
+    </h2>
+    <form method="POST"
+          action="{{ url_for('admin.pre_cadastro_notificar', pre_id=pre_cad.id) }}"
+          class="adm-notif-form">
+      <textarea name="mensagem" placeholder="Digite a mensagem para o solicitante..." required></textarea>
+      <div class="adm-notif-row">
+        <select name="tipo" class="adm-notif-sel">
+          <option value="INFO">INFORMAÇÃO</option>
+          <option value="ALERTA">ALERTA</option>
+          <option value="MOTIVO">MOTIVO / EXIGÊNCIA</option>
+          <option value="RETORNO">RETORNO DO CRBM</option>
+        </select>
+        <button type="submit" class="adm-notif-send">Enviar Notificação →</button>
+      </div>
+    </form>
+  </div>
+
+</div><!-- /adm-wrap -->
+
+<script>
+function toggleEdit(id) {
+  var f = document.getElementById('editForm-' + id);
+  if (f) f.classList.toggle('open');
+}
+</script>
+</body>
+</html>

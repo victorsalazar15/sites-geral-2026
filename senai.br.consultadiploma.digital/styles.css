@@ -1,0 +1,214 @@
+body {
+    background-color: #f9f9f9;
+    font-family: "Arial", sans-serif;
+    color: #333;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Cabeçalho Superior */
+.top-bar {
+    background-color: #c50000;
+    color: white;
+    font-size: 0.9em;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.top-bar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+}
+
+.top-bar a:hover {
+    color: #ffddcc;
+}
+
+/* Navbar */
+.navbar-custom {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-custom .nav-link {
+    color: #333;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #c50000;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background-color: #f0f0f0;
+    padding: 10px 20px;
+    font-size: 0.9em;
+    font-weight: bold;
+    border-radius: 5px;
+    margin: 20px 0;
+    color: #666;
+}
+
+/* Título Principal */
+.title {
+    font-size: 2em;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+    margin-top: 30px;
+}
+
+.certificado {
+    color: #28a745;
+    text-align: center;
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+/* Seções do Certificado */
+.section-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 10px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1em;
+    color: #555;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.section-box strong {
+    color: #333;
+}
+
+/* Footer */
+.footer-main {
+    background-color: #c50000;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.footer-main a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-main a:hover {
+    color: #ffddcc;
+}
+
+.footer-main .social-icons a {
+    color: white;
+    margin: 0 10px;
+    font-size: 1.4em;
+    transition: color 0.3s ease;
+}
+
+.footer-main .social-icons a:hover {
+    color: #ffddcc;
+}
+
+.footer-bottom {
+    background-color: #a00000;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* Barra de Progresso Suave */
+.popup-progress-container {
+    width: 100%;
+    height: 20px;
+    background: #f3f3f3;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.popup-progress-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff6f6f);
+    border-radius: 10px;
+    transition: width 1s linear;
+}
+
+/* Cards no Conteúdo */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #c50000;
+}
+
+.card-text {
+    font-size: 1em;
+    color: #666;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .section-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .breadcrumb {
+        text-align: center;
+    }
+
+    .title {
+        font-size: 1.5em;
+    }
+
+    .card {
+        width: 100%;
+    }
+}

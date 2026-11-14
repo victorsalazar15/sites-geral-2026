@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel Administrativo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_dashboard.css') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+  <script src="{{ url_for('static', filename='js/scripts_dashboard.js') }}" defer></script>
+</head>
+<body>
+
+  <!-- 🔔 Alerta Dinâmico -->
+  <div id="alerta-substituto" class="alert-personalizado"></div>
+
+  <!-- ✅ Mensagens de Feedback -->
+{% if msg_sucesso %}
+  <p class="mensagem sucesso">{{ msg_sucesso }}</p>
+{% endif %}
+{% if msg_erro %}
+  <p class="mensagem erro">{{ msg_erro }}</p>
+{% endif %}
+
+  <!-- 🧠 Título Principal -->
+<header class="painel-header">
+
+<nav class="painel-abas">
+  <a href="/painel"           class="aba ativa">Painel Principal</a>
+  <a href="/privado/admin"    class="aba">Provas Sociais</a>
+  <a href="/painel/redirects" class="aba">Redirecionamentos</a>
+</nav>
+
+  <h1>
+    Painel de Administração
+    {% if session.get('admin_username') %}
+      - {{ session.get('admin_username') }}
+    {% endif %}
+  </h1>
+</header>
+
+  <!-- 🔒 Seção: Controle de Acesso -->
+<form id="form-modo-acesso" method="POST">
+  <label>Modo de Acesso:</label>
+  <select name="modo">
+    <option value="automatico" {% if modo == 'automatico' %}selected{% endif %}>Automático</option>
+    <option value="bloqueado" {% if modo == 'bloqueado' %}selected{% endif %}>Bloquear Todos</option>
+    <option value="permitir" {% if modo == 'permitir' %}selected{% endif %}>Permitir Todos</option>
+  </select>
+  <button type="submit">Atualizar</button>
+  <span id="status-modo"></span>
+</form>
+
+  <!-- 📌 Seção: Autorização/Bloqueio Manual -->
+<section class="bloco-ips-manual">
+  <div class="formulario-ip">
+    <h3>Autorizar IP ou Prefixo</h3>
+    <form method="POST">
+      <input type="hidden" name="autorizar_ip" value="1">
+      <input type="text" name="novo_prefixo" placeholder="Ex: 127.0.0.1 ou 177." required="">
+      <button type="submit">Autorizar</button>
+    </form>
+  </div>
+
+  <div class="formulario-ip">
+    <h3>Bloquear IP Específico</h3>
+    <form method="POST">
+      <input type="hidden" name="bloquear_ip" value="1">
+      <input type="text" name="ip_bloqueado" placeholder="Ex: 177.1.2.3" required="">
+      <button type="submit">Bloquear</button>
+    </form>
+  </div>
+</section>
+
+<!-- 📋 Seção: IPs Registrados -->
+<section class="bloco-listas-ip">
+  <div class="lista-ip">
+    <h3>IPs Autorizados</h3>
+    <ul>
+      {% for ip in ips_autorizados %}
+        <li>{{ ip }}
+          <form method="POST" style="display:inline;">
+            <button type="submit" name="remover_autorizado" value="{{ ip }}">Remover</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <!-- Paginação autorizados -->
+    <div class="paginacao">
+      {% if pagina_aut_ip > 1 %}
+        <a href="{{ url_for('painel', pagina_aut_ip=1) }}">«</a>
+        <a href="{{ url_for('painel', pagina_aut_ip=pagina_aut_ip - 1) }}">‹</a>
+      {% endif %}
+
+      {% for num in range(pagina_aut_ip - 2, pagina_aut_ip + 3) %}
+        {% if num > 0 and num <= total_paginas_aut_ip %}
+          <a href="{{ url_for('painel', pagina_aut_ip=num) }}"
+             class="{% if num == pagina_aut_ip %}ativo{% endif %}">
+            {{ num }}
+          </a>
+        {% endif %}
+      {% endfor %}
+
+      {% if pagina_aut_ip < total_paginas_aut_ip %}
+        <a href="{{ url_for('painel', pagina_aut_ip=pagina_aut_ip + 1) }}">›</a>
+        <a href="{{ url_for('painel', pagina_aut_ip=total_paginas_aut_ip) }}">»</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="lista-ip">
+    <h3>IPs Bloqueados</h3>
+    <ul>
+      {% for ip in ips_bloqueados %}
+        <li>{{ ip }}
+          <form method="POST" style="display:inline;">
+            <button type="submit" name="remover_bloqueado" value="{{ ip }}">Remover</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <!-- Paginação bloqueados -->
+    <div class="paginacao">
+      {% if pagina_bloq_ip > 1 %}
+        <a href="{{ url_for('painel', pagina_bloq_ip=1) }}">«</a>
+        <a href="{{ url_for('painel', pagina_bloq_ip=pagina_bloq_ip - 1) }}">‹</a>
+      {% endif %}
+
+      {% for num in range(pagina_bloq_ip - 2, pagina_bloq_ip + 3) %}
+        {% if num > 0 and num <= total_paginas_bloq_ip %}
+          <a href="{{ url_for('painel', pagina_bloq_ip=num) }}"
+             class="{% if num == pagina_bloq_ip %}ativo{% endif %}">
+            {{ num }}
+          </a>
+        {% endif %}
+      {% endfor %}
+
+      {% if pagina_bloq_ip < total_paginas_bloq_ip %}
+        <a href="{{ url_for('painel', pagina_bloq_ip=pagina_bloq_ip + 1) }}">›</a>
+        <a href="{{ url_for('painel', pagina_bloq_ip=total_paginas_bloq_ip) }}">»</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- 📊 Seção: Tabela de Acessos =========================-->
+<section class="bloco-tabela-acessos">
+  <h2>Acessos Recentes</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>IP</th>
+        <th>Localização</th>
+        <th>Tipo</th>
+        <th>Último Acesso</th>
+        <th>Acessos</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in ips %}
+        <tr>
+          <td>{{ row.ip }}</td>
+          <td>{{ row.cidade }}, {{ row.estado }} - {{ row.pais }}</td>
+          <td class="{{ 'robo' if row.tipo == 'robo' else 'humano' }}">{{ row.tipo|upper }}</td>
+          <td>{{ row.ultimo_acesso }}</td>
+          <td>{{ row.acessos }}</td>
+          <td>
+            <form method="POST" style="display:inline;">
+              <input type="hidden" name="acao" value="ativar">
+              <input type="hidden" name="ip_alvo" value="{{ row.ip }}">
+              <button type="submit">✔️</button>
+            </form>
+            <form method="POST" style="display:inline;">
+              <input type="hidden" name="acao" value="bloquear">
+              <input type="hidden" name="ip_alvo" value="{{ row.ip }}">
+              <button type="submit">❌</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- 🔁 Paginação com estilo unificado -->
+  <div class="paginacao">
+    {% if pagina > 1 %}
+      <a href="?pagina=1">«</a>
+      <a href="?pagina={{ pagina - 1 }}">‹</a>
+    {% endif %}
+
+    {% if pagina > 4 %}
+      <a href="?pagina=1">1</a>
+      <span>...</span>
+    {% endif %}
+
+    {% for num in range(pagina - 2, pagina + 3) %}
+      {% if num > 0 and num <= total_paginas %}
+        <a href="?pagina={{ num }}" class="{% if num == pagina %}ativo{% endif %}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if pagina < total_paginas - 3 %}
+      <span>...</span>
+      <a href="?pagina={{ total_paginas }}">{{ total_paginas }}</a>
+    {% endif %}
+
+    {% if pagina < total_paginas %}
+      <a href="?pagina={{ pagina + 1 }}">›</a>
+      <a href="?pagina={{ total_paginas }}">»</a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 📥 Seção: Leads (diretor_contatos_de_clientes) -->
+<section class="bloco-leads">
+  <h2>Leads capturados</h2>
+
+  <!-- Barra de busca -->
+  <div class="leads-toolbar" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+    <input id="leads-q" type="search" placeholder="Pesquisar por curso, e-mail, WhatsApp, Telegram, IP, país, idioma ou especialista_id"
+           style="flex:1;min-width:260px;padding:.6rem .8rem;border:1px solid #e2e8f0;border-radius:.55rem">
+    <button id="leads-recarregar" type="button">Atualizar</button>
+  </div>
+
+  <!-- Tabela -->
+  <div class="tabela-wrap" style="overflow:auto;margin-top:10px;">
+    <table class="tabela-leads" style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="border-bottom:1px solid #eee;text-align:left;">
+          <th style="padding:8px">Data</th>
+          <th style="padding:8px">Curso</th>
+          <th style="padding:8px">E-mail</th>
+          <th style="padding:8px">WhatsApp</th>
+          <th style="padding:8px">Telegram</th>
+          <th style="padding:8px">País / Lang</th>
+          <th style="padding:8px">IP</th>
+          <th style="padding:8px">Esp.</th>
+          <th style="padding:8px">Ações</th>
+        </tr>
+      </thead>
+      <tbody id="leads-tbody">
+        <!-- linhas renderizadas via JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginação -->
+  <div id="leads-paginacao" class="paginacao" style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+    <!-- botões via JS -->
+  </div>
+</section>
+
+  <!-- 📇 Seção: Cadastro de Contato -->
+  <section class="bloco-contato-cadastro">
+    <h2>Adicionar Novo Contato</h2>
+    <form method="POST" action="/upload/contato" enctype="multipart/form-data">
+      <input type="text" name="nome" placeholder="Nome" required>
+      <input type="text" name="whatsapp" placeholder="WhatsApp" required>
+      <input type="text" name="telegram" placeholder="Telegram" required>
+      <input type="email" name="email" placeholder="E-mail">
+      <input type="file" name="foto" accept="image/*" required>
+      <button type="submit">Salvar Contato</button>
+    </form>
+  </section>
+
+<section class="bloco-listagem" id="lista-contatos">
+  <h2>Contatos Registrados</h2>
+  <div class="cards-lista" id="contatos-container"></div>
+</section>
+
+<!-- 🔧 MODAL DE EDIÇÃO --===============================-->
+<div id="modal-editar" class="modal" style="display:none;">
+  <div class="modal-content">
+    <span class="close-btn" onclick="fecharModalEditar()">×</span>
+    <h2>Editar Contato</h2>
+    <form id="form-editar-contato" enctype="multipart/form-data" onsubmit="salvarEdicaoContato(event)">
+      <input type="hidden" name="id" id="editar-id">
+      <label>Nome:</label>
+      <input type="text" name="nome" id="editar-nome" required>
+      <label>WhatsApp:</label>
+      <input type="text" name="whatsapp" id="editar-whatsapp" required>
+      <label>Telegram:</label>
+      <input type="text" name="telegram" id="editar-telegram">
+      <label>Email:</label>
+      <input type="email" name="email" id="editar-email">
+      <label>Nova Foto (opcional):</label>
+      <input type="file" name="foto" accept="image/*"><br><br>
+      <button type="submit">💾 Salvar</button>
+    </form>
+  </div>
+</div>
+
+  <!-- 🎞️ Seção: Provas Sociais -->
+  <section class="bloco-provas-sociais">
+    <h2>Adicionar Provas Sociais</h2>
+    <form method="POST" action="/upload/provas" enctype="multipart/form-data">
+      <input type="file" name="arquivo" accept="image/*,video/*" required>
+      <select name="tipo">
+        <option value="foto">Foto</option>
+        <option value="video">Vídeo</option>
+      </select>
+      <button type="submit">Enviar Prova</button>
+    </form>
+  </section>
+
+<section class="bloco-listagem" id="lista-provas">
+  <h2>Provas Sociais Existentes</h2>
+  <div class="cards-lista" id="provas-container"></div>
+</section>
+
+  <!-- 📺 Seção: Vídeos de Serviço -->
+  <section class="bloco-servicos">
+    <h2>Adicionar Vídeo de Serviço</h2>
+    <form method="POST" action="/upload/servicos" enctype="multipart/form-data">
+      <input type="text" name="titulo" placeholder="Título do Serviço" required>
+      <textarea name="descricao" placeholder="Descrição do Serviço" required></textarea>
+      <input type="file" name="arquivo" accept="video/*" required>
+      <button type="submit">Adicionar Serviço</button>
+    </form>
+  </section>
+
+<section class="bloco-listagem" id="lista-servicos">
+  <h2>Vídeos de Serviço Existentes</h2>
+  <div class="cards-lista" id="servicos-container"></div>
+</section>
+
+<!-- 🏷️ PIXELS / TAGS (GA4, Google Ads, GTM) -->
+<section class="bloco-tracking">
+  <h2>Pixels do Google (múltiplos)</h2>
+
+  <form id="form-add-tracking" onsubmit="return addTrackingKey(event)" style="display:grid;gap:8px;max-width:720px;">
+    <div style="display:grid;gap:8px;grid-template-columns:180px 1fr;">
+      <label for="trk-plataforma">Plataforma</label>
+      <select id="trk-plataforma" required onchange="toggleLabelField()">
+        <option value="GA4">GA4 (G-XXXXXXXXXX)</option>
+        <option value="ADS">Google Ads (AW-XXXXXXXXX)</option>
+        <option value="GTM">GTM (GTM-XXXXXXX)</option>
+      </select>
+
+      <label for="trk-chave">Chave/ID</label>
+      <input id="trk-chave" type="text" placeholder="Ex.: G-ABC123DEF4 / AW-123456789 / GTM-XXXXXXX" required />
+    </div>
+
+    <!-- NOVO CAMPO: Label da conversão (somente para Google Ads) -->
+    <div id="label-container" style="display:none;grid-column:1 / span 2;">
+      <label for="trk-label">Label da conversão (Google Ads)</label>
+      <input id="trk-label" type="text" placeholder="Ex.: dBUuCK6a_pkbEIinvoxB" />
+      <small style="font-size:0.85em;color:#666;">
+        * Copie o label da ação de conversão no Google Ads (fica no código 'send_to')
+      </small>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;">
+      <label style="display:flex;gap:6px;align-items:center;">
+        <input id="trk-enabled" type="checkbox" checked>
+        Ativar tracking
+      </label>
+      <button type="submit">Adicionar</button>
+    </div>
+  </form>
+
+  <div id="tracking-listas" style="margin-top:16px;display:grid;gap:18px;">
+    <div>
+      <h3>GA4</h3>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:6px 8px;border-bottom:1px solid #eee;">Chave</th>
+            <th style="padding:6px 8px;border-bottom:1px solid #eee;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-ga4"></tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Google Ads</h3>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:6px 8px;border-bottom:1px solid #eee;">Chave</th>
+            <th style="text-align:left;padding:6px 8px;border-bottom:1px solid #eee;">Label</th>
+            <th style="padding:6px 8px;border-bottom:1px solid #eee;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-ads"></tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>GTM</h3>
+      <table style="width:100%;border-collapse:collapse">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:6px 8px;border-bottom:1px solid #eee;">Chave</th>
+            <th style="padding:6px 8px;border-bottom:1px solid #eee;">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="tbody-gtm"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+  <!-- 🚪 Logout -->
+  <footer class="painel-footer">
+    <div style="text-align:center; margin-top: 40px;">
+      <a href="/logout" class="btn-sair">Sair do Painel</a>
+    </div>
+  </footer>
+
+</body>
+</html>

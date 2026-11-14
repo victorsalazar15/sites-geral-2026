@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Captura #{{ entry.id }} — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'iphone_captured_content_list' device.id %}" class="small">&larr; Voltar para a lista de capturas</a>
+<h1 class="h4 mt-2 mb-1">{{ entry.domain }}{{ entry.path }}</h1>
+<p class="text-muted small mb-3">
+    {{ entry.ts }} (UTC) · {{ entry.method|default:"—" }}
+    {% if entry.status == "pinning_suspected" %}
+        <span class="badge bg-danger">⚠ falhou (provável pinning)</span>
+    {% elif entry.status == "ok" %}
+        <span class="badge bg-success">ok</span>
+    {% else %}
+        <span class="badge bg-secondary">erro</span>
+    {% endif %}
+</p>
+
+{% if entry.status == "pinning_suspected" %}
+<div class="alert alert-danger">
+    A conexão caiu logo depois do certificado de inspeção ser entregue, antes de qualquer requisição chegar. Isso é o sinal típico de o próprio aplicativo ter recusado o certificado (certificate pinning) — não é um bug, é uma proteção do app. Não tem request/response pra mostrar aqui.
+    {% if entry.error_detail %}<div class="small text-muted mt-2">Detalhe técnico: {{ entry.error_detail }}</div>{% endif %}
+</div>
+{% elif entry.status == "error" %}
+<div class="alert alert-warning">
+    A captura foi tentada mas não teve resposta completa do servidor de verdade.
+    {% if entry.error_detail %}<div class="small text-muted mt-2">Detalhe técnico: {{ entry.error_detail }}</div>{% endif %}
+</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>Requisição</strong>
+                {% if entry.request_truncated %}<span class="badge bg-secondary">conteúdo truncado (limite de 256KB)</span>{% endif %}
+            </div>
+            <div class="card-body">
+                <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ entry.request_headers|default:"—" }}</pre>
+                {% if entry.request_body %}
+                <hr>
+                <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ entry.request_body }}</pre>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>Resposta{% if entry.response_status %} — {{ entry.response_status }}{% endif %}</strong>
+                {% if entry.response_truncated %}<span class="badge bg-secondary">conteúdo truncado (limite de 256KB)</span>{% endif %}
+            </div>
+            <div class="card-body">
+                <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ entry.response_headers|default:"—" }}</pre>
+                {% if entry.response_body %}
+                <hr>
+                <pre class="small" style="white-space: pre-wrap; word-break: break-all;">{{ entry.response_body }}</pre>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

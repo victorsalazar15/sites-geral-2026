@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="{% block lang %}pt-BR{% endblock %}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{% block title %}Guia Acadêmico Internacional | Universidades & Cursos | Guia 2025{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Canonical & Hreflang -->
+  <link rel="canonical" href="{{ canonical_url }}" />
+  <link rel="alternate" hreflang="pt-BR" href="{{ alt_ptbr }}" />
+  <link rel="alternate" hreflang="pt-PT" href="{{ alt_ptpt }}" />
+  <link rel="alternate" hreflang="es"    href="{{ alt_es }}" />
+  <link rel="alternate" hreflang="en"    href="{{ alt_en }}" />
+  <link rel="alternate" hreflang="it"    href="{{ alt_it }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ canonical_url }}" />
+
+  <!-- Meta SEO -->
+  <meta name="description" content="{% block meta_desc %}{% endblock %}" />
+  <meta name="keywords" content="{% block meta_kw %}{% endblock %}" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="{% block og_title %}{% endblock %}" />
+  <meta property="og:description" content="{% block og_desc %}{% endblock %}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="{{ og_image }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+<!-- ======================== -->
+<!-- FAVICON UNIVERSAL (Google + Apple + Bots) -->
+<!-- ======================== -->
+
+<!-- Favicon principal - PNG (mesmo arquivo para todos os domínios) -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon2.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon2.png">
+
+<!-- Fallback absoluto (garante exibição para Googlebot e proxies externos) -->
+<link rel="icon" type="image/png" href="https://diretordiploma.com/favicon2.png">
+
+<!-- Fallback opcional - se o mesmo arquivo existir também no domínio atual -->
+<link rel="icon" type="image/png" href="https://suaformacaoaqui.com/favicon2.png">
+
+<!-- Apple Touch Icon (usando o mesmo arquivo PNG compartilhado) -->
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon2.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://diretordiploma.com/favicon2.png">
+
+  <!-- CSS (mesmo visual para todas as LPs) -->
+  <style>
+    :root{--bg:#fff;--text:#0b1220;--muted:#475569;--brand:#0f6d3d;--brand-2:#12824a;--brand-50:#f0fdf4;--surface:#f8fafc;--line:#e2e8f0;--shadow:0 20px 60px rgba(2,6,23,.12)}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    header{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff}
+    .wrap{max-width:1200px;margin:0 auto;padding:14px 18px;display:flex;gap:16px;align-items:center}
+    .logo{display:flex;align-items:center;gap:10px}.logo img{height:40px}
+    nav ul{list-style:none;display:flex;gap:14px;margin:0;padding:0}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:.5rem .7rem;border-radius:.5rem}
+    nav a:hover{background:rgba(255,255,255,.14)}
+    main{max-width:1200px;margin:0 auto;padding:28px 18px}
+    section{margin:28px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+    h1,h2{line-height:1.25}h1{font-size:clamp(1.6rem,2.5vw,2.2rem);margin:.2rem 0 1rem}
+    h2{font-size:clamp(1.25rem,2vw,1.6rem);color:var(--brand)}
+    p.lead{color:var(--muted);max-width:80ch}
+    .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+    .badge{display:inline-block;background:var(--brand-50);color:var(--brand-2);border:1px solid #b7f0c7;padding:.25rem .5rem;border-radius:999px;font-size:.8rem;font-weight:700}
+    .list{margin:0;padding-left:18px}.list li{margin:.2rem 0}
+    footer{background:#0b1f16;color:#d9f7e5} footer .wrap{padding:18px}
+    .breadcrumbs{font-size:.9rem;color:var(--muted);margin-top:-8px;margin-bottom:10px}
+  </style>
+
+<style>
+.whatsapp-float{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #6fff9b 0, #25d366 40%, #128c7e 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:32px;
+  text-decoration:none;
+  z-index:1200;
+  box-shadow:0 0 0 0 rgba(37,211,102,.7), 0 12px 30px rgba(0,0,0,.35);
+  animation:whats-pulse 1.8s infinite;
+  transition:.2s;
+}
+
+.whatsapp-float::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border-radius:inherit;
+  border:2px solid rgba(37,211,102,.6);
+  box-shadow:0 0 18px rgba(37,211,102,.7);
+  opacity:.9;
+  animation:whats-ring 1.8s infinite;
+}
+
+.whatsapp-float:hover{
+  transform:translateY(-3px) scale(1.05);
+}
+
+@keyframes whats-pulse{
+  0%{transform:scale(1); box-shadow:0 0 0 0 rgba(37,211,102,.6);}
+  50%{transform:scale(1.07); box-shadow:0 0 20px 6px rgba(37,211,102,.45);}
+  100%{transform:scale(1); box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+@keyframes whats-ring{
+  0%{transform:scale(.9); opacity:.9;}
+  100%{transform:scale(1.35); opacity:0;}
+}
+</style>
+
+  <!-- JSON-LD (genérico) -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Guia Acadêmico Internacional","url":"{{ canonical_url }}","logo":"{{ og_image }}"}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","url":"{{ canonical_url }}","inLanguage":"{% block jsonld_lang %}pt-BR{% endblock %}"}
+  </script>
+
+  <!-- =========================================
+       CONSENT + TRACKING (regionalizado)
+       ========================================= -->
+
+  <!-- (A) Template inerte com o pixel vindo do DB -->
+  <template id="tracking-template">
+    {{ tracking_snippet|safe }}
+  </template>
+
+  <!-- (B) Flags vindas do backend -->
+  <script>
+    // Bot? então nunca mostra banner nem injeta pixel
+    window.__IS_BOT__ = {{ 'true' if is_bot|default(false) else 'false' }};
+    // Região GDPR/EEE/UK (servidor): true/false
+    window.__GDPR__   = {{ 'true' if gdpr_region|default(false) else 'false' }};
+    // País do visitante (ISO-2) se disponível (para regras EUA/BR)
+    window.__CC__ = "{{ country_code|default('') }}";
+  </script>
+
+  <!-- (C) Estilos encapsulados do banner -->
+  <style>
+    #cc-root{all:initial; position:fixed; left:16px; right:16px; bottom:16px; z-index:1100; display:none}
+    #cc-root, #cc-root *{box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    #cc-root #consent-banner{background:linear-gradient(45deg, #000, #0b00437a);border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16);overflow:hidden}
+    #cc-root .consent-header{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#12824a,#16a34a);color:#fff;padding:14px 16px}
+    #cc-root .consent-header .badge{background:rgba(255,255,255,.18);padding:.25rem .6rem;border-radius:999px;font-size:.78rem}
+    #cc-root .consent-title{font-weight:800}
+    #cc-root .consent-body{padding:14px 16px;color:#ffffff;line-height:1.45}
+    #cc-root .consent-categories{display:none;padding:0 16px 16px}
+    #cc-root .consent-categories.open{display:block}
+    #cc-root .toggle{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.6rem;padding:.6rem .7rem;margin:.4rem 0}
+    #cc-root .toggle small{color:#64748b}
+    #cc-root .switch{position:relative;display:inline-block;width:50px;height:28px}
+    #cc-root .switch input{opacity:0;width:0;height:0}
+    #cc-root .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#cbd5e1;transition:.2s;border-radius:999px}
+    #cc-root .slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;top:3px;background:#fff;transition:.2s;border-radius:50%}
+    #cc-root .switch input:checked + .slider{background:#16a34a}
+    #cc-root .switch input:checked + .slider:before{transform:translateX(22px)}
+    #cc-root .consent-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+    #cc-root .btn{border:none;border-radius:.6rem;padding:.7rem 1rem;font-weight:800;cursor:pointer}
+    #cc-root .btn-accept-all{background:#12824a;color:#fff}
+    #cc-root .btn-accept-all:hover{background:#0f6d3d}
+    #cc-root .btn-reject-all{background:#f1f5f9;color:#0f172a}
+    #cc-root .btn-reject-all:hover{background:#e2e8f0}
+    #cc-root .btn-customize{background:#eafaf0;border:1px solid #86efac;color:#0f6d3d}
+    @media (min-width:900px){ #cc-root{left:calc(50% - 520px/2);right:auto;width:520px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="logo">
+        <img src="https://diretordiploma.com/static/images/favicon.svg" alt="{% block brand_alt %}{% endblock %}" />
+        <strong>{% block brand_name %}{% endblock %}</strong>
+      </div>
+      <nav aria-label="Primária">
+        <ul>
+          <li><a href="#intro">{% block nav_home %}{% endblock %}</a></li>
+          <li><a href="#universidades">{% block nav_unis %}{% endblock %}</a></li>
+          <li><a href="#orientacoes">{% block nav_guides %}{% endblock %}</a></li>
+          <li><a href="#faq">{% block nav_faq %}{% endblock %}</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Trilha">
+      {% block breadcrumbs %}{% endblock %}
+    </nav>
+
+    <section id="intro">
+      <h1>{% block h1 %}{% endblock %}</h1>
+      <p class="lead">{% block lead %}{% endblock %}</p>
+    </section>
+
+    <section id="universidades" aria-labelledby="universidades-title">
+      <h2 id="universidades-title">{% block universities_title %}{% endblock %}</h2>
+      {% block countries %}{% endblock %}
+    </section>
+
+    <section id="orientacoes">
+      <h2>{% block guidance_title %}{% endblock %}</h2>
+      {% block guidance_cards %}{% endblock %}
+    </section>
+
+    <section id="faq">
+      <h2>{% block faq_title %}{% endblock %}</h2>
+      {% block faq_cards %}{% endblock %}
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2007–<span id="ano"></span> · {% block footer_brand %}{% endblock %} · {% block footer_note %}{% endblock %}</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('ano').textContent=new Date().getFullYear();</script>
+
+  <!-- (D) Banner de Consentimento (HTML) -->
+  <div id="cc-root" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc">
+    <div id="consent-banner">
+      <div class="consent-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 2l7 4v6c0 5-3.8 9.7-7 10c-3.2-.3-7-5-7-10V6l7-4zm0 6a1 1 0 00-1 1v4a1 1 0 002 0V9a1 1 0 00-1-1zm0 8a1.25 1.25 0 100 2.5A1.25 1.25 0 0012 16z"/></svg>
+        <div style="flex:1">
+          <strong id="consent-title" class="consent-title">Privacidade & Cookies</strong>
+          <span class="badge">LGPD / GDPR</span>
+        </div>
+      </div>
+
+      <div class="consent-body" id="consent-desc">
+        Usamos cookies/tecnologias para melhorar sua experiência, medir métricas (GA4) e mensurar campanhas (Google Ads/GTM).
+        Você pode aceitar tudo, personalizar por categoria, ou — onde a lei exige — recusar tudo.
+      </div>
+
+      <div class="consent-categories" id="consent-categories">
+        <div class="toggle">
+          <div>
+            <strong>Métricas (GA4)</strong><br/>
+            <small>Ajuda a entender acessos e melhorar o site.</small>
+          </div>
+          <label class="switch" aria-label="Ativar métricas">
+            <input type="checkbox" id="consent-metrics" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle">
+          <div>
+            <strong>Anúncios (Google Ads / GTM)</strong><br/>
+            <small>Mensuração de campanhas e conversões.</small>
+          </div>
+          <label class="switch" aria-label="Ativar anúncios">
+            <input type="checkbox" id="consent-ads" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="consent-actions">
+        <button class="btn btn-reject-all" id="btn-reject-all" style="display:none">Recusar tudo</button>
+        <button class="btn btn-customize" id="btn-customize">Personalizar</button>
+        <button class="btn btn-accept-all" id="btn-accept-all">Aceitar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- (E) Lógica do consentimento (regional + injeção do pixel) -->
+  <script>
+  (function(){
+    // nunca roda para bots
+    if ((String(window.__IS_BOT__)||'').toLowerCase()==='true') return;
+
+    const ROOT    = document.getElementById('cc-root');
+    const CATS    = document.getElementById('consent-categories');
+    const BTN_ALL = document.getElementById('btn-accept-all');
+    const BTN_REJ = document.getElementById('btn-reject-all');
+    const BTN_CUS = document.getElementById('btn-customize');
+    const KEY     = 'consent.v1';
+
+    // Conjuntos legais
+    const GDPR_SET = new Set(['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB']);
+    const CCPA_SET = new Set(['US']); // EUA (CCPA/CPRA) → também exibe "Recusar tudo"
+
+    function load(){ try {return JSON.parse(localStorage.getItem(KEY)||'null')} catch(_){ return null; } }
+    function save(v){ localStorage.setItem(KEY, JSON.stringify(v)); window.__CONSENT__ = v; }
+    function show(){ ROOT.style.display='block'; }
+    function hide(){ ROOT.style.display='none'; }
+
+    // Injeção tardia do tracking do DB
+    function injectIfAllowed(){
+      const c = load(); if(!c) return;
+      if(!(c.metrics || c.ads)) return; // nada habilitado
+      const tpl = document.getElementById('tracking-template'); if (!tpl) return;
+      const tmp = document.createElement('div'); tmp.innerHTML = tpl.innerHTML || '';
+      // scripts
+      tmp.querySelectorAll('script').forEach(s0=>{
+        const s = document.createElement('script');
+        for(const a of s0.attributes){ s.setAttribute(a.name, a.value); }
+        s.text = s0.text || '';
+        document.head.appendChild(s);
+      });
+      // noscripts
+      tmp.querySelectorAll('noscript').forEach(ns=>{
+        document.body.appendChild(ns.cloneNode(true));
+      });
+    }
+
+    // Decide visibilidade do "Recusar tudo":
+    // - Mostrar: GDPR (UE/EEE/UK) OU EUA
+    // - Ocultar: BR e demais fora desses grupos
+    (function decideReject(){
+      try{
+        const cc  = (window.__CC__||'').toUpperCase();
+        const gdpr = String(window.__GDPR__||'').toLowerCase();
+        const isGDPR = (gdpr==='true' || gdpr==='1') || GDPR_SET.has(cc);
+        const isUS   = CCPA_SET.has(cc);
+        BTN_REJ.style.display = (isGDPR || isUS) ? '' : 'none';
+      }catch(_){}
+    })();
+
+    // Estado inicial
+    const existing = load();
+    if (!existing){ show(); } else { injectIfAllowed(); }
+
+    // Ações
+    BTN_CUS?.addEventListener('click', ()=>{ CATS.classList.toggle('open'); });
+
+    BTN_ALL?.addEventListener('click', ()=>{
+      save({metrics:true, ads:true, ts:Date.now()});
+      hide(); injectIfAllowed();
+    });
+
+    BTN_REJ?.addEventListener('click', ()=>{
+      // Se estiver visível é porque a lei local exige a opção de recusar tudo
+      if (getComputedStyle(BTN_REJ).display !== 'none'){
+        save({metrics:false, ads:false, ts:Date.now()});
+        hide();
+      }
+    });
+
+    // Se usuário só personalizar (Brasil, p.ex.), salva o estado atual dos toggles
+    CATS?.addEventListener('change', (ev)=>{
+      if (ev.target && (ev.target.id==='consent-metrics' || ev.target.id==='consent-ads')){
+        const m = document.getElementById('consent-metrics')?.checked;
+        const a = document.getElementById('consent-ads')?.checked;
+        save({metrics:!!m, ads:!!a, ts:Date.now()});
+      }
+    });
+  })();
+  </script>
+  <!-- JS que registra o IP no blog/padrão -->
+<script src="/static/js/blog.js"></script>
+
+<a href="https://wa.me/5511999999999?text=Olá,%20vim%20da%20Guia%20Acadêmica%20Internacional%20e%20preciso%20resolver%20minha%20situação%20acadêmica%20com%20urgência."
+   class="whatsapp-float"
+   aria-label="Falar no WhatsApp">
+   <i class="fab fa-whatsapp"></i>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Login • Painel{% endblock %}</title>
+
+  <!-- Ícones: Phosphor Icons -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+<!-- Fonte futurista opcional -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+<!-- Fundo animado -->
+<div class="orbs" aria-hidden="true">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="wrap">
+    <section class="card">
+        <div class="glow" aria-hidden="true"></div>
+
+        <!-- Lado visual / marketing -->
+        <aside class="side">
+            <div class="brand">
+                <i class="ph ph-hexagon"></i>
+                <span>DiretorDiploma.com • Painel</span>
+            </div>
+
+            <div class="hero">
+                <h2>Segurança inteligente, acesso instantâneo.</h2>
+                <p class="subtitle">Gerencie cadastros, uploads e processos com telemetria em tempo real.</p>
+                <ul class="bullets">
+                    <li><i class="ph ph-sparkle"></i> Autenticação com proteção de inatividade</li>
+                    <li><i class="ph ph-robot"></i> Detecção automática de país, IP e dispositivo</li>
+                    <li><i class="ph ph-planet"></i> Visual neon futurista com performance suave</li>
+                </ul>
+            </div>
+      </aside>
+
+      <!-- Formulário -->
+      <div class="panel">
+        <div>
+          <h1 class="title">
+            <i class="ph ph-shield-check" style="color:var(--primary-2)"></i>
+            Entrar no painel
+            <span class="tag">beta</span>
+          </h1>
+          <p class="subtitle">Use suas credenciais administrativas para continuar.</p>
+        </div>
+
+        {% if error %}
+        <div class="alert error"><i class="ph ph-warning-circle"></i> {{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login" novalidate>
+          <!-- ⬇️ hidden que carrega o destino preservado -->
+          <input type="hidden" name="next" value="{{ next or request.args.get('next','') }}">
+        
+          <div class="field">
+            <i class="ph ph-envelope-simple"></i>
+            <input id="email" name="email" type="email" required autocomplete="email" class="input" placeholder="seu@email.com">
+          </div>
+        
+          <div class="field">
+            <i class="ph ph-lock"></i>
+            <input id="senha" name="senha" type="password" required autocomplete="current-password" class="input" placeholder="Sua senha">
+            <button type="button" class="trailing" id="toggle-pass" aria-label="Mostrar/ocultar senha" title="Mostrar/ocultar senha">
+              <i class="ph ph-eye"></i>
+            </button>
+          </div>
+        
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" name="remember" value="1">
+              <span>Manter conectado</span>
+            </label>
+            <a class="btn ghost" href="#" onclick="toast('Use o link seguro enviado pelo admin para redefinir.'); return false;">
+              <i class="ph ph-link-simple"></i> Recuperar acesso
+            </a>
+          </div>
+        
+          <div class="row">
+            <button type="submit" class="btn">
+              <i class="ph ph-sign-in"></i> Entrar
+            </button>
+            <button type="button" class="btn ghost" onclick="prefersAltTheme()">
+              <i class="ph ph-magic-wand"></i> Tema dinâmico
+            </button>
+          </div>
+        </form>
+        <p class="subtitle">Protegido por verificação de inatividade (sliding window). Requer link privado assinado para áreas sensíveis.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast simples -->
+  <div id="toast" style="position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(120%); padding:12px 16px; border-radius:12px; background:#0f1120ee; border:1px solid #303565; color:#e7e7f0; display:flex; align-items:center; gap:10px; z-index:99; transition:.28s ease; box-shadow:0 10px 30px -10px rgba(0,0,0,.6);">
+    <i class="ph ph-info"></i>
+    <span id="toast-text">Mensagem</span>
+  </div>
+
+<script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+</html>

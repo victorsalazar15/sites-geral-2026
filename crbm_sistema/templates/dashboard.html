@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Dashboard — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <span class="nav-user">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        {{ usuario.nome.split()[0] }}
+      </span>
+      <a href="{{ url_for('auth.logout') }}" class="nav-link nav-link--logout">Sair</a>
+    </nav>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash flash--{{ category }}">
+      <span class="flash-icon">
+        {%- if category == 'success' -%}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+        {%- elif category == 'danger' -%}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        {%- elif category == 'warning' -%}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3.5"/></svg>
+        {%- else -%}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12.01" y2="8" stroke-width="3.5"/><line x1="12" y1="12" x2="12" y2="16"/></svg>
+        {%- endif -%}
+      </span>
+      {{ message }}
+      <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1 class="dashboard-hello">Olá, <strong>{{ usuario.nome.split()[0] }}</strong></h1>
+    <p class="dashboard-sub">Bem-vindo(a) à área exclusiva do CRBM — Serviços Online.</p>
+  </div>
+
+  <div class="dash-grid">
+    <div class="dash-card">
+      <div class="dash-card-icon dash-card-icon--teal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div class="dash-card-info">
+        <h3>Meus Dados</h3>
+        <p>Visualize e atualize seu cadastro</p>
+      </div>
+      <span class="dash-card-arrow">→</span>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-icon dash-card-icon--blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div class="dash-card-info">
+        <h3>Registro</h3>
+        <p>Acompanhe seu número de registro</p>
+      </div>
+      <span class="dash-card-arrow">→</span>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-icon dash-card-icon--green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <div class="dash-card-info">
+        <h3>Certidões</h3>
+        <p>Emita certidões e documentos</p>
+      </div>
+      <span class="dash-card-arrow">→</span>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-icon dash-card-icon--amber">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <div class="dash-card-info">
+        <h3>Pagamentos</h3>
+        <p>Consulte débitos e realize pagamentos</p>
+      </div>
+      <span class="dash-card-arrow">→</span>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-icon dash-card-icon--purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div class="dash-card-info">
+        <h3>Protocolos</h3>
+        <p>Acompanhe seus processos e solicitações</p>
+      </div>
+      <span class="dash-card-arrow">→</span>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-icon dash-card-icon--red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div class="dash-card-info">
+        <h3>Denúncias</h3>
+        <p>Registre ou acompanhe denúncias</p>
+      </div>
+      <span class="dash-card-arrow">→</span>
+    </div>
+  </div>
+
+  <div class="dash-info-box">
+    <div class="dash-info-row">
+      <span class="dash-info-label">Usuário</span>
+      <span class="dash-info-value">{{ usuario.nome }}</span>
+    </div>
+    <div class="dash-info-row">
+      <span class="dash-info-label">CPF/CNPJ</span>
+      <span class="dash-info-value">{{ usuario.cpf_cnpj }}</span>
+    </div>
+    <div class="dash-info-row">
+      <span class="dash-info-label">E-mail</span>
+      <span class="dash-info-value">{{ usuario.email }}</span>
+    </div>
+    <div class="dash-info-row">
+      <span class="dash-info-label">Tipo</span>
+      <span class="dash-info-value">{{ "Pessoa Física" if usuario.tipo_pessoa.value == "PF" else "Pessoa Jurídica" }}</span>
+    </div>
+    <div class="dash-info-row">
+      <span class="dash-info-label">Cadastro desde</span>
+      <span class="dash-info-value">{{ usuario.data_criacao.strftime('%d/%m/%Y') }}</span>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2025 CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

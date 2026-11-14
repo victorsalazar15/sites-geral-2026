@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Resultado da Consulta - Certificado</title>
+
+<link rel="shortcut icon" href="{{ url_for('static',filename='img/Logo_Aedu_500x500_1_af6a3f8a83.png') }}" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{{ url_for('static',filename='css/resultado.css') }}">
+
+<meta name="robots" content="noindex,nofollow">
+
+<style>
+.logo img{
+filter: brightness(0) invert(1);
+}
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+<div class="container">
+
+<a href="https://www.anhanguera.com/" class="logo">
+<img src="{{ url_for('static',filename='img/Logo_Anhanguera_Horizontal_170x60px_1_d985ea5183.svg') }}" alt="Anhanguera">
+</a>
+
+</div>
+</header>
+
+<div class="container result-container">
+
+{% if error %}
+
+<div class="error-message">
+<h2>Erro na Consulta</h2>
+<p>{{ error }}</p>
+<a href="{{ url_for('index') }}" class="btn">Voltar</a>
+</div>
+
+{% elif aluno is none %}
+
+<div class="error-message">
+<h2>Registro não encontrado</h2>
+<p>O código informado não corresponde a nenhum certificado registrado.</p>
+<a href="{{ url_for('index') }}" class="btn">Consultar novamente</a>
+</div>
+
+{% else %}
+
+<div class="student-info">
+
+<div class="student-details">
+<h1>{{ aluno.nome }}</h1>
+<p><strong>CPF:</strong>{{ aluno.cpf }}</p>
+<p><strong>Data de Nascimento:</strong>{{ aluno.data_nascimento }}</p>
+<p><strong>Naturalidade:</strong>{{ aluno.naturalidade }}</p>
+<p><strong>RG:</strong>{{ aluno.rg }}</p>
+<p><strong>Sexo:</strong>{{ aluno.sexo }}</p>
+</div>
+
+<div class="status-diploma {% if aluno.status_registro=='Ativo' %}ativo{% else %}inativo{% endif %}">
+Status do certificado: <strong>{{ aluno.status_registro }}</strong>
+</div>
+
+</div>
+
+<div class="buttons-section">
+
+{% if aluno.arquivo_diploma %}
+<a href="{{ url_for('download',arquivo=aluno.arquivo_diploma,tipo='certificado') }}" class="rvdd-button">Baixar Certificado</a>
+{% else %}
+<button class="rvdd-button" onclick="mostrarAlerta('O certificado ainda não está disponível.')">Baixar Certificado</button>
+{% endif %}
+
+</div>
+
+<button class="details-button toggle-button" data-target="dados-ies">Dados da Instituição</button>
+
+<div id="dados-ies" class="details-content">
+<h3>Instituição Emissora</h3>
+<p><strong>Nome:</strong>{{ aluno.nome_instituicao }}</p>
+<p><strong>Endereço:</strong>{{ aluno.endereco_instituicao }}</p>
+</div>
+
+<button class="details-button toggle-button" data-target="dados-curso">Dados do Curso</button>
+
+<div id="dados-curso" class="details-content">
+<h3>Curso</h3>
+<p><strong>Nome:</strong>{{ aluno.nome_curso }}</p>
+<p><strong>Início:</strong>{{ aluno.data_inicio }}</p>
+<p><strong>Conclusão:</strong>{{ aluno.data_fim }}</p>
+<p><strong>Colação:</strong>{{ aluno.data_colacao }}</p>
+<p><strong>Expedição:</strong>{{ aluno.data_expedicao }}</p>
+</div>
+
+{% endif %}
+
+</div>
+
+<script src="{{ url_for('static',filename='js/resultado.js') }}"></script>
+
+</body>
+</html>

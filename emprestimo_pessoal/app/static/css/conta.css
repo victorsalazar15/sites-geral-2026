@@ -1,0 +1,325 @@
+/* Portal do cliente. Herda as variaveis e componentes de publico.css. */
+
+.area-conta { padding: 34px 0 70px; min-height: 62vh; }
+
+/* Barra de navegacao do portal */
+.nav-conta {
+    background: var(--papel);
+    border-bottom: 1px solid var(--linha);
+}
+.nav-conta .container { display: flex; gap: 4px; overflow-x: auto; }
+.nav-conta a {
+    padding: 15px 16px;
+    color: var(--tinta-media);
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+}
+.nav-conta a:hover { color: var(--marca); text-decoration: none; }
+.nav-conta a.ativo { color: var(--marca); border-bottom-color: var(--marca); }
+
+.saudacao { margin-bottom: 26px; }
+.saudacao h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.6px; }
+.saudacao p { color: var(--tinta-media); margin: 0; }
+
+/* Cartao de saldo */
+.cartao-saldo {
+    background: linear-gradient(135deg, var(--marca) 0%, #123a86 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.cartao-saldo .rotulo-saldo { font-size: 13px; opacity: .82; margin-bottom: 6px; }
+.cartao-saldo .valor-saldo { font-size: 38px; font-weight: 700; letter-spacing: -1.2px; line-height: 1; }
+.cartao-saldo .acoes-saldo { display: flex; gap: 10px; flex-wrap: wrap; }
+.cartao-saldo .botao-claro {
+    background: rgba(255, 255, 255, .16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .32);
+}
+.cartao-saldo .botao-claro:hover { background: rgba(255, 255, 255, .26); text-decoration: none; }
+.cartao-saldo .botao-branco { background: #fff; color: var(--marca); border-color: #fff; }
+.cartao-saldo .botao-branco:hover { background: #eef3ff; text-decoration: none; }
+
+/* Blocos */
+.bloco {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+.bloco-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.bloco-titulo h2 { font-size: 16px; margin: 0; }
+.bloco > h2 { font-size: 16px; margin: 0 0 18px; }
+
+/* Avisos com acao */
+.aviso-acao {
+    border-radius: var(--raio);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    border: 1px solid;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.aviso-acao p { margin: 0; font-size: 14px; }
+.aviso-acao strong { display: block; margin-bottom: 3px; font-size: 15px; }
+.aviso-destaque { background: #fff8e8; border-color: #f2ddab; color: #7a5a12; }
+.aviso-info { background: var(--marca-clara); border-color: #c7dbff; color: #1a3f80; }
+.aviso-sucesso { background: #e9f8f1; border-color: #b6e4cf; color: #146b47; }
+.aviso-erro { background: #fdecec; border-color: #f6c5c5; color: #b23434; }
+
+/* Mensagens flash */
+.flash {
+    padding: 13px 17px;
+    border-radius: var(--raio);
+    margin-bottom: 16px;
+    border: 1px solid;
+    font-size: 14px;
+}
+.flash-sucesso { background: #e9f8f1; border-color: #b6e4cf; color: #146b47; }
+.flash-erro { background: #fdecec; border-color: #f6c5c5; color: #b23434; }
+.flash-aviso { background: #fff8e8; border-color: #f2ddab; color: #7a5a12; }
+
+/* Tabelas */
+.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela thead th {
+    text-align: left;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--tinta-fraca);
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--linha);
+    font-weight: 700;
+}
+.tabela tbody td { padding: 12px 10px; border-bottom: 1px solid var(--linha); }
+.tabela tbody tr:last-child td { border-bottom: none; }
+.tabela .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabela .vazio { text-align: center; color: var(--tinta-fraca); padding: 26px 10px; }
+.rolagem { overflow-x: auto; }
+
+/* Etiquetas */
+.etiqueta {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+.et-ativo, .et-nova, .et-solicitado { background: var(--marca-clara); color: var(--marca-escura); border-color: #c7dbff; }
+.et-quitado, .et-aprovada, .et-paga, .et-pago { background: #e9f8f1; color: #14724c; border-color: #b6e4cf; }
+.et-em_analise, .et-parcial, .et-pendente { background: #fff8e8; color: #8a6413; border-color: #f2ddab; }
+.et-recusada, .et-cancelado, .et-atrasada { background: #fdecec; color: #b23434; border-color: #f6c5c5; }
+
+/* Cartoes de emprestimo */
+.cartao-emprestimo {
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 20px;
+    margin-bottom: 14px;
+}
+.cartao-emprestimo:last-child { margin-bottom: 0; }
+.cartao-emprestimo .topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.cartao-emprestimo .titulo { font-size: 16px; font-weight: 700; }
+.cartao-emprestimo .subtitulo { font-size: 13px; color: var(--tinta-fraca); }
+
+.grade-dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
+.dado-item .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--tinta-fraca); }
+.dado-item .conteudo { font-size: 15px; font-weight: 600; margin-top: 3px; }
+
+/* Barra de progresso */
+.barra { height: 7px; background: var(--papel-alt); border-radius: 4px; overflow: hidden; margin-top: 14px; }
+.barra span { display: block; height: 100%; background: var(--ok); border-radius: 4px; }
+.legenda-barra { font-size: 12px; color: var(--tinta-fraca); margin-top: 7px; }
+
+/* Formularios centrados (entrar / criar conta) */
+.tela-formulario { padding: 46px 0 70px; }
+.caixa-formulario {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+    padding: 34px;
+    box-shadow: var(--sombra);
+}
+.caixa-formulario.estreita { max-width: 420px; }
+.caixa-formulario h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.5px; }
+.caixa-formulario .subtitulo { color: var(--tinta-media); margin: 0 0 26px; font-size: 15px; }
+.rodape-formulario {
+    text-align: center;
+    margin: 22px 0 0;
+    font-size: 14px;
+    color: var(--tinta-media);
+}
+.passos-resumo {
+    background: var(--marca-clara);
+    border: 1px solid #c7dbff;
+    border-radius: var(--raio);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #1a3f80;
+}
+.passos-resumo strong { font-weight: 700; }
+
+/* Extrato */
+.mov-valor { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mov-entrada { color: var(--ok); }
+.mov-saida { color: #b23434; }
+
+/* Lista de destinos de recebimento */
+.destino {
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+.destino.principal { border-color: var(--marca); background: var(--marca-clara); }
+.destino .info-destino { font-size: 14px; }
+.destino .info-destino strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.destino .acoes-destino { display: flex; gap: 8px; }
+.destino form { display: inline; }
+
+.escolha-tipo { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.escolha-tipo label {
+    flex: 1 1 180px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 15px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tinta);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.escolha-tipo input { width: auto; margin: 0; }
+.escolha-tipo label:has(input:checked) {
+    border-color: var(--marca);
+    background: var(--marca-clara);
+    color: var(--marca-escura);
+}
+
+/* Contrato */
+.folha-contrato {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 46px 52px;
+    max-width: 860px;
+    margin: 0 auto 20px;
+    box-shadow: var(--sombra);
+    line-height: 1.75;
+}
+.cabecalho-contrato {
+    text-align: center;
+    border-bottom: 2px solid var(--tinta);
+    padding-bottom: 22px;
+    margin-bottom: 30px;
+}
+.cabecalho-contrato h1 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.3px; }
+.cabecalho-contrato .numero-contrato { font-size: 13px; color: var(--tinta-media); }
+.folha-contrato h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin: 30px 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--linha);
+}
+.folha-contrato p { margin: 0 0 12px; font-size: 14.5px; text-align: justify; }
+.folha-contrato ol { padding-left: 22px; margin: 0 0 12px; }
+.folha-contrato ol li { margin-bottom: 10px; font-size: 14.5px; text-align: justify; }
+.partes-contrato { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.parte h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--tinta-fraca); margin: 0 0 8px; }
+.parte p { margin: 0 0 3px; font-size: 14px; text-align: left; }
+
+.quadro-resumo {
+    background: var(--papel-alt);
+    border-radius: var(--raio);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+    margin-bottom: 14px;
+}
+.quadro-resumo .rotulo { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--tinta-fraca); }
+.quadro-resumo .conteudo { font-size: 17px; font-weight: 700; margin-top: 3px; }
+
+.assinatura-eletronica {
+    border: 1px dashed var(--linha);
+    border-radius: var(--raio);
+    padding: 22px;
+    margin-top: 28px;
+    text-align: center;
+}
+.assinatura-eletronica .nome-assinante {
+    font-size: 19px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--tinta);
+    display: inline-block;
+    padding: 0 32px 6px;
+    margin-bottom: 10px;
+}
+.assinatura-eletronica .detalhes { font-size: 12px; color: var(--tinta-fraca); line-height: 1.7; }
+
+.caixa-aceite {
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+    box-shadow: var(--sombra);
+}
+.linha-aceite { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 18px; }
+.linha-aceite input { width: auto; margin: 3px 0 0; flex-shrink: 0; }
+.linha-aceite label { font-size: 14px; color: var(--tinta); font-weight: 500; }
+
+@media print {
+    .cabecalho, .nav-conta, .rodape, .caixa-aceite, .acoes-impressao { display: none !important; }
+    body { background: #fff; }
+    .folha-contrato { border: none; box-shadow: none; padding: 0; max-width: none; }
+    .area-conta { padding: 0; }
+}
+
+@media (max-width: 720px) {
+    .partes-contrato { grid-template-columns: 1fr; }
+    .folha-contrato { padding: 26px 22px; }
+    .cartao-saldo { flex-direction: column; align-items: flex-start; }
+    .cartao-saldo .valor-saldo { font-size: 32px; }
+    .caixa-formulario { padding: 24px; }
+}

@@ -1,0 +1,69 @@
+{% extends "restrito/_base.html" %}
+{% block title %}Acesso Restrito - Farmacêutico/Técnico - CRF/MG{% endblock %}
+
+{% block hero %}
+<section class="restrito-hero">
+    <div class="container">
+        <h1>Acesso Restrito - CRF/MG</h1>
+        <p class="mb-0">Acesso exclusivo para <strong>Profissionais</strong> e <strong>Empresas</strong> registradas no CRF/MG.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-12 col-md-6 col-lg-5">
+        <div class="restrito-login-card p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="restrito-login-card__icone">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                </div>
+                <a href="{{ url_for('restrito.selecionar') }}" class="text-muted small text-decoration-none">
+                    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>Voltar
+                </a>
+            </div>
+            <h2 class="h5 fw-bold text-center mb-1">Farmacêutico/Técnico</h2>
+            <p class="text-muted text-center small mb-4">Entre com seu CPF e senha para acessar a área do profissional.</p>
+
+            <form method="post" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="mb-3">
+                    <label for="cpf" class="form-label fw-semibold">CPF</label>
+                    {{ form.cpf(class="form-control" + (" is-invalid" if form.cpf.errors else ""), id="cpf", placeholder="000.000.000-00") }}
+                    {% for erro in form.cpf.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                </div>
+
+                <div class="mb-2">
+                    <label for="senha" class="form-label fw-semibold">Senha</label>
+                    <div class="input-group">
+                        {{ form.senha(class="form-control" + (" is-invalid" if form.senha.errors else ""), id="senha", placeholder="Digite sua senha") }}
+                        <button type="button" class="btn btn-outline-secondary" data-password-toggle="senha" aria-label="Mostrar senha" title="Mostrar senha">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    {% for erro in form.senha.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                </div>
+
+                <div class="d-flex justify-content-between small mb-4">
+                    <a href="{{ url_for('inscricao.senha_esquecida') }}" class="text-decoration-none">Esqueci minha senha</a>
+                    <a href="{{ url_for('inscricao.passo00') }}" class="text-decoration-none">Meu primeiro acesso</a>
+                </div>
+
+                <button type="submit" class="restrito-btn-soft w-100 border-0">
+                    <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>Entrar
+                </button>
+            </form>
+        </div>
+
+        <p class="text-center text-muted small mt-4">
+            Precisa de ajuda? <a href="{{ url_for('restrito.selecionar') }}">Voltar para a seleção de perfil</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/js/jquery-4.0.0.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/inscricao_login.js') }}"></script>
+{% endblock %}

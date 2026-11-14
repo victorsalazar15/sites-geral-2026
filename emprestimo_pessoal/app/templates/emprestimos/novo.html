@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Novo emprestimo{% endblock %}
+{% block cabecalho %}Novo emprestimo{% endblock %}
+
+{% block conteudo %}
+{% if erro %}<div class="alerta alerta-erro">{{ erro }}</div>{% endif %}
+
+{% if not clientes %}
+    <div class="alerta alerta-aviso">
+        Cadastre um cliente antes de lancar um emprestimo.
+        <a href="/clientes/novo">Cadastrar cliente</a>
+    </div>
+{% endif %}
+
+<form class="painel" method="post" action="/emprestimos/novo">
+    <div class="form-grade">
+        <div class="campo">
+            <label for="cliente_id">Cliente</label>
+            <select id="cliente_id" name="cliente_id" required>
+                <option value="">Selecione</option>
+                {% for c in clientes %}
+                    <option value="{{ c.id }}" {{ 'selected' if cliente_id == c.id }}>{{ c.nome }} - {{ c.cpf }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo">
+            <label for="valor_principal">Valor emprestado (R$)</label>
+            <input type="number" id="valor_principal" name="valor_principal" step="0.01" min="0.01"
+                   required value="{{ dados.valor_principal if dados else '' }}">
+        </div>
+        <div class="campo">
+            <label for="taxa_juros_mensal">Taxa de juros (% ao mes)</label>
+            <input type="number" id="taxa_juros_mensal" name="taxa_juros_mensal" step="0.0001" min="0"
+                   required value="{{ dados.taxa_juros_mensal if dados else '0' }}">
+            <span class="dica">Use 0 para emprestimo sem juros.</span>
+        </div>
+        <div class="campo">
+            <label for="num_parcelas">Numero de parcelas</label>
+            <input type="number" id="num_parcelas" name="num_parcelas" min="1" max="360"
+                   required value="{{ dados.num_parcelas if dados else '12' }}">
+        </div>
+        <div class="campo">
+            <label for="sistema">Sistema de amortizacao</label>
+            <select id="sistema" name="sistema">
+                <option value="price" {{ 'selected' if not dados or dados.sistema == 'price' }}>Price - parcela fixa</option>
+                <option value="sac" {{ 'selected' if dados and dados.sistema == 'sac' }}>SAC - parcela decrescente</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label for="data_liberacao">Data de liberacao</label>
+            <input type="date" id="data_liberacao" name="data_liberacao" required
+                   value="{{ dados.data_liberacao if dados else hoje().isoformat() }}">
+        </div>
+        <div class="campo">
+            <label for="data_primeiro_vencimento">Primeiro vencimento</label>
+            <input type="date" id="data_primeiro_vencimento" name="data_primeiro_vencimento" required
+                   value="{{ dados.data_primeiro_vencimento if dados else primeiro_vencimento_padrao }}">
+        </div>
+        <div class="campo largo">
+            <label for="observacoes">Observacoes</label>
+            <textarea id="observacoes" name="observacoes">{{ dados.observacoes if dados else '' }}</textarea>
+        </div>
+    </div>
+
+    <div class="acoes-form">
+        <button type="submit" class="btn btn-primario">Lancar emprestimo</button>
+        <a href="/emprestimos" class="btn">Cancelar</a>
+        <a href="/simulador" class="btn">Simular antes</a>
+    </div>
+</form>
+{% endblock %}

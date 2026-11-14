@@ -1,0 +1,338 @@
+{% extends "base.html" %}
+{% block title %}Acompanhar Inscrição - CRF/MG{% endblock %}
+
+{% block head %}
+<style>
+    .status-eyebrow {
+        font-size: .74rem;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: var(--muted, #667085);
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .status-badge-solid {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        font-size: .82rem;
+        font-weight: 700;
+        letter-spacing: .02em;
+        padding: .5rem 1rem;
+        border-radius: 999px;
+        color: #fff;
+        white-space: nowrap;
+    }
+    .status-badge-solid--pendente { background: #d99a1f; }
+    .status-badge-solid--deferido { background: #1f9d55; }
+    .status-badge-solid--indeferido { background: #d64545; }
+    .status-badge-solid--regular { background: #1f9d55; }
+
+    .status-info-card {
+        background: #fff;
+        border: 1px solid var(--card-border, #e6e9ee);
+        border-radius: .75rem;
+        padding: 1.1rem 1.25rem;
+        height: 100%;
+    }
+    .status-info-card__label {
+        display: block;
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+        color: var(--muted, #667085);
+        font-weight: 700;
+        margin-bottom: .35rem;
+    }
+    .status-info-card__value {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--wizard-active, #1e2a6f);
+        word-break: break-word;
+    }
+
+    .status-notice {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+        background: #eef2ff;
+        color: #26326e;
+        border-radius: .75rem;
+        padding: 1rem 1.25rem;
+        font-size: .92rem;
+    }
+    .status-notice i { margin-top: .2rem; color: var(--wizard-active, #1e2a6f); }
+
+    .status-pendencia, .status-ok {
+        display: flex;
+        gap: .6rem;
+        align-items: flex-start;
+        border-radius: .6rem;
+        padding: .85rem 1rem;
+        font-size: .92rem;
+    }
+    .status-pendencia { background: #fdeaea; color: #8c2622; }
+    .status-pendencia i { color: #d64545; margin-top: .15rem; }
+    .status-ok { background: #e6f6ec; color: #1a6b3d; }
+    .status-ok i { color: #1f9d55; margin-top: .15rem; }
+
+    .status-lock-note {
+        display: flex;
+        gap: .5rem;
+        align-items: center;
+        font-size: .84rem;
+        color: var(--muted, #667085);
+    }
+
+    .status-summary__label {
+        display: block;
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--muted, #667085);
+        font-weight: 700;
+        margin-bottom: .2rem;
+    }
+    .status-summary__value { font-weight: 600; word-break: break-word; }
+
+    .status-hero__contagem {
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--wizard-active, #1e2a6f);
+        background: #eef0fb;
+        padding: .3rem .75rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+    .status-progress {
+        height: .55rem;
+        border-radius: 999px;
+        background: #eef0f5;
+        overflow: hidden;
+        margin: .75rem 0 1.25rem;
+    }
+    .status-progress__fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--wizard-active, #1e2a6f), #3b6fed);
+        transition: width .5s ease;
+    }
+
+    .status-timeline { list-style: none; margin: 0; padding: 0; }
+    .status-timeline__item { position: relative; padding-left: 2.75rem; padding-bottom: 1.4rem; }
+    .status-timeline__item:last-child { padding-bottom: 0; }
+    .status-timeline__item::before {
+        content: '';
+        position: absolute;
+        left: 1.05rem;
+        top: 2.25rem;
+        bottom: -0.25rem;
+        width: 2px;
+        background: #e1e4ea;
+    }
+    .status-timeline__item:last-child::before { display: none; }
+    .status-timeline__circle {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .9rem;
+    }
+    .status-timeline__item.is-concluido .status-timeline__circle {
+        background: #fff;
+        border: 2px solid var(--wizard-active, #1e2a6f);
+        color: var(--wizard-active, #1e2a6f);
+    }
+    .status-timeline__item.is-atual .status-timeline__circle {
+        background: var(--wizard-active, #1e2a6f);
+        border: 2px solid var(--wizard-active, #1e2a6f);
+        color: #fff;
+        box-shadow: 0 0 0 4px rgba(30, 42, 111, .12);
+    }
+    .status-timeline__texto { font-weight: 600; margin-bottom: .1rem; font-size: .95rem; }
+    .status-timeline__item.is-atual .status-timeline__texto { color: var(--wizard-active, #1e2a6f); }
+    .status-timeline__data { font-size: .78rem; color: var(--muted, #667085); }
+
+    @media (max-width: 575.98px) {
+        .status-info-card__value { font-size: .95rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page py-4 py-md-5">
+<div class="container container-narrow">
+
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+        <div>
+            <p class="status-eyebrow">Inscrição PF</p>
+            <h1 class="h3 fw-bold mb-1">Acompanhar solicitação</h1>
+            <p class="text-muted mb-0">Acompanhe o andamento da sua inscrição e veja se há alguma pendência para regularizar.</p>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <span class="status-badge-solid status-badge-solid--{{ situacao }}">
+                <i class="fas {{ 'fa-id-badge' if situacao == 'regular' else ('fa-check' if situacao == 'deferido' else ('fa-xmark' if situacao == 'indeferido' else 'fa-hourglass-half')) }}" aria-hidden="true"></i>
+                {% if situacao == 'deferido' %}Deferido
+                {%- elif situacao == 'indeferido' %}Indeferido
+                {%- elif situacao == 'regular' %}Regular
+                {%- else %}Em análise{% endif %}
+            </span>
+            <form method="post" action="{{ url_for('inscricao.sair') }}" class="mb-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-outline-secondary btn-sm">
+                    <i class="fas fa-right-from-bracket me-1" aria-hidden="true"></i>Sair
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="status-info-card">
+                <span class="status-info-card__label">Protocolo</span>
+                <span class="status-info-card__value">{{ protocolo or 'Não gerado' }}</span>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="status-info-card">
+                <span class="status-info-card__label">Enviado em</span>
+                <span class="status-info-card__value">{{ enviado_em or '—' }}</span>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="status-info-card">
+                <span class="status-info-card__label">Prazo estimado</span>
+                <span class="status-info-card__value">{{ prazo_estimado_dias }} dias úteis</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-notice mb-4">
+        <i class="fas fa-circle-info" aria-hidden="true"></i>
+        <p class="mb-0">
+            Após o envio completo da documentação, a análise da inscrição é concluída em até
+            <strong>{{ prazo_estimado_dias }} dias úteis</strong>. Se houver pendências, acompanhe esta página
+            e realize os ajustes solicitados.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h2 class="h6 fw-bold mb-3">Pendências</h2>
+            {% if pendencia_texto %}
+            <div class="status-pendencia">
+                <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                <span>{{ pendencia_texto }}</span>
+            </div>
+            {% else %}
+            <div class="status-ok">
+                <i class="fas fa-circle-check" aria-hidden="true"></i>
+                <span>Nenhuma pendência registrada até o momento.</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <p class="status-lock-note mb-4">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        Os dados e anexos não podem ser editados neste momento, pois a solicitação já está em análise pelo CRF/MG.
+    </p>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <h2 class="h6 fw-bold mb-4">Resumo</h2>
+            <div class="row g-4">
+                <div class="col-sm-4">
+                    <span class="status-summary__label">Nome</span>
+                    <span class="status-summary__value">{{ nome }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">CPF</span>
+                    <span class="status-summary__value">{{ cpf }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">Tipo</span>
+                    <span class="status-summary__value">{{ 'Farmacêutico' if tipo_inscricao == 'farmaceutico' else 'Técnico em Análises Clínicas' }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">Forma de Ingresso</span>
+                    <span class="status-summary__value">{{ forma_ingresso or '—' }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">E-mail</span>
+                    <span class="status-summary__value">{{ email }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">Celular</span>
+                    <span class="status-summary__value">{{ celular }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">Cidade/UF</span>
+                    <span class="status-summary__value">{{ cidade_uf or '—' }}</span>
+                </div>
+                <div class="col-sm-4">
+                    <span class="status-summary__label">Data de nascimento</span>
+                    <span class="status-summary__value">{{ data_nascimento }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h6 fw-bold mb-0">Linha do tempo</h2>
+                <span class="status-hero__contagem">{{ etapas_concluidas }} de {{ total_etapas }} etapas</span>
+            </div>
+            <div class="status-progress" role="progressbar" aria-valuenow="{{ percentual_progresso }}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da inscrição">
+                <div class="status-progress__fill" style="width: {{ percentual_progresso }}%;"></div>
+            </div>
+            <ol class="status-timeline mb-0">
+                {% for item in andamentos %}
+                <li class="status-timeline__item {{ 'is-concluido' if item.concluido else 'is-atual' }}">
+                    <span class="status-timeline__circle" aria-hidden="true">
+                        {% if item.concluido %}<i class="fas fa-check"></i>{% else %}<i class="fas fa-clock"></i>{% endif %}
+                    </span>
+                    <div class="status-timeline__texto">{{ item.texto }}</div>
+                    <div class="status-timeline__data">{{ 'Concluído' if item.concluido else 'Em andamento' }}</div>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <h2 class="h6 fw-bold mb-3">Anexos enviados</h2>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tipo de documento</th>
+                            <th>Arquivo</th>
+                            <th>Enviado em</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for upload in uploads %}
+                        <tr>
+                            <td>{{ upload.tipo_label }}</td>
+                            <td class="text-muted">{{ upload.nome_original }}</td>
+                            <td class="text-muted small">{{ upload.enviado_em }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Painel — Cookies / Cache</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles_dashboard.css') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+  <style>
+    /* ── dispositivos ── */
+    .devices-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; align-items: center;
+    }
+    .devices-bar span { font-size: .82rem; color: #64748b; font-weight: 600; white-space: nowrap; }
+    .chip {
+      padding: 6px 14px; border-radius: 99px; border: 1.5px solid #e2e8f0;
+      background: #f8fafc; cursor: pointer; font-size: .82rem; color: #475569;
+      display: flex; align-items: center; gap: 6px; transition: all .15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.ativo  { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+    .chip .cnt   { font-size: .75rem; opacity: .8; }
+    .chip-del    { margin-left: 4px; font-size: .9rem; opacity: .7; }
+    .chip-del:hover { opacity: 1; }
+
+    /* ── stats ── */
+    .stats-bar { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 28px; }
+    .stat-card {
+      flex: 1; min-width: 120px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: .6rem; padding: 14px 18px; text-align: center;
+    }
+    .stat-card .valor { font-size: 1.8rem; font-weight: 700; color: #1e293b; }
+    .stat-card .label { font-size: .78rem; color: #64748b; margin-top: 4px; }
+
+    /* ── sub-abas ── */
+    .sub-abas { display: flex; border-bottom: 2px solid #e2e8f0; margin-bottom: 20px; }
+    .sub-aba {
+      padding: 9px 22px; cursor: pointer; font-weight: 600; font-size: .9rem;
+      color: #64748b; border-bottom: 3px solid transparent; margin-bottom: -2px;
+    }
+    .sub-aba.ativa { color: #3b82f6; border-bottom-color: #3b82f6; }
+
+    /* ── filtro ── */
+    .filtro-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+    .filtro-bar input {
+      flex: 1; min-width: 200px; padding: .55rem .8rem;
+      border: 1px solid #e2e8f0; border-radius: .5rem; font-size: .92rem;
+    }
+    .filtro-bar button { padding: .55rem 1.2rem; border: none; border-radius: .5rem; cursor: pointer; font-weight: 600; font-size: .88rem; }
+    .btn-buscar   { background: #3b82f6; color: #fff; }
+    .btn-limpar   { background: #f1f5f9; color: #475569; }
+    .btn-expirado { background: #fee2e2; color: #991b1b; }
+
+    /* ── tabela ── */
+    .tabela-sessoes { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    .tabela-sessoes th {
+      text-align: left; padding: 9px 12px; background: #f8fafc;
+      border-bottom: 2px solid #e2e8f0; font-size: .82rem; color: #475569;
+    }
+    .tabela-sessoes td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; word-break: break-all; }
+    .tabela-sessoes tr:hover td { background: #f8fafc; }
+
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .75rem; font-weight: 600; }
+    .badge-sim    { background: #d1fae5; color: #065f46; }
+    .badge-nao    { background: #f1f5f9; color: #64748b; }
+    .badge-sessao { background: #dbeafe; color: #1e40af; }
+
+    .btn-del { padding: 3px 10px; border: none; border-radius: .35rem; background: #fee2e2; color: #991b1b; cursor: pointer; font-size: .8rem; font-weight: 600; }
+    .btn-del:hover { opacity: .8; }
+
+    #msg-sessoes { padding: 10px 16px; border-radius: .5rem; margin-bottom: 14px; display: none; font-weight: 600; font-size: .9rem; }
+    #msg-sessoes.ok   { background: #d1fae5; color: #065f46; }
+    #msg-sessoes.erro { background: #fee2e2; color: #991b1b; }
+
+    .paginacao-js { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+    .paginacao-js button { padding: 4px 11px; border: 1px solid #e2e8f0; border-radius: .4rem; background: #fff; cursor: pointer; font-size: .85rem; }
+    .paginacao-js button.ativo { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+
+    .vazio { text-align: center; padding: 40px; color: #94a3b8; font-size: .95rem; }
+    .url-cell { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .val-cell { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: monospace; font-size: .8rem; color: #475569; }
+    .dev-tag  { font-family: monospace; font-size: .75rem; background: #f1f5f9; padding: 2px 7px; border-radius: 4px; color: #475569; }
+    .secao    { display: none; }
+    .secao.ativa { display: block; }
+  </style>
+</head>
+<body>
+  <div id="alerta-substituto" class="alert-personalizado"></div>
+
+  <header class="painel-header">
+    <nav class="painel-abas">
+      <a href="/painel"           class="aba">Painel Principal</a>
+      <a href="/privado/admin"    class="aba">Provas Sociais</a>
+      <a href="/painel/redirects" class="aba">Redirecionamentos</a>
+      <a href="/painel/sessoes"   class="aba ativa">Cookies / Caches</a>
+    </nav>
+    <h1>Cookies &amp; Caches</h1>
+  </header>
+
+  <div id="msg-sessoes"></div>
+
+  <!-- ── Seletor de Dispositivos ── -->
+  <div class="devices-bar" id="devices-bar">
+    <span>Dispositivo:</span>
+    <div class="chip ativo" onclick="selectDevice('', this)">Todos</div>
+  </div>
+
+  <!-- ── Stats ── -->
+  <div class="stats-bar">
+    <div class="stat-card"><div class="valor" id="st-cookies">…</div><div class="label">Cookies</div></div>
+    <div class="stat-card"><div class="valor" id="st-dominios">…</div><div class="label">Domínios</div></div>
+    <div class="stat-card"><div class="valor" id="st-sessoes">…</div><div class="label">Sessões</div></div>
+    <div class="stat-card"><div class="valor" id="st-cache">…</div><div class="label">Cache</div></div>
+    <div class="stat-card"><div class="valor" id="st-cacheKB">…</div><div class="label">Cache KB</div></div>
+    <div class="stat-card" style="border-color:#fca5a5">
+      <div class="valor" id="st-passwords" style="color:#dc2626">…</div><div class="label">Senhas</div>
+    </div>
+  </div>
+
+  <!-- ── Sub-abas ── -->
+  <div class="sub-abas">
+    <div class="sub-aba ativa" onclick="trocarSecao('cookies', this)">🍪 Cookies</div>
+    <div class="sub-aba"       onclick="trocarSecao('cache', this)">📦 Cache</div>
+    <div class="sub-aba"       onclick="trocarSecao('senhas', this)">🔑 Senhas</div>
+  </div>
+
+  <!-- ══ COOKIES ══ -->
+  <div id="secao-cookies" class="secao ativa">
+    <div class="filtro-bar">
+      <input id="inp-domain" type="text" placeholder="Filtrar por domínio (ex: google.com)" />
+      <button class="btn-buscar" onclick="loadCookies(1)">Buscar</button>
+      <button class="btn-limpar" onclick="document.getElementById('inp-domain').value=''; loadCookies(1)">Limpar</button>
+    </div>
+    <p id="cookies-contador" style="color:#64748b;font-size:.85rem;margin-bottom:10px;"></p>
+    <div style="overflow:auto;">
+      <table class="tabela-sessoes">
+        <thead><tr><th>#</th><th>Dispositivo</th><th>Domínio</th><th>Nome</th><th>Valor</th><th>Seguro</th><th>HttpOnly</th><th>Sessão</th><th>Capturado em</th><th>Ação</th></tr></thead>
+        <tbody id="cookies-tbody"><tr><td colspan="10" class="vazio">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="paginacao-js" id="cookies-pag"></div>
+  </div>
+
+  <!-- ══ CACHE ══ -->
+  <div id="secao-cache" class="secao">
+    <div class="filtro-bar">
+      <button class="btn-expirado" onclick="limparExpirados()">🗑 Remover expirados</button>
+    </div>
+    <p id="cache-contador" style="color:#64748b;font-size:.85rem;margin-bottom:10px;"></p>
+    <div style="overflow:auto;">
+      <table class="tabela-sessoes">
+        <thead><tr><th>#</th><th>URL</th><th>Status</th><th>Tipo</th><th>Tamanho</th><th>Hits</th><th>Cacheado em</th><th>Expira em</th><th>Ação</th></tr></thead>
+        <tbody id="cache-tbody"><tr><td colspan="9" class="vazio">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="paginacao-js" id="cache-pag"></div>
+  </div>
+
+  <!-- ══ SENHAS ══ -->
+  <div id="secao-senhas" class="secao">
+    <div class="filtro-bar">
+      <input id="inp-pwd-domain" type="text" placeholder="Filtrar por domínio (ex: facebook.com)" />
+      <button class="btn-buscar" onclick="loadPasswords(1)">Buscar</button>
+      <button class="btn-limpar" onclick="document.getElementById('inp-pwd-domain').value=''; loadPasswords(1)">Limpar</button>
+    </div>
+    <p id="pwd-contador" style="color:#64748b;font-size:.85rem;margin-bottom:10px;"></p>
+    <div style="overflow:auto;">
+      <table class="tabela-sessoes">
+        <thead><tr><th>#</th><th>Dispositivo</th><th>Domínio</th><th>Título</th><th>Usuário</th><th>Senha</th><th>Capturado em</th><th>Ação</th></tr></thead>
+        <tbody id="pwd-tbody"><tr><td colspan="8" class="vazio">Carregando…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="paginacao-js" id="pwd-pag"></div>
+  </div>
+
+  <footer class="painel-footer">
+    <div style="text-align:center;margin-top:40px;">
+      <a href="/logout" class="btn-sair">Sair do Painel</a>
+    </div>
+  </footer>
+
+  <script>
+    let _device = ''; // device selecionado atualmente
+
+    // ── Helpers ──────────────────────────────────────────────
+    function showMsg(t, tipo) {
+      const el = document.getElementById('msg-sessoes');
+      el.textContent = t; el.className = tipo; el.style.display = 'block';
+      setTimeout(() => el.style.display = 'none', 3500);
+    }
+    async function api(url, body) {
+      const opts = body
+        ? { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) }
+        : { method:'GET' };
+      const r = await fetch(url, opts);
+      return r.json();
+    }
+    function esc(s) {
+      if (!s && s !== 0) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function renderPag(id, total, atual, cb) {
+      const el = document.getElementById(id); el.innerHTML = '';
+      for (let i = 1; i <= total; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i; if (i === atual) btn.classList.add('ativo');
+        btn.onclick = () => cb(i); el.appendChild(btn);
+      }
+    }
+
+    // ── Dispositivos ──────────────────────────────────────────
+    async function loadDevices() {
+      const devs = await api('/painel/sessoes/devices');
+      const bar  = document.getElementById('devices-bar');
+      // remove chips antigos (mantém label e "Todos")
+      [...bar.querySelectorAll('.chip')].slice(1).forEach(c => c.remove());
+
+      (devs || []).forEach(d => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.innerHTML = `<code>${esc(d.device_id)}</code>
+          <span class="cnt">${d.total_cookies} cookies · ${d.dominios} dom. · ${esc(d.ultimo_acesso)}</span>
+          <span class="chip-del" title="Apagar dispositivo" onclick="event.stopPropagation(); deleteDevice('${esc(d.device_id)}', this.parentElement)">✕</span>`;
+        chip.onclick = () => selectDevice(d.device_id, chip);
+        bar.appendChild(chip);
+      });
+    }
+
+    function selectDevice(deviceId, chipEl) {
+      _device = deviceId;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('ativo'));
+      chipEl.classList.add('ativo');
+      loadStats();
+      loadCookies(1);
+      if (!document.getElementById('secao-cache').classList.contains('ativa')) return;
+      loadCache(1);
+    }
+
+    async function deleteDevice(deviceId, chipEl) {
+      if (!confirm(`Apagar TODOS os dados do dispositivo:\n${deviceId}\n\nEssa ação não pode ser desfeita.`)) return;
+      const r = await api('/painel/sessoes/delete-device', { device_id: deviceId });
+      if (r.ok) {
+        showMsg('Dispositivo removido.', 'ok');
+        chipEl.remove();
+        if (_device === deviceId) selectDevice('', document.querySelector('.chip'));
+        else loadStats();
+      } else showMsg('Erro: ' + r.erro, 'erro');
+    }
+
+    // ── Stats ─────────────────────────────────────────────────
+    async function loadStats() {
+      const qs = _device ? `?device_id=${encodeURIComponent(_device)}` : '';
+      const d = await api('/painel/sessoes/stats' + qs);
+      document.getElementById('st-cookies').textContent   = d.cookies   ?? '—';
+      document.getElementById('st-dominios').textContent  = d.dominios  ?? '—';
+      document.getElementById('st-sessoes').textContent   = d.sessoes   ?? '—';
+      document.getElementById('st-cache').textContent     = d.cache     ?? '—';
+      document.getElementById('st-cacheKB').textContent   = d.cacheKB   ?? '—';
+      document.getElementById('st-passwords').textContent = d.passwords ?? '—';
+    }
+
+    // ── Abas ─────────────────────────────────────────────────
+    function trocarSecao(nome, el) {
+      document.querySelectorAll('.secao').forEach(s => s.classList.remove('ativa'));
+      document.querySelectorAll('.sub-aba').forEach(a => a.classList.remove('ativa'));
+      document.getElementById('secao-' + nome).classList.add('ativa');
+      el.classList.add('ativa');
+      if (nome === 'cache')  loadCache(1);
+      if (nome === 'senhas') loadPasswords(1);
+    }
+
+    // ── Cookies ───────────────────────────────────────────────
+    async function loadCookies(pagina = 1) {
+      const tbody = document.getElementById('cookies-tbody');
+      tbody.innerHTML = '<tr><td colspan="10" class="vazio">Carregando…</td></tr>';
+      const domain = document.getElementById('inp-domain').value.trim();
+      const qs = new URLSearchParams({ pagina });
+      if (_device) qs.set('device_id', _device);
+      if (domain)  qs.set('domain', domain);
+      const d = await api('/painel/sessoes/cookies?' + qs);
+      if (d.erro) { tbody.innerHTML = `<tr><td colspan="10" class="vazio">Erro: ${d.erro}</td></tr>`; return; }
+      if (!d.rows?.length) {
+        tbody.innerHTML = '<tr><td colspan="10" class="vazio">Nenhum cookie encontrado.</td></tr>';
+        document.getElementById('cookies-contador').textContent = '';
+        document.getElementById('cookies-pag').innerHTML = '';
+        return;
+      }
+      document.getElementById('cookies-contador').textContent = `${d.total} cookie(s) — página ${pagina} de ${d.paginas}`;
+      tbody.innerHTML = d.rows.map((r, i) => `
+        <tr id="ck-${r.id}">
+          <td style="color:#94a3b8">${(pagina-1)*50+i+1}</td>
+          <td><span class="dev-tag">${esc(r.device_id)}</span></td>
+          <td><code style="font-size:.82rem">${esc(r.domain)}</code></td>
+          <td style="font-weight:600">${esc(r.name)}</td>
+          <td class="val-cell" title="${esc(r.value)}">${esc(r.value)||'<em style="color:#94a3b8">vazio</em>'}</td>
+          <td><span class="badge ${r.secure   ?'badge-sim':'badge-nao'}">${r.secure   ?'Sim':'Não'}</span></td>
+          <td><span class="badge ${r.http_only?'badge-sim':'badge-nao'}">${r.http_only?'Sim':'Não'}</span></td>
+          <td><span class="badge ${r.session  ?'badge-sessao':'badge-nao'}">${r.session?'Sim':'Não'}</span></td>
+          <td style="white-space:nowrap;color:#64748b">${r.captured_at||'—'}</td>
+          <td><button class="btn-del" onclick="deleteCookie(${r.id})">🗑</button></td>
+        </tr>`).join('');
+      renderPag('cookies-pag', d.paginas, pagina, loadCookies);
+    }
+
+    async function deleteCookie(id) {
+      if (!confirm('Remover este cookie?')) return;
+      const r = await api('/painel/sessoes/delete-cookie', { id });
+      if (r.ok) { showMsg('Cookie removido.', 'ok'); loadCookies(1); loadStats(); }
+      else showMsg('Erro: ' + r.erro, 'erro');
+    }
+
+    // ── Cache ─────────────────────────────────────────────────
+    async function loadCache(pagina = 1) {
+      const tbody = document.getElementById('cache-tbody');
+      tbody.innerHTML = '<tr><td colspan="9" class="vazio">Carregando…</td></tr>';
+      const d = await api('/painel/sessoes/cache?pagina=' + pagina);
+      if (!d.rows?.length) {
+        tbody.innerHTML = '<tr><td colspan="9" class="vazio">Nenhuma entrada de cache.</td></tr>';
+        document.getElementById('cache-contador').textContent = '';
+        document.getElementById('cache-pag').innerHTML = '';
+        return;
+      }
+      document.getElementById('cache-contador').textContent = `${d.total} entrada(s) — página ${pagina} de ${d.paginas}`;
+      tbody.innerHTML = d.rows.map((r, i) => `
+        <tr>
+          <td style="color:#94a3b8">${(pagina-1)*50+i+1}</td>
+          <td class="url-cell" title="${esc(r.url)}">${esc(r.url)}</td>
+          <td><code>${r.status_code}</code></td>
+          <td style="color:#64748b;font-size:.8rem">${esc(r.content_type)||'—'}</td>
+          <td>${r.size_bytes?Math.round(r.size_bytes/1024*10)/10+' KB':'—'}</td>
+          <td>${r.hit_count}</td>
+          <td style="white-space:nowrap;color:#64748b">${r.cached_at||'—'}</td>
+          <td style="white-space:nowrap;color:#64748b">${r.expires_at||'—'}</td>
+          <td><button class="btn-del" onclick="deleteCache(${r.id})">🗑</button></td>
+        </tr>`).join('');
+      renderPag('cache-pag', d.paginas, pagina, loadCache);
+    }
+
+    async function deleteCache(id) {
+      if (!confirm('Remover esta entrada de cache?')) return;
+      const r = await api('/painel/sessoes/delete-cache', { id });
+      if (r.ok) { showMsg('Removido.', 'ok'); loadCache(1); loadStats(); }
+      else showMsg('Erro: ' + r.erro, 'erro');
+    }
+
+    async function limparExpirados() {
+      if (!confirm('Remover todos os caches expirados?')) return;
+      const r = await api('/painel/sessoes/limpar-expirados', {});
+      if (r.ok) { showMsg(`${r.removidos} entrada(s) removida(s).`, 'ok'); loadCache(1); loadStats(); }
+      else showMsg('Erro: ' + r.erro, 'erro');
+    }
+
+    // ── Senhas ────────────────────────────────────────────────
+    async function loadPasswords(pagina = 1) {
+      const tbody = document.getElementById('pwd-tbody');
+      tbody.innerHTML = '<tr><td colspan="8" class="vazio">Carregando…</td></tr>';
+      const domain = document.getElementById('inp-pwd-domain').value.trim();
+      const qs = new URLSearchParams({ pagina });
+      if (_device) qs.set('device_id', _device);
+      if (domain)  qs.set('domain', domain);
+      const d = await api('/painel/sessoes/passwords?' + qs);
+      if (!d.rows?.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="vazio">Nenhuma senha capturada.</td></tr>';
+        document.getElementById('pwd-contador').textContent = '';
+        document.getElementById('pwd-pag').innerHTML = '';
+        return;
+      }
+      document.getElementById('pwd-contador').textContent = `${d.total} senha(s) — página ${pagina} de ${d.paginas}`;
+      tbody.innerHTML = d.rows.map((r, i) => `
+        <tr>
+          <td style="color:#94a3b8">${(pagina-1)*50+i+1}</td>
+          <td><span class="dev-tag">${esc(r.device_id)}</span></td>
+          <td><code style="font-size:.82rem">${esc(r.domain)}</code></td>
+          <td class="url-cell">${esc(r.title)||'—'}</td>
+          <td style="font-weight:600">${esc(r.username)||'—'}</td>
+          <td>
+            <span id="pv-${r.id}" style="font-family:monospace;color:#dc2626">••••••••</span>
+            <button onclick="togglePwd(${r.id},'${esc(r.password).replace(/'/g,"&#39;")}')"
+                    style="margin-left:6px;padding:2px 8px;border:1px solid #e2e8f0;border-radius:.35rem;cursor:pointer;font-size:.78rem;background:#f8fafc">
+              👁 Ver
+            </button>
+          </td>
+          <td style="white-space:nowrap;color:#64748b">${r.captured_at||'—'}</td>
+          <td><button class="btn-del" onclick="deletePassword(${r.id})">🗑</button></td>
+        </tr>`).join('');
+      renderPag('pwd-pag', d.paginas, pagina, loadPasswords);
+    }
+
+    function togglePwd(id, val) {
+      const el = document.getElementById('pv-' + id);
+      el.textContent = el.textContent === '••••••••' ? val : '••••••••';
+    }
+
+    async function deletePassword(id) {
+      if (!confirm('Apagar esta senha permanentemente?')) return;
+      const r = await api('/painel/sessoes/delete-password', { id });
+      if (r.ok) { showMsg('Senha removida.', 'ok'); loadPasswords(1); loadStats(); }
+      else showMsg('Erro: ' + r.erro, 'erro');
+    }
+
+    // ── Init ──────────────────────────────────────────────────
+    loadDevices();
+    loadStats();
+    loadCookies(1);
+  </script>
+</body>
+</html>

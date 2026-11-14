@@ -1,0 +1,42 @@
+{% extends "publico/base_publico.html" %}
+{% block titulo %}Proposta enviada - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="tela-obrigado">
+    <div class="cartao-obrigado">
+        <div class="icone-ok">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12.5l5 5 11-11"/>
+            </svg>
+        </div>
+        <h1>Proposta recebida</h1>
+        <p>
+            Obrigado, {{ solicitacao.nome.split()[0] }}. Sua solicitacao de
+            <strong>R$ {{ solicitacao.valor_desejado | moeda }}</strong> em
+            <strong>{{ solicitacao.parcelas_desejadas }}x</strong> entrou na fila de analise.
+        </p>
+
+        <div class="protocolo">
+            Protocolo <strong>#{{ '%05d' % solicitacao.id }}</strong>
+        </div>
+
+        <p>
+            O retorno e feito pelo telefone {{ solicitacao.telefone }}{% if solicitacao.email %}
+            ou pelo e-mail {{ solicitacao.email }}{% endif %}. Guarde o numero do protocolo para
+            consultar o andamento.
+        </p>
+        <p style="font-size:14px;color:var(--tinta-fraca);margin-top:20px">
+            Lembre-se: nao cobramos nenhum valor antecipado para liberar credito.
+        </p>
+
+        <div style="margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a href="/" class="botao botao-contorno">Voltar ao inicio</a>
+            {% if empresa.whatsapp %}
+                <a href="https://wa.me/{{ empresa.whatsapp }}?text=Ola,%20enviei%20a%20proposta%20{{ '%05d' % solicitacao.id }}"
+                   class="botao botao-principal" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

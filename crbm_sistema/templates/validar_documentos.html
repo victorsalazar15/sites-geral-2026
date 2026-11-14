@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Validar Documentos — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER / NAVBAR
+════════════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}" class="nav-link active">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}" class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}" class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}" class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}" class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}" class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}" class="nav-link">Consulta Pública</a>
+    <a href="#" class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="vd-hero">
+  <div class="vd-hero-watermark" aria-hidden="true">CRBM</div>
+
+  <div class="vd-shape vd-shape--1" aria-hidden="true"></div>
+  <div class="vd-shape vd-shape--2" aria-hidden="true"></div>
+  <div class="vd-shape vd-shape--3" aria-hidden="true"></div>
+
+  <div class="vd-hero-content">
+    <div class="vd-hero-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4L8 10v14c0 9.4 6.8 18.2 16 20 9.2-1.8 16-10.6 16-20V10L24 4z" fill="rgba(255,255,255,.15)" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M17 24l5 5 9-9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1 class="vd-hero-title">Validar Documentos</h1>
+    <p class="vd-hero-subtitle">Verifique a autenticidade de documentos oficiais emitidos pelo Conselho Regional de Biomedicina</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CONTEÚDO PRINCIPAL
+════════════════════════════════════════════════ -->
+<main class="vd-main">
+
+  <!-- Card de validação -->
+  <div class="vd-card">
+
+    <div class="vd-card-header">
+      <div class="vd-card-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="18" cy="17" r="4" fill="var(--teal)" stroke="white" stroke-width="1.5"/>
+          <path d="M16.5 17l1 1 2-2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="vd-card-title">Verificar Autenticidade</h2>
+        <p class="vd-card-subtitle">Informe o código impresso no documento</p>
+      </div>
+    </div>
+
+    <form class="vd-form" method="POST" action="{{ url_for('main.validar_documentos') }}" id="formValidar">
+      <div class="vd-field">
+        <label class="vd-label" for="codigo">Código de Autenticidade</label>
+        <div class="vd-input-wrap">
+          <span class="vd-input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="6" width="20" height="12" rx="2"/>
+              <path d="M6 10v4M8 9v6M10 10v4M13 10v4M15 9v6M17 10v4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input
+            class="vd-input {% if resultado is not none %}{% if resultado.encontrado %}vd-input--success{% else %}vd-input--error{% endif %}{% endif %}"
+            type="text"
+            id="codigo"
+            name="codigo"
+            placeholder="Ex.: CRBM-2024-XXXXXXXXXXXXXXXX"
+            value="{{ codigo or '' }}"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="80"
+          />
+          {% if codigo %}
+          <button type="button" class="vd-input-clear" onclick="document.getElementById('codigo').value='';document.getElementById('codigo').focus();" title="Limpar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+          {% endif %}
+        </div>
+        <p class="vd-hint">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5.5v.5" stroke-linecap="round"/></svg>
+          O código de autenticidade está impresso no rodapé ou no cabeçalho do documento
+        </p>
+      </div>
+
+      <button type="submit" class="vd-btn" id="btnVerificar">
+        <span class="vd-btn-content" id="btnContent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2L4 6v6c0 5.5 3.8 10.7 8 12 4.2-1.3 8-6.5 8-12V6l-8-4z"/>
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Verificar Documento
+        </span>
+        <span class="vd-btn-loading" id="btnLoading" style="display:none">
+          <span class="vd-spinner"></span>
+          Verificando...
+        </span>
+      </button>
+    </form>
+
+    <!-- ── Resultado ──────────────────────────────── -->
+    {% if resultado is not none %}
+    <div class="vd-result-wrap">
+
+      {% if resultado.encontrado %}
+        {% set doc = resultado.documento %}
+
+        {% if resultado.valido %}
+        <div class="vd-result vd-result--success">
+          <div class="vd-result-icon vd-result-icon--success">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="14" fill="currentColor" opacity=".15"/>
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M10 16l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="vd-result-body">
+            <div class="vd-result-badge vd-result-badge--valid">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 1l-6 3v4.5c0 3.9 2.7 7.5 6 8.5 3.3-1 6-4.6 6-8.5V4L8 1z"/><path d="M5.5 8l2 2 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Documento Autêntico
+            </div>
+            <h3 class="vd-result-title">Verificação concluída com sucesso</h3>
+            <p class="vd-result-sub">Este documento é válido e foi emitido pelo CRBM — Conselho Regional de Biomedicina.</p>
+
+            <div class="vd-doc-grid">
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Tipo de Documento</span>
+                <span class="vd-doc-value">{{ doc.tipo_documento }}</span>
+              </div>
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Titular</span>
+                <span class="vd-doc-value">{{ doc.titular_nome }}</span>
+              </div>
+              {% if doc.numero_registro %}
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Nº de Registro</span>
+                <span class="vd-doc-value">{{ doc.numero_registro }}</span>
+              </div>
+              {% endif %}
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Data de Emissão</span>
+                <span class="vd-doc-value">{{ doc.data_emissao.strftime('%d/%m/%Y') }}</span>
+              </div>
+              {% if doc.data_validade %}
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Validade</span>
+                <span class="vd-doc-value">{{ doc.data_validade.strftime('%d/%m/%Y') }}</span>
+              </div>
+              {% endif %}
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Código</span>
+                <span class="vd-doc-value vd-doc-code">{{ doc.codigo_autenticidade }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% else %}
+        <div class="vd-result vd-result--warning">
+          <div class="vd-result-icon vd-result-icon--warning">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="16" cy="16" r="14" fill="currentColor" opacity=".15"/>
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 10v6M16 20v1" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="vd-result-body">
+            <div class="vd-result-badge vd-result-badge--warning">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L1 14h14L8 2z"/><path d="M8 7v3M8 12v.5" stroke-linecap="round"/></svg>
+              Documento Expirado ou Inativo
+            </div>
+            <h3 class="vd-result-title">Documento não está mais válido</h3>
+            <p class="vd-result-sub">O código informado foi localizado, porém este documento foi cancelado, expirou ou está inativo. Para mais informações, entre em contato com o conselho.</p>
+            <div class="vd-doc-grid">
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Titular</span>
+                <span class="vd-doc-value">{{ doc.titular_nome }}</span>
+              </div>
+              <div class="vd-doc-item">
+                <span class="vd-doc-label">Tipo</span>
+                <span class="vd-doc-value">{{ doc.tipo_documento }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      {% else %}
+      <div class="vd-result vd-result--error">
+        <div class="vd-result-icon vd-result-icon--error">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" fill="currentColor" opacity=".15"/>
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 11l10 10M21 11l-10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="vd-result-body">
+          <div class="vd-result-badge vd-result-badge--error">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke-linecap="round"/></svg>
+            Não Encontrado
+          </div>
+          <h3 class="vd-result-title">Documento não localizado</h3>
+          <p class="vd-result-sub">O código <strong>{{ codigo }}</strong> não corresponde a nenhum documento em nossa base de dados. Verifique se o código foi digitado corretamente e tente novamente.</p>
+          <div class="vd-result-tips">
+            <p class="vd-tips-title">Dicas:</p>
+            <ul>
+              <li>Confira se não há espaços extras no código</li>
+              <li>O código diferencia letras maiúsculas de minúsculas</li>
+              <li>Em caso de dúvida, entre em contato com o conselho</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+    {% endif %}
+
+  </div><!-- /.vd-card -->
+
+  <!-- Como funciona -->
+  <div class="vd-steps">
+    <div class="vd-step">
+      <div class="vd-step-num">1</div>
+      <div class="vd-step-info">
+        <h4>Localize o código</h4>
+        <p>O código de autenticidade está no documento emitido pelo CRBM, geralmente no rodapé</p>
+      </div>
+    </div>
+    <div class="vd-step-sep" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <div class="vd-step">
+      <div class="vd-step-num">2</div>
+      <div class="vd-step-info">
+        <h4>Digite o código</h4>
+        <p>Insira o código no campo acima exatamente como aparece no documento</p>
+      </div>
+    </div>
+    <div class="vd-step-sep" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </div>
+    <div class="vd-step">
+      <div class="vd-step-num">3</div>
+      <div class="vd-step-info">
+        <h4>Confira o resultado</h4>
+        <p>Visualize os dados do documento e confirme sua autenticidade com segurança</p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // Mobile menu
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+  }
+
+  // Loading state on form submit
+  const form    = document.getElementById("formValidar");
+  const content = document.getElementById("btnContent");
+  const loading = document.getElementById("btnLoading");
+  if (form) {
+    form.addEventListener("submit", () => {
+      const val = document.getElementById("codigo").value.trim();
+      if (val) {
+        content.style.display = "none";
+        loading.style.display = "flex";
+      }
+    });
+  }
+
+  // Auto-scroll to result
+  const result = document.querySelector(".vd-result-wrap");
+  if (result) {
+    setTimeout(() => result.scrollIntoView({ behavior: "smooth", block: "nearest" }), 200);
+  }
+</script>
+
+</body>
+</html>

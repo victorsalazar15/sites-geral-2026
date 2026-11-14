@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Regras salvas (substituições e respostas fixas){% endblock %}
+{% block content %}
+<a href="{% url 'all_captures_list' %}" class="small">&larr; Voltar para as capturas</a>
+<h1 class="h4 mt-2 mb-3">Regras salvas</h1>
+<p class="text-muted small mb-3">Domínios com substituição (Match&Replace) ou resposta fixa (tipo Charles Proxy) ligadas agora — vale pra qualquer aparelho.</p>
+
+{% if not rules %}
+<p class="text-muted">Nenhuma regra salva ainda. Abra uma captura e configure por lá.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Domínio</th>
+            <th>Substituição</th>
+            <th>Resposta fixa</th>
+            <th>Atualizado em</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in rules %}
+        <tr>
+            <td>{{ rule.domain }}</td>
+            <td>
+                {% if rule.replace_response_find %}
+                    <span class="badge bg-success">ativa</span>
+                    <div class="small text-muted mt-1">"{{ rule.replace_response_find|truncatechars:60 }}" → "{{ rule.replace_response_with|truncatechars:60 }}"</div>
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if rule.mock_response_enabled %}
+                    <span class="badge bg-danger">ATIVA (status {{ rule.mock_response_status }})</span>
+                {% else %}
+                    <span class="text-muted">—</span>
+                {% endif %}
+            </td>
+            <td class="text-nowrap">{{ rule.updated_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

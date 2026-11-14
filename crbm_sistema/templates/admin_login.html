@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Painel Admin — Login — CRBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:      #0d8a91;
+      --teal-dark: #0b6e74;
+      --font-body: 'Nunito', sans-serif;
+      --font-disp: 'Raleway', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: #f0f4f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* ── Card ── */
+    .al-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 40px rgba(0,90,100,.13), 0 1px 4px rgba(0,0,0,.04);
+      width: 100%;
+      max-width: 420px;
+      overflow: hidden;
+    }
+
+    /* ── Header colorido ── */
+    .al-header {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, #17adb5 100%);
+      padding: 32px 32px 28px;
+      text-align: center;
+      color: #fff;
+    }
+    .al-header-icon {
+      width: 60px; height: 60px;
+      background: rgba(255,255,255,.18);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .al-header-icon svg { width: 28px; height: 28px; }
+    .al-header-logo {
+      font-family: var(--font-disp);
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .al-header-logo span { opacity: .75; }
+    .al-header-sub {
+      font-size: .8rem;
+      font-weight: 600;
+      opacity: .75;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* ── Corpo ── */
+    .al-body { padding: 28px 32px 32px; }
+
+    /* Alerta de erro */
+    .al-error {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: .84rem;
+      color: #be123c;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .al-error svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* Flash messages (sucesso/info) */
+    .al-flash-list { list-style: none; padding: 0; margin: 0 0 16px; }
+    .al-flash {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: .84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .al-flash--success { background: #dcfce7; color: #15803d; }
+    .al-flash--info    { background: #dbeafe; color: #1e40af; }
+    .al-flash--warning { background: #fef3c7; color: #b45309; }
+    .al-flash--danger  { background: #fee2e2; color: #b91c1c; }
+
+    /* Campos */
+    .al-field { margin-bottom: 16px; }
+    .al-label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: #6b8a92;
+      margin-bottom: 5px;
+    }
+    .al-input-wrap { position: relative; }
+    .al-input-icon {
+      position: absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: #9bb3b8;
+      display: flex; align-items: center;
+    }
+    .al-input-icon svg { width: 16px; height: 16px; }
+    .al-input {
+      width: 100%;
+      padding: 10px 12px 10px 38px;
+      border: 1.5px solid #c8d8e4;
+      border-radius: 8px;
+      font-size: .9rem;
+      font-family: var(--font-body);
+      color: #1e3a3e;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      background: #fff;
+    }
+    .al-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13,138,145,.12);
+    }
+
+    /* Toggle senha */
+    .al-eye {
+      position: absolute;
+      right: 11px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      color: #9bb3b8; padding: 2px;
+      display: flex; align-items: center;
+    }
+    .al-eye:hover { color: var(--teal); }
+    .al-eye svg { width: 17px; height: 17px; }
+
+    /* Botão submit */
+    .al-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: .95rem;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: .02em;
+      margin-top: 6px;
+      transition: background .18s, box-shadow .18s, transform .12s;
+      box-shadow: 0 4px 14px rgba(13,138,145,.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .al-btn:hover {
+      background: var(--teal-dark);
+      box-shadow: 0 6px 20px rgba(11,110,116,.3);
+      transform: translateY(-1px);
+    }
+    .al-btn svg { width: 17px; height: 17px; }
+
+    /* Rodapé do card */
+    .al-footer {
+      text-align: center;
+      padding: 0 32px 24px;
+      font-size: .74rem;
+      color: #9bb3b8;
+    }
+    .al-footer a { color: var(--teal); text-decoration: none; }
+    .al-footer a:hover { text-decoration: underline; }
+
+    /* Badge "Área Restrita" */
+    .al-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff3;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .al-badge svg { width: 11px; height: 11px; }
+  </style>
+</head>
+<body>
+
+<div class="al-card">
+
+  <!-- Header -->
+  <div class="al-header">
+    <div class="al-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+      </svg>
+      Área Restrita
+    </div>
+    <div class="al-header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+    </div>
+    <div class="al-header-logo">crbm<span>1</span></div>
+    <div class="al-header-sub">Painel Administrativo</div>
+  </div>
+
+  <!-- Corpo -->
+  <div class="al-body">
+
+    <!-- Flash messages (ex: logout) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="al-flash-list">
+          {% for category, message in messages %}
+            <li class="al-flash al-flash--{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- Alerta de credenciais erradas -->
+    {% if erro %}
+    <div class="al-error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      Usuário ou senha incorretos. Tente novamente.
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('admin.login_post') }}" id="adminLoginForm" autocomplete="off">
+
+      <!-- Usuário -->
+      <div class="al-field">
+        <label class="al-label" for="usuario">Usuário</label>
+        <div class="al-input-wrap">
+          <span class="al-input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <input class="al-input" type="text" id="usuario" name="usuario"
+                 placeholder="Usuário administrador"
+                 autocomplete="off" required
+                 value="{{ request.form.get('usuario', '') }}"/>
+        </div>
+      </div>
+
+      <!-- Senha -->
+      <div class="al-field">
+        <label class="al-label" for="senha">Senha</label>
+        <div class="al-input-wrap">
+          <span class="al-input-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+            </svg>
+          </span>
+          <input class="al-input" type="password" id="senha" name="senha"
+                 placeholder="••••••••" autocomplete="current-password" required/>
+          <button type="button" class="al-eye" onclick="toggleSenha()" title="Mostrar/ocultar senha">
+            <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="al-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/>
+        </svg>
+        Entrar no Painel
+      </button>
+
+    </form>
+  </div>
+
+  <!-- Rodapé -->
+  <div class="al-footer">
+    <a href="{{ url_for('auth.index') }}">← Voltar ao portal público</a>
+  </div>
+
+</div>
+
+<script>
+  function toggleSenha() {
+    const inp  = document.getElementById('senha');
+    const icon = document.getElementById('eyeIcon');
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    icon.innerHTML = show
+      ? '<line x1="1" y1="1" x2="23" y2="23"/><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  }
+
+  /* Foca no campo usuário ao abrir */
+  document.getElementById('usuario')?.focus();
+</script>
+
+</body>
+</html>

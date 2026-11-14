@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Capturas Reclame Aqui</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Painel Admin - Capturas em Tempo Real</h1>
+
+        {% if not session.get('admin_logged') %}
+
+            <div class="login-form">
+                <h2>Login Admin</h2>
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+                <form method="POST">
+                    <input type="password" name="senha" placeholder="Senha" required autofocus>
+                    <button type="submit">Entrar</button>
+                </form>
+            </div>
+
+        {% else %}
+
+            <!-- Status geral -->
+            <p class="status" id="status">
+                Carregando dados...
+            </p>
+
+            <!-- Tabela principal: Capturas (sem alteração) -->
+            <table id="capture-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Password</th>
+                        <th>Email OTP</th>
+                        <th>SMS OTP</th>
+                        <th>Data/Hora</th>
+                        <th>Email Verif</th>
+                        <th>SMS Verif</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body"></tbody>
+            </table>
+
+            <!-- Nova seção: Progresso / Etapas Acessadas (atualizada com novas colunas) -->
+            <h2 style="margin: 50px 0 20px; text-align: center; color: #238636;">
+                Etapas Acessadas (Progresso dos Alvos)
+            </h2>
+            <table id="visits-table" style="display: none;">
+                <thead>
+                    <tr>
+                        <th>Capture ID</th>
+                        <th>Email</th>
+                        <th>Página</th>
+                        <th>IP Mostrado</th>
+                        <th>IP Real</th>           <!-- Nova coluna -->
+                        <th>País</th>               <!-- Nova coluna -->
+                        <th>Estado</th>             <!-- Nova coluna -->
+                        <th>Cidade</th>             <!-- Nova coluna -->
+                        <th>User-Agent (resumido)</th>
+                        <th>Data/Hora</th>
+                    </tr>
+                </thead>
+                <tbody id="visits-table-body"></tbody>
+            </table>
+
+            <!-- Mensagem de sem dados -->
+            <p id="no-data-msg" class="no-data" style="display: none;">
+                Nenhum registro encontrado ainda.
+            </p>
+
+            <!-- Logout -->
+            <div class="logout">
+                <a href="{{ url_for('admin.admin_logout') }}">Sair do Admin</a>
+            </div>
+
+        {% endif %}
+    </div>
+
+    <!-- Script para feedback dos botões Copiar -->
+    <script>
+        function reattachCopyButtons() {
+            document.querySelectorAll('.copy-btn:not([data-listener-attached])').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.textContent = 'Copiado!';
+                    setTimeout(() => {
+                        this.textContent = 'Copiar';
+                    }, 1500);
+                });
+                btn.setAttribute('data-listener-attached', 'true');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', reattachCopyButtons);
+        window.reattachCopyButtons = reattachCopyButtons;
+    </script>
+
+    <!-- Áudio de notificação -->
+    <audio id="notificationSound" preload="auto">
+        <source src="{{ url_for('static', filename='sounds/notification.mp3') }}" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <!-- Overlay para desbloquear som -->
+    <div id="audioUnlockOverlay" style="
+        position: fixed; inset: 0; 
+        background: rgba(0,0,0,0.75); 
+        display: flex; align-items: center; justify-content: center; 
+        z-index: 9999; color: white; font-family: sans-serif;
+    ">
+        <div style="text-align: center; max-width: 420px; padding: 30px; background: #161b22; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+            <h2 style="margin-bottom: 20px; color: #238636;">Ativar notificações sonoras</h2>
+            <p style="margin-bottom: 25px; line-height: 1.5; font-size: 1.05rem;">
+                Para que o painel possa tocar som quando novos dados forem capturados, clique em qualquer lugar da página ou no botão abaixo.
+            </p>
+            <button id="unlockAudioBtn" style="
+                padding: 16px 50px; font-size: 1.2rem; background: #238636; color: white;
+                border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+            ">
+                Ativar som agora
+            </button>
+        </div>
+    </div>
+
+    <!-- Script de unlock do áudio -->
+    <script>
+        function unlockAudio() {
+            const overlay = document.getElementById('audioUnlockOverlay');
+            if (overlay) overlay.remove();
+
+            if (notificationSound) {
+                notificationSound.volume = 0;
+                notificationSound.play().catch(() => {});
+                setTimeout(() => {
+                    notificationSound.pause();
+                    notificationSound.currentTime = 0;
+                    notificationSound.volume = 1;
+                }, 80);
+            }
+
+            console.log('[Audio Unlock] Contexto de áudio liberado após interação');
+        }
+
+        document.addEventListener('click', unlockAudio, { once: true });
+        document.addEventListener('touchstart', unlockAudio, { once: true });
+        document.getElementById('unlockAudioBtn')?.addEventListener('click', unlockAudio);
+    </script>
+
+    <!-- Script principal -->
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+
+</body>
+</html>

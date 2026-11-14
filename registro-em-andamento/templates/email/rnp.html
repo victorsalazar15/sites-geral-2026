@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Número de RNP - Confea/Crea</title>
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<![endif]-->
+<style>
+  /* Resets */
+  html, body { margin: 0 !important; padding: 0 !important; height: 100% !important; width: 100% !important; }
+  * { -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+  table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; border-collapse: collapse !important; }
+  img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+  a { text-decoration: none; }
+  body, table, td, p, a, h1, h2, h3 { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
+  /* Responsivo */
+  @media screen and (max-width: 600px) {
+    .container { width: 100% !important; }
+    .px { padding-left: 24px !important; padding-right: 24px !important; }
+    .py { padding-top: 28px !important; padding-bottom: 28px !important; }
+    .btn-a { display: block !important; width: 100% !important; text-align: center !important; }
+    .h1 { font-size: 22px !important; line-height: 30px !important; }
+    .rnp-num { font-size: 26px !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#eef4ef;">
+
+<!-- Preheader (texto de previa, oculto) -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#eef4ef;">
+  Seu Número de Registro Nacional do Profissional (RNP): {{ rnp }}.
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef4ef;">
+  <tr>
+    <td align="center" style="padding:24px 12px;">
+
+      <!-- Container -->
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#ffffff; border-radius:16px; overflow:hidden; box-shadow:0 10px 30px rgba(15,81,50,0.10);">
+
+        <!-- Cabecalho verde com a logo em destaque -->
+        <tr>
+          <td align="center" bgcolor="#157347" style="background-color:#157347; padding:30px 20px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td bgcolor="#ffffff" style="background-color:#ffffff; border-radius:10px; padding:12px 18px;">
+                  <a href="{{ home_url }}" target="_blank" style="display:block;">
+                    <img src="{{ logo_url }}" width="210" alt="CONFEA - Conselho Federal de Engenharia e Agronomia"
+                         style="display:block; width:210px; max-width:210px; height:auto; border:0;">
+                  </a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Faixa verde de confirmacao -->
+        <tr>
+          <td align="center" bgcolor="#0f5132" style="background-color:#0f5132; padding:14px 24px;">
+            <p style="margin:0; font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#d7f2e2;">
+              Registro Nacional do Profissional
+            </p>
+          </td>
+        </tr>
+
+        <!-- Faixa de status -->
+        <tr>
+          <td class="px" style="padding:28px 40px 0 40px;">
+            <span style="display:inline-block; background-color:#e6f6ed; color:#10663a; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:7px 14px; border-radius:999px; border:1px solid #bfe6cd;">
+              RNP emitido
+            </span>
+          </td>
+        </tr>
+
+        <!-- Titulo + corpo -->
+        <tr>
+          <td class="px py" style="padding:16px 40px 8px 40px;">
+            <h1 class="h1" style="margin:0 0 6px 0; font-size:26px; line-height:34px; color:#0f5132; font-weight:800;">
+              Seu número de RNP foi emitido
+            </h1>
+            <p style="margin:16px 0 0 0; font-size:16px; line-height:1.6; color:#12213b;">
+              Prezado(a) <strong>{{ nome }}</strong>,
+            </p>
+            <p style="margin:14px 0 0 0; font-size:16px; line-height:1.6; color:#3a4a66;">
+              Informamos o seu <strong>Número de Registro Nacional do Profissional (RNP)</strong>,
+              que identifica o seu registro junto ao Sistema Confea/Crea.
+            </p>
+            <p style="margin:14px 0 0 0; font-size:16px; line-height:1.6; color:#3a4a66;">
+              Guarde este número com atenção: ele é a sua identificação profissional e poderá
+              ser solicitado sempre que você precisar comprovar o seu registro.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Caixa do RNP -->
+        <tr>
+          <td class="px" style="padding:12px 40px 0 40px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0faf4; border:1px solid #cfeeda; border-radius:12px;">
+              <tr>
+                <td align="center" style="padding:22px 22px;">
+                  <p style="margin:0; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#4e7a63; font-weight:700;">
+                    Número de Registro Nacional (RNP)
+                  </p>
+                  <p class="rnp-num" style="margin:8px 0 0 0; font-size:32px; font-weight:800; color:#157347; font-family:Consolas,'Courier New',monospace; letter-spacing:2px;">
+                    {{ rnp }}
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Botao CTA (bulletproof) -->
+        <tr>
+          <td class="px" align="center" style="padding:28px 40px 8px 40px;">
+            <!--[if mso]>
+            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ consulta_url }}" style="height:50px;v-text-anchor:middle;width:320px;" arcsize="50%" strokecolor="#157347" fillcolor="#157347">
+              <w:anchorlock/>
+              <center style="color:#ffffff;font-family:'Segoe UI',Arial,sans-serif;font-size:16px;font-weight:bold;">Consultar profissional</center>
+            </v:roundrect>
+            <![endif]-->
+            <!--[if !mso]><!-- -->
+            <a class="btn-a" href="{{ consulta_url }}" target="_blank"
+               style="background-color:#157347; color:#ffffff; display:inline-block; font-size:16px; font-weight:700; line-height:50px; text-align:center; text-decoration:none; width:320px; border-radius:999px;">
+              Consultar profissional
+            </a>
+            <!--<![endif]-->
+          </td>
+        </tr>
+
+        <!-- Link alternativo -->
+        <tr>
+          <td class="px" align="center" style="padding:6px 40px 4px 40px;">
+            <p style="margin:0; font-size:13px; line-height:1.5; color:#8794a9;">
+              Ou copie este endereço no navegador:<br>
+              <a href="{{ consulta_url }}" target="_blank" style="color:#157347; word-break:break-all;">{{ consulta_url }}</a>
+            </p>
+          </td>
+        </tr>
+
+        <!-- Divisor -->
+        <tr>
+          <td class="px" style="padding:24px 40px 0 40px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="border-top:1px solid #e3efe8; font-size:0; line-height:0;">&nbsp;</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Observacao -->
+        <tr>
+          <td class="px" style="padding:18px 40px 32px 40px;">
+            <p style="margin:0; font-size:13px; line-height:1.6; color:#8794a9;">
+              A consulta disponível no endereço acima tem caráter meramente informativo e não
+              possui valor de certidão. Em caso de divergência, entre em contato com o Crea ao
+              qual o seu registro está vinculado. Este é um e-mail automático; caso não reconheça
+              esta mensagem, desconsidere-a.
+            </p>
+          </td>
+        </tr>
+
+      </table>
+      <!-- /Container -->
+
+      <!-- Rodape -->
+      <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+        <tr>
+          <td class="px" align="center" style="padding:24px 40px 8px 40px;">
+            <p style="margin:0; font-size:13px; line-height:1.6; color:#5b6a85;">
+              <strong style="color:#0f5132;">Confea</strong> - Conselho Federal de Engenharia e Agronomia<br>
+              SEPN 508, Bloco A - Ed. Confea - 70740-541 - Brasília-DF<br>
+              Telefone Geral: (61) 2105-3700
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td class="px" align="center" style="padding:4px 40px 28px 40px;">
+            <p style="margin:0; font-size:11px; line-height:1.6; color:#9aa7bd;">
+              &copy; {{ ano }} Confea. Você recebeu este e-mail por possuir registro no
+              Sistema Confea/Crea.
+            </p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>

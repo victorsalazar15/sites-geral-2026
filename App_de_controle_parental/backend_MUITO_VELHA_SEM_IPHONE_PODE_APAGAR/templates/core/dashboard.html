@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block title %}Painel — Controle Parental{% endblock %}
+{% block content %}
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h2 class="h5 mb-3">Versão do aplicativo</h2>
+        <p class="text-muted small mb-3" id="module-version-current">
+            {% if latest_module_version %}
+            Publicada: <strong>v{{ latest_module_version.version_code }}{% if latest_module_version.version_name %} ({{ latest_module_version.version_name }}){% endif %}</strong>
+            em {{ latest_module_version.updated_at }}
+            {% else %}
+            Nenhuma versão publicada ainda.
+            {% endif %}
+        </p>
+
+        <form id="module-version-form" method="post" action="{% url 'module_version_upload' %}" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <div class="input-group input-group-sm">
+                {{ module_version_form.apk_file }}
+                <button type="submit" id="module-version-submit" class="btn btn-primary">Publicar nova versão</button>
+            </div>
+            <div class="progress mt-2 d-none" id="module-version-progress-wrap" style="height: 18px;">
+                <div id="module-version-progress-bar" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+            </div>
+            <div class="text-danger small mt-2 d-none" id="module-version-error"></div>
+        </form>
+        <p class="text-muted small mt-2 mb-0">A versão é lida automaticamente do APK enviado — não precisa digitar nada.</p>
+    </div>
+</div>
+
+<script>
+(function () {
+    var form = document.getElementById("module-version-form");
+    var fileInput = document.getElementById("id_apk_file");
+    var submitBtn = document.getElementById("module-version-submit");
+    var progressWrap = document.getElementById("module-version-progress-wrap");
+    var progressBar = document.getElementById("module-version-progress-bar");
+    var errorBox = document.getElementById("module-version-error");
+
+    function setBusy(busy) {
+        submitBtn.disabled = busy;
+        fileInput.disabled = busy;
+        submitBtn.textContent = busy ? "Enviando…" : "Publicar nova versão";
+    }
+
+    function resetProgress() {
+        progressBar.style.width = "0%";
+        progressBar.textContent = "0%";
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!fileInput.files.length || submitBtn.disabled) return;
+
+        // Precisa montar o FormData ANTES de desabilitar o input — campo
+        // desabilitado é excluído automaticamente do FormData pelo navegador,
+        // então travar a tela cedo demais mandava o upload sem arquivo nenhum.
+        var formData = new FormData(form);
+
+        errorBox.classList.add("d-none");
+        errorBox.textContent = "";
+        resetProgress();
+        progressWrap.classList.remove("d-none");
+        setBusy(true);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", form.action, true);
+        xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+
+        xhr.upload.addEventListener("progress", function (e) {
+            if (!e.lengthComputable) return;
+            var pct = Math.round((e.loaded / e.total) * 100);
+            progressBar.style.width = pct + "%";
+            progressBar.textContent = pct + "%";
+        });
+
+        xhr.onload = function () {
+            var data = null;
+            try { data = JSON.parse(xhr.responseText); } catch (err) { /* resposta não-JSON */ }
+
+            if (xhr.status === 200 && data && data.ok) {
+                progressBar.style.width = "100%";
+                progressBar.textContent = "100%";
+                window.location.reload();
+                return;
+            }
+
+            progressWrap.classList.add("d-none");
+            setBusy(false);
+            fileInput.value = "";
+            errorBox.textContent = (data && data.error) || ("Falha ao publicar (erro " + xhr.status + "). Tente novamente.");
+            errorBox.classList.remove("d-none");
+        };
+
+        xhr.onerror = function () {
+            progressWrap.classList.add("d-none");
+            setBusy(false);
+            errorBox.textContent = "Falha de conexão ao enviar o arquivo. Tente novamente.";
+            errorBox.classList.remove("d-none");
+        };
+
+        xhr.send(formData);
+    });
+})();
+</script>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h1 class="h4 mb-0">Configuração geral de redirecionamento</h1>
+    <a href="{% url 'global_rule_add' %}" class="btn btn-primary btn-sm">+ Nova regra geral</a>
+</div>
+<p class="text-muted small">
+    Aplicada automaticamente a todo aparelho novo. Adicionar aqui também acrescenta a regra nos
+    aparelhos que ainda não tiverem esse domínio (sem mexer em quem já tem). Remover aqui remove de
+    todos os aparelhos que tiverem essa regra.
+</p>
+
+{% if not global_rules %}
+<p class="text-muted mb-4">Nenhuma regra geral cadastrada.</p>
+{% else %}
+<table class="table table-bordered bg-white mb-4">
+    <thead>
+        <tr>
+            <th>Domínio</th>
+            <th>Ação</th>
+            <th>Destino</th>
+            <th>Ativa</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in global_rules %}
+        <tr>
+            <td>{{ rule.domain }}{{ rule.path }}</td>
+            <td>{{ rule.get_rule_type_display }}</td>
+            <td>{% if rule.redirect_to %}{{ rule.redirect_to }}{{ rule.redirect_to_path }}{% else %}—{% endif %}</td>
+            <td>{% if rule.is_active %}Sim{% else %}Não{% endif %}</td>
+            <td class="text-end">
+                <a href="{% url 'global_rule_edit' rule.id %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'global_rule_toggle' rule.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-primary" type="submit">
+                        {% if rule.is_active %}Desativar{% else %}Ativar{% endif %}
+                    </button>
+                </form>
+                <form method="post" action="{% url 'global_rule_delete' rule.id %}" class="d-inline" onsubmit="return confirm('Remover esta regra geral de TODOS os aparelhos que a tiverem?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<h1 class="h3 mb-3">Meus aparelhos</h1>
+
+{% if not devices %}
+    <p class="text-muted">
+        Nenhum aparelho vinculado ainda. Instale o app Controle Parental no celular da criança e
+        faça login com esta mesma conta — o aparelho aparece aqui automaticamente.
+    </p>
+{% else %}
+<div class="row g-3">
+    {% for device in devices %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title mb-0">
+                    {{ device.name }}
+                    {% if device.permissions_verified %}
+                        <span class="text-success" title="Todas as permissões concedidas">&#10003;</span>
+                    {% endif %}
+                </h2>
+                <p class="text-muted small mb-2">{{ device.owner.email }}</p>
+                {% if device.is_online %}
+                    <span class="badge bg-success mb-2">Online</span>
+                {% else %}
+                    <span class="badge bg-secondary mb-2">Offline</span>
+                {% endif %}
+                <p class="card-text small text-muted mb-1">Última atividade: {{ device.last_seen|default:"nunca" }}</p>
+                <a href="{% url 'device_detail' device.id %}" class="btn btn-outline-primary btn-sm mt-2">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

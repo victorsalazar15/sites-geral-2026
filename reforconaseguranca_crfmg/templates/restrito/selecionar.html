@@ -1,0 +1,46 @@
+{% extends "restrito/_base.html" %}
+{% block title %}Acesso Restrito - CRF/MG{% endblock %}
+
+{% block hero %}
+<section class="restrito-hero">
+    <div class="container">
+        <h1>Acesso Restrito - CRF/MG</h1>
+        <p class="mb-0">Acesso exclusivo para <strong>Profissionais</strong> e <strong>Empresas</strong> registradas no CRF/MG.</p>
+    </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4 justify-content-center py-5">
+    <div class="col-12 col-md-5">
+        <div class="restrito-selecao-card text-center">
+            <div class="restrito-selecao-card__icone">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Farmacêutico/Técnico</h2>
+            <p class="text-muted mb-4">Para profissionais registrados no CRF/MG. Permite acesso a serviços, documentos e área exclusiva.</p>
+            <a href="{{ url_for('restrito.login') }}" class="restrito-btn-soft">
+                <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>Acessar
+            </a>
+        </div>
+    </div>
+    <div class="col-12 col-md-5">
+        <div class="restrito-selecao-card text-center">
+            <div class="restrito-selecao-card__icone">
+                <i class="fa-solid fa-building" aria-hidden="true"></i>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Empresas</h2>
+            <p class="text-muted mb-4">Para estabelecimentos registrados. Permite acesso a certidões, regularizações e serviços empresariais.</p>
+            <a href="{{ empresa_url }}" target="_blank" rel="noopener noreferrer" class="restrito-btn-soft">
+                <i class="fa-solid fa-right-to-bracket me-2" aria-hidden="true"></i>Acessar
+            </a>
+        </div>
+    </div>
+</div>
+
+<p class="text-center text-muted small">
+    Precisa de ajuda?<br>
+    É responsável legal e não consegue acessar a área da empresa? <a href="{{ empresa_url }}" target="_blank" rel="noopener noreferrer">Ver orientações</a><br>
+    É farmacêutico/técnico e não consegue acessar a área do profissional? <a href="{{ url_for('restrito.login') }}">Ver orientações</a>
+</p>
+{% endblock %}

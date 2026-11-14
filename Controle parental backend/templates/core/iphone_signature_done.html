@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#312e81">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="color-scheme" content="light dark">
+    <title>Assinatura concluída · Assinador Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%2224%22 y2=%2224%22 gradientUnits=%22userSpaceOnUse%22><stop offset=%220%22 stop-color=%22%234f46e5%22/><stop offset=%221%22 stop-color=%22%237c3aed%22/></linearGradient></defs><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22url(%23g)%22/><path d=%22M8.3 5h6l4 4V18a1.2 1.2 0 0 1-1.2 1.2H8.3A1.2 1.2 0 0 1 7.1 18V6.2A1.2 1.2 0 0 1 8.3 5Z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/><path d=%22M14.3 5v3.3c0 .5.4.9.9.9h3.4%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/><path d=%22M9.8 13.8l1.7 1.7 4-4.1%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand: #4f46e5; --brand-2: #7c3aed; --success: #16a34a; --success-light: #ecfdf5;
+            --ink: #0f172a; --ink-soft: #475569; --line: #e6e9f0; --bg: #f4f6fb; --card: #fff;
+            --radius: 20px; --shadow: 0 6px 14px rgba(15,23,42,.06), 0 24px 48px -20px rgba(15,23,42,.22);
+            --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --brand: #818cf8; --brand-2: #a78bfa; --success: #4ade80; --success-light: rgba(74,222,128,.12);
+                --ink: #f1f5f9; --ink-soft: #b6c0cf; --line: #262c3a; --bg: #0b0e16; --card: #141824;
+                --shadow: 0 6px 14px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.6);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(1100px 460px at 50% -160px, color-mix(in srgb, var(--success) 10%, transparent), transparent 60%), var(--bg);
+            color: var(--ink); -webkit-font-smoothing: antialiased;
+            min-height: 100vh; display: flex; align-items: center;
+            padding: calc(24px + var(--safe-t)) 18px calc(24px + var(--safe-b));
+        }
+        .page { max-width: 440px; margin: 0 auto; width: 100%; }
+        svg.icon { width: 1em; height: 1em; display: inline-block; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(28px, 8vw, 40px); text-align: center; animation: rise .35s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+        .mark {
+            width: 56px; height: 56px; border-radius: 50%; background: var(--success-light); color: var(--success);
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
+        }
+        h1 { font-size: 20px; font-weight: 800; margin: 0 0 8px; letter-spacing: -.01em; }
+        .subtitle { color: var(--ink-soft); font-size: 14.5px; line-height: 1.55; margin: 0; }
+        footer { text-align: center; color: var(--ink-faint); font-size: 12px; margin-top: 22px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <div class="mark">
+                <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.3 2.6 2.6 5.4-5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h1>Assinatura concluída</h1>
+            <p class="subtitle">Seus dados e sua assinatura foram registrados com sucesso. Você já pode fechar esta página.</p>
+        </div>
+        <footer>Assinador Digital &copy; {% now "Y" %}</footer>
+    </div>
+</body>
+</html>

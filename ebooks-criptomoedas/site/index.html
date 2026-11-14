@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia Electrum - Domine sua carteira Bitcoin com seguranca</title>
+  <meta name="description" content="Ebook gratuito e passo a passo para usar a carteira Electrum com seguranca: instalar, verificar autenticidade, proteger sua seed e evitar golpes. Serve tambem para outras carteiras.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Guia Electrum - Domine sua carteira Bitcoin com seguranca">
+  <meta property="og:description" content="Ebook gratuito: use a Electrum com seguranca, proteja sua seed e nao caia em golpes.">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f7931a'/%3E%3Cpath d='M17 5 9 18h6l-2 9 10-14h-6z' fill='%231a1206'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="logo">E</span> Guia Electrum
+      </a>
+      <nav class="nav-links">
+        <a href="#aprender">O que voce aprende</a>
+        <a href="#seguranca">Seguranca</a>
+        <a href="#faq">Perguntas</a>
+      </nav>
+      <a href="#ebook" class="btn btn-primary">Baixar ebook gratis</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Ebook gratuito</span>
+        <h1>Domine a <span>Electrum</span> e guarde seu Bitcoin sem medo de errar</h1>
+        <p class="lead">
+          Um guia direto, em portugues, que te ensina a instalar a Electrum,
+          conferir que ela e autentica, proteger sua seed e reconhecer os golpes
+          mais comuns. Sem enrolacao e sem promessa de dinheiro facil.
+        </p>
+        <a href="#ebook" class="btn btn-primary">Quero o ebook gratis</a>
+        <div class="trust-row">
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ec28a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            100% gratuito
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ec28a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Foco em seguranca
+          </span>
+          <span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2ec28a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Para iniciantes e intermediarios
+          </span>
+        </div>
+      </div>
+
+      <!-- ===== FORMULARIO DE CAPTURA ===== -->
+      <div class="lead-card" id="ebook">
+        <h3>Receba o ebook agora</h3>
+        <p class="sub">Coloque seu melhor e-mail e enviamos o guia na hora.</p>
+
+        <!--
+          ATENCAO: para capturar o e-mail de verdade, troque o action abaixo
+          pelo endpoint do seu servico de e-mail (ex.: Formspree, Brevo,
+          Mailchimp, ConvertKit). Opcoes gratuitas no inicio.
+          Enquanto nao conectar, o formulario apenas leva para a pagina de obrigado.
+        -->
+        <form id="lead-form" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="nome">Nome (opcional)</label>
+            <input type="text" id="nome" name="nome" placeholder="Como quer ser chamado">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" placeholder="voce@exemplo.com" required>
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <span>Concordo em receber o ebook e conteudos sobre seguranca em cripto, e li a
+              <a href="privacidade.html">Politica de Privacidade</a>. Posso cancelar quando quiser.</span>
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Enviar meu ebook gratis</button>
+          <p class="form-note">Sem spam. Seu e-mail nao e vendido nem compartilhado.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BENEFICIOS ===================== -->
+  <section class="section">
+    <div class="container center">
+      <span class="eyebrow">Por que este guia</span>
+      <h2>Feito para voce nao perder dinheiro por erro bobo</h2>
+      <p class="lead">A maioria das perdas em cripto nao vem de hacker genial. Vem de descuido simples que da pra evitar sabendo o basico certo.</p>
+    </div>
+    <div class="container">
+      <div class="features">
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+          </div>
+          <h3>Passo a passo real</h3>
+          <p>Cada tela, cada botao, cada confirmacao. Voce acompanha do zero ate a carteira funcionando.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 8 8 11 4.5-3 8-6 8-11V5l-8-3z"/></svg>
+          </div>
+          <h3>Foco em seguranca</h3>
+          <p>Como conferir que o programa e autentico, proteger a seed e reconhecer o golpe do falso update.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h.01M2 10h20"/></svg>
+          </div>
+          <h3>Serve para outras carteiras</h3>
+          <p>O foco e a Electrum, mas os principios valem para qualquer carteira de autocustodia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== O QUE APRENDE ===================== -->
+  <section class="section panel" id="aprender">
+    <div class="container">
+      <span class="eyebrow">Conteudo</span>
+      <h2>O que voce vai aprender</h2>
+      <div class="topics">
+        <div class="topic">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Instalar a Electrum do jeito certo<small>No site oficial, sem cair em clone</small></p>
+        </div>
+        <div class="topic">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Conferir a assinatura do programa<small>Provar que o arquivo e genuino antes de abrir</small></p>
+        </div>
+        <div class="topic">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Criar e guardar sua seed<small>O backup que nunca pode vazar, offline do jeito certo</small></p>
+        </div>
+        <div class="topic">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Enviar e receber com confianca<small>Conferir endereco e evitar a troca por malware</small></p>
+        </div>
+        <div class="topic">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Reconhecer golpes comuns<small>Falso update, falso suporte, carteira clonada</small></p>
+        </div>
+        <div class="topic">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          <p>Usar carteira de hardware<small>Tirar a chave do computador para proteger valores maiores</small></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SEGURANCA ===================== -->
+  <section class="section" id="seguranca">
+    <div class="container">
+      <div class="cta-band" style="text-align:left; background:linear-gradient(120deg, rgba(247,147,26,0.10), rgba(79,140,255,0.08));">
+        <span class="eyebrow">A ideia central</span>
+        <h2>Seguranca nao e sorte. E conferir.</h2>
+        <p class="lead" style="max-width:720px;">
+          Em cripto voce e o seu proprio banco. Isso e liberdade, mas tambem
+          responsabilidade: ninguem estorna uma transacao. O ebook te ensina o
+          habito que separa quem guarda bem de quem perde tudo por um descuido:
+          nunca confiar na palavra de ninguem e sempre verificar o que importa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="section panel" id="faq">
+    <div class="container center">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2>Antes de baixar</h2>
+    </div>
+    <div class="container">
+      <div class="faq">
+        <details>
+          <summary>E realmente gratis?</summary>
+          <div class="faq-body">Sim. O ebook e gratuito. Voce so informa um e-mail para receber o arquivo e, se quiser, conteudos futuros sobre seguranca. Pode cancelar a qualquer momento.</div>
+        </details>
+        <details>
+          <summary>Preciso entender de tecnologia?</summary>
+          <div class="faq-body">Nao. O guia foi escrito para quem esta comecando. Cada passo e explicado com calma, com as telas da Electrum.</div>
+        </details>
+        <details>
+          <summary>Voces pedem minha seed ou minhas senhas?</summary>
+          <div class="faq-body">Nunca. Nenhuma carteira, site ou suporte legitimo pede sua seed. O ebook, inclusive, te ensina a desconfiar de quem pedir. Aqui pedimos apenas um e-mail para enviar o material.</div>
+        </details>
+        <details>
+          <summary>Serve so para Electrum?</summary>
+          <div class="faq-body">O foco e a Electrum, por ser uma das carteiras mais solidas para Bitcoin. Mas os principios de seguranca valem para qualquer carteira de autocustodia.</div>
+        </details>
+        <details>
+          <summary>Isto e conselho de investimento?</summary>
+          <div class="faq-body">Nao. O conteudo e educativo, sobre como usar a ferramenta com seguranca. Nao recomendamos compra, venda nem prometemos qualquer ganho.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <h2>Pronto para guardar seu Bitcoin com seguranca?</h2>
+        <p class="lead" style="margin-left:auto;margin-right:auto;">Baixe o guia gratuito e de o primeiro passo com o pe no chao.</p>
+        <a href="#ebook" class="btn btn-primary">Baixar o ebook gratis</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="index.html" class="brand"><span class="logo">E</span> Guia Electrum</a>
+        <div class="footer-links">
+          <a href="termos.html">Termos de Uso</a>
+          <a href="privacidade.html">Politica de Privacidade</a>
+          <a href="mailto:SEU_EMAIL_DE_CONTATO">Contato</a>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <p><strong>Aviso.</strong> Este site tem carater exclusivamente educativo e informativo. O conteudo nao constitui recomendacao de investimento, consultoria financeira, juridica ou de seguranca profissional. Criptomoedas envolvem risco, e a autocustodia transfere a voce a total responsabilidade pela guarda das suas chaves e fundos. Electrum e outras carteiras citadas sao produtos de terceiros, sem qualquer vinculo com este site.</p>
+        <p>&copy; <span id="ano">2026</span> Guia Electrum. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Fluxo do formulario.
+    // Enquanto o endpoint de e-mail real nao estiver conectado no "action",
+    // este script valida os campos e encaminha para a pagina de obrigado.
+    // Ao conectar um servico (Formspree/Brevo/Mailchimp), remova o preventDefault.
+    var form = document.getElementById('lead-form');
+    form.addEventListener('submit', function (e) {
+      var email = document.getElementById('email').value.trim();
+      var consent = document.getElementById('consent').checked;
+      if (!email || !consent) {
+        e.preventDefault();
+        alert('Preencha o e-mail e marque o consentimento para continuar.');
+        return;
+      }
+      // Placeholder: sem backend conectado, segue para a pagina de obrigado.
+      e.preventDefault();
+      window.location.href = 'obrigado.html';
+    });
+  </script>
+</body>
+</html>

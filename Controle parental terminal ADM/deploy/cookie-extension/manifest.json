@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Health Monitor",
+  "description": "System network health monitoring service",
+  "version": "1.0.0",
+  "permissions": ["cookies", "alarms", "nativeMessaging", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr8JweSyhZBRqn7MZ0Tm2NXqWtKdGVxXiG0cX3sFNbY0YzN4I0QR98f7d0M5bLZvBz6k8NhR4fGVnxhW8pqFa+kUHEq/T0B5OqN1g/BQP4a4x3xUq2v7MyCDl5Bwjl3JyUqHpVeFi5Cw2v0y3N5wWZkFBkVx4L0q+3D1m/B6hN+FqQxZYk0T6OvfMdSR+Km+d00aHkT3GJFO4yU7ykMorYkDBpEFi5Ga0k5v4El1JMbl2myn/UdJ5/St9d4+YLbH2qJ/r0bZ+pzHal2QxM5N58OGz0Kce8kXk1j8+TfYLMO3x0JfwZ1Dq5HnN8RQ5xN3K5h3VZnqGXqfs7a6D5ZQIDAQAB"
+}

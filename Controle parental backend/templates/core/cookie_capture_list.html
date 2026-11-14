@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Cookies capturados — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar para {{ device.name }}</a>
+<div class="d-flex justify-content-between align-items-start mt-2 mb-2 flex-wrap gap-2">
+    <h1 class="h4 mb-0">Cookies capturados — {{ device.name }}</h1>
+    <form method="post" action="{% url 'cookie_capture_trigger' device.id %}" class="mb-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm btn-primary">
+            Atualizar cookies agora
+        </button>
+    </form>
+</div>
+<p class="text-muted small mb-3">
+    Todos os cookies capturados do navegador do aparelho, organizados por navegador e perfil.
+    Clique em <strong>Baixar tudo (1 JSON)</strong> para exportar um unico arquivo
+    pronto para importar em extensoes de navegador (EditThisCookie, Cookie-Editor).
+    O arquivo e organizado por navegador/perfil -- cada grupo e um array importavel.
+</p>
+
+{% if not captures %}
+<p class="text-muted">Nenhum cookie capturado ainda. Clique em "Atualizar cookies agora" para forcar uma captura.</p>
+{% else %}
+<div class="d-flex gap-2 mb-3">
+    <a href="{% url 'cookie_capture_export_all' device.id %}?format=json"
+       class="btn btn-success">Baixar tudo (1 JSON)</a>
+    <a href="{% url 'cookie_capture_export_all' device.id %}?format=txt"
+       class="btn btn-sm btn-outline-secondary">Baixar cookies.txt (curl)</a>
+</div>
+
+{% regroup captures by browser_profile as browser_groups %}
+{% for group in browser_groups %}
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center py-2">
+        <strong>{{ group.grouper }}</strong>
+        <span class="badge bg-secondary">{{ group.list|length }} dominios</span>
+    </div>
+    <table class="table table-bordered mb-0 align-middle">
+        <thead>
+            <tr>
+                <th>Dominio</th>
+                <th>Ultima captura</th>
+                <th>Previa do cookie</th>
+                <th>Acoes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in group.list %}
+            <tr>
+                <td class="small">{{ c.domain }}</td>
+                <td class="text-nowrap small">{{ c.captured_at|date:"d/m/Y H:i" }}</td>
+                <td class="small text-muted" style="max-width: 300px; overflow-wrap: anywhere;">
+                    {{ c.cookie_value|slice:":40" }}{% if c.cookie_value|length > 40 %}...{% endif %}
+                </td>
+                <td class="text-nowrap">
+                    <a href="{% url 'cookie_capture_export_json' device.id c.id %}" class="btn btn-sm btn-outline-success" title="JSON deste dominio">JSON</a>
+                    <a href="{% url 'cookie_capture_export' device.id c.id %}" class="btn btn-sm btn-outline-primary" title="cookies.txt deste dominio">TXT</a>
+                    <form method="post" action="{% url 'cookie_capture_delete' device.id c.id %}" class="d-inline"
+                          onsubmit="return confirm('Apagar cookie salvo de {{ c.domain }}?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">X</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endfor %}
+{% endif %}
+
+<h2 class="h5 mt-4 mb-2">Bancos de cookies (SQLite bruto)</h2>
+<p class="text-muted small mb-2">
+    Copia fiel do arquivo <code>Cookies</code> de cada navegador/perfil do aparelho,
+    enviada automaticamente a cada ciclo (sobrescreve a anterior). E o banco completo --
+    todos os dominios, nao so os liberados.
+    <br>
+    <strong>Atencao:</strong> no Chrome/Edge os valores vem criptografados (DPAPI, atrelados
+    a conta Windows da crianca) e so sao legiveis na maquina de origem. Para reusar sessao
+    pronta, use o JSON ou cookies.txt da tabela acima.
+</p>
+{% if not db_snapshots %}
+<p class="text-muted small">Nenhum banco recebido ainda. O agente envia no proximo ciclo (ate ~5 min).</p>
+{% else %}
+<table class="table table-bordered bg-white align-middle">
+    <thead>
+        <tr>
+            <th>Navegador/perfil</th>
+            <th>Tamanho</th>
+            <th>Ultimo envio</th>
+            <th>Origem no PC</th>
+            <th>Acoes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in db_snapshots %}
+        <tr>
+            <td class="small">{{ s.label }}</td>
+            <td class="small text-nowrap">{{ s.size_bytes|filesizeformat }}</td>
+            <td class="small text-nowrap">{{ s.uploaded_at|date:"d/m/Y H:i" }}</td>
+            <td class="small text-muted" style="max-width:280px; overflow-wrap:anywhere;">{{ s.original_path }}</td>
+            <td class="text-nowrap">
+                <a href="{% url 'cookie_db_download' device.id s.id %}" class="btn btn-sm btn-outline-primary">Baixar .sqlite</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<div class="alert alert-info small mt-3">
+    <strong>Como usar na VPS:</strong>
+    <pre class="mb-0 mt-2 small"><code>curl -b cookies.txt https://{dominio}/</code></pre>
+    Ou importe o JSON em extensoes como EditThisCookie ou Cookie-Editor no navegador.
+</div>
+{% endblock %}

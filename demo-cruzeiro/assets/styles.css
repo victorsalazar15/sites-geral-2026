@@ -1,0 +1,419 @@
+/* Central de validação de certificados — Universidade Cruzeiro do Sul */
+
+:root {
+  --azul-900: #0b2545;
+  --azul-800: #123a6b;
+  --azul-600: #1d5fa8;
+  --azul-100: #e8f0fa;
+  --dourado:  #c9962b;
+
+  --fundo:        #f4f6fa;
+  --superficie:   #ffffff;
+  --borda:        #d9e0ea;
+  --texto:        #14203a;
+  --texto-suave:  #5a6880;
+
+  --verde:        #1f7a45;
+  --verde-fundo:  #e7f5ed;
+  --ambar:        #97650a;
+  --ambar-fundo:  #fdf3de;
+  --vermelho:     #a52a2a;
+  --vermelho-fundo:#fbecec;
+
+  --raio: 10px;
+  --sombra: 0 1px 2px rgba(11, 37, 69, .06), 0 8px 24px rgba(11, 37, 69, .07);
+  --fonte: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  height: 100%;
+}
+
+/* Rodapé grudado no fim da tela: body vira uma coluna com altura mínima da
+   viewport, main cresce (flex: 1) e empurra o footer para baixo mesmo
+   quando o conteúdo é curto (ex.: página de bloqueio). Em conteúdo longo,
+   o body cresce normalmente e o footer some por baixo, como sempre. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  flex-shrink: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--azul-900);
+  color: #fff;
+  padding: 10px 16px;
+  z-index: 10;
+}
+.skip-link:focus { left: 8px; top: 8px; }
+
+:focus-visible {
+  outline: 3px solid var(--azul-600);
+  outline-offset: 2px;
+}
+
+/* Cabeçalho */
+
+.site-header {
+  background: #fff;
+  color: var(--texto);
+  border-bottom: 3px solid var(--dourado);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  height: 32px;
+  width: auto;
+  display: block;
+  flex: none;
+}
+
+.header-tag {
+  margin: 0;
+  font-size: .82rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--texto-suave);
+}
+
+/* Hero e formulário */
+
+.hero {
+  background: linear-gradient(180deg, var(--azul-800), var(--azul-600));
+  color: #fff;
+  padding: 44px 0 56px;
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: -.3px;
+}
+
+.hero-sub {
+  margin: 0 0 26px;
+  max-width: 62ch;
+  color: #dce7f5;
+}
+
+.consulta {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 16px;
+  align-items: start;
+  background: var(--superficie);
+  border-radius: var(--raio);
+  padding: 20px;
+  box-shadow: var(--sombra);
+}
+
+/* Campo-armadilha do formulário: fora da tela em vez de display:none, para
+   continuar "visível" o bastante para preenchimento automático simples. */
+.campo-armadilha {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.campo { display: flex; flex-direction: column; min-width: 0; }
+
+.campo label {
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--texto);
+  margin-bottom: 6px;
+}
+
+.opcional { font-weight: 400; color: var(--texto-suave); }
+
+.campo input {
+  font: inherit;
+  padding: 11px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  width: 100%;
+}
+
+#codigo {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.campo input::placeholder { color: #9aa6ba; letter-spacing: normal; }
+
+.dica {
+  margin: 6px 0 0;
+  font-size: .78rem;
+  color: var(--texto-suave);
+}
+
+.campo-acao { align-self: start; padding-top: 26px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 11px 22px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-primario { background: var(--azul-900); color: #fff; }
+.btn-primario:hover { background: #071c36; }
+
+.btn-secundario {
+  background: #fff;
+  color: var(--azul-900);
+  border-color: var(--borda);
+}
+.btn-secundario:hover { background: var(--azul-100); }
+
+.ico { width: 18px; height: 18px; flex: none; }
+
+/* Resultado */
+
+.resultado-area { margin-top: -28px; }
+.resultado-area:empty { margin: 0; }
+
+.aviso,
+.cartao-resultado {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.aviso h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.aviso p { margin: 0 0 8px; }
+.aviso p:last-child { margin-bottom: 0; }
+.aviso-nota { font-size: .88rem; color: var(--texto-suave); }
+
+.aviso-erro { border-left: 5px solid var(--ambar); }
+.aviso-erro h2 { color: var(--ambar); }
+
+.aviso-negativo { border-left: 5px solid var(--vermelho); }
+.aviso-negativo h2 { color: var(--vermelho); }
+
+.cartao-resultado { padding: 0; overflow: hidden; }
+.situacao-valido    { border-top: 5px solid var(--verde); }
+.situacao-vencido   { border-top: 5px solid var(--ambar); }
+.situacao-cancelado { border-top: 5px solid var(--vermelho); }
+
+.cartao-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--borda);
+  flex-wrap: wrap;
+}
+
+.cartao-etiqueta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--texto-suave);
+}
+
+.etiqueta-tipo {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--azul-100);
+  color: var(--azul-800);
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.cartao-titulo { margin: 2px 0 0; font-size: 1.35rem; }
+
+.selo {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+.selo-valido    { color: var(--verde);    background: var(--verde-fundo); }
+.selo-vencido   { color: var(--ambar);    background: var(--ambar-fundo); }
+.selo-cancelado { color: var(--vermelho); background: var(--vermelho-fundo); }
+
+.faixa {
+  margin: 0;
+  padding: 14px 24px;
+  font-size: .92rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.faixa-valido    { background: var(--verde-fundo);    color: #14572f; }
+.faixa-vencido   { background: var(--ambar-fundo);    color: #6d4906; }
+.faixa-cancelado { background: var(--vermelho-fundo); color: #7d1f1f; }
+
+/* Duas colunas fixas: a ordem dos campos no HTML preenche todas as células,
+   sem lacunas quando um campo largo ocupa a linha inteira. */
+.dados {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  background: var(--borda);
+  border-bottom: 1px solid var(--borda);
+}
+
+.dado { background: var(--superficie); padding: 14px 24px; }
+.dado-largo { grid-column: 1 / -1; }
+
+.dado dt {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--texto-suave);
+  margin-bottom: 3px;
+}
+
+.dado dd { margin: 0; font-weight: 600; }
+.dado-largo dd { font-size: 1.08rem; }
+
+.mono { font-family: var(--mono); letter-spacing: .04em; }
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.cartao-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  flex-wrap: wrap;
+}
+
+.carimbo { margin: 0; font-size: .82rem; color: var(--texto-suave); }
+
+/* Dúvidas */
+
+.ajuda { padding: 48px 20px 8px; }
+.ajuda > h2 { margin: 0 0 18px; font-size: 1.2rem; }
+
+.ajuda-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card-ajuda {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 18px 20px;
+}
+
+.card-ajuda h3 { margin: 0 0 6px; font-size: 1rem; }
+.card-ajuda p { margin: 0; font-size: .9rem; color: var(--texto-suave); }
+
+/* Rodapé */
+
+.site-footer {
+  margin-top: 48px;
+  background: var(--azul-900);
+  color: #cbd8e9;
+  padding: 26px 0;
+}
+
+.footer-inner p { margin: 0 0 6px; font-size: .9rem; }
+.footer-inner p:last-child { margin-bottom: 0; }
+.footer-legal { font-size: .8rem; color: #93a7c4; max-width: 70ch; }
+
+/* Telas estreitas */
+
+@media (max-width: 760px) {
+  .consulta { grid-template-columns: 1fr; }
+  .dados { grid-template-columns: 1fr; }
+  .campo-acao { padding-top: 0; }
+  .btn-primario { width: 100%; justify-content: center; }
+  .header-tag { display: none; }
+}
+
+/* Impressão do comprovante */
+
+@media print {
+  .site-header,
+  .hero,
+  .ajuda,
+  .site-footer,
+  .naoimprimir { display: none !important; }
+
+  body { background: #fff; }
+  .resultado-area { margin: 0; }
+  .aviso,
+  .cartao-resultado { box-shadow: none; border: 1px solid #999; }
+  .dados { background: #999; }
+}

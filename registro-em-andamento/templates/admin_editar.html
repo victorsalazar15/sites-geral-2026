@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Nova solicitação' if novo else 'Editar ' ~ protocolo }}{% endblock %}
+{% block body_classe %}tela-admin{% endblock %}
+
+{% block conteudo %}
+<section class="wrap pagina-admin-edit">
+
+  <a class="voltar" href="{{ url_for('admin') }}">
+    <svg viewBox="0 0 20 20" class="ico" aria-hidden="true"><path d="M12 4l-6 6 6 6"
+         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Voltar ao painel</span>
+  </a>
+
+  <h1>{{ 'Nova solicitação' if novo else 'Editar solicitação' }}</h1>
+
+  <form class="form-admin" method="post" action="{{ url_for('admin_salvar') }}">
+
+    <fieldset class="bloco">
+      <legend>Dados da solicitação</legend>
+      <div class="grade-campos">
+        <label class="campo">
+          <span>Número do protocolo</span>
+          <input class="mono" name="protocolo" value="{{ protocolo }}"
+                 placeholder="PR1005502026" {{ 'readonly' if not novo }} required>
+        </label>
+        <label class="campo campo-largo">
+          <span>Profissional / diplomado</span>
+          <input name="profissional" value="{{ s.profissional }}" required>
+        </label>
+        <label class="campo">
+          <span>CPF</span>
+          <input name="cpf" value="{{ s.cpf }}" placeholder="000.000.000-00">
+        </label>
+        <label class="campo">
+          <span>RG</span>
+          <input name="rg" value="{{ s.rg }}" placeholder="00.000.000-0">
+        </label>
+        <label class="campo">
+          <span>UF do RG</span>
+          <input name="rg_uf" value="{{ s.rg_uf }}" placeholder="SP" maxlength="2">
+        </label>
+        <label class="campo">
+          <span>Data de nascimento</span>
+          <input name="data_nascimento" value="{{ s.data_nascimento }}" placeholder="04/10/1968">
+        </label>
+        <label class="campo campo-largo">
+          <span>Curso</span>
+          <input name="curso" value="{{ s.curso }}" placeholder="Bacharelado em Engenharia Civil">
+        </label>
+        <label class="campo">
+          <span>Data de conclusão do curso</span>
+          <input name="data_conclusao" value="{{ s.data_conclusao }}" placeholder="30/06/2026">
+        </label>
+        <label class="campo">
+          <span>Data da solicitação</span>
+          <input name="data_solicitacao" value="{{ s.data_solicitacao }}" placeholder="08/09/2026">
+        </label>
+        <label class="campo">
+          <span>cab</span>
+          <input name="cab" value="{{ s.cab }}">
+        </label>
+        <label class="campo">
+          <span>Crea responsável</span>
+          <input name="responsavel" value="{{ s.responsavel }}">
+        </label>
+        <label class="campo campo-largo">
+          <span>Tipo de solicitação</span>
+          <input name="tipo" value="{{ s.tipo }}">
+        </label>
+        <div class="campo campo-largo">
+          <span>RNP (Registro Nacional do Profissional)</span>
+          <div class="campo-rnp">
+            <input class="mono" name="rnp" id="campo-rnp" value="{{ s.rnp }}"
+                   placeholder="Clique em Gerar" autocomplete="off" spellcheck="false">
+            <button type="button" class="btn btn-secundario btn-gerar-rnp"
+                    data-url="{{ url_for('admin_gerar_rnp') }}">
+              <svg viewBox="0 0 20 20" class="ico" aria-hidden="true">
+                <path d="M10 3.5V10l4 2.2" fill="none" stroke="currentColor"
+                      stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/>
+              </svg>
+              <span>Gerar</span>
+            </button>
+          </div>
+          <small class="campo-nota">
+            Número do profissional. Aparece somente na página de consulta de
+            profissional, não na consulta de protocolo.
+          </small>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="bloco">
+      <legend>Progresso (etapa atual)</legend>
+      <p class="bloco-dica">Selecione até onde a solicitação avançou. As etapas anteriores
+        aparecem como concluídas para quem consulta.</p>
+      <div class="etapas-radio">
+        {% for f in fases %}
+        <label class="etapa-opcao">
+          <input type="radio" name="fase_atual" value="{{ loop.index0 }}"
+                 {{ 'checked' if s.fase_atual == loop.index0 }}>
+          <span class="etapa-opcao-corpo">
+            <span class="etapa-opcao-num">{{ loop.index }}</span>
+            <span class="etapa-opcao-txt">{{ f.titulo }}</span>
+          </span>
+        </label>
+        {% endfor %}
+        <label class="etapa-opcao">
+          <input type="radio" name="fase_atual" value="{{ total_fases }}"
+                 {{ 'checked' if s.fase_atual >= total_fases }}>
+          <span class="etapa-opcao-corpo">
+            <span class="etapa-opcao-num etapa-opcao-fim">OK</span>
+            <span class="etapa-opcao-txt">Todas concluídas</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="bloco">
+      <legend>Status geral</legend>
+      <p class="bloco-dica">Aparece uma única vez, no topo da página de consulta.</p>
+      <div class="status-radio">
+        {% for chave, info in status_opcoes.items() %}
+        <label class="status-opcao status-opcao-{{ info.classe }}">
+          <input type="radio" name="status" value="{{ chave }}" {{ 'checked' if s.status == chave }}>
+          <span class="pilula pilula-{{ info.classe }}">{{ info.rotulo }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <div class="form-acoes">
+      <button class="btn btn-primario" type="submit">Salvar alterações</button>
+      <a class="btn btn-secundario" href="{{ url_for('admin') }}">Cancelar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  (function () {
+    var botao = document.querySelector(".btn-gerar-rnp");
+    var campo = document.getElementById("campo-rnp");
+    if (!botao || !campo) return;
+
+    botao.addEventListener("click", function () {
+      var original = botao.querySelector("span").textContent;
+      botao.disabled = true;
+      botao.querySelector("span").textContent = "Gerando...";
+
+      fetch(botao.dataset.url, { headers: { "X-Requested-With": "fetch" } })
+        .then(function (r) { return r.json(); })
+        .then(function (dados) {
+          if (dados && dados.rnp) {
+            campo.value = dados.rnp;
+            campo.focus();
+          }
+        })
+        .catch(function () {
+          alert("Não foi possível gerar o RNP. Tente novamente.");
+        })
+        .finally(function () {
+          botao.disabled = false;
+          botao.querySelector("span").textContent = original;
+        });
+    });
+  })();
+</script>
+{% endblock %}

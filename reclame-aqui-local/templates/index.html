@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+<section class="hero">
+    <h1>Sua voz na sua cidade</h1>
+    <p>Registre reclamações sobre empresas e comércios da sua região, acompanhe as respostas e ajude outros consumidores a escolher melhor.</p>
+    <div class="hero-acoes">
+        {% if usuario_atual and usuario_atual['tipo'] == 'consumidor' %}
+            <a href="{{ url_for('nova_reclamacao') }}" class="btn btn-primario">Fazer uma reclamação</a>
+        {% elif not usuario_atual %}
+            <a href="{{ url_for('cadastro') }}" class="btn btn-primario">Criar conta grátis</a>
+            <a href="{{ url_for('login') }}" class="btn btn-contorno">Entrar</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="secao">
+    <h2 class="secao-titulo">Reclamações recentes</h2>
+    {% if recentes %}
+        <div class="grade grade-2">
+            {% for r in recentes %}
+                <article class="cartao reclamacao-item">
+                    <span class="status status-{{ r['status'] }}">{{ STATUS_LABELS[r['status']] }}</span>
+                    <h3><a href="{{ url_for('ver_reclamacao', reclamacao_id=r['id']) }}">{{ r['titulo'] }}</a></h3>
+                    <p class="reclamacao-meta">
+                        Contra <strong>{{ r['empresa_nome'] }}</strong> - por {{ r['consumidor_nome'].split(' ')[0] }} em {{ r['criado_em'][:10] }}
+                    </p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="vazio">Nenhuma reclamação registrada ainda. Seja o primeiro a reclamar.</p>
+    {% endif %}
+</section>
+{% endblock %}

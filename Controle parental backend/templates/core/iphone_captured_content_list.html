@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Capturas (request/response) — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar para {{ device.name }}</a>
+<h1 class="h4 mt-2 mb-3">Capturas de conteúdo — {{ device.name }}</h1>
+<p class="text-muted small mb-3">Request e response completos, só dos domínios com "capturar conteúdo" ligado numa regra (ver na tela do aparelho). Clique numa linha pra ver os detalhes.</p>
+
+{% if not captured_available %}
+<div class="alert alert-warning">A captura ainda não foi encontrada neste servidor. Verifique se o serviço de sincronização (sync-captured-content) está rodando.</div>
+{% else %}
+
+<form method="get" class="mb-3">
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" name="q" class="form-control" placeholder="Buscar domínio" value="{{ query }}">
+        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+    </div>
+</form>
+
+{% if not page.object_list %}
+<p class="text-muted">Nenhuma captura registrada ainda. Ligue "capturar conteúdo" numa regra do tipo "Só observar" pra começar.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Data/Hora (UTC)</th>
+            <th>Domínio</th>
+            <th>Página</th>
+            <th>Método</th>
+            <th>Status HTTP</th>
+            <th>Situação</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in page.object_list %}
+        <tr class="cursor-pointer" onclick="window.location='{% url 'iphone_captured_content_detail' device.id entry.id %}'" style="cursor:pointer;">
+            <td class="text-nowrap">{{ entry.ts }}</td>
+            <td>{{ entry.domain }}</td>
+            <td>{{ entry.path|default:"—" }}</td>
+            <td>{{ entry.method|default:"—" }}</td>
+            <td>{{ entry.response_status|default:"—" }}</td>
+            <td>
+                {% if entry.status == "pinning_suspected" %}
+                    <span class="badge bg-danger">⚠ falhou (pinning?)</span>
+                {% elif entry.status == "ok" %}
+                    <span class="badge bg-success">ok</span>
+                {% else %}
+                    <span class="badge bg-secondary">erro</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        {% if page.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}&q={{ query }}">Anterior</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Página {{ page.number }} de {{ page.paginator.num_pages }}</span></li>
+        {% if page.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&q={{ query }}">Próxima</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endif %}
+{% endblock %}

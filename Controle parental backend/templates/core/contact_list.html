@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Contatos — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar para {{ device.name }}</a>
+<h1 class="h4 mt-2 mb-3">Contatos — {{ device.name }}</h1>
+
+<form method="get" class="mb-3">
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" name="q" class="form-control" placeholder="Buscar nome ou telefone" value="{{ query }}">
+        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+    </div>
+</form>
+
+{% if not page.object_list %}
+<p class="text-muted">Nenhum contato registrado.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for contact in page.object_list %}
+        <tr>
+            <td>{{ contact.name|default:"—" }}</td>
+            <td>{{ contact.phone_number }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        {% if page.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}&q={{ query }}">Anterior</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Página {{ page.number }} de {{ page.paginator.num_pages }}</span></li>
+        {% if page.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&q={{ query }}">Próxima</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

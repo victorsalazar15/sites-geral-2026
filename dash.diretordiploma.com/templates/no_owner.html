@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Acesso não autorizado</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    .center { max-width: 680px; margin: 8vh auto; padding: 2rem; border:1px solid var(--border-color,#ddd);
+      border-radius: 14px; background: var(--card-bg,#fff); text-align:center }
+    .muted { opacity:.8; margin-top:.5rem }
+  </style>
+</head>
+<body>
+  <main class="center">
+    <h1>Não foi possível acessar</h1>
+    <p>{{ msg or "Está faltando o parâmetro do administrador." }}</p>
+    <p class="muted">Peça ao seu administrador para enviar o link correto.</p>
+  </main>
+</body>
+</html>

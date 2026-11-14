@@ -1,0 +1,159 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Acesso</title>
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --surface:#141414;
+    --surface-2:#1c1c1c;
+    --border:#2a2a2a;
+    --border-focus:#3a3a3a;
+    --text:#ececec;
+    --text-dim:#8a8a8a;
+    --accent:#ffffff;
+    --accent-ink:#000000;
+    --error:#ff6b6b;
+  }
+  *,*:before,*:after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+  .card{
+    width:100%;
+    max-width:380px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:36px 32px 32px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .badge{
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 20px;
+  }
+  .badge svg{width:18px;height:18px;stroke:var(--text-dim);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  h1{
+    font-size:16px;
+    font-weight:600;
+    margin:0 0 4px;
+    text-align:center;
+    letter-spacing:-.01em;
+  }
+  .sub{
+    font-size:13px;
+    color:var(--text-dim);
+    text-align:center;
+    margin:0 0 28px;
+  }
+  .alert{
+    background:rgba(255,107,107,.08);
+    border:1px solid rgba(255,107,107,.25);
+    color:var(--error);
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:13px;
+    margin-bottom:16px;
+    text-align:center;
+  }
+  .field{margin-bottom:14px}
+  .field label{
+    display:block;
+    font-size:12px;
+    color:var(--text-dim);
+    margin-bottom:6px;
+    font-weight:500;
+    letter-spacing:.01em;
+  }
+  .field input{
+    width:100%;
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:11px 13px;
+    border-radius:8px;
+    font-size:14px;
+    outline:none;
+    transition:border-color .15s ease, background .15s ease;
+    font-family:inherit;
+  }
+  .field input:focus{
+    border-color:var(--border-focus);
+    background:#202020;
+  }
+  .field input::placeholder{color:#555}
+  button{
+    width:100%;
+    background:var(--accent);
+    color:var(--accent-ink);
+    border:none;
+    padding:12px 14px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:8px;
+    transition:opacity .15s ease, transform .05s ease;
+    font-family:inherit;
+  }
+  button:hover{opacity:.9}
+  button:active{transform:translateY(1px)}
+  .foot{
+    text-align:center;
+    margin-top:22px;
+    font-size:11px;
+    color:#444;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+<main class="card" role="main">
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  </div>
+  <h1>Acesso</h1>
+  <p class="sub">Informe suas credenciais para continuar</p>
+
+  <form method="post" autocomplete="on">
+    {% csrf_token %}
+    {% if form.errors %}
+      <div class="alert">Credenciais inválidas.</div>
+    {% endif %}
+    <div class="field">
+      <label for="id_username">Usuário</label>
+      <input id="id_username" type="text" name="username" required autofocus autocomplete="username" spellcheck="false" autocapitalize="off">
+    </div>
+    <div class="field">
+      <label for="id_password">Senha</label>
+      <input id="id_password" type="password" name="password" required autocomplete="current-password">
+    </div>
+    <button type="submit">Entrar</button>
+  </form>
+
+  <p class="foot">Área restrita</p>
+</main>
+</body>
+</html>

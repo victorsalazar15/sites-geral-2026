@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Administrativo</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-box {
+      background: #1e1e2d;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      text-align: center;
+      color: #fff;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      color: #00ffc6;
+    }
+
+    .login-box input[type="email"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      background: #2c2c3e;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #00ffc6;
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.3s ease;
+    }
+
+    .login-box button:hover {
+      background: #00cfa1;
+    }
+
+    .login-box .icon {
+      font-size: 40px;
+      color: #00ffc6;
+      margin-bottom: 20px;
+    }
+
+    .error-msg {
+      color: #ff8080;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<form method="POST" class="login-box">
+  <div class="icon">
+    <i class="fas fa-lock"></i>
+  </div>
+  <h2>Área Administrativa</h2>
+  <input type="password" name="senha" placeholder="Senha de Acesso" required />
+  <button type="submit">Entrar</button>
+
+  {% if erro %}
+    <p class="error-msg">{{ erro }}</p>
+  {% endif %}
+</form>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block titulo %}Erro {{ codigo }} - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<div class="erro-pagina">
+    <h1>{{ codigo }}</h1>
+    <p>{{ mensagem }}</p>
+    <p style="margin-top: 16px;">
+        <a href="{{ url_for('index') }}" class="btn btn-primario">Voltar para o início</a>
+    </p>
+</div>
+{% endblock %}

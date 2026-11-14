@@ -1,0 +1,22 @@
+{% extends "core/iphone_base.html" %}
+{% block title %}Adicionar iPhone{% endblock %}
+{% block container_class %}page-narrow{% endblock %}
+{% block content %}
+<a href="{% url 'iphone_dashboard' %}" class="back-link">
+    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Voltar
+</a>
+<div class="card">
+    <div class="eyebrow">Novo aparelho</div>
+    <h1 style="font-size:20px;">Adicionar iPhone</h1>
+    <p class="subtitle">Dê um nome para reconhecer o aparelho na lista.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label>Nome do aparelho</label>
+            <input type="text" name="device_name" placeholder="iPhone do Pedro">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Cadastrar</button>
+    </form>
+</div>
+{% endblock %}

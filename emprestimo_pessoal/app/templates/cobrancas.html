@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block titulo %}Cobrancas{% endblock %}
+{% block cabecalho %}Cobrancas{% endblock %}
+
+{% block conteudo %}
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Parcelas atrasadas</div>
+        <div class="valor neg">{{ atrasadas | length }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Valor em atraso</div>
+        <div class="valor neg">R$ {{ total_atraso | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Vencem nos proximos 30 dias</div>
+        <div class="valor aviso">R$ {{ total_proximas | moeda }}</div>
+    </div>
+</div>
+
+<div class="painel">
+    <h2>Em atraso</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Telefone</th>
+            <th>Emprestimo</th>
+            <th>Parcela</th>
+            <th>Vencimento</th>
+            <th class="num">Atraso</th>
+            <th class="num">Em aberto</th>
+            <th>Baixa</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for parcela in atrasadas %}
+            <tr>
+                <td><a href="/clientes/{{ parcela.emprestimo.cliente.id }}">{{ parcela.emprestimo.cliente.nome }}</a></td>
+                <td>{{ parcela.emprestimo.cliente.telefone or '-' }}</td>
+                <td><a href="/emprestimos/{{ parcela.emprestimo.id }}">#{{ parcela.emprestimo.id }}</a></td>
+                <td>{{ parcela.numero }}/{{ parcela.emprestimo.num_parcelas }}</td>
+                <td>{{ parcela.vencimento | data }}</td>
+                <td class="num"><span class="tag tag-atrasada">{{ parcela.dias_atraso }} dias</span></td>
+                <td class="num">R$ {{ parcela.saldo_a_pagar | moeda }}</td>
+                <td>
+                    <form method="post" action="/parcelas/{{ parcela.id }}/pagar" class="form-inline">
+                        <input type="hidden" name="destino" value="/cobrancas">
+                        <input type="number" name="valor" step="0.01" min="0.01"
+                               value="{{ parcela.saldo_a_pagar }}" style="width:110px" required>
+                        <input type="date" name="data_pagamento" value="{{ hoje().isoformat() }}"
+                               style="width:145px" required>
+                        <button type="submit" class="btn btn-mini btn-primario">Baixar</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="vazio">Nenhuma parcela em atraso.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="painel">
+    <h2>A vencer nos proximos 30 dias</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Telefone</th>
+            <th>Emprestimo</th>
+            <th>Parcela</th>
+            <th>Vencimento</th>
+            <th class="num">Valor</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for parcela in proximas %}
+            <tr>
+                <td><a href="/clientes/{{ parcela.emprestimo.cliente.id }}">{{ parcela.emprestimo.cliente.nome }}</a></td>
+                <td>{{ parcela.emprestimo.cliente.telefone or '-' }}</td>
+                <td><a href="/emprestimos/{{ parcela.emprestimo.id }}">#{{ parcela.emprestimo.id }}</a></td>
+                <td>{{ parcela.numero }}/{{ parcela.emprestimo.num_parcelas }}</td>
+                <td>{{ parcela.vencimento | data }}</td>
+                <td class="num">R$ {{ parcela.saldo_a_pagar | moeda }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="vazio">Nada a vencer nos proximos 30 dias.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

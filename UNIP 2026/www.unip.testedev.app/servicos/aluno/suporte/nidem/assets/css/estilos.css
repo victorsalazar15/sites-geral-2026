@@ -1,0 +1,126 @@
+@charset "utf-8";
+/* SUPORTE AO ENSINO - PSICANÁLISE */
+:root {
+	--color-white: #fff;
+	--color-black: #000;
+	--color-quaternary: #075ebd;
+	--color-tertiary: #07366a;
+	--color-primary: #3689e2;
+	--color-success: #208436;
+	--color-secondary: #6c757d;
+	--color-warning: #f7e704;
+  }
+
+body {font-family: 'Rubik', 'Raleway', Verdana, Arial, sans-serif; padding-top: 1rem}
+html {scroll-behavior: smooth;}
+.bg-primary{background:linear-gradient(135deg, #003592 0%,#0045bf 100%);}
+.bg-warning{background:#FFF100!important;}
+.bg-tertiary {background: #07366A;}
+.navbar-dark .navbar-nav .nav-link {color: rgba(255,255,255,.9);}
+
+header .navbar-toggler {border:none!important}
+.banner-cover {background-size: 100%;background-repeat: no-repeat;background-position: top;background-position: center center;}
+@media (min-width: 992px) {.banner-cover > .container > .row {  height: calc(100vh);}}
+@media (max-width: 991px) {.banner-cover > .container > .row {  min-height: 400px!important;}}
+
+#sobre::before,
+#artigos::before,
+#bancodeteses::before,
+#biblioteca::before,
+#pesquisadores::before,
+#links::before {
+display: block;
+content: " ";
+margin-top: -100px;
+height: 100px;
+visibility: hidden;
+}
+
+/* Efeito com cor e opacidade nas fotos bg do jumbotron */
+.overlay-dark {position: relative;}
+.overlay-dark:before { position: absolute;  content: "";  left: 0;  bottom: 0;  right: 0;  top: 0; background: rgba(20, 75, 147, 0.9);}
+
+/*Efeitos Card*/
+.card {
+    box-shadow: 0px 5px 16px rgba(223, 241, 223, 0.5);
+    transition: 0.8s;
+    background: #333;
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 7px !important
+}
+.card-header,.card-footer { border-radius: 7px !important}
+.card:after {
+    position: absolute;
+    top: 0;
+    left: -50%;
+    width: 100%;
+    z-index: 9999;
+    height: 100%;
+    pointer-events: none
+}
+.card .layer {
+    position: absolute;
+    top: calc(100% - 5px);
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#075ebd, #07366A);
+    left: 0;
+    z-index: 1;
+    transition: 0.5s
+}
+.card:hover {
+    box-shadow: -5px 50px 100px rgba(223, 241, 223, 0.5)
+}
+.card:hover hr {
+    background-color: #fff
+}
+.card:hover h5 {
+    font-weight: 600
+}
+.card:hover p {
+    font-weight: 600
+}
+.card:hover .layer {
+    top: 0
+}
+.card .content {
+    position: relative;
+    z-index: 2
+}
+.card h5 {
+    color: #fff;
+    font-weight: 500
+}
+
+hr {
+    background-color: rgb(117, 117, 117);
+    width: 80% !important;
+    transition: 1s
+}
+
+.svg-12	{width: .75rem; height: .75rem} /*12px*/
+.svg-14	{width: .875rem; height: .875rem} /*14px*/
+.svg-16	{width: 1rem; height: 1rem} /*16px*/
+.svg-18 {width: 1.125rem; height: 1.125rem} /*18px*/
+.svg-20	{width: 1.25rem; height: 1.25rem}/*20px*/
+.svg-24	{width: 1.5rem; height: 1.5rem} /*24px*/
+.svg-28	{width: 1.75rem; height: 1.75rem} /*28px*/
+.svg-32	{width: 2rem; height: 2rem}	/*32px*/
+.svg-36	{width: 2.25rem; height: 2.25rem} /*36px*/
+.svg-40	{width: 2.5rem; height: 2.5rem} /*40px*/
+.svg-42{width:2.625rem;height:2.625rem} /*42px*/
+.svg-44	{width:2.75rem; height:2.75rem} /*44px*/
+.svg-48	{width:3rem; height:3rem} /*48px*/
+.svg-52	{width: 3.25rem; height: 3.25rem} /*52px*/
+
+
+.svg-fill-black {fill: var(--color-black)}
+.svg-fill-white {fill: var(--color-white)}
+.svg-fill-primary {fill: var(--color-primary)}
+.svg-fill-quaternary {fill: var(--color-quaternary)}
+.svg-fill-tertiary {fill: var(--color-tertiary)}
+.svg-fill-success {fill: var(--color-success)}
+.svg-fill-secondary {fill: var(--color-secondary)}
+.svg-fill-warning {fill: var(--color-warning)}

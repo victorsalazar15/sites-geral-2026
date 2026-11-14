@@ -1,0 +1,827 @@
+/* ======================== FONTS (LOCAIS) ======================== */
+@font-face{
+  font-family: "EngraversGothic BT";
+  src: url("/aluno/static/fonts/EBGaramond-Variable.woff2") format("woff2-variations"),
+       url("/aluno/static/fonts/EBGaramond-Variable.woff2") format("woff2");
+  font-weight: 300 500;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: block;
+}
+@font-face{
+  font-family: "EngraversGothic BT";
+  src: url("/aluno/static/fonts/Inter-Variable.woff2") format("woff2-variations"),
+       url("/aluno/static/fonts/Inter-Variable.woff2") format("woff2");
+  font-weight: 100 500;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ======================== ROOT / TOKENS ======================== */
+/* ===== HOST (:root) — só tokens globais ===== */
+:root{
+  --txt:#1e1e1e;
+  --font-serif:"EngraversGothic BT","EB Garamond","Libre Baskerville","Times New Roman",Times,serif;
+  --font-sans:"EngraversGothic BT",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+
+  /* molduras fixas (se não forem dinâmicas) */
+  --frame-front:url("/aluno/static/img/moldura_frente.webp");
+  --frame-back: url("/aluno/static/img/moldura_verso.webp");
+
+  /* base da arte (prévia em tela); no PDF fica 1:1 */
+  --base-w:668.25mm; /* 2970px @ 0.225mm/px */
+  --base-h:472.5mm;  /* 2100px @ 0.225mm/px */
+
+  --scale:1;
+  --canvas:#f2f2f2;
+
+  /* eixos var-fonts */
+  --opsz-serif:14; --wght-serif:400;
+  --opsz-sans:13;  --wght-sans:500;
+}
+
+/* ===== SAFE-AREA por página (TUDO em mm) ===== */
+/* Frente: a .page é absoluta; use inset */
+.face--front .page {
+    --safe-top: 45mm;
+    --safe-right: 45mm;
+    --safe-bottom: 45mm;
+    --safe-left: 45mm;
+    position: absolute;
+    inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Verso: a grid ocupa a .canvas; use padding */
+.face--back .canvas{
+  --safe-top:12mm;
+  --safe-right:10mm;
+  --safe-bottom:12mm;
+  --safe-left:10mm;
+
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+/* ===== Garantia para PDF/headless (sobrevive a qualquer inline) ===== */
+@media print{
+  .face--front .page{
+    inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
+    margin:0 !important; padding:0 !important;
+  }
+  .face--back .canvas{
+    padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
+  }
+}
+.pdf-mode .face--front .page{
+  inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
+  margin:0 !important; padding:0 !important;
+}
+.pdf-mode .face--back .canvas{
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
+}
+
+/* ======================== BASE TIPOGRÁFICA ======================== */
+html,body{
+  height:100%;
+  margin:0;
+  color:var(--txt);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-kerning:normal;
+  font-variant-ligatures:common-ligatures contextual;
+  font-variant-numeric:lining-nums;
+}
+body{
+  background:var(--canvas);
+  font-family:var(--font-serif);
+}
+@supports (font-variation-settings: normal){
+  body{
+    font-variation-settings:"opsz" var(--opsz-serif), "wght" var(--wght-serif);
+  }
+  .use-sans, .toolbar{
+    font-family:var(--font-sans);
+    font-variation-settings:"opsz" var(--opsz-sans), "wght" var(--wght-sans);
+  }
+}
+
+/* ======================== TOOLBAR (não imprime) ======================== */
+.toolbar{
+  position: sticky; top: 0; z-index: 100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:2.7mm 3.6mm; background:#fff; border-bottom:0.225mm solid #e7e7e7;
+  font-family:var(--font-sans);
+  -webkit-backdrop-filter:saturate(120%) blur(0.45mm);
+  backdrop-filter:saturate(120%) blur(0.45mm);
+}
+.btn{
+  background:#111; color:#fff; border:0; padding:2.25mm 3.15mm; border-radius:1.8mm; cursor:pointer;
+  font-weight:600; transition:transform .06s ease, box-shadow .12s ease;
+}
+.btn:hover{ transform:translateY(-0.225mm); box-shadow:0 0.9mm 2.25mm rgba(0,0,0,.12); }
+.btn:active{ transform:translateY(0); box-shadow:none; }
+.btn-outline{ background:transparent; color:#111; border:0.225mm solid #111; }
+
+/* ======================== VIEWPORT A4 (tela) ======================== */
+/* Sem vw/vh: largura de preview fixa e responsiva simples via max-width */
+.sheet.a4.landscape{
+  width: 333mm;                  /* metade da arte base ~ 1:2 */
+  max-width: 100%;                /* não estoura telas menores */
+  aspect-ratio: 297/210;          /* mantém proporção */
+  margin: 4.5mm auto;
+  background: transparent;
+  position: relative;
+  box-shadow: 0 2.25mm 6.75mm rgba(0,0,0,.15);
+  overflow: hidden;
+  contain: layout paint size;
+}
+
+/* ======================== CANVAS BASE ======================== */
+.design{
+  position:absolute; inset:0;
+  display:grid; place-items:start;
+  image-rendering:-webkit-optimize-contrast;
+}
+.canvas{
+  position:absolute; top:0; left:0;
+  width:var(--base-w); height:var(--base-h);
+  transform-origin:0 0;
+  transform:scale(var(--scale));
+  background:#fff;
+  pointer-events:none;
+}
+.canvas .page{ pointer-events:auto; }
+.canvas::before{
+  content:"";
+  position:absolute; inset:0;
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:100% 100%;
+  pointer-events:none;
+  z-index:0;
+}
+.face--front .canvas::before{ background-image:var(--frame-front); }
+.face--back  .canvas::before{ background-image:var(--frame-back); }
+
+/* ======================== SAFE AREA (px, sem %) ======================== */
+.page{
+  position:absolute;
+  top:90mm;
+  right:var(--safe-right);
+  bottom:var(--safe-bottom);
+  left:var(--safe-left);
+  z-index:1;
+  display:flex; flex-direction:column;
+
+  /* substitui as margens 7% por px equivalentes (~208px) */
+  margin-top:60.75mm;
+  margin-left:46.8mm;
+  margin-right:46.8mm;
+  margin-bottom:60.75mm;
+
+  text-wrap:pretty;
+  hanging-punctuation:first allow-end;
+  font-size:9mm;
+}
+
+/* ======================== FRENTE ======================== */
+.cabecalho{ text-align:center; margin:0mm 0 10.8mm 0; }
+.cabecalho .linha.pequena{
+  font-size:9mm; letter-spacing:.06em; margin-bottom:2.25mm; text-transform:uppercase;
+}
+.cabecalho .ies{
+  font-size:19.125mm; font-weight:300; margin-top:29.25mm; letter-spacing:.02em;
+}
+
+.corpo{
+  font-size:7mm; line-height:14.625mm;
+  text-align:justify; text-justify:inter-word;
+  flex:1; display:flex; flex-direction:column; justify-content:space-between; flex-wrap:nowrap;
+  hyphens:auto; overflow-wrap:anywhere; text-wrap:pretty;
+}
+.corpo .centro{
+  text-align:center; margin-top:3.6mm; display:flex; padding:2.25mm;
+  flex-direction:column; align-items:flex-end; gap:1.35mm;
+}
+.corpo .menores{ font-size:4.5mm; }
+
+.corpo--frente #nome_diplomado_front{
+  font-weight:600; font-style:italic; letter-spacing:.01em;
+  padding:0 .08em; margin:0 .16em; hyphens:none; -webkit-hyphens:none;
+  word-break:normal; overflow-wrap:normal;
+}
+.corpo--frente #curso_superior_front{
+  font-weight:600; letter-spacing:.02em; padding:0 .06em; margin:0 .12em;
+  hyphens:none; -webkit-hyphens:none; word-break:normal; overflow-wrap:normal;
+}
+.corpo--frente #grau_conferido_front{
+  font-weight:600; letter-spacing:.015em; padding:0 .04em; margin:0 .10em;
+  hyphens:none; -webkit-hyphens:none; word-break:normal; overflow-wrap:normal;
+}
+.corpo--frente #data_conclusao_front{
+  font-weight:600; font-style:italic; padding:0 .05em; margin:0 .10em;
+  font-variant-numeric:tabular-nums lining-nums; hyphens:none; -webkit-hyphens:none;
+  word-break:normal; overflow-wrap:normal;
+}
+
+/* Rodapé (frente) */
+/* Rodapé (frente) — FIXO EM MM (não empurra a linha) */
+.assinaturas.assinaturas--frente{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;     /* alinha as duas colunas pela base */
+  margin-top:9mm;
+  font-size:2.875mm;
+  line-height:6.75mm;
+}
+
+/* Cada coluna tem grade fixa:
+   1) área da assinatura (altura fixa em mm)
+   2) linha da assinatura (altura 0, só a borda)
+   3) nome
+   4) cargo
+*/
+.ass-col{
+  text-align:center;
+  width:165.75mm;                      /* mantém sua largura original */
+  display:grid;
+  grid-template-rows: var(--ass-area-h, 30mm) 0 auto auto;
+  align-items:end;                      /* encosta a imagem na base da área */
+}
+
+/* Área da imagem: a assinatura “assenta” no fundo e não empurra a linha */
+.ass-img{
+  grid-row:1;
+  display:flex;
+  align-items:flex-end;                 /* cola na linha */
+  justify-content:center;
+  overflow:visible;
+}
+
+/* Linha fixa, sempre na mesma posição (2ª linha da grade) */
+.linha-ass{
+  grid-row:2;
+  height:0;
+  border-top:0.45mm solid #3a3a3a;
+  width:40%;
+  margin:1.8mm auto 2.25mm;
+  box-shadow:0 0.225mm 0 rgba(0,0,0,.04) inset;
+}
+
+/* Nome e cargo nas linhas 3 e 4 (mantém suas medidas) */
+.ass-nome{ 
+  grid-row:3; 
+  font-weight:300; 
+  font-size:3mm; 
+  }
+
+.ass-cargo{ 
+  grid-row:4;
+  font-size: 3mm; 
+  }
+
+/* A assinatura fica contida dentro da área fixa, em milímetros */
+.ass-img img{
+  display:block;
+  max-height:calc(var(--ass-area-h, 30mm) - 2mm);  /* sem extrapolar a área */
+  max-width:40mm;                                  /* mantém sua largura original */
+  width:auto;
+  height:auto;
+  filter:contrast(1.1);
+  object-fit:contain;
+}
+
+/* Se não houver imagem (hidden), não ocupa espaço */
+.ass-img img[hidden]{ display:none !important; }
+
+
+/* codigo de autenticidade ===================================*/
+#codigo_autenticidade {
+    font-weight: 800;
+}
+
+/* Local + data (frente) — sem % */
+.local-data.local-data--frente {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 40.5mm;
+    margin-left: 25mm;
+    margin-right: 25mm;
+}
+#cidade_front {
+    font-size: 4mm;
+}
+#data_extenso_front {
+    font-size: 4mm;
+}
+.marca.watermark-front {
+    margin-top: 10mm;
+}
+.local-data.local-data--frente #data_extenso_front{
+  font-weight:600; font-style:italic; margin:0 .10em; padding:0 .05em;
+}
+
+/* Logo (frente) */
+.logo-estacio.logo-estacio--frente{ display:flex; flex-direction:column; align-items:center; }
+.logo-estacio.logo-estacio--frente img{ width:auto; display:block; object-fit:contain; margin-bottom: 20mm;}
+.logo {
+    height: 5mm;
+}
+
+/* ======================== IMPRESSÃO E PDF-MODE ======================== */
+@page { size: A4 landscape; margin: 0; }
+
+@media print{
+  *, *::before, *::after { box-sizing:border-box; }
+  body { background:#fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display:none !important; }
+  .sheet.a4.landscape{ width:297mm; height:210mm; margin:0 auto; box-shadow:none; }
+  .canvas{ width:297mm; height:210mm; transform:none !important; background:#fff; }
+  .canvas::before{ background-size:100% 100%; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .page{
+    position:absolute;
+    top:12mm; right:10mm; bottom:12mm; left:10mm;
+    margin:0 !important;
+    font-size:10.6mm; line-height:17.2mm;
+  }
+
+  .cabecalho{ margin:0 0 1.8mm 0; }
+  .cabecalho .linha.pequena{ font-size:4mm; letter-spacing:.9mm; margin-bottom:0.225mm; }
+  .cabecalho .ies{ font-size:8mm; }
+
+  .corpo{ font-size:10.6mm; line-height:17.2mm; }
+  .corpo .menores{ font-size:5.3mm; }
+
+  .assinaturas.assinaturas--frente{ margin-top:2.25mm; font-size:3.8mm; line-height:6mm; }
+  .ass-nome{ font-size:4.2mm; }
+  .logo-estacio.logo-estacio--frente img{ height:12mm; }
+}
+
+/* Ativa as mesmas regras fora do @media quando ?pdf=1 */
+.pdf-mode .sheet.a4.landscape{ width:297mm; height:210mm; box-shadow:none; }
+.pdf-mode .canvas{ width:297mm; height:210mm; transform:none !important; }
+.pdf-mode *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+/* ======================== VERSO ======================== */
+
+/* Marca d’água */
+.vdpl .vdpl-watermark{
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+  display:grid; place-items:center; opacity:.06; filter:saturate(.9) contrast(1) grayscale(1);
+}
+.vdpl .vdpl-watermark img{ max-width:405mm; height:auto; }
+
+/* GRID: 3 colunas fixas em mm (adeus fr/%) */
+.vdpl .vdpl-page {
+    display: grid;
+    grid-template-columns: 75mm 100mm 75mm;
+    grid-template-rows: auto 1fr auto;
+    gap: 6mm 7mm;
+    position: relative;
+    z-index: 1;
+    margin: 5mm;
+}
+
+/* Coluna esquerda */
+.vdpl .vdpl-leftcol{
+  grid-column:1 / 2; grid-row:1 / 4;
+  display:flex; flex-direction:column; gap: 6mm;
+  font-size: 3mm; line-height: 5.4mm;
+  position:relative;
+  width: 88mm;
+}
+
+/* Autoridades */
+.vdpl .vdpl-authorities{ display:flex; flex-direction:column; gap:0.675mm; }
+.vdpl .vdpl-name-role{ display:flex; gap:0.45mm; align-items:baseline; flex-wrap:wrap; font-kerning:normal; }
+.vdpl .vdpl-role{ font-weight:600; letter-spacing:.02em; }
+.vdpl .vdpl-value{ font-weight:600; }
+.vdpl .vdpl-signature img{ display:block; max-height:12mm; height:auto; max-width:100%; object-fit:contain; filter:contrast(1.05); }
+
+/* Texto legal */
+.vdpl .vdpl-legaltext{ display:flex; flex-direction:column; gap: 0.787mm; }
+.vdpl .vdpl-legaltext p{ margin:0; }
+.vdpl .vdpl-strong{ font-weight:600; }
+
+/* Validação (QR + códigos) — sem margin-top em %) */
+.vdpl .vdpl-validate {
+    display: grid;
+    grid-template-columns: 22mm 1fr;
+    gap: 0.675mm;
+    align-items: center;
+    margin-top: 0;
+}
+section.vdpl-validate-fixed {
+    margin-top: 60mm;
+    margin-left: -80mm;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+.vdpl .vdpl-qr img {
+    display: block;
+    width: 30mm;
+    height: 30mm;
+    ject-fit: contain;
+}
+.vdpl .vdpl-codes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45mm;
+    font-size: 3mm;
+    line-height: 5mm;
+    margin-left: 11mm;
+}
+.vdpl .vdpl-code-item{ display:grid; grid-template-columns:auto 1fr; gap:0.45mm; }
+.vdpl .vdpl-k{ font-weight:600; white-space:nowrap; }
+.vdpl .vdpl-v{ font-weight:600; }
+
+#reconhecimento_mec {
+    margin-bottom: 5mm;
+}
+p#cidade {
+    margin-top: 5mm;
+}
+p#artigo_ref {
+    font-size: 3mm;
+}
+/* Rodapé validação */
+.vdpl .vdpl-validate-footer{
+  margin-top:auto;
+  display:flex; justify-content:space-between; align-items:flex-end; gap:0.675mm;
+  border-top: 0.067mm dashed rgba(0,0,0,.25);
+  padding-top:0.45mm;
+  font-size:3mm; 
+  line-height:4.8mm;
+  margin-right: 170px;
+}
+.vdpl .vdpl-validate-footer .vdpl-text p{ margin:0; }
+.vdpl .vdpl-validate-footer a{ 
+  color:inherit; 
+  text-decoration:underline; 
+  word-break:break-all; 
+  }
+.vdpl .vdpl-brand{ 
+  font-weight:600; 
+  letter-spacing:.04em; 
+  text-transform:lowercase; 
+  opacity:.8; 
+  }
+
+/* Painel central (registro) — sem margin-bottom: 92% */
+.vdpl .vdpl-panel{
+  grid-column:2 / 3; grid-row:1 / 3;
+  border:.5mm solid #1c1c1c; border-radius:1mm; padding:3mm; background:#fff;
+  box-shadow:none; display:flex; flex-direction:column; gap:3mm;
+  margin-left: 10mm;
+}
+.vdpl .vdpl-panel-title{
+  text-align:center; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  font-size:4mm; line-height:5.2mm; border-bottom:0.045mm solid #d7d7d7; padding-bottom:0.225mm;
+}
+.vdpl .vdpl-panel-text {
+    font-size: 3mm;
+    line-height: 4.8mm;
+    text-align: center;
+}
+.vdpl .vdpl-panel-text p{ margin: 0 0 1.35mm 0; }
+.vdpl .vdpl-panel-sigs{
+  margin-top: 1.8mm; display:flex; justify-content:space-between; gap: 0.9mm;
+}
+.vdpl .vdpl-asscol{ width:48%; text-align:center; font-size:3.5mm; line-height:4mm; }
+.vdpl .vdpl-assimg img {
+    display: block;
+    max-height: 12mm;
+    width: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    filter: contrast(1.05);
+    margin-bottom: -13px;
+}
+#assin_secretaria_rd{ width:80%; margin-bottom:0; }
+.vdpl .vdpl-assline{ height:0; border-top:0.09mm solid #3a3a3a; width:80%; margin:0.45mm auto; box-shadow:0 0.225mm 0 rgba(0,0,0,.04) inset; }
+.vdpl .vdpl-assrole .vdpl-sub{ font-size: .9em; opacity:.85; }
+
+/* Painel pequeno à direita */
+.vdpl .vdpl-minipanel{
+  grid-column:3 / 4; grid-row:1 / 2;
+  border:.5mm solid #1c1c1c; border-radius:1mm; padding:2.5mm; background:#fff;
+  display:flex; flex-direction:column; gap:2.5mm; text-align:center;
+}
+.vdpl .vdpl-minitext{ font-size:3mm; line-height:4.6mm; display:flex; flex-direction:column; align-items:center; }
+.vdpl .vdpl-minitext p{ margin:0 0 0.45mm 0; }
+.vdpl .vdpl-minipanel .vdpl-strong{ font-weight:600; }
+.vdpl .vdpl-minisig{
+  margin-top:auto; text-align:center; font-size:3.5mm;
+  display:flex; flex-direction:column; align-items:center;
+}
+.vdpl .vdpl-minisig img{ display:block; max-height:9mm; margin:0 auto 0.337mm auto; object-fit:contain; }
+
+/* Selos / carimbos (coluna direita inferior) */
+.vdpl .vdpl-seals{
+  grid-column:3 / 4; grid-row:2 / 4;
+  display:flex; flex-direction:column; gap:0.675mm; align-items:flex-end; justify-content:flex-end;
+}
+.vdpl .vdpl-seal{
+  background:#fff; border-radius:.8mm; padding:2mm 2.5mm; width:85%;
+  font-size:2.4mm; line-height:4mm; text-align:center; transform: rotate(-3deg);
+}
+.vdpl .vdpl-logo img{ display:block; height:6mm; width:auto; margin:0 auto 0.225mm auto; }
+.vdpl .vdpl-seal-title{ font-weight:600; letter-spacing:.02em; margin-bottom:.135mm; }
+.vdpl .vdpl-detail{ font-size:.95em; opacity:.9; }
+
+/* Carimbo redondo (pág. 2/3) */
+.vdpl .vdpl-seal--carimbo{
+  position:relative; width:38mm; height:38mm; padding:0; background:transparent; border:none; box-shadow:none;
+  display:grid; place-items:center; transform: rotate(-5deg); filter:saturate(1.05) contrast(1.05);
+}
+.vdpl .vdpl-seal--carimbo .vdpl-seal-img{ width:100%; height:100%; object-fit:contain; display:block; position:relative; z-index:1; }
+.vdpl .vdpl-seal--carimbo #carimbo_centro, .vdpl .vdpl-seal--carimbo #carimbo_centro_p3 {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 2.3mm;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: #132a63;
+    padding: 9mm;
+    pointer-events: none;
+    white-space: pre-line;
+    z-index: 2;
+    margin-bottom: 3mm;
+    margin-top: 2mm;
+}
+
+/* Selo “Registro de Diplomas” (pág. 2/3) */
+.vdpl .vdpl-seal--registro-diplomas{ position:relative; padding:0; background:transparent; border:none; box-shadow:none; }
+.vdpl .vdpl-seal--registro-diplomas .vdpl-seal-img{ width:98%; height:auto; display:block; position:relative; z-index:1; }
+.vdpl .vdpl-seal--registro-diplomas .vdpl-seal-logo{
+  position:absolute; inset:0; display:flex; place-items:center; z-index:2; flex-direction:column;
+}
+.vdpl .vdpl-seal--registro-diplomas .vdpl-seal-logo img {
+    max-width: 25mm;
+    height: auto;
+    opacity: .9;
+    margin-top: 4mm;
+}
+.vdpl .vdpl-seal--registro-diplomas .vdpl-seal-overlay{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; pointer-events:none; z-index:3; margin-top:7.5mm;
+}
+.vdpl .vdpl-seal--registro-diplomas .vdpl-seal-title{ font-weight:600; letter-spacing:.02em; margin-bottom:1mm; }
+.vdpl .vdpl-seal--registro-diplomas .vdpl-detail{ font-size:.95em; opacity:.9; }
+
+/* Numeração vermelha (rodapé) — sem %/transform complexos */
+.vdpl .vdpl-rednum{
+  color:#b50000; font-weight:600; letter-spacing:.08em;
+  position:relative; right:0; bottom:0; top:2mm; /* top 70px ~ 2mm em print */
+  font-size:3.2mm; line-height:3.2mm; text-shadow:0 1px 0 rgba(0,0,0,.06);
+  margin-bottom: 7mm;
+}
+
+/* ======================== PÁGINA 3 (T.P.P.) ======================== */
+.tpp{ background:#f5f7fa; padding:5.4mm 5.4mm 9mm; }
+.tpp .tpp-page{
+  margin:0 auto; width:333mm; max-width:100mm; aspect-ratio:297/210;
+  background:#fff; border:0.225mm solid #e5e7eb; border-radius:1.35mm; box-shadow:0 2.7mm 7.2mm rgba(0,0,0,.12);
+  position:relative; overflow:hidden;
+}
+.tpp .tpp-corner{
+  position:absolute; right:10.8mm; bottom:9mm;
+  display:grid; grid-auto-flow:column; align-items:end; gap:6.3mm;
+}
+.tpp .tpp-sealbox{
+  border:0.225mm solid #2b2b2b; background:#fff; border-radius:0.9mm;
+  padding:1.8mm 2.25mm; width:60.75mm; box-shadow:0 0.45mm 1.8mm rgba(0,0,0,.06);
+  text-align:center; font-size:4.05mm; line-height:5.4mm;
+}
+.tpp .tpp-logo{ display:block; margin:0 auto 1.35mm auto; width:9.9mm; height:9.9mm; }
+.tpp .tpp-title{ font-weight:600; letter-spacing:.02em; margin-bottom:0.45mm; }
+.tpp .tpp-sub{ opacity:.9; }
+.tpp .tpp-num{ color:#b50000; font-weight:600; margin-top:0.9mm; }
+.tpp .tpp-stamp{ width:31.5mm; height:31.5mm; display:block; }
+
+@media print{
+  .tpp{ background:none; padding:0; }
+  .tpp .tpp-page{ box-shadow:none; border:none; border-radius:0; width:auto; height:auto; aspect-ratio:auto; margin:0; }
+  .tpp .tpp-corner{ right:12mm; bottom:10mm; gap:7mm; }
+  .tpp .tpp-sealbox{ width:68mm; border-width:.3mm; border-radius:.8mm; padding:2mm 2.5mm; box-shadow:none; font-size:2.8mm; line-height:4mm; }
+  .tpp .tpp-logo{ width:10mm; height:10mm; margin-bottom:1mm; }
+  .tpp .tpp-stamp{ width:36mm; height:36mm; }
+  .tpp .tpp-num{ font-size:3.2mm; line-height:3.2mm; }
+}
+
+/* ======================== HIFENIZAÇÃO (frente) ======================== */
+.face--front .page, .face--front .page *{
+  hyphens:none !important; -webkit-hyphens:none !important; -ms-hyphens:none !important;
+  overflow-wrap:normal !important; word-break:keep-all !important; white-space:normal !important;
+}
+.face--front .corpo--frente p, .face--front .corpo--frente .linha{
+  text-align:justify !important; text-justify:inter-word !important;
+}
+
+/* ======================== AJUSTES EXTRA PARA ?pdf=1 ======================== */
+.pdf-mode .vdpl .vdpl-panel{ margin-bottom:0 !important; }
+.pdf-mode .vdpl .vdpl-minisig{ margin-top:auto !important; }
+.pdf-mode .vdpl .vdpl-validate{ margin-top:0 !important; }
+
+
+
+/* ============ PATCH: FRONT PAGE SCALE IN MM (PDF/PRINT SAFE) ============ */
+/* Aplique no FINAL do seu diplomas.css */
+
+/* PRINT: tipografia estável em mm */
+@media print {
+  .face--front .page{
+    font-size: 4.2mm !important;
+    line-height: 6.6mm !important;
+  }
+  .face--front .corpo{
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+  .face--front .cabecalho .linha.pequena{
+    font-size: 3.6mm !important;
+    letter-spacing: .6mm !important;
+    margin-bottom: 1mm !important;
+  }
+  .face--front .cabecalho .ies{
+    font-size: 7.5mm !important;
+    font-weight: 500 !important;
+    margin-top: 6mm !important;
+    letter-spacing: .2mm !important;
+  }
+  .face--front .local-data.local-data--frente{ margin-bottom: 8mm !important; }
+  .face--front .assinaturas.assinaturas--frente{
+    margin-top: 8mm !important;
+    font-size: 3.6mm !important;
+    line-height: 5.2mm !important;
+  }
+  .face--front .ass-nome{ font-size: 4mm !important; }
+  .face--front .logo-estacio.logo-estacio--frente img{ height: 12mm !important; }
+}
+
+
+.assinaturas--frente .ass-img{ position: relative; }     /* não altera medida */
+.assinaturas--frente .ass-img img{ position: relative; z-index: 1; }
+
+.assinaturas--frente .ass-img::after{
+  content:""; position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+  width:40%; border-top:0.45mm solid #3a3a3a; z-index:2; pointer-events:none;
+}
+
+.assinaturas--frente .linha-ass{ border-color:transparent !important; }
+
+
+#assin_diplomado_nome {
+  font-size: 2mm;
+}
+
+
+/* PDF-MODE: mesma escala quando ?pdf=1 (fora do @media) */
+body.pdf-mode .face--front .page{
+  font-size: 4.2mm !important;
+  line-height: 6.6mm !important;
+}
+body.pdf-mode .face--front .corpo{
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+body.pdf-mode .face--front .cabecalho .linha.pequena{
+  font-size: 3.6mm !important;
+  letter-spacing: .6mm !important;
+  margin-bottom: 1mm !important;
+}
+body.pdf-mode .face--front .cabecalho .ies{
+  font-size: 7.5mm !important;
+  font-weight: 500 !important;
+  margin-top: 6mm !important;
+  letter-spacing: .2mm !important;
+}
+
+/* Higiênico: neutraliza infladores residuais */
+@media print {
+  .face--front .corpo { word-spacing: .1mm !important; }
+}
+
+p.linha {
+    display: block;
+    margin-block: 1mm;
+    margin-inline: 0;
+    unicode-bidi: isolate;
+    margin-left: 25mm;
+    margin-right: 25mm;
+    font-size: 4mm;
+}
+
+/* ===== FRONT SAFE-AREA *REAL* (vence JS e ignora margens) ===== */
+
+/* PRINT */
+@media print {
+  .face--front .page{
+    /* estes cust. props na PRÓPRIA .page vencem a .canvas */
+    --safe-top: 12mm;
+    --safe-right: 10mm;
+    --safe-bottom: 12mm;
+    --safe-left: 10mm;
+
+    /* área útil da página: sem margin, só insets */
+    inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden; /* opcional: evita que algo passe por cima da moldura */
+    box-sizing: border-box;
+  }
+}
+
+/* HEADLESS que ignora @media: ativa no ?pdf=1 */
+body.pdf-mode .face--front .page{
+  --safe-top: 12mm;
+  --safe-right: 10mm;
+  --safe-bottom: 12mm;
+  --safe-left: 10mm;
+
+  inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* (Tela) Se quiser ver o mesmo safe na prévia, pode aplicar também: */
+/*
+.face--front .page{
+  --safe-top: 12mm; --safe-right: 10mm; --safe-bottom: 12mm; --safe-left: 10mm;
+  inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+*/
+
+
+/* Botão com barra de progresso que acompanha o texto */
+.btn.progressing{
+  position: relative;
+  overflow: hidden;          /* segura o preenchimento dentro do botão */
+  pointer-events: none;      /* evita cliques durante a geração */
+}
+
+.btn.progressing::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.18);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));  /* 0 → 1 */
+  transition: transform .08s linear;
+  z-index: 0;                      /* atrás do texto */
+}
+
+/* O texto fica em fluxo normal para o botão alargar sozinho */
+.btn .progress-text,
+.btn .btn-label{
+  position: relative;
+  z-index: 1;                      /* acima da barra */
+  white-space: nowrap;             /* tudo numa linha */
+  font-weight: 700;
+}
+
+
+/* ===== Assinatura do DIPLOMADO com tamanho em milímetros ===== */
+.ass-diplomado {
+  /* valores default caso não exista nada no localStorage */
+  --assin-w-mm: 45; /* largura padrão: 45 mm */
+  --assin-h-mm: 0;  /* 0 => altura automática (mantém proporção) */
+}
+
+.ass-img--diplomado {
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.ass-img--diplomado > img.assinatura.diplomado {
+  /* Largura em milímetros, altura auto (proporcional) por padrão */
+  width: calc(var(--assin-w-mm, 45) * 1mm);
+  height: auto;
+
+  /* Se quiser forçar altura em mm quando --assin-h-mm > 0 */
+  /* Usa min() para só aplicar quando valor > 0 */
+  max-height: calc( (var(--assin-h-mm, 0) * 1mm) + 99999px ); /* truque: se 0mm, vira enorme e não limita */
+  object-fit: contain;
+
+  image-rendering: -webkit-optimize-contrast;
+  transition: width .12s ease, max-height .12s ease;
+}
+

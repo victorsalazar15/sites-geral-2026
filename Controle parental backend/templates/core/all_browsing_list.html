@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Sites acessados — todos os aparelhos{% endblock %}
+{% block content %}
+<a href="{% url 'dashboard' %}" class="small">&larr; Voltar ao painel</a>
+<div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+    <h1 class="h4 mb-0">Sites acessados — todos os aparelhos</h1>
+    <div class="d-flex gap-2">
+        <a href="{% url 'monitor_rules_list' %}" class="btn btn-outline-warning btn-sm">Regras de monitoramento ativas</a>
+        <a href="{% url 'all_captures_list' %}" class="btn btn-outline-secondary btn-sm">Ver todas as capturas</a>
+        <a href="{% url 'saved_rules_list' %}" class="btn btn-outline-secondary btn-sm">Ver regras salvas</a>
+    </div>
+</div>
+<p class="text-muted small mb-3">Direto do log do proxy DNS, de todos os aparelhos juntos, mais recentes primeiro — nunca o conteúdo da página. Use a coluna "Regra / captura" pra bloquear ou ligar a captura direto daqui — como regra <strong>geral</strong> (vale pra qualquer aparelho).</p>
+
+{% if not log_available %}
+<div class="alert alert-warning">O log do proxy ainda não foi encontrado neste servidor.</div>
+{% else %}
+
+<form method="get" class="mb-3 d-flex gap-2 align-items-start flex-wrap">
+    <div class="input-group" style="max-width: 320px;">
+        <span class="input-group-text">🔍</span>
+        <input type="text" name="q" class="form-control" placeholder="Buscar domínio" value="{{ query }}">
+    </div>
+
+    <div class="dropdown">
+        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+            <span id="device-filter-label">{% if selected_device_ids %}{{ selected_device_ids|length }} aparelho(s) selecionado(s){% else %}Todos os aparelhos{% endif %}</span>
+        </button>
+        <div class="dropdown-menu p-2" style="min-width: 260px;">
+            <div class="input-group input-group-sm mb-2">
+                <span class="input-group-text">🔍</span>
+                <input type="text" id="device-search" class="form-control" placeholder="Buscar aparelho pelo nome...">
+            </div>
+            <div style="max-height: 220px; overflow-y: auto;">
+                {% for d in all_devices %}
+                <div class="form-check device-filter-item">
+                    <input class="form-check-input device-filter-checkbox" type="checkbox" name="device" value="{{ d.id }}" id="dev_{{ d.id }}" {% if d.id|stringformat:"s" in selected_device_ids %}checked{% endif %}>
+                    <label class="form-check-label device-filter-name" for="dev_{{ d.id }}">{{ d.name }}</label>
+                </div>
+                {% empty %}
+                <p class="text-muted small mb-0">Nenhum iPhone cadastrado.</p>
+                {% endfor %}
+            </div>
+            <hr class="my-2">
+            <button type="submit" class="btn btn-sm btn-primary w-100">Aplicar</button>
+        </div>
+    </div>
+
+    <button class="btn btn-outline-secondary" type="submit">Filtrar</button>
+    {% if query or selected_device_ids %}<a href="{% url 'all_browsing_list' %}" class="btn btn-outline-secondary">Limpar</a>{% endif %}
+</form>
+
+<script>
+(function () {
+    var search = document.getElementById('device-search');
+    if (!search) return;
+    search.addEventListener('input', function () {
+        var term = search.value.toLowerCase();
+        document.querySelectorAll('.device-filter-item').forEach(function (item) {
+            var name = item.querySelector('.device-filter-name').textContent.toLowerCase();
+            item.style.display = name.indexOf(term) !== -1 ? '' : 'none';
+        });
+    });
+})();
+</script>
+
+{% if not page.object_list %}
+<p class="text-muted">Nenhum acesso registrado ainda.</p>
+{% else %}
+<table class="table table-bordered bg-white align-middle">
+    <thead>
+        <tr>
+            <th>Data/Hora (UTC)</th>
+            <th>Aparelho</th>
+            <th>Domínio</th>
+            <th>Página</th>
+            <th>Situação</th>
+            <th>Regra / captura (geral)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for log in page.object_list %}
+        <tr>
+            <td class="text-nowrap">{{ log.ts }}</td>
+            <td>{{ log.device_name }}</td>
+            <td>{{ log.domain }}</td>
+            <td>{{ log.path|default:"—" }}</td>
+            <td>
+                {% if log.decision == "block" %}
+                    <span class="badge bg-danger">Bloqueado</span>
+                {% elif log.decision == "inspect" %}
+                    <span class="badge bg-warning text-dark">Redirecionado/inspecionado</span>
+                {% else %}
+                    <span class="badge bg-secondary">Liberado</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if log.show_actions %}
+                    {% if log.rule %}
+                    <div class="d-flex flex-wrap align-items-center gap-1">
+                        <span class="badge bg-secondary">{{ log.rule.get_rule_type_display }}</span>
+                        {% if log.rule.capture_body %}
+                            {% if log.capture_status == "pinning_suspected" %}
+                                <span class="badge bg-danger" title="Provável pinning">⚠ falhou</span>
+                            {% elif log.capture_status == "ok" %}
+                                <span class="badge bg-success">capturando</span>
+                            {% elif log.capture_status == "error" %}
+                                <span class="badge bg-secondary">erro</span>
+                            {% endif %}
+                            {% if log.capture_entry_id %}
+                            <button type="button" class="btn btn-sm btn-outline-primary open-capture-panel" data-entry-id="{{ log.capture_entry_id }}">Ver/editar captura</button>
+                            {% endif %}
+                        {% endif %}
+                        <form method="post" action="{% url 'global_rule_quick_set' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="domain" value="{{ log.domain }}">
+                            <input type="hidden" name="next" value="{{ next_url }}">
+                            {% if log.rule.rule_type == "monitor" %}
+                                <input type="hidden" name="quick_action" value="block">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Bloquear</button>
+                            {% else %}
+                                <input type="hidden" name="quick_action" value="monitor_capture">
+                                <button class="btn btn-sm btn-outline-warning" type="submit">Observar + capturar</button>
+                            {% endif %}
+                        </form>
+                        <a href="{% url 'global_rule_edit' log.rule.id %}?next={{ next_url|urlencode }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <form method="post" action="{% url 'global_rule_quick_set' %}" class="d-inline" onsubmit="return confirm('Remover a regra geral de {{ log.domain }}?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="domain" value="{{ log.domain }}">
+                            <input type="hidden" name="next" value="{{ next_url }}">
+                            <input type="hidden" name="quick_action" value="clear">
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">Remover</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <div class="d-flex flex-wrap gap-1">
+                        <form method="post" action="{% url 'global_rule_quick_set' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="domain" value="{{ log.domain }}">
+                            <input type="hidden" name="next" value="{{ next_url }}">
+                            <input type="hidden" name="quick_action" value="block">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Bloquear</button>
+                        </form>
+                        <form method="post" action="{% url 'global_rule_quick_set' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="domain" value="{{ log.domain }}">
+                            <input type="hidden" name="next" value="{{ next_url }}">
+                            <input type="hidden" name="quick_action" value="monitor_capture">
+                            <button class="btn btn-sm btn-outline-warning" type="submit">Observar + capturar</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        {% if page.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}&q={{ query }}{{ device_qs }}">Anterior</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Página {{ page.number }} de {{ page.paginator.num_pages }}</span></li>
+        {% if page.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&q={{ query }}{{ device_qs }}">Próxima</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endif %}
+
+<div id="capture-panel-wrap" style="display:none;">
+    <hr class="my-4">
+    <div id="capture-panel" class="border rounded p-3 bg-white"></div>
+</div>
+
+<script>
+(function () {
+    var wrap = document.getElementById('capture-panel-wrap');
+    var panel = document.getElementById('capture-panel');
+    if (!wrap) return;
+
+    function loadPanel(url, options) {
+        fetch(url, options).then(function (r) { return r.text(); }).then(function (html) {
+            panel.innerHTML = html;
+            wrap.style.display = 'block';
+            wireForms();
+            wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    function wireForms() {
+        panel.querySelectorAll('[data-panel-form]').forEach(function (form) {
+            form.addEventListener('submit', function (ev) {
+                ev.preventDefault();
+                loadPanel(form.action, { method: 'POST', body: new FormData(form) });
+            });
+        });
+    }
+
+    document.querySelectorAll('.open-capture-panel').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-entry-id');
+            loadPanel('/captures/' + id + '/panel/');
+        });
+    });
+
+    window.closeCapturePanel = function () {
+        wrap.style.display = 'none';
+        panel.innerHTML = '';
+    };
+})();
+</script>
+{% endblock %}

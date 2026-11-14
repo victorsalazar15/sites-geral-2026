@@ -1,0 +1,2 @@
+C:\Users\Micro\Documents\Scorpion\app_pc_proxy\C#2\bin\Release\net8.0\win-x64\publish\C#2.pdb
+C:\Users\Micro\Documents\Scorpion\app_pc_proxy\C#2\bin\Release\net8.0\win-x64\publish\C#2.exe

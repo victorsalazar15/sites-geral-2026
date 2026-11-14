@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-br" class="h-full" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="title">Painel do Cliente — Progresso</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- CSS do painel -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='painel.css') }}">
+</head>
+<body class="min-h-full font-[Inter] antialiased selection:bg-cyan-200 selection:text-slate-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur border-b var-border/line var-bg/blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl var-card/soft grid place-items-center var-border/line">
+        <i data-lucide="radar" class="w-5 h-5 var-text/acc"></i>
+      </div>
+
+      <h1 class="text-xl font-extrabold tracking-tight var-text/title" data-i18n="header.title">
+        Painel de Progresso
+      </h1>
+
+      <!-- Right controls -->
+      <div class="ml-auto flex items-center gap-3">
+        <!-- live -->
+        <div class="hidden sm:flex items-center gap-2 text-sm var-text/muted">
+          <span data-i18n="header.realtime">Status em tempo real</span>
+          <span class="inline-block w-2 h-2 rounded-full var-bg/acc animate-pulse"></span>
+        </div>
+
+        <!-- theme -->
+        <button id="themeToggle"
+                class="relative group size-9 grid place-items-center rounded-lg var-card/soft var-border/line overflow-hidden"
+                aria-label="Toggle theme" title="Tema">
+          <!-- Ícones sobrepostos; só um fica visível conforme tema -->
+          <i data-lucide="sun"  class="icon-sun w-5 h-5 transition-transform duration-300"></i>
+          <i data-lucide="moon" class="icon-moon w-5 h-5 absolute transition-transform duration-300"></i>
+        </button>
+
+        <!-- idioma -->
+        <label class="text-xs var-text/muted" for="langSelect" data-i18n="header.lang_label">Idioma</label>
+        <select id="langSelect"
+                class="text-xs rounded-lg px-2 py-1 var-field">
+          <option value="auto" data-i18n="lang.auto">Automático</option>
+          <option value="en"   data-i18n="lang.en">English</option>
+          <option value="es"   data-i18n="lang.es">Español</option>
+          <option value="pt-BR" data-i18n="lang.pt_br">Português (Brasil)</option>
+          <option value="pt-PT" data-i18n="lang.pt_pt">Português (Portugal)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+    <!-- Login/Lookup -->
+    <section class="glass rounded-2xl p-5 sm:p-6 relative shine">
+      <div class="flex flex-col sm:flex-row gap-4 items-center">
+        <div class="flex-1 w-full">
+          <label class="block text-sm var-text/label mb-1" data-i18n="login.label_email">Acesse com seu e-mail</label>
+          <input id="email" type="email"
+                 class="w-full var-input"
+                 placeholder="seu@email.com"
+                 data-i18n-placeholder="login.placeholder_email">
+        </div>
+        <button id="btnLogin"
+                class="px-5 py-3 rounded-xl var-cta"
+                data-i18n="login.button">
+          Entrar
+        </button>
+      </div>
+      <p id="loginMsg" class="text-sm var-text/muted mt-3" data-i18n="login.message_default"></p>
+    </section>
+
+    <!-- Lista de processos -->
+    <section>
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold var-text/title" data-i18n="list.title">Seus Registros / Cursos</h2>
+        <div class="text-xs var-text/muted" id="countHint"></div>
+      </div>
+      <div id="grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="empty" class="hidden var-text/muted text-sm mt-6" data-i18n="list.empty">
+        Nenhum processo encontrado para este e-mail.
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detalhes -->
+  <div id="modal" class="modal bg-black/60" hidden>
+    <div class="glass rounded-2xl max-w-3xl w-[94vw] md:w-[760px] p-6 relative">
+      <button id="closeModal" class="absolute right-3 top-3 p-2 rounded-lg hover:opacity-80"
+              data-i18n-aria-label="rt.modal.close" aria-label="Fechar">
+        <i data-lucide="x" class="w-5 h-5 var-text/base"></i>
+      </button>
+      <div id="mHeader" class="mb-5"></div>
+      <div id="mTimeline" class="space-y-4 max-h-[60vh] overflow-auto pr-1"></div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="max-w-7xl mx-auto px-4 py-6 text-sm text-rose-500" data-i18n="rt.noscript">
+      Ative o JavaScript para visualizar o painel.
+    </div>
+  </noscript>
+
+  <!-- i19n deve vir ANTES do painel.js -->
+  <script src="{{ url_for('static', filename='i19n.js') }}" defer></script>
+  <!-- JS do painel (usa tr() do i19n) -->
+  <script src="{{ url_for('static', filename='painel.js') }}" defer></script>
+
+  <!-- Script do tema (persistência + ícones) -->
+  <script>
+    (function(){
+      const KEY = 'ui.theme'; // 'light' | 'dark'
+      const root = document.documentElement;
+
+      function applyTheme(t){
+        root.setAttribute('data-theme', t);
+        const sun  = document.querySelector('.icon-sun');
+        const moon = document.querySelector('.icon-moon');
+        if (t === 'dark') {
+          sun.style.transform = 'rotate(90deg) scale(0.6)';
+          sun.style.opacity = '0';
+          moon.style.transform = 'rotate(0deg) scale(1)';
+          moon.style.opacity = '1';
+        } else {
+          sun.style.transform = 'rotate(0deg) scale(1)';
+          sun.style.opacity = '1';
+          moon.style.transform = 'rotate(-90deg) scale(0.6)';
+          moon.style.opacity = '0';
+        }
+      }
+
+      // Inicializa tema
+      const saved = localStorage.getItem(KEY);
+      const initial = saved === 'dark' ? 'dark' : 'light'; // padrão claro
+      applyTheme(initial);
+
+      // Render ícones Lucide
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+        applyTheme(initial); // reaplica estados após ícones
+      });
+
+      // Toggle
+      const btn = document.getElementById('themeToggle');
+      btn?.addEventListener('click', () => {
+        const cur = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(KEY, next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>

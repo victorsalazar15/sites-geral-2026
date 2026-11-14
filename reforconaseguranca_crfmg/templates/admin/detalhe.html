@@ -1,0 +1,171 @@
+{% extends "admin/_base.html" %}
+{% block title %}{{ inscricao.nome }} - Painel Administrativo{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('admin.dashboard') }}" class="text-decoration-none small mb-3 d-inline-block">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar para a lista
+</a>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <h1 class="h4 fw-bold mb-0">{{ inscricao.nome }}</h1>
+    <span class="admin-badge admin-badge--{{ inscricao.situacao }}">
+        {% if inscricao.situacao == 'deferido' %}Deferido
+        {%- elif inscricao.situacao == 'indeferido' %}Indeferido
+        {%- elif inscricao.situacao == 'regular' %}Regular
+        {%- else %}Pendente{% endif %}
+    </span>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Dados pessoais</h2>
+                <dl class="row mb-0 small">
+                    <dt class="col-sm-4 text-muted">CPF</dt><dd class="col-sm-8">{{ inscricao.cpf_formatado }}</dd>
+                    <dt class="col-sm-4 text-muted">Data de nascimento</dt><dd class="col-sm-8">{{ inscricao.data_nascimento_fmt or '-' }}</dd>
+                    <dt class="col-sm-4 text-muted">Sexo</dt><dd class="col-sm-8">{{ inscricao.sexo or '-' }}</dd>
+                    <dt class="col-sm-4 text-muted">Nacionalidade</dt><dd class="col-sm-8">{{ inscricao.nacionalidade or '-' }}</dd>
+                    <dt class="col-sm-4 text-muted">RG</dt><dd class="col-sm-8">{{ inscricao.identidade_rg or '-' }} ({{ inscricao.orgao_emissor or '-' }}/{{ inscricao.uf_identidade or '-' }}, {{ inscricao.identidade_data_emissao_fmt or '-' }})</dd>
+                    <dt class="col-sm-4 text-muted">Estado civil</dt><dd class="col-sm-8">{{ inscricao.estado_civil or '-' }}</dd>
+                    <dt class="col-sm-4 text-muted">Nome da mãe</dt><dd class="col-sm-8">{{ inscricao.nome_mae or '-' }}</dd>
+                    <dt class="col-sm-4 text-muted">Email</dt><dd class="col-sm-8">{{ inscricao.email or '-' }}</dd>
+                    <dt class="col-sm-4 text-muted">Celular</dt><dd class="col-sm-8">{{ inscricao.celular or '-' }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        {% if endereco %}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Endereço</h2>
+                <p class="mb-0 small">
+                    {{ endereco.logradouro }}, {{ endereco.numero }}{% if endereco.complemento %} - {{ endereco.complemento }}{% endif %}<br>
+                    {{ endereco.bairro }} - {{ endereco.cidade }}/{{ endereco.uf }} - CEP {{ endereco.cep }}
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if escolaridade %}
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Escolaridade</h2>
+                <p class="mb-0 small">
+                    {{ escolaridade.instituicao }} ({{ escolaridade.cidade_instituicao }}/{{ escolaridade.uf_instituicao }})<br>
+                    Colação de grau em {{ escolaridade.data_colacao_grau_fmt }}
+                </p>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Documentos anexados</h2>
+                {% if uploads %}
+                <ul class="list-unstyled mb-0 small">
+                    {% for upload in uploads %}
+                    <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <span><i class="fas fa-file-lines me-2 text-muted" aria-hidden="true"></i>{{ upload.tipo_documento }} - {{ upload.nome_original }}</span>
+                        <a href="{{ url_for('admin.download', inscricao_id=inscricao.id, upload_id=upload.id) }}" class="btn btn-sm btn-outline-secondary">Baixar</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted small mb-0">Nenhum documento anexado.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Situação do cadastro</h2>
+                <form method="post" action="{{ url_for('admin.atualizar_situacao', inscricao_id=inscricao.id) }}" class="d-flex gap-2">
+                    {{ situacao_form.hidden_tag() }}
+                    {{ situacao_form.situacao(class="form-select") }}
+                    <button type="submit" class="btn btn-outline-primary flex-shrink-0">Salvar</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Protocolo, inscrição CRF-MG e prazo</h2>
+                <form method="post" action="{{ url_for('admin.atualizar_protocolo', inscricao_id=inscricao.id) }}">
+                    {{ protocolo_form.hidden_tag() }}
+                    <label for="protocolo" class="form-label small fw-semibold">Protocolo</label>
+                    {{ protocolo_form.protocolo(class="form-control mb-3", id="protocolo", placeholder="Gerado automaticamente ao concluir") }}
+                    <label for="inscricao_crfmg" class="form-label small fw-semibold">Inscrição CRF-MG</label>
+                    {{ protocolo_form.inscricao_crfmg(class="form-control mb-3", id="inscricao_crfmg", placeholder="Ex.: 55873") }}
+                    <div class="form-text mb-3">Exibida na Área Restrita do profissional.</div>
+                    <label for="prazo_estimado_dias" class="form-label small fw-semibold">Prazo estimado (dias úteis)</label>
+                    {{ protocolo_form.prazo_estimado_dias(class="form-control mb-3", id="prazo_estimado_dias") }}
+                    <button type="submit" class="btn btn-outline-primary w-100">Salvar</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h6 fw-bold mb-3">Andamento</h2>
+                <ul class="list-unstyled mb-4">
+                    {% for item in andamentos %}
+                    <li class="d-flex justify-content-between align-items-start gap-2 py-2 border-bottom">
+                        <div class="flex-grow-1">
+                            <div class="andamento-view" id="view-{{ item.id }}">
+                                <div class="{{ 'text-muted' if item.concluido else 'fw-semibold' }}">
+                                    {% if item.concluido %}<i class="fas fa-check-circle text-success me-1" aria-hidden="true"></i>{% else %}<i class="fas fa-clock me-1" aria-hidden="true"></i>{% endif %}
+                                    {{ item.texto }}
+                                </div>
+                                <div class="text-muted small">{{ item.concluido_em or item.criado_em }}</div>
+                            </div>
+                            <form method="post" action="{{ url_for('admin.editar_andamento', inscricao_id=inscricao.id, andamento_id=item.id) }}" class="andamento-edit-form d-none" id="edit-{{ item.id }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <div class="input-group input-group-sm">
+                                    <input type="text" name="texto" class="form-control" value="{{ item.texto }}" maxlength="280" required>
+                                    <button type="submit" class="btn btn-outline-primary">Salvar</button>
+                                    <button type="button" class="btn btn-outline-secondary andamento-cancelar-edicao" data-target="{{ item.id }}">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="d-flex flex-column gap-1 flex-shrink-0" style="min-width: 6.5rem;">
+                            <button type="button" class="btn btn-sm btn-outline-secondary andamento-editar-btn" data-target="{{ item.id }}" title="Editar texto">
+                                <i class="fas fa-pen" aria-hidden="true"></i> Editar
+                            </button>
+                            {% if not item.concluido %}
+                            <form method="post" action="{{ url_for('admin.confirmar_andamento', inscricao_id=inscricao.id, andamento_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-success w-100">Confirmar</button>
+                            </form>
+                            {% elif item.id == ultimo_andamento_id %}
+                            <form method="post" action="{{ url_for('admin.desconfirmar_andamento', inscricao_id=inscricao.id, andamento_id=item.id) }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-warning w-100">Desfazer</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                {% if etapa_aberta %}
+                <p class="text-muted small mb-0">Confirme a etapa atual para poder adicionar a próxima.</p>
+                {% else %}
+                <form method="post" action="{{ url_for('admin.novo_andamento', inscricao_id=inscricao.id) }}">
+                    {{ novo_form.hidden_tag() }}
+                    <label for="texto" class="form-label small fw-semibold">Próxima etapa</label>
+                    {{ novo_form.texto(class="form-control mb-2", id="texto", placeholder="Ex: Documentos em análise pela secretaria") }}
+                    <button type="submit" class="btn btn-primary w-100">Adicionar e enviar</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_detalhe.js') }}"></script>
+{% endblock %}

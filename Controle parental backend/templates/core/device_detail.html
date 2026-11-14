@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}{{ device.name }} ({{ device.owner.email }}){% endblock %}
+{% block content %}
+<a href="{% url 'dashboard' %}" class="small">&larr; Voltar ao painel</a>
+<h1 class="h3 mt-2 mb-1 d-flex align-items-center gap-2">
+    {% include "core/_platform_icon.html" with device=device size=22 %}
+    <span>{{ device.name }}</span>
+    {% if device.permissions_verified %}
+        <span class="text-success" title="Todas as permissões concedidas">&#10003;</span>
+    {% endif %}
+</h1>
+<p class="text-muted mb-3">Conta: {{ device.owner.email }}</p>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p class="mb-1">
+            {% if device.is_online %}
+                <span class="badge bg-success">Online</span>
+            {% else %}
+                <span class="badge bg-secondary">Offline</span>
+            {% endif %}
+        </p>
+        <p class="text-muted small mb-1">Última atividade: {{ device.last_seen|default:"nunca" }}</p>
+        <p class="text-muted small mb-3">Versão do app: {{ device.app_version|default:"—" }}</p>
+
+        {% if not is_restricted_viewer %}
+        <form method="post" class="d-flex align-items-center gap-2 mb-3">
+            {% csrf_token %}
+            {{ rename_form.name }}
+            <button class="btn btn-outline-secondary btn-sm" type="submit">Renomear</button>
+        </form>
+        {% endif %}
+
+        {# Botões filtrados por plataforma. Cada SO só vê as ações que #}
+        {# alimentam dado no backend pela respectiva fonte: addon do notebook, #}
+        {# app Android, ou proxy_dns_iphone. #}
+        <div class="d-flex flex-wrap gap-2">
+            {% if device.is_windows %}
+                <a href="{% url 'browsing_list' device.id %}" class="btn btn-outline-primary btn-sm">Navegação</a>
+                <a href="{% url 'cookie_capture_list' device.id %}" class="btn btn-outline-primary btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" class="me-1"><title>Cookies</title><path d="M8 0a7.96 7.96 0 0 0-4.075 1.114 1 1 0 1 0 1.5 1.313 1 1 0 1 0 1.86.846A1 1 0 1 0 9 4.5a3.49 3.49 0 0 1 2.5 1.044A1 1 0 1 0 13 7a1 1 0 1 0 0 2 1 1 0 1 0-.69 1.736 3.5 3.5 0 0 1-5.95-2.33 1 1 0 1 0-1.26-1.57A1 1 0 1 0 4 10a7.953 7.953 0 0 0 2.045 2.904A8 8 0 1 0 8 0z"/></svg>Cookies
+                </a>
+                <a href="{% url 'terminal_access' device.id %}" class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" title="{% if tunnel_up %}PC online e acessivel via SSH{% elif tunnel %}PC offline (ultimo tunel inativo){% else %}Tunel ainda nao configurado{% endif %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><title>Terminal</title><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm9.5 5.5h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm-6.354-.354a.5.5 0 1 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L5.793 4.5 3.146 7.146z"/></svg>
+                    Terminal
+                    <span class="d-inline-block rounded-circle ms-1" style="width:9px; height:9px; background: {% if tunnel_up %}#1f9d55{% elif tunnel %}#d9534f{% else %}#aaa{% endif %};{% if tunnel_up %} box-shadow: 0 0 0 2px rgba(31,157,85,.25);{% endif %}"></span>
+                </a>
+                <a href="{% url 'signature_list' device.id %}" class="btn btn-outline-primary btn-sm">Assinaturas digitais</a>
+            {% elif device.is_iphone %}
+                <a href="{% url 'iphone_browsing_list' device.id %}" class="btn btn-outline-primary btn-sm">Navegação</a>
+                <a href="{% url 'iphone_captured_content_list' device.id %}" class="btn btn-outline-primary btn-sm">Capturas (request/response)</a>
+                <a href="{% url 'signature_list' device.id %}" class="btn btn-outline-primary btn-sm">Assinaturas digitais</a>
+            {% elif device.is_android %}
+                <a href="{% url 'contact_list' device.id %}" class="btn btn-outline-primary btn-sm">Contatos</a>
+                <a href="{% url 'sms_list' device.id %}" class="btn btn-outline-primary btn-sm">SMS</a>
+                <a href="{% url 'notification_list' device.id %}" class="btn btn-outline-primary btn-sm">Notificações/E-mails</a>
+                <a href="{% url 'signature_list' device.id %}" class="btn btn-outline-primary btn-sm">Assinaturas digitais</a>
+            {% else %}
+                {# Plataforma desconhecida: mostra tudo (fallback defensivo pra #}
+                {# não "esconder" dado existente só porque a heurística errou). #}
+                <a href="{% url 'browsing_list' device.id %}" class="btn btn-outline-primary btn-sm">Navegação</a>
+                <a href="{% url 'contact_list' device.id %}" class="btn btn-outline-primary btn-sm">Contatos</a>
+                <a href="{% url 'sms_list' device.id %}" class="btn btn-outline-primary btn-sm">SMS</a>
+                <a href="{% url 'notification_list' device.id %}" class="btn btn-outline-primary btn-sm">Notificações/E-mails</a>
+                <a href="{% url 'signature_list' device.id %}" class="btn btn-outline-primary btn-sm">Assinaturas</a>
+                <a href="{% url 'cookie_capture_list' device.id %}" class="btn btn-outline-primary btn-sm">Cookies</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 mb-0">Regras de sites</h2>
+    {% if not is_restricted_viewer %}
+    <a href="{% url 'rule_add' device.id %}" class="btn btn-primary btn-sm">+ Nova regra</a>
+    {% endif %}
+</div>
+
+{% if not rules %}
+<p class="text-muted">Nenhuma regra cadastrada.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Domínio</th>
+            <th>Ação</th>
+            <th>Destino</th>
+            <th>Ativa</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in rules %}
+        <tr>
+            <td>
+                {{ rule.domain }}{{ rule.path }}
+                {% if rule.capture_status == "pinning_suspected" %}
+                    <span class="badge bg-danger" title="Conexão caiu logo após o certificado de inspeção — provável proteção do app (certificate pinning). Captura não está funcionando nesse domínio.">⚠ falhou (pinning?)</span>
+                {% elif rule.capture_status == "ok" %}
+                    <span class="badge bg-success" title="Captura funcionando normalmente">capturando</span>
+                {% elif rule.capture_status == "error" %}
+                    <span class="badge bg-secondary" title="Captura ligada, mas a última tentativa deu erro">erro na captura</span>
+                {% endif %}
+            </td>
+            <td>{{ rule.get_rule_type_display }}</td>
+            <td>{% if rule.redirect_to %}{{ rule.redirect_to }}{{ rule.redirect_to_path }}{% else %}—{% endif %}</td>
+            <td>{% if rule.is_active %}Sim{% else %}Não{% endif %}</td>
+            <td class="text-end">
+                {% if not is_restricted_viewer %}
+                <a href="{% url 'rule_edit' device.id rule.id %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'rule_toggle' device.id rule.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-primary" type="submit">
+                        {% if rule.is_active %}Desativar{% else %}Ativar{% endif %}
+                    </button>
+                </form>
+                {% if device.is_iphone %}
+                <form method="post" action="{% url 'rule_capture_toggle' device.id rule.id %}" class="d-inline" title="Só tem efeito em regras do tipo 'Só observar'. Alguns apps podem parar de conectar nesse domínio enquanto ligado.">
+                    {% csrf_token %}
+                    <button class="btn btn-sm {% if rule.capture_body %}btn-warning{% else %}btn-outline-warning{% endif %}" type="submit">
+                        {% if rule.capture_body %}Captura ligada{% else %}Ligar captura{% endif %}
+                    </button>
+                </form>
+                {% endif %}
+                <form method="post" action="{% url 'rule_delete' device.id rule.id %}" class="d-inline" onsubmit="return confirm('Remover esta regra?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+                {% endif %}
+                {% if is_restricted_viewer %}<span class="text-muted small">—</span>{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

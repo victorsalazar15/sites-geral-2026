@@ -1,0 +1,198 @@
+{% extends "conta/base_conta.html" %}
+{% block titulo %}Contrato {{ contrato.numero }} - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+
+<div class="acoes-impressao" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+    <a href="/conta/emprestimos/{{ emprestimo.id }}" class="botao botao-contorno botao-pequeno">
+        Voltar ao emprestimo
+    </a>
+    <button type="button" class="botao botao-contorno botao-pequeno" onclick="window.print()">
+        Imprimir ou salvar em PDF
+    </button>
+</div>
+
+{% if not contrato.assinado %}
+    <div class="aviso-acao aviso-destaque acoes-impressao">
+        <p>
+            <strong>Leia o contrato antes de assinar</strong>
+            O valor de R$ {{ emprestimo.valor_principal | moeda }} entra no seu saldo logo apos a
+            assinatura.
+        </p>
+    </div>
+{% endif %}
+
+<div class="folha-contrato">
+    <div class="cabecalho-contrato">
+        <h1>Contrato de Emprestimo Pessoal</h1>
+        <div class="numero-contrato">
+            No {{ contrato.numero }} - emitido em {{ contrato.criado_em | data }}
+        </div>
+    </div>
+
+    <h2>1. Partes</h2>
+    <div class="partes-contrato">
+        <div class="parte">
+            <h3>Credor</h3>
+            <p><strong>{{ credor.nome }}</strong></p>
+            <p>Telefone: {{ credor.telefone }}</p>
+            <p>E-mail: {{ credor.email }}</p>
+        </div>
+        <div class="parte">
+            <h3>Devedor</h3>
+            <p><strong>{{ emprestimo.cliente.nome }}</strong></p>
+            <p>CPF: {{ emprestimo.cliente.cpf }}</p>
+            {% if emprestimo.cliente.telefone %}<p>Telefone: {{ emprestimo.cliente.telefone }}</p>{% endif %}
+            {% if emprestimo.cliente.email %}<p>E-mail: {{ emprestimo.cliente.email }}</p>{% endif %}
+        </div>
+    </div>
+
+    <h2>2. Condicoes do emprestimo</h2>
+    <div class="quadro-resumo">
+        <div>
+            <div class="rotulo">Valor liberado</div>
+            <div class="conteudo">R$ {{ emprestimo.valor_principal | moeda }}</div>
+        </div>
+        <div>
+            <div class="rotulo">Taxa de juros</div>
+            <div class="conteudo">{{ emprestimo.taxa_juros_mensal | taxa }}% ao mes</div>
+        </div>
+        <div>
+            <div class="rotulo">Prazo</div>
+            <div class="conteudo">{{ emprestimo.num_parcelas }} parcelas</div>
+        </div>
+        <div>
+            <div class="rotulo">Total a pagar</div>
+            <div class="conteudo">R$ {{ emprestimo.total_previsto | moeda }}</div>
+        </div>
+        <div>
+            <div class="rotulo">Total de juros</div>
+            <div class="conteudo">R$ {{ emprestimo.total_juros | moeda }}</div>
+        </div>
+        <div>
+            <div class="rotulo">Sistema</div>
+            <div class="conteudo">{{ emprestimo.sistema.rotulo }}</div>
+        </div>
+    </div>
+    <p>
+        O credor concede ao devedor a quantia de R$ {{ emprestimo.valor_principal | moeda }},
+        creditada no saldo da conta do devedor apos a assinatura deste contrato, a ser restituida
+        em {{ emprestimo.num_parcelas }} parcelas mensais, com juros de
+        {{ emprestimo.taxa_juros_mensal | taxa }}% ao mes calculados sobre o saldo devedor pelo
+        sistema {{ emprestimo.sistema.rotulo }}. O primeiro vencimento ocorre em
+        {{ emprestimo.data_primeiro_vencimento | data }} e o ultimo em
+        {{ emprestimo.parcelas[-1].vencimento | data }}.
+    </p>
+
+    <h2>3. Cronograma de pagamento</h2>
+    <div class="rolagem">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Parcela</th>
+                <th>Vencimento</th>
+                <th class="num">Amortizacao</th>
+                <th class="num">Juros</th>
+                <th class="num">Valor</th>
+                <th class="num">Saldo devedor</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for p in emprestimo.parcelas %}
+                <tr>
+                    <td>{{ p.numero }}</td>
+                    <td>{{ p.vencimento | data }}</td>
+                    <td class="num">R$ {{ p.valor_amortizacao | moeda }}</td>
+                    <td class="num">R$ {{ p.valor_juros | moeda }}</td>
+                    <td class="num"><strong>R$ {{ p.valor_previsto | moeda }}</strong></td>
+                    <td class="num">R$ {{ p.saldo_devedor | moeda }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>4. Clausulas</h2>
+    <ol>
+        <li>
+            <strong>Liberacao do valor.</strong> O valor contratado e creditado no saldo da conta
+            do devedor imediatamente apos a assinatura eletronica deste contrato. O devedor pode
+            transferir esse saldo para chave PIX ou conta bancaria de sua propria titularidade,
+            cadastradas por ele na area logada.
+        </li>
+        <li>
+            <strong>Pagamento das parcelas.</strong> As parcelas vencem mensalmente nas datas do
+            cronograma da clausula 3. O pagamento de qualquer parcela nao dispensa o pagamento das
+            anteriores em aberto.
+        </li>
+        <li>
+            <strong>Quitacao antecipada.</strong> O devedor pode quitar o saldo devedor a qualquer
+            momento, com reducao proporcional dos juros ainda nao incorridos, bem como antecipar
+            parcelas isoladas.
+        </li>
+        <li>
+            <strong>Atraso.</strong> O atraso no pagamento sujeita o devedor aos encargos previstos
+            na legislacao aplicavel, que serao informados por escrito antes de qualquer cobranca
+            adicional.
+        </li>
+        <li>
+            <strong>Ausencia de cobranca antecipada.</strong> O credor nao cobra nenhum valor
+            antecipado para a liberacao do credito. Nenhum pagamento deve ser feito ao credor antes
+            do recebimento do valor contratado.
+        </li>
+        <li>
+            <strong>Dados pessoais.</strong> Os dados do devedor sao tratados exclusivamente para a
+            execucao deste contrato e nao sao compartilhados com terceiros sem autorizacao, salvo
+            obrigacao legal.
+        </li>
+        <li>
+            <strong>Assinatura eletronica.</strong> As partes reconhecem a validade da assinatura
+            eletronica registrada abaixo, com data, hora e endereco IP do aceite, como manifestacao
+            de vontade para todos os fins.
+        </li>
+        <li>
+            <strong>Foro.</strong> Fica eleito o foro do domicilio do devedor para dirimir eventuais
+            duvidas oriundas deste contrato.
+        </li>
+    </ol>
+
+    <div class="assinatura-eletronica">
+        {% if contrato.assinado %}
+            <div class="nome-assinante">{{ contrato.aceito_nome }}</div>
+            <div class="detalhes">
+                CPF {{ emprestimo.cliente.cpf }}<br>
+                Assinado eletronicamente em
+                {{ contrato.aceito_em.strftime('%d/%m/%Y as %H:%M') }}<br>
+                {% if contrato.aceito_ip %}Endereco IP: {{ contrato.aceito_ip }}<br>{% endif %}
+                Contrato {{ contrato.numero }}
+            </div>
+        {% else %}
+            <div class="detalhes" style="font-size:14px">
+                Contrato ainda nao assinado.<br>
+                A assinatura eletronica sera registrada aqui com data, hora e IP.
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if not contrato.assinado %}
+<div class="caixa-aceite">
+    <form method="post" action="/conta/emprestimos/{{ emprestimo.id }}/contrato/assinar">
+        <div class="linha-aceite">
+            <input type="checkbox" id="confirmo" name="confirmo" value="1" required>
+            <label for="confirmo">
+                Li o contrato por inteiro e concordo com todas as condicoes, incluindo o valor das
+                parcelas de R$ {{ emprestimo.parcelas[0].valor_previsto | moeda }} e o total de
+                R$ {{ emprestimo.total_previsto | moeda }}.
+            </label>
+        </div>
+        <button type="submit" class="botao botao-principal botao-bloco">
+            Assinar contrato e receber R$ {{ emprestimo.valor_principal | moeda }}
+        </button>
+        <p class="nota-form">
+            Ao assinar, a data, a hora e o seu endereco IP ficam registrados como comprovacao.
+        </p>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#312e81">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="color-scheme" content="light dark">
+    <title>Instalar Assinador Digital</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%2224%22 y2=%2224%22 gradientUnits=%22userSpaceOnUse%22><stop offset=%220%22 stop-color=%22%234f46e5%22/><stop offset=%221%22 stop-color=%22%237c3aed%22/></linearGradient></defs><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22url(%23g)%22/><path d=%22M8.3 5h6l4 4V18a1.2 1.2 0 0 1-1.2 1.2H8.3A1.2 1.2 0 0 1 7.1 18V6.2A1.2 1.2 0 0 1 8.3 5Z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/><path d=%22M14.3 5v3.3c0 .5.4.9.9.9h3.4%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/><path d=%22M9.8 13.8l1.7 1.7 4-4.1%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand: #4f46e5; --brand-dark: #4338ca; --brand-light: #eef2ff; --brand-2: #7c3aed;
+            --ink: #0f172a; --ink-soft: #475569; --ink-faint: #94a3b8; --line: #e6e9f0;
+            --bg: #f4f6fb; --card: #fff; --radius: 20px; --radius-sm: 12px;
+            --shadow: 0 6px 14px rgba(15,23,42,.06), 0 24px 48px -20px rgba(15,23,42,.22);
+            --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+            --success: #16a34a;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --brand: #818cf8; --brand-dark: #a5b4fc; --brand-light: rgba(129,140,248,.14); --brand-2: #a78bfa;
+                --ink: #f1f5f9; --ink-soft: #b6c0cf; --ink-faint: #7c8aa0; --line: #262c3a;
+                --bg: #0b0e16; --card: #141824;
+                --shadow: 0 6px 14px rgba(0,0,0,.35), 0 24px 48px -20px rgba(0,0,0,.6);
+                --success: #4ade80;
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(1100px 460px at 50% -160px, var(--brand-light), transparent 60%), var(--bg);
+            color: var(--ink); -webkit-font-smoothing: antialiased;
+            min-height: 100vh; display: flex; align-items: center;
+            padding: calc(24px + var(--safe-t)) 18px calc(24px + var(--safe-b));
+        }
+        .page { max-width: 440px; margin: 0 auto; width: 100%; }
+        .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(26px, 8vw, 38px); text-align: center; animation: rise .35s ease both; }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+        svg.icon { width: 1em; height: 1em; display: inline-block; }
+        .mark {
+            width: 54px; height: 54px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            display: flex; align-items: center; justify-content: center; color: #fff;
+            margin: 0 auto 18px; box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--brand) 65%, transparent);
+        }
+        h1 { font-size: 20px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
+        .subtitle { color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; margin: 0 0 24px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border: none; border-radius: var(--radius-sm); min-height: 50px; padding: 13px 20px;
+            font-size: 15.5px; font-weight: 700; cursor: pointer;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff;
+            text-decoration: none; width: 100%; font-family: inherit;
+            box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--brand) 70%, transparent);
+            transition: transform .12s ease, filter .15s ease; -webkit-tap-highlight-color: transparent;
+        }
+        .btn:hover { filter: brightness(1.06); }
+        .btn:active { transform: scale(.97); }
+        ol.steps { list-style: none; margin: 26px 0 0; padding: 0; counter-reset: step; text-align: left; }
+        .steps li {
+            counter-increment: step; position: relative;
+            padding: 13px 0 13px 36px; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55;
+            border-top: 1px solid var(--line);
+        }
+        .steps li:first-child { border-top: none; padding-top: 4px; }
+        .steps li::before {
+            content: counter(step); position: absolute; left: 0; top: 13px;
+            width: 24px; height: 24px; border-radius: 50%;
+            background: var(--brand-light); color: var(--brand); font-size: 11.5px; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .steps li:first-child::before { top: 4px; }
+        .steps li strong { color: var(--ink); font-weight: 700; }
+        .steps li.step-highlight {
+            background: var(--brand-light); border-radius: 12px;
+            padding: 14px 14px 14px 38px; margin-top: 8px; border-top: none;
+        }
+        .steps li.step-highlight::before { background: var(--brand); color: #fff; }
+        .setting-tag {
+            display: inline-block; background: var(--card); border: 1px solid var(--line);
+            border-radius: 6px; padding: 1px 7px; font-weight: 700; color: var(--ink); font-size: 12.5px;
+        }
+        .note { font-size: 12px; color: var(--ink-faint); margin-top: 20px; line-height: 1.5; }
+        .done-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--success); font-weight: 700; background: color-mix(in srgb, var(--success) 12%, transparent); padding: 7px 14px; border-radius: 999px; }
+        footer { text-align: center; color: var(--ink-faint); font-size: 12px; margin-top: 22px; }
+
+        .trust-check {
+            margin-top: 20px; padding: 13px 15px; border-radius: var(--radius-sm);
+            font-size: 12.5px; line-height: 1.5; text-align: left; font-weight: 500;
+            display: flex; align-items: flex-start; gap: 9px;
+            transition: background .2s ease, color .2s ease;
+        }
+        .trust-check .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; }
+        .trust-check[data-state="checking"] { background: var(--brand-light); color: var(--brand-dark); }
+        .trust-check[data-state="checking"] .dot { background: var(--brand); }
+        .trust-check[data-state="ok"] { background: color-mix(in srgb, var(--success) 12%, transparent); color: var(--success); }
+        .trust-check[data-state="ok"] .dot { background: var(--success); }
+        .trust-check[data-state="warn"] { background: #fffbeb; color: #b45309; }
+        .trust-check[data-state="warn"] .dot { background: #d97706; }
+        @media (prefers-color-scheme: dark) {
+            .trust-check[data-state="warn"] { background: rgba(251,191,36,.12); color: #fbbf24; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="card">
+            <div class="mark">
+                <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.5h7l5 5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8a1 1 0 0 0 1 1h4.3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.3 14.2 2.1 2.1 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            {% if already_active %}
+                <h1>Já está instalado</h1>
+                <p class="subtitle">Este iPhone já está protegido — não precisa fazer nada.</p>
+                <span class="done-badge">
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.3 12.3 2.3 2.3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Ativo
+                </span>
+            {% else %}
+                <h1>Instalar proteção de navegação</h1>
+                <p class="subtitle">Toque no botão abaixo pelo Safari deste iPhone.</p>
+                <a href="{{ download_url }}" class="btn">
+                    <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.5v12M12 15.5 7.5 11M12 15.5 16.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 17.5v1.8A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    Instalar
+                </a>
+                <ol class="steps">
+                    <li>Toque em <strong>Instalar</strong> acima.</li>
+                    <li>Vá em <strong>Ajustes → Perfil Baixado</strong> e toque em <strong>Instalar</strong> de novo.</li>
+                    <li class="step-highlight">
+                        Ainda em Ajustes, vá em <strong>Geral → Sobre → Confiança de Certificado</strong>.
+                        Encontre <span class="setting-tag">Security Root CA</span> na lista e <strong>ative a chave</strong> ao lado dele.
+                    </li>
+                </ol>
+                <p class="note">O iPhone pode mostrar "Não verificado" durante a instalação — é esperado, pode continuar.</p>
+            {% endif %}
+
+            <div class="trust-check" id="trustCheck" data-state="checking">
+                <span class="dot"></span>
+                <span id="trustCheckText">Verificando se o certificado já está confiado neste aparelho...</span>
+            </div>
+        </div>
+        <footer>Assinador Digital &copy; {% now "Y" %}</footer>
+    </div>
+
+    <script>
+        (function () {
+            var box = document.getElementById('trustCheck');
+            if (!box) return;
+            var text = document.getElementById('trustCheckText');
+
+            function setState(state, message) {
+                box.dataset.state = state;
+                text.innerHTML = message;
+            }
+
+            function probeUrl() {
+                // subdominio aleatorio a cada chamada -- forca conexao/handshake TLS
+                // novo sempre, sem reaproveitar uma conexao ja validada antes (senao o
+                // navegador so reusa a mesma sessao e nunca detecta que a confianca
+                // do certificado mudou, ex: apos remover o perfil pra testar).
+                var rand = Math.random().toString(36).slice(2) + Date.now().toString(36);
+                return 'https://' + rand + '.probe.controle.confiaro.com/';
+            }
+
+            function checkTrust(isFirstCheck) {
+                if (isFirstCheck) {
+                    setState('checking', 'Verificando se o certificado já está confiado neste aparelho...');
+                }
+                fetch(probeUrl(), {
+                    mode: 'no-cors',
+                    cache: 'no-store',
+                }).then(function () {
+                    setState('ok', 'Certificado confiado — está tudo certo, pode continuar.');
+                }).catch(function () {
+                    setState('warn', 'O certificado ainda não está confiado. Vá em <strong>Ajustes → Geral → Sobre → Confiança de Certificado</strong>, encontre <span class="setting-tag">Security Root CA</span> e <strong>ative a chave</strong> — depois volte pra cá.');
+                });
+                // Verificacoes seguintes rodam sozinhas, sem mostrar "verificando" de
+                // novo -- so troca o texto quando o resultado realmente muda.
+            }
+
+            checkTrust(true);
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) checkTrust(false);
+            });
+            setInterval(function () {
+                if (!document.hidden) checkTrust(false);
+            }, 4000);
+        })();
+    </script>
+</body>
+</html>

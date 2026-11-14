@@ -1,0 +1,475 @@
+{% extends "base.html" %}
+{% block title %}Consultar Farmacêutico - CRF/MG{% endblock %}
+
+{% block head %}
+<style>
+    .section-consultar {
+        background: #f5f6f8;
+        padding: clamp(36px, 6vw, 70px) 16px clamp(56px, 8vw, 90px);
+    }
+
+    .container-consultar {
+        max-width: 1180px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .btn-voltar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: clamp(28px, 5vw, 46px);
+        padding: 9px 18px;
+        border: 1px solid var(--wizard-active, #1e2a6f);
+        border-radius: 8px;
+        color: var(--wizard-active, #1e2a6f);
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .btn-voltar:hover {
+        background: var(--wizard-active, #1e2a6f);
+        border-color: var(--wizard-active, #1e2a6f);
+        color: #fff;
+    }
+
+    .consulta-hero { max-width: 860px; }
+
+    .titulo-consultar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 0 16px;
+        color: var(--wizard-active, #1e2a6f);
+        font-size: clamp(25px, 4vw, 36px);
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .icone-titulo {
+        width: 46px;
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 46px;
+        border-radius: 8px;
+        background: #c21f24;
+        color: #fff;
+        font-size: 21px;
+    }
+
+    .subtitulo-consultar {
+        max-width: 100%;
+        margin: 0;
+        color: #494d52;
+        font-size: clamp(16px, 2vw, 20px);
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .card-consultar, .card-resultado {
+        background: #fff;
+        border: 1px solid #e3e6ea;
+        border-radius: 8px;
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-consultar { margin-top: 30px; padding: clamp(18px, 3vw, 28px); }
+
+    .form-consultar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .tipo-busca {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        flex-wrap: wrap;
+    }
+
+    .tipo-busca legend {
+        width: auto;
+        margin: 0;
+        color: #494d52;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .opcao-busca {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        margin: 0;
+        padding: 8px 14px;
+        border: 1px solid #cfd4da;
+        border-radius: 999px;
+        background: #fff;
+        color: #1f2937;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+
+    .opcao-busca input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .opcao-busca.is-selecionada,
+    .opcao-busca:has(input:checked) {
+        border-color: var(--wizard-active, #1e2a6f);
+        background: var(--wizard-active, #1e2a6f);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(30, 42, 111, 0.16);
+    }
+
+    .opcao-busca:hover { border-color: var(--wizard-active, #1e2a6f); color: var(--wizard-active, #1e2a6f); }
+    .opcao-busca.is-selecionada:hover,
+    .opcao-busca:has(input:checked):hover { color: #fff; }
+
+    .form-consultar input[type="text"] {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid #cfd4da;
+        border-radius: 6px;
+        background: #fff;
+        color: #1f2937;
+        font-size: 16px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .form-consultar input[type="text"]:focus {
+        border-color: var(--wizard-active, #1e2a6f);
+        box-shadow: 0 0 0 3px rgba(30, 42, 111, 0.14);
+        outline: none;
+    }
+
+    .texto-ajuda-busca {
+        grid-column: 1 / -1;
+        margin: -2px 0 0;
+        color: #667085;
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    .btn-consultar {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 20px;
+        border: 1px solid var(--wizard-active, #1e2a6f);
+        border-radius: 6px;
+        background: var(--wizard-active, #1e2a6f);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .btn-consultar:hover { background: var(--wizard-active-dark, #162055); border-color: var(--wizard-active-dark, #162055); }
+    .btn-consultar:active { transform: translateY(1px); }
+
+    /* grid-template-columns explicito com minmax(0, 1fr) -- sem isso, o item
+       do grid nao encolhe alem do conteudo minimo (a tabela de formacao la
+       embaixo), estourando a largura da tela no mobile em vez de deixar a
+       tabela rolar dentro do proprio .tabela-responsiva. */
+    .resultados-lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: clamp(34px, 6vw, 56px); }
+
+    .card-resultado { min-width: 0; padding: clamp(18px, 3vw, 28px); border-left: 6px solid #2bb673; }
+
+    .header-resultado {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        color: #1c7f52;
+        font-size: clamp(18px, 2vw, 21px);
+        font-weight: 700;
+    }
+
+    .header-resultado .check {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 30px;
+        border-radius: 50%;
+        background: #2bb673;
+        color: #fff;
+        font-size: 13px;
+    }
+
+    .dados-grid {
+        display: grid;
+        grid-template-columns: minmax(120px, .9fr) minmax(240px, 1.7fr) minmax(110px, .8fr) minmax(120px, .8fr);
+        gap: 14px;
+    }
+
+    .item-dado { min-width: 0; padding: 14px; border-radius: 8px; background: #f8f9fb; }
+
+    .label { display: block; margin-bottom: 6px; color: #667085; font-size: 13px; font-weight: 600; }
+
+    .valor, .status-badge {
+        display: inline-block;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        color: var(--wizard-active, #1e2a6f);
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+
+    /* Mesmas cores do admin-badge (templates/admin/_base.html), pra situacao
+       ter o mesmo significado visual em todo o site. */
+    .status-badge { padding: 5px 10px; border-radius: 999px; font-size: 15px; }
+    .status-badge--pendente { background: #fff6e0; color: #8a5b00; }
+    .status-badge--deferido { background: #e6f6ec; color: #146c34; }
+    .status-badge--indeferido { background: #fdeaea; color: #a3231f; }
+    .status-badge--regular { background: #e6f6ec; color: #146c34; }
+
+    .detalhes-resultado { margin-top: 24px; }
+    .detalhes-resultado h3 { margin: 0 0 12px; color: var(--wizard-active, #1e2a6f); font-size: 18px; font-weight: 700; }
+
+    .tabela-responsiva { width: 100%; overflow-x: auto; border: 1px solid #e6e9ee; border-radius: 8px; }
+    .tabela-certificados { min-width: 520px; margin: 0; vertical-align: middle; width: 100%; }
+    .tabela-certificados th { background: #f1f3f6; color: #344054; font-size: 14px; font-weight: 700; white-space: nowrap; padding: .6rem .75rem; }
+    .tabela-certificados td { color: #374151; font-size: 15px; padding: .6rem .75rem; }
+
+    /* Acompanhamento -- mesmo componente/regras do /pf/restrito (ver
+       static/css/restrito.css), com as cores literais em vez de var()
+       porque essa pagina nao carrega aquela folha de estilo. */
+    .progresso-consulta { background: #fff; border: 1px solid #e6e9ee; border-radius: 10px; padding: 20px; margin: 22px 0 0; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+    .progresso-consulta__cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .progresso-consulta__titulo { font-size: 16px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 10px; }
+    .progresso-consulta__titulo i { color: #1f9d55; }
+    .progresso-consulta__contagem { font-size: 12px; font-weight: 700; color: #146c34; background: #e6f6ec; padding: .3rem .75rem; border-radius: 999px; white-space: nowrap; }
+    .progresso-consulta__vazio { color: #667085; font-size: 14px; margin: 0; }
+
+    .progresso-consulta__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+    .progresso-consulta__item { position: relative; padding: 0 0 22px 44px; }
+    .progresso-consulta__item:last-child { padding-bottom: 0; }
+    .progresso-consulta__item::before {
+        content: '';
+        position: absolute;
+        left: 15px;
+        top: 32px;
+        bottom: -6px;
+        width: 2px;
+        background: #e6e9ee;
+    }
+    .progresso-consulta__item:last-child::before { display: none; }
+    .progresso-consulta__item.is-concluido::before { background: #1f9d55; }
+    .progresso-consulta__bolha {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        background: #fff;
+        border: 2px solid #e6e9ee;
+        color: #667085;
+    }
+    .progresso-consulta__item.is-concluido .progresso-consulta__bolha { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+    .progresso-consulta__item.is-aguardando .progresso-consulta__bolha { background: #fff6e0; border-color: #f3d38a; color: #8a5b00; }
+    .progresso-consulta__texto { font-weight: 700; font-size: 14px; color: #0f172a; margin-bottom: 2px; }
+    .progresso-consulta__status { font-size: 12px; font-weight: 600; }
+    .progresso-consulta__item.is-concluido .progresso-consulta__status { color: #146c34; }
+    .progresso-consulta__item.is-aguardando .progresso-consulta__status { color: #8a5b00; }
+
+    @media (min-width: 640px) {
+        .progresso-consulta__lista { flex-direction: row; align-items: flex-start; }
+        .progresso-consulta__item { flex: 1; padding: 40px 10px 0; text-align: center; }
+        /* A bolha tem 32px de largura (16px de raio) -- sem o calc() a linha
+           ia ate o CENTRO da bolha (onde fica o icone) em vez de parar na
+           borda, cortando por cima do check/relogio. */
+        .progresso-consulta__item::before { left: calc(-50% + 16px); right: calc(50% + 16px); top: 15px; bottom: auto; width: auto; height: 3px; }
+        .progresso-consulta__item:first-child::before { display: none; }
+        .progresso-consulta__bolha { left: 50%; top: 0; transform: translateX(-50%); }
+    }
+
+    .alerta-nao-encontrado {
+        margin-top: clamp(34px, 6vw, 56px);
+        padding: 18px 22px;
+        border: 1px solid #ffe1b3;
+        border-radius: 8px;
+        background: #fff7ea;
+        color: #8a5b00;
+        font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+        .dados-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+        .btn-voltar { width: 100%; justify-content: center; }
+        .titulo-consultar { align-items: flex-start; }
+        .icone-titulo { width: 38px; height: 38px; flex-basis: 38px; font-size: 17px; }
+        .form-consultar { grid-template-columns: minmax(0, 1fr); }
+        .tipo-busca { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+        .dados-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section-consultar">
+    <div class="container-consultar">
+        <a href="{{ url_for('inscricao.passo00') }}" class="btn-voltar">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Voltar</span>
+        </a>
+
+        <div class="consulta-hero">
+            <h1 class="titulo-consultar">
+                <span class="icone-titulo" aria-hidden="true"><i class="fas fa-user-check"></i></span>
+                Consultar Farmacêutico
+            </h1>
+            <p class="subtitulo-consultar">
+                Informe o nome ou número de inscrição no CRF-MG para consultar os dados do(a) farmacêutico(a).
+            </p>
+        </div>
+
+        <div class="card-consultar">
+            <form method="post" class="form-consultar" novalidate>
+                {{ form.hidden_tag() }}
+
+                <fieldset class="tipo-busca" aria-label="Tipo de busca">
+                    <legend>Buscar por</legend>
+                    {% for subfield in form.tipo_busca %}
+                    <label class="opcao-busca {{ 'is-selecionada' if subfield.checked else '' }}">
+                        {{ subfield }}
+                        <span>{{ subfield.label.text }}</span>
+                    </label>
+                    {% endfor %}
+                </fieldset>
+
+                <label class="visually-hidden" for="valor_busca">Nome ou inscrição</label>
+                {{ form.valor_busca(class="form-control" + (" is-invalid" if form.valor_busca.errors else ""), id="valor_busca", placeholder="Digite o nome ou o número de inscrição", required=true) }}
+
+                <button type="submit" class="btn-consultar">
+                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    <span>Consultar</span>
+                </button>
+
+                {% for erro in form.valor_busca.errors %}
+                <div class="invalid-feedback d-block" style="grid-column: 1 / -1;">{{ erro }}</div>
+                {% endfor %}
+            </form>
+            <p class="texto-ajuda-busca mt-2">
+                A consulta por nome pode apresentar resultados parciais quando houver muitos profissionais com nomes semelhantes.<br>
+                Para uma busca mais precisa, informe o nome completo do profissional.
+            </p>
+        </div>
+
+        {% if buscou %}
+            {% if resultados %}
+            <div class="resultados-lista">
+                {% for resultado in resultados %}
+                <div class="card-resultado">
+                    <div class="header-resultado">
+                        <span class="check" aria-hidden="true"><i class="fas fa-check"></i></span>
+                        Farmacêutico(a) Encontrado(a)
+                    </div>
+                    <div class="dados-grid">
+                        <div class="item-dado">
+                            <span class="label">Inscrição CRF-MG</span>
+                            <span class="valor">{{ resultado.inscricao_crfmg }}</span>
+                        </div>
+                        <div class="item-dado item-dado-nome">
+                            <span class="label">Nome Completo</span>
+                            <span class="valor">{{ resultado.nome }}</span>
+                        </div>
+                        <div class="item-dado">
+                            <span class="label">Tipo</span>
+                            <span class="valor">{{ resultado.tipo_label }}</span>
+                        </div>
+                        <div class="item-dado">
+                            <span class="label">Status</span>
+                            <span class="status-badge status-badge--{{ resultado.situacao }}">{{ resultado.situacao_label }}</span>
+                        </div>
+                    </div>
+
+                    {% if resultado.titulacao %}
+                    <div class="detalhes-resultado">
+                        <h3>Titulações</h3>
+                        <div class="tabela-responsiva">
+                            <table class="tabela-certificados">
+                                <thead>
+                                    <tr>
+                                        <th>Título</th>
+                                        <th>Tipo</th>
+                                        <th>Instituição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ resultado.titulacao.titulo }}</td>
+                                        <td>{{ resultado.titulacao.tipo }}</td>
+                                        <td>{{ resultado.titulacao.instituicao }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <section class="progresso-consulta">
+                        <div class="progresso-consulta__cabecalho">
+                            <h3 class="progresso-consulta__titulo"><i class="fa-solid fa-list-check" aria-hidden="true"></i>Acompanhamento</h3>
+                            {% if resultado.total_etapas %}
+                            <span class="progresso-consulta__contagem">{{ resultado.etapas_concluidas }} de {{ resultado.total_etapas }} etapas concluídas</span>
+                            {% endif %}
+                        </div>
+                        {% if resultado.andamentos %}
+                        <ol class="progresso-consulta__lista">
+                            {% for item in resultado.andamentos %}
+                            <li class="progresso-consulta__item {{ 'is-concluido' if item.concluido else 'is-aguardando' }}">
+                                <span class="progresso-consulta__bolha" aria-hidden="true">
+                                    {% if item.concluido %}<i class="fas fa-check"></i>{% else %}<i class="fas fa-clock"></i>{% endif %}
+                                </span>
+                                <div class="progresso-consulta__texto">{{ item.texto }}</div>
+                                <div class="progresso-consulta__status">{{ 'Concluído' if item.concluido else 'Aguardando confirmação' }}</div>
+                            </li>
+                            {% endfor %}
+                        </ol>
+                        {% else %}
+                        <p class="progresso-consulta__vazio">Nenhuma etapa de acompanhamento registrada até o momento.</p>
+                        {% endif %}
+                    </section>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alerta-nao-encontrado">
+                <i class="fas fa-circle-info me-2" aria-hidden="true"></i>
+                Nenhum farmacêutico encontrado com os dados informados.
+            </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

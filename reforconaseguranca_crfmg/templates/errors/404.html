@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Página não encontrada - CRF/MG{% endblock %}
+{% block content %}
+<main class="inscricao-pf-page py-5">
+<div class="container container-narrow text-center">
+    <h1 class="fw-bold mb-3">404</h1>
+    <p class="mb-4">A página que você procura não foi encontrada.</p>
+    <a href="{{ url_for('inscricao.passo00') }}" class="btn btn-primary">Voltar ao início</a>
+</div>
+</main>
+{% endblock %}

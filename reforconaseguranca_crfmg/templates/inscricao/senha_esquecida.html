@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Recuperar senha - CRF/MG{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page py-4 py-md-5">
+<div class="container container-narrow">
+    <div class="card border-0 shadow-sm text-center">
+        <div class="card-body p-4 p-md-5">
+            <i class="fas fa-circle-question text-primary mb-3" style="font-size: 2.5rem;"></i>
+            <h1 class="h3 fw-bold mb-3">Esqueceu sua senha?</h1>
+            <p class="mb-4">
+                Por segurança, a redefinição de senha da inscrição ainda não está disponível neste
+                autoatendimento. Entre em contato com a secretaria do CRF/MG pelo telefone
+                <strong>(31) 3218-1000</strong> ou compareça à sede para recuperar o acesso à sua solicitação.
+            </p>
+            <a href="{{ url_for('inscricao.passo00') }}" class="btn btn-primary">Voltar ao início</a>
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}

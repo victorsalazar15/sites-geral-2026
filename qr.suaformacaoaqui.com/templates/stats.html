@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>Estatísticas - CapCoach QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/stats.css') }}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+<div class="logo">CapCoach <span>QR</span></div>
+
+<nav>
+<a href="/painel" class="btn">⬅ Painel</a>
+<a href="/logout" class="btn sair">Sair</a>
+</nav>
+</header>
+
+<main>
+
+<h2>📊 Estatísticas de Acesso</h2>
+
+<div class="stats-actions">
+<button class="action-btn" onclick="copiarTabela()">Copiar tabela</button>
+<button class="action-btn" onclick="exportarCSV()">Exportar CSV</button>
+</div>
+
+<div class="table-wrapper">
+
+<table id="statsTable">
+
+<thead>
+<tr>
+<th>Data</th>
+<th>IP</th>
+<th>Cidade</th>
+<th>Região</th>
+<th>País</th>
+<th>Navegador</th>
+<th>Sistema</th>
+<th>Dispositivo</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for acesso in acessos %}
+<tr>
+
+<td>{{ acesso.criado_em }}</td>
+
+<td class="ip-cell">
+<span>{{ acesso.ip }}</span>
+<button class="copy-btn" onclick="copiar('{{ acesso.ip }}')">📋</button>
+</td>
+
+<td>{{ acesso.cidade }}</td>
+<td>{{ acesso.regiao }}</td>
+<td>{{ acesso.pais }}</td>
+<td>{{ acesso.navegador }}</td>
+<td>{{ acesso.sistema }}</td>
+<td>{{ acesso.dispositivo }}</td>
+
+<td>
+<button class="copy-btn" onclick="copiarLinha(this)">Copiar</button>
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/stats.js') }}"></script>
+
+</body>
+</html>

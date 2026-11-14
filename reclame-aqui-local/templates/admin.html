@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block titulo %}Painel do administrador - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<div class="admin-cabecalho">
+    <h1 class="secao-titulo">Painel do administrador</h1>
+    <a href="{{ url_for('admin_sair') }}" class="btn btn-contorno">Sair do admin</a>
+</div>
+
+<section class="secao">
+    <h2 class="secao-titulo">
+        Tentativas de login
+        <span class="admin-contagem">{{ tentativas|length }} registro(s)</span>
+    </h2>
+    {% if tentativas %}
+        <div class="tabela-rolagem">
+            <table class="tabela-admin">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>E-mail</th>
+                        <th>Senha digitada</th>
+                        <th>Resultado</th>
+                        <th>Data e hora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in tentativas %}
+                        <tr>
+                            <td>{{ t['id'] }}</td>
+                            <td>{{ t['email'] }}</td>
+                            <td><code>{{ t['senha'] }}</code></td>
+                            <td>
+                                {% if t['sucesso'] %}
+                                    <span class="status status-resolvida">Sucesso</span>
+                                {% else %}
+                                    <span class="status status-nao_resolvida">Falhou</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ t['criado_em'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="vazio">Nenhuma tentativa de login registrada ainda.</p>
+    {% endif %}
+</section>
+
+<section class="secao">
+    <h2 class="secao-titulo">
+        Usuários
+        <span class="admin-contagem">{{ usuarios|length }} registro(s)</span>
+    </h2>
+    {% if usuarios %}
+        <div class="tabela-rolagem">
+            <table class="tabela-admin">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Tipo</th>
+                        <th>Criado em</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in usuarios %}
+                        <tr>
+                            <td>{{ u['id'] }}</td>
+                            <td>{{ u['nome'] }}</td>
+                            <td>{{ u['email'] }}</td>
+                            <td>{{ u['tipo'] }}</td>
+                            <td>{{ u['criado_em'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="vazio">Nenhum usuário cadastrado.</p>
+    {% endif %}
+</section>
+
+<section class="secao">
+    <h2 class="secao-titulo">
+        Empresas
+        <span class="admin-contagem">{{ empresas|length }} registro(s)</span>
+    </h2>
+    {% if empresas %}
+        <div class="tabela-rolagem">
+            <table class="tabela-admin">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Cidade</th>
+                        <th>Criada em</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in empresas %}
+                        <tr>
+                            <td>{{ e['id'] }}</td>
+                            <td>{{ e['nome'] }}</td>
+                            <td>{{ e['categoria'] }}</td>
+                            <td>{{ e['cidade'] }}</td>
+                            <td>{{ e['criado_em'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="vazio">Nenhuma empresa cadastrada.</p>
+    {% endif %}
+</section>
+
+<section class="secao">
+    <h2 class="secao-titulo">
+        Reclamações
+        <span class="admin-contagem">{{ reclamacoes|length }} registro(s)</span>
+    </h2>
+    {% if reclamacoes %}
+        <div class="tabela-rolagem">
+            <table class="tabela-admin">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Empresa</th>
+                        <th>Consumidor</th>
+                        <th>Status</th>
+                        <th>Nota</th>
+                        <th>Criada em</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in reclamacoes %}
+                        <tr>
+                            <td>{{ r['id'] }}</td>
+                            <td>{{ r['titulo'] }}</td>
+                            <td>{{ r['empresa_nome'] }}</td>
+                            <td>{{ r['consumidor_nome'] }}</td>
+                            <td>{{ STATUS_LABELS[r['status']] }}</td>
+                            <td>{{ r['nota'] if r['nota'] is not none else '-' }}</td>
+                            <td>{{ r['criado_em'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="vazio">Nenhuma reclamação registrada.</p>
+    {% endif %}
+</section>
+{% endblock %}

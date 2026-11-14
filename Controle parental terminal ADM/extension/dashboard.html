@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Controle Parental - Injetor de Cookies</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#2563eb;--primary-hover:#1d4ed8;--primary-light:#eff6ff;
+  --success:#16a34a;--warning:#d97706;--error:#dc2626;
+  --bg:#f5f7fa;--sidebar-bg:#fff;--card-bg:#fff;--header-bg:#1e293b;
+  --text:#111827;--text2:#6b7280;--border:#e5e7eb;
+  --chrome:#4285f4;--edge:#0078d4;--firefox:#ff7139;--opera:#ff1b2d;--outro:#6b7280;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden}
+.screen{display:none;height:100vh}.screen.active{display:flex}
+
+/* --- Login --- */
+#login-screen{align-items:center;justify-content:center;background:linear-gradient(135deg,#1e293b 0%,#334155 100%)}
+.login-card{background:#fff;padding:48px 40px;border-radius:16px;width:420px;max-width:92%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.login-card h1{font-size:24px;font-weight:700;color:var(--header-bg)}
+.login-card .subtitle{color:var(--text2);margin-bottom:32px;font-size:14px;margin-top:2px}
+.login-card .field{margin-bottom:16px}
+.login-card label{display:block;font-size:13px;font-weight:500;margin-bottom:6px}
+.login-card input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;outline:none;transition:border-color .2s}
+.login-card input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.login-card .btn-login{width:100%;padding:12px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s;margin-top:8px}
+.login-card .btn-login:hover{background:var(--primary-hover)}
+.login-card .btn-login:disabled{opacity:.6;cursor:not-allowed}
+.login-error{margin-top:12px;padding:10px 14px;background:#fef2f2;color:var(--error);border-radius:8px;font-size:13px;display:none}
+
+/* --- Dashboard --- */
+#dashboard-screen{flex-direction:column}
+.header{height:56px;background:var(--header-bg);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.header .logo{color:#fff;font-size:16px;font-weight:600;letter-spacing:-.3px}
+.header .user-area{display:flex;align-items:center;gap:16px}
+.header .user-name{color:rgba(255,255,255,.7);font-size:13px}
+.header .btn-logout{color:rgba(255,255,255,.6);background:rgba(255,255,255,.1);border:none;padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;transition:all .2s}
+.header .btn-logout:hover{background:rgba(255,255,255,.2);color:#fff}
+
+.content{display:flex;flex:1;overflow:hidden}
+
+/* --- Sidebar --- */
+.sidebar{width:300px;background:var(--sidebar-bg);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-header{padding:20px 20px 10px;display:flex;align-items:center;justify-content:space-between}
+.sidebar-header h3{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)}
+.sidebar-header .btn-refresh{background:none;border:none;color:var(--text2);font-size:14px;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background .15s}
+.sidebar-header .btn-refresh:hover{background:#f3f4f6}
+.sidebar-scroll{flex:1;overflow-y:auto;padding:0 10px 10px}
+.owner-label{padding:8px 8px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2)}
+.device-card{padding:12px 14px;border-radius:8px;cursor:pointer;transition:all .15s;margin-bottom:2px;border:1px solid transparent}
+.device-card:hover{background:#f0f4ff}
+.device-card.active{background:var(--primary-light);border-color:var(--primary)}
+.device-card .d-name{font-size:14px;font-weight:600;margin-bottom:3px}
+.device-card .d-meta{font-size:12px;color:var(--text2);line-height:1.5}
+.device-card .d-tags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.b-tag{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600;color:#fff}
+.b-tag.chrome{background:var(--chrome)}.b-tag.edge{background:var(--edge)}
+.b-tag.firefox{background:var(--firefox)}.b-tag.opera{background:var(--opera)}.b-tag.outro{background:var(--outro)}
+
+/* --- Main area --- */
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.main-scroll{flex:1;overflow-y:auto;padding:24px}
+.empty-state{display:flex;align-items:center;justify-content:center;height:100%;color:var(--text2);font-size:15px;text-align:center;padding:40px}
+.loading-msg{text-align:center;padding:40px;color:var(--text2);font-size:14px}
+
+/* Device header */
+.dev-header{margin-bottom:24px}
+.dev-header h2{font-size:22px;font-weight:700}
+.dev-header .dmeta{font-size:13px;color:var(--text2);margin-top:4px}
+
+/* Browser sections */
+.browser-section{margin-bottom:20px}
+.browser-title{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--card-bg);border-radius:10px 10px 0 0;border:1px solid var(--border);border-bottom:none;cursor:pointer;user-select:none;transition:background .1s}
+.browser-title:hover{background:#f8fafc}
+.browser-title .arrow{font-size:10px;transition:transform .2s;color:var(--text2);flex-shrink:0;width:14px;text-align:center}
+.browser-title .arrow.open{transform:rotate(90deg)}
+.browser-title .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.browser-title .bname{font-size:15px;font-weight:600;flex:1}
+.browser-title .bcount{font-size:12px;color:var(--text2);white-space:nowrap}
+.browser-profiles{border:1px solid var(--border);border-radius:0 0 10px 10px;overflow:hidden}
+.browser-profiles.collapsed{display:none}
+
+/* Profile rows */
+.profile-row{background:var(--card-bg);border-bottom:1px solid var(--border)}
+.profile-row:last-child{border-bottom:none}
+.profile-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:default;transition:background .1s}
+.profile-head:hover{background:#f8fafc}
+.profile-head input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.profile-info{flex:1;min-width:0}
+.profile-info .pname{font-size:14px;font-weight:500}
+.profile-info .pmeta{font-size:12px;color:var(--text2);margin-top:2px}
+.expand-btn{font-size:12px;color:var(--primary);cursor:pointer;padding:4px 10px;border-radius:4px;transition:background .15s;white-space:nowrap;flex-shrink:0}
+.expand-btn:hover{background:var(--primary-light)}
+
+/* Domain list */
+.domain-list{padding:0 16px 14px 52px;display:none;max-height:300px;overflow-y:auto}
+.domain-list.open{display:block}
+.domain-item{display:flex;justify-content:space-between;padding:3px 0;font-size:12px;border-bottom:1px solid #f3f4f6}
+.domain-item:last-child{border-bottom:none}
+.domain-item .dn{color:var(--text);word-break:break-all}
+.domain-item .dc{color:var(--text2);white-space:nowrap;margin-left:12px;flex-shrink:0}
+
+/* Inject bar */
+.inject-bar{padding:16px 24px;background:var(--card-bg);border-top:1px solid var(--border);flex-shrink:0;display:none}
+.inject-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sel-all-wrap{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.sel-all-wrap input{width:16px;height:16px;accent-color:var(--primary)}
+.sel-info{font-size:13px;color:var(--text2);flex:1;min-width:0}
+.inject-btn{padding:10px 24px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.inject-btn:hover:not(:disabled){background:var(--primary-hover)}
+.inject-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* Progress */
+.progress-wrap{margin-top:12px;display:none}
+.progress-track{height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:var(--primary);border-radius:3px;transition:width .3s;width:0}
+.progress-text{font-size:12px;color:var(--text2);margin-top:4px;text-align:center}
+
+/* Status */
+.status-msg{margin-top:10px;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+.status-msg.success{background:#f0fdf4;color:var(--success);display:block}
+.status-msg.error{background:#fef2f2;color:var(--error);display:block}
+.status-msg.info{background:var(--primary-light);color:var(--primary);display:block}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#9ca3af}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<div id="login-screen" class="screen active">
+  <div class="login-card">
+    <h1>Controle Parental</h1>
+    <p class="subtitle">Injetor de Cookies</p>
+    <div class="field">
+      <label for="login-email">Usuario ou e-mail</label>
+      <input type="text" id="login-email" placeholder="admin ou email@exemplo.com" autocomplete="username">
+    </div>
+    <div class="field">
+      <label for="login-password">Senha</label>
+      <input type="password" id="login-password" placeholder="Sua senha" autocomplete="current-password">
+    </div>
+    <button class="btn-login" id="login-btn">Entrar</button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard-screen" class="screen">
+  <div class="header">
+    <div class="logo">Controle Parental - Cookies</div>
+    <div class="user-area">
+      <span class="user-name" id="user-name"></span>
+      <button class="btn-logout" id="logout-btn">Sair</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <!-- Sidebar: devices -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h3>Dispositivos</h3>
+        <button class="btn-refresh" id="refresh-btn" title="Atualizar lista">&#8635;</button>
+      </div>
+      <div class="sidebar-scroll" id="devices-list"></div>
+    </div>
+
+    <!-- Main: cookie tree -->
+    <div class="main-area">
+      <div class="main-scroll" id="main-scroll">
+        <div class="empty-state" id="empty-state">
+          <p>Selecione um dispositivo na barra lateral<br>para ver os cookies capturados.</p>
+        </div>
+        <div id="cookie-browser" style="display:none">
+          <div class="dev-header">
+            <h2 id="device-name"></h2>
+            <div class="dmeta" id="device-meta"></div>
+          </div>
+          <div id="browsers-container"></div>
+        </div>
+      </div>
+      <div class="inject-bar" id="inject-bar">
+        <div class="inject-row">
+          <label class="sel-all-wrap">
+            <input type="checkbox" id="select-all">
+            Selecionar todos
+          </label>
+          <span class="sel-info" id="select-info">0 perfis selecionados (0 cookies)</span>
+          <button class="inject-btn" id="inject-btn" disabled>Injetar cookies selecionados</button>
+        </div>
+        <div class="progress-wrap" id="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-text" id="progress-text"></div>
+        </div>
+        <div class="status-msg" id="inject-status"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

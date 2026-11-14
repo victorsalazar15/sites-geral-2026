@@ -1,0 +1,190 @@
+{% extends "base.html" %}
+{% block titulo %}Consultar profissional{% endblock %}
+{% block og_titulo %}Consulta de Profissional - Confea/Crea{% endblock %}
+{% block og_descricao %}Consulte profissionais registrados no Sistema Confea/Crea pelo nome, CPF ou número de Registro Nacional (RNP).{% endblock %}
+
+{% block conteudo %}
+<section class="hero hero-consulta">
+  <div class="wrap hero-inner">
+    <span class="hero-selo">Consulta pública</span>
+    <h1>Consultar profissional do Sistema Confea/Crea</h1>
+    <p class="hero-sub">
+      Localize profissionais registrados pelo nome, pelo CPF ou pelo número de
+      Registro Nacional (RNP).
+    </p>
+  </div>
+</section>
+
+<section class="wrap pagina-consulta">
+
+  <article class="cartao consulta-card">
+    <header class="consulta-cab">
+      <div class="consulta-cab-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="9" cy="7.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M3.5 19c.6-3 2.8-4.7 5.5-4.7s4.9 1.7 5.5 4.7"
+                fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16.5 10.5l2 2 3.2-3.4" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="consulta-cab-titulo">Dados para a consulta</h2>
+        <p class="consulta-cab-sub">Preencha ao menos um dos campos abaixo.</p>
+      </div>
+    </header>
+
+    <form class="consulta-form" method="post"
+          action="{{ url_for('consulta_profissional') }}" novalidate>
+
+      <div class="consulta-campo">
+        <label for="nome">Nome do profissional</label>
+        <div class="consulta-input">
+          <svg class="consulta-input-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M5 19.5c.8-3.4 3.6-5.3 7-5.3s6.2 1.9 7 5.3"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input id="nome" name="nome" type="text" autocomplete="off"
+                 placeholder="Ex.: Maria Oliveira" value="{{ nome }}">
+        </div>
+      </div>
+
+      <div class="consulta-campo">
+        <label for="cpf">CPF</label>
+        <div class="consulta-input">
+          <svg class="consulta-input-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="5" width="17" height="14" rx="2.2"
+                  fill="none" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="9" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6 15.5c.5-1.3 1.6-2 3-2s2.5.7 3 2M14 10h4M14 13.5h3"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14"
+                 autocomplete="off" placeholder="000.000.000-00" value="{{ cpf }}">
+        </div>
+      </div>
+
+      <div class="consulta-campo">
+        <label for="rnp">N&ordm; Registro Nacional (RNP)</label>
+        <div class="consulta-input">
+          <svg class="consulta-input-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 4h7l4 4v12H7z" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M14 4v4h4M10 13h5M10 16h5" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input id="rnp" name="rnp" type="text" autocomplete="off"
+                 placeholder="Ex.: 1234567890" value="{{ rnp }}">
+        </div>
+      </div>
+
+      {% if erro %}
+      <p class="consulta-erro" role="alert">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M12 7.5v5.5M12 16h.01" fill="none" stroke="currentColor"
+                stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        {{ erro }}
+      </p>
+      {% endif %}
+
+      <div class="consulta-acoes">
+        <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}"></div>
+        <button class="btn btn-primario consulta-btn" type="submit">
+          <svg viewBox="0 0 20 20" class="ico" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M13.2 13.2L17 17" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Localizar profissional</span>
+        </button>
+      </div>
+    </form>
+  </article>
+
+  {% if buscou and resultado %}
+  <p class="consulta-contagem">
+    {{ resultado|length }} profissional(is) localizado(s).
+  </p>
+  {% for p in resultado %}
+  <article class="cartao consulta-ficha">
+    <header class="consulta-ficha-topo">
+      <div>
+        <p class="consulta-ficha-rotulo">Profissional</p>
+        <h3 class="consulta-ficha-nome">{{ p.profissional }}</h3>
+      </div>
+      <div class="consulta-rnp" title="Registro Nacional do Profissional">
+        <span class="consulta-rnp-rot">RNP</span>
+        <span class="consulta-rnp-num mono">{{ p.rnp or "—" }}</span>
+      </div>
+    </header>
+    <dl class="consulta-dados">
+      {% if p.curso %}
+      <div class="consulta-dado consulta-dado-largo">
+        <dt>Título / Curso</dt><dd>{{ p.curso }}</dd>
+      </div>
+      {% endif %}
+      {% if p.cpf %}
+      <div class="consulta-dado">
+        <dt>CPF</dt><dd class="mono">{{ p.cpf | mascarar_cpf }}</dd>
+      </div>
+      {% endif %}
+      {% if p.responsavel %}
+      <div class="consulta-dado">
+        <dt>Crea responsável</dt><dd>{{ p.responsavel }}</dd>
+      </div>
+      {% endif %}
+    </dl>
+  </article>
+  {% endfor %}
+  {% elif buscou %}
+  <article class="cartao consulta-resultado">
+    <div class="consulta-vazio">
+      <div class="consulta-vazio-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M15 15l4.5 4.5" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M8 10.5h5" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Nenhum profissional localizado</h3>
+      <p>
+        Não encontramos registros para os dados informados. Revise o nome, o CPF
+        ou o RNP e tente novamente. Caso o profissional possua registro, entre em
+        contato com o Crea do estado onde ele está inscrito.
+      </p>
+    </div>
+  </article>
+  {% endif %}
+
+  <aside class="consulta-aviso" role="note">
+    <svg viewBox="0 0 24 24" class="consulta-aviso-ico" aria-hidden="true">
+      <path d="M12 3l9 16H3L12 3z" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M12 9v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="12" cy="17" r="1.1" fill="currentColor"/>
+    </svg>
+    <div>
+      <p class="consulta-aviso-titulo">Aviso importante</p>
+      <p>
+        O conteúdo desta consulta é meramente informativo e não possui valor de
+        certidão. Em caso de divergência ou inconsistência nos dados apresentados,
+        entre em contato com o Conselho Regional de Engenharia e Agronomia (CREA)
+        ao qual o profissional está registrado.
+      </p>
+      <p class="consulta-aviso-fonte">
+        Informações obtidas do Sistema de Informações Confea/Crea - SIC.
+      </p>
+    </div>
+  </aside>
+
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}

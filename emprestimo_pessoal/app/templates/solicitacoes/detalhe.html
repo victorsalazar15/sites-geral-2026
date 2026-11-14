@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block titulo %}Proposta #{{ '%05d' % solicitacao.id }}{% endblock %}
+{% block cabecalho %}Proposta #{{ '%05d' % solicitacao.id }} - {{ solicitacao.nome }}{% endblock %}
+{% block acoes %}
+<a href="/solicitacoes" class="btn">Voltar</a>
+<form method="post" action="/solicitacoes/{{ solicitacao.id }}/excluir"
+      onsubmit="return confirm('Excluir esta proposta?');">
+    <button type="submit" class="btn btn-perigo">Excluir</button>
+</form>
+{% endblock %}
+
+{% block conteudo %}
+
+{% if solicitacao.convertida %}
+    <div class="alerta alerta-sucesso">
+        Proposta convertida em
+        <a href="/emprestimos/{{ solicitacao.emprestimo_id }}">emprestimo #{{ solicitacao.emprestimo_id }}</a>
+        para o cliente
+        <a href="/clientes/{{ solicitacao.cliente_id }}">{{ solicitacao.cliente.nome }}</a>.
+    </div>
+{% endif %}
+
+<div class="painel">
+    <div class="linha-info">
+        <div class="info-item"><div class="rotulo">Status</div>
+            <div class="dado"><span class="tag tag-{{ solicitacao.status.value }}">{{ solicitacao.status.rotulo }}</span></div></div>
+        <div class="info-item"><div class="rotulo">Recebida em</div>
+            <div class="dado">{{ solicitacao.criado_em | data }}</div></div>
+        <div class="info-item"><div class="rotulo">Telefone</div>
+            <div class="dado">{{ solicitacao.telefone }}</div></div>
+        <div class="info-item"><div class="rotulo">E-mail</div>
+            <div class="dado">{{ solicitacao.email or '-' }}</div></div>
+        <div class="info-item"><div class="rotulo">CPF informado</div>
+            <div class="dado">{{ solicitacao.cpf or 'nao informado' }}</div></div>
+        <div class="info-item"><div class="rotulo">Renda mensal</div>
+            <div class="dado">{{ ('R$ ' ~ solicitacao.renda_mensal | moeda) if solicitacao.renda_mensal else '-' }}</div></div>
+        <div class="info-item"><div class="rotulo">Valor pedido</div>
+            <div class="dado">R$ {{ solicitacao.valor_desejado | moeda }}</div></div>
+        <div class="info-item"><div class="rotulo">Prazo pedido</div>
+            <div class="dado">{{ solicitacao.parcelas_desejadas }}x</div></div>
+        <div class="info-item"><div class="rotulo">Finalidade</div>
+            <div class="dado">{{ solicitacao.finalidade or '-' }}</div></div>
+    </div>
+
+    {% if solicitacao.observacoes %}
+        <div style="margin-top:16px">
+            <div style="font-size:11px;color:var(--texto-fraco);text-transform:uppercase">Observacoes do solicitante</div>
+            <div style="margin-top:4px">{{ solicitacao.observacoes }}</div>
+        </div>
+    {% endif %}
+    {% if solicitacao.parecer %}
+        <div style="margin-top:16px">
+            <div style="font-size:11px;color:var(--texto-fraco);text-transform:uppercase">Parecer interno</div>
+            <div style="margin-top:4px">{{ solicitacao.parecer }}</div>
+        </div>
+    {% endif %}
+</div>
+
+{% if previa %}
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Parcela na taxa padrao ({{ taxa_padrao }}%)</div>
+        <div class="valor">R$ {{ previa.parcela | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Total a receber</div>
+        <div class="valor">R$ {{ previa.total | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Juros do contrato</div>
+        <div class="valor aviso">R$ {{ (previa.total - solicitacao.valor_desejado) | moeda }}</div>
+    </div>
+    {% if solicitacao.renda_mensal and solicitacao.renda_mensal > 0 %}
+    <div class="card">
+        <div class="rotulo">Parcela sobre a renda</div>
+        <div class="valor {{ 'neg' if (previa.parcela / solicitacao.renda_mensal) > 0.3 else 'pos' }}">
+            {{ ((previa.parcela / solicitacao.renda_mensal) * 100) | round(1) }}%
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="painel">
+    <h2>Andamento da analise</h2>
+    <form method="post" action="/solicitacoes/{{ solicitacao.id }}/status">
+        <div class="form-grade">
+            <div class="campo">
+                <label for="novo_status">Marcar como</label>
+                <select id="novo_status" name="novo_status">
+                    <option value="nova" {{ 'selected' if solicitacao.status.value == 'nova' }}>Nova</option>
+                    <option value="em_analise" {{ 'selected' if solicitacao.status.value == 'em_analise' }}>Em analise</option>
+                    <option value="aprovada" {{ 'selected' if solicitacao.status.value == 'aprovada' }}>Aprovada</option>
+                    <option value="recusada" {{ 'selected' if solicitacao.status.value == 'recusada' }}>Recusada</option>
+                </select>
+            </div>
+            <div class="campo largo">
+                <label for="parecer">Parecer interno</label>
+                <textarea id="parecer" name="parecer" placeholder="Registro da analise, contato feito, motivo da recusa.">{{ solicitacao.parecer or '' }}</textarea>
+            </div>
+        </div>
+        <div class="acoes-form">
+            <button type="submit" class="btn">Salvar andamento</button>
+        </div>
+    </form>
+</div>
+
+{% if not solicitacao.convertida %}
+<div class="painel">
+    <div class="painel-titulo">
+        <h2>Aprovar e lancar o emprestimo</h2>
+    </div>
+
+    {% if cliente_existente %}
+        <div class="alerta alerta-aviso">
+            Ja existe um cliente com este CPF:
+            <a href="/clientes/{{ cliente_existente.id }}">{{ cliente_existente.nome }}</a>.
+            O emprestimo sera lancado para ele, sem duplicar o cadastro.
+        </div>
+    {% elif not solicitacao.cpf %}
+        <div class="alerta alerta-aviso">
+            O solicitante nao informou o CPF. Confirme por telefone e preencha abaixo para
+            cadastrar o cliente.
+        </div>
+    {% endif %}
+
+    <form method="post" action="/solicitacoes/{{ solicitacao.id }}/converter">
+        <div class="form-grade">
+            <div class="campo">
+                <label for="cpf">CPF do cliente</label>
+                <input type="text" id="cpf" name="cpf" maxlength="14" required
+                       placeholder="000.000.000-00" value="{{ solicitacao.cpf or '' }}">
+            </div>
+            <div class="campo">
+                <label for="valor_principal">Valor aprovado (R$)</label>
+                <input type="number" id="valor_principal" name="valor_principal" step="0.01"
+                       min="0.01" required value="{{ solicitacao.valor_desejado }}">
+            </div>
+            <div class="campo">
+                <label for="taxa_juros_mensal">Taxa (% ao mes)</label>
+                <input type="number" id="taxa_juros_mensal" name="taxa_juros_mensal"
+                       step="0.0001" min="0" required value="{{ taxa_padrao }}">
+            </div>
+            <div class="campo">
+                <label for="num_parcelas">Parcelas</label>
+                <input type="number" id="num_parcelas" name="num_parcelas" min="1" max="360"
+                       required value="{{ solicitacao.parcelas_desejadas }}">
+            </div>
+            <div class="campo">
+                <label for="sistema">Sistema</label>
+                <select id="sistema" name="sistema">
+                    <option value="price">Price - parcela fixa</option>
+                    <option value="sac">SAC - parcela decrescente</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="data_liberacao">Data de liberacao</label>
+                <input type="date" id="data_liberacao" name="data_liberacao" required
+                       value="{{ hoje().isoformat() }}">
+            </div>
+            <div class="campo">
+                <label for="data_primeiro_vencimento">Primeiro vencimento</label>
+                <input type="date" id="data_primeiro_vencimento" name="data_primeiro_vencimento"
+                       required value="{{ primeiro_vencimento_padrao }}">
+            </div>
+        </div>
+        <div class="acoes-form">
+            <button type="submit" class="btn btn-primario"
+                    onclick="return confirm('Cadastrar o cliente e lancar o emprestimo?');">
+                Aprovar e lancar emprestimo
+            </button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

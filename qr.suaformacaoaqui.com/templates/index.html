@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel - CapCoach QR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+
+<body class="dark">
+
+<header class="topbar">
+<div class="logo">CapCoach <span>QR</span></div>
+<nav>
+<a href="/logout" class="btn sair">Sair</a>
+<button id="temaBtn" class="btn alternar">Alternar Tema</button>
+</nav>
+</header>
+
+<main>
+
+<section class="formulario">
+<h2>✨ Gerar Novo QR Code</h2>
+
+<form action="/gerar_qr" method="POST">
+<input type="text" name="nome" placeholder="Nome identificador" required>
+<input type="url" name="link" placeholder="Link do QR Code" required>
+<input type="color" name="cor" value="#000000">
+
+<label class="checkbox">
+<input type="checkbox" name="dinamico">
+QR Dinâmico
+</label>
+
+<button type="submit">🔗 Gerar QR</button>
+</form>
+</section>
+
+<section class="lista">
+<h2>📦 QR Codes Gerados</h2>
+
+<div class="qrs-grid">
+
+{% for qr in qrcodes %}
+<div class="qr-card">
+
+<h3>{{ qr.nome }}</h3>
+
+<img src="/qrfiles/{{ qr.caminho_arquivo }}" alt="QR Code">
+
+<p>👁️ Acessos: <strong>{{ qr.acessos }}</strong></p>
+
+<a href="{{ qr.link }}" target="_blank" class="abrir-link">🌐 Abrir link</a>
+
+{% if qr.dinamico %}
+<span class="badge">Dinâmico</span>
+{% else %}
+<span class="badge statico">Estático</span>
+{% endif %}
+
+<div class="acoes">
+<a href="/editar/{{ qr.id }}" class="btn editar">✏️ Editar</a>
+<a href="/stats/{{ qr.id }}" class="btn stats">📊 Estatísticas</a>
+<a href="/excluir/{{ qr.id }}" class="btn excluir"
+onclick="return confirm('Tem certeza que deseja excluir este QR Code?')">
+🗑️ Excluir
+</a>
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+</section>
+
+</main>
+
+</body>
+</html>

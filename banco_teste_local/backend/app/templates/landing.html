@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AçaíBank</title>
+  <style>
+    :root {
+      --purple: #6b2fb3;
+      --purple-dark: #4b1f80;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --text: #1f2430;
+      --text-muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header.hero {
+      width: 100%;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: white;
+      padding: 3rem 1.25rem 4rem;
+      text-align: center;
+    }
+    header.hero .wordmark {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    header.hero p {
+      margin: 0.75rem auto 0;
+      color: rgba(255, 255, 255, 0.85);
+      max-width: 420px;
+      line-height: 1.5;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      margin-top: -2.5rem;
+      padding: 0 1.25rem 3rem;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 1.75rem 1.5rem;
+      box-shadow: 0 8px 28px rgba(31, 36, 48, 0.12);
+      text-align: center;
+    }
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .download-btn {
+      display: block;
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--purple);
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .download-btn:active { background: var(--purple-dark); }
+    .note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wordmark">AçaíBank</div>
+    <p>Seu banco digital. Baixe o app e tenha sua conta na palma da mão.</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Baixar o app AçaíBank</h2>
+      <p>Disponível para Android. Instale diretamente pelo link abaixo.</p>
+      <a class="download-btn" href="/downloads/acaibank.apk" download>Baixar o app</a>
+      <p class="note">Versão de testes. Pode ser necessário permitir "instalar apps de fontes desconhecidas" no seu aparelho.</p>
+    </div>
+  </main>
+</body>
+</html>

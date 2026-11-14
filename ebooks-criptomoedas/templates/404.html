@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Página não encontrada | {{ site.brand }}{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex, follow">{% endblock %}
+
+{% block content %}
+<section class="page-hero center">
+  <div class="container narrow">
+    <h1>404</h1>
+    <p class="hero-lead">A página que você procurou não foi encontrada.</p>
+    <div class="hero-actions center">
+      <a class="btn" href="{{ url_for('index') }}">Ir para o início</a>
+      <a class="btn btn-ghost" href="{{ url_for('contato') }}">Falar com especialista</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if not bot_social %}
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache">
+<meta name="googlebot" content="noindex, nofollow">
+{% endif %}
+<meta name="referrer" content="no-referrer">
+<title>{% block titulo %}Acompanhamento de Solicitação{% endblock %} - Consulta de Protocolo</title>
+
+<meta name="description" content="{% block og_descricao %}Acompanhe em tempo real a sua solicitação de registro profissional pelo número do protocolo.{% endblock %}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Confea - Consulta de Protocolo">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="{% block og_titulo %}Consulta de Protocolo - Confea{% endblock %}">
+<meta property="og:description" content="{{ self.og_descricao() }}">
+<meta property="og:url" content="{{ site_url }}{{ request.path }}">
+<meta property="og:image" content="{{ site_url }}{{ url_for('static', filename='img/banner.jpg') }}">
+<meta property="og:image:secure_url" content="{{ site_url }}{{ url_for('static', filename='img/banner.jpg') }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="858">
+<meta property="og:image:height" content="357">
+<meta property="og:image:alt" content="Confea - Conselho Federal de Engenharia e Agronomia">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ self.og_titulo() }}">
+<meta name="twitter:description" content="{{ self.og_descricao() }}">
+<meta name="twitter:image" content="{{ site_url }}{{ url_for('static', filename='img/banner.jpg') }}">
+<meta name="twitter:image:alt" content="Confea - Conselho Federal de Engenharia e Agronomia">
+
+<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo.ico') }}">
+<link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', filename='img/logo.ico') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body class="{% block body_classe %}{% endblock %}">
+
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="wrap topo-inner">
+    <a class="marca" href="{{ url_for('index') }}">
+      <img class="marca-logo"
+           src="{{ url_for('static', filename='img/logo_confea.png') }}"
+           alt="CONFEA - Conselho Federal de Engenharia e Agronomia">
+      <span class="marca-texto">
+        <strong>Consulta de Protocolo</strong>
+        <small>Acompanhamento de solicitação</small>
+      </span>
+    </a>
+    <nav class="topo-nav">
+      {% if session.admin %}
+      <a href="{{ url_for('admin') }}">Painel admin</a>
+      <a class="topo-sair" href="{{ url_for('admin_logout') }}">Sair</a>
+      {% else %}
+      <span class="topo-tag">Sistema de registro profissional</span>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  {% block conteudo %}{% endblock %}
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-grid">
+
+    <div class="rodape-col rodape-marca">
+      <img class="rodape-logo"
+           src="{{ url_for('static', filename='img/logo_confea.png') }}"
+           alt="CONFEA - Conselho Federal de Engenharia e Agronomia">
+      <p class="rodape-desc">
+        Conselho Federal de Engenharia e Agronomia.
+        Acompanhamento de solicitação de registro profissional.
+      </p>
+      <ul class="rodape-social" aria-label="Redes sociais">
+        <li>
+          <a href="https://www.facebook.com/Confea/" target="_blank" rel="noopener"
+             aria-label="Facebook do Confea">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.4V5.4c-.7-.1-1.5-.2-2.3-.2-2.3 0-3.9 1.4-3.9 4v2H8.3V14h2.4v7h2.8z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/confea_" target="_blank" rel="noopener"
+             aria-label="Instagram do Confea">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M12 7.2A4.8 4.8 0 1 0 16.8 12 4.8 4.8 0 0 0 12 7.2zm0 7.9A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1zM18.1 7a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18.1 7zM21 7.1a5.5 5.5 0 0 0-1.5-3.9A5.6 5.6 0 0 0 15.6 1.7C14 1.6 13.5 1.6 12 1.6s-2 0-3.6.1A5.6 5.6 0 0 0 4.5 3.2 5.5 5.5 0 0 0 3 7.1c-.1 1.5-.1 2-.1 3.6s0 2 .1 3.6a5.5 5.5 0 0 0 1.5 3.9 5.6 5.6 0 0 0 3.9 1.5c1.6.1 2 .1 3.6.1s2 0 3.6-.1a5.6 5.6 0 0 0 3.9-1.5 5.5 5.5 0 0 0 1.5-3.9c.1-1.5.1-2 .1-3.6s0-2.1-.1-3.6zm-2 7.1A3.7 3.7 0 0 1 16.9 19c-.8.3-2.6.2-3.5.2s-2.7.1-3.5-.2A3.7 3.7 0 0 1 5 16.9c-.3-.8-.2-2.6-.2-3.5s-.1-2.7.2-3.5A3.7 3.7 0 0 1 7.1 5c.8-.3 2.6-.2 3.5-.2s2.7-.1 3.5.2A3.7 3.7 0 0 1 19 7.1c.3.8.2 2.6.2 3.5s.1 2.7-.2 3.5z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/user/Confea10" target="_blank" rel="noopener"
+             aria-label="YouTube do Confea">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M22 8.1a2.8 2.8 0 0 0-1.9-2C18.4 5.6 12 5.6 12 5.6s-6.4 0-8.1.5a2.8 2.8 0 0 0-1.9 2A29 29 0 0 0 1.6 12a29 29 0 0 0 .4 3.9 2.8 2.8 0 0 0 1.9 2c1.7.5 8.1.5 8.1.5s6.4 0 8.1-.5a2.8 2.8 0 0 0 1.9-2 29 29 0 0 0 .4-3.9 29 29 0 0 0-.4-3.9zM10 15V9l5.2 3z"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com/confeacrea" target="_blank" rel="noopener"
+             aria-label="X (Twitter) do Confea">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M17.5 3h3l-6.6 7.5L21.8 21h-6l-4.7-6.1L5.7 21H2.7l7-8-6.8-10h6.1l4.3 5.6zm-1 16h1.7L7.6 4.7H5.8z"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <nav class="rodape-col" aria-label="Links institucionais">
+      <h2 class="rodape-titulo">Institucional</h2>
+      <ul class="rodape-links">
+        <li><a href="https://www.confea.org.br/confea/o-conselho" target="_blank" rel="noopener">O Conselho</a></li>
+        <li><a href="https://www.confea.org.br/transparencia/servico-de-informacoes-ao-cidadao" target="_blank" rel="noopener">Acesso à Informação</a></li>
+        <li><a href="https://confea-br.implanta.net.br/portaltransparencia/#publico/inicio" target="_blank" rel="noopener">Transparência</a></li>
+        <li><a href="https://www.confea.org.br/funcionamento/lgpd" target="_blank" rel="noopener">Política de Privacidade (LGPD)</a></li>
+        <li><a href="https://www.confea.org.br/fale-conosco/ouvidoria" target="_blank" rel="noopener">Ouvidoria</a></li>
+      </ul>
+    </nav>
+
+    <nav class="rodape-col" aria-label="Serviços">
+      <h2 class="rodape-titulo">Serviços</h2>
+      <ul class="rodape-links">
+        <li><a href="https://www.confea.org.br/servicos-prestados/registro-de-profissional" target="_blank" rel="noopener">Registro de Profissional</a></li>
+        <li><a href="https://www.confea.org.br/art-online" target="_blank" rel="noopener">ART Online</a></li>
+        <li><a href="https://www.confea.org.br/anuidades" target="_blank" rel="noopener">Anuidade</a></li>
+        <li><a href="https://www.confea.org.br/sociedade/processoeletronico" target="_blank" rel="noopener">Processo Eletrônico (SEI)</a></li>
+        <li><a href="http://normativos.confea.org.br/" target="_blank" rel="noopener">Consulta à Legislação</a></li>
+      </ul>
+    </nav>
+
+    <div class="rodape-col">
+      <h2 class="rodape-titulo">Contato</h2>
+      <address class="rodape-contato">
+        SEPN 508, Bloco A<br>
+        Ed. Confea - Eng. Francisco Saturnino de Brito Filho<br>
+        70740-541 - Brasília-DF<br>
+        <a href="tel:+556121053700">Telefone: (61) 2105-3700</a><br>
+        <span class="rodape-horario">Atendimento: 8h30 às 18h30</span>
+      </address>
+    </div>
+
+  </div>
+
+  <div class="rodape-base">
+    <div class="wrap rodape-base-inner">
+      <p>&copy; {{ ano }} Confea - Conselho Federal de Engenharia e Agronomia.</p>
+    </div>
+  </div>
+</footer>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

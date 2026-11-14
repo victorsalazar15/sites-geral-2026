@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel - Marcela</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.png') }}?v=3">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin: 0 0 4px;
+    }
+    .sub {
+      color: #94a3b8;
+      margin: 0 0 24px;
+      font-size: 0.9rem;
+    }
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .panel h2 {
+      font-size: 1rem;
+      margin: 0 0 14px;
+      color: #cbd5e1;
+    }
+    .toggle-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .toggle-form {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .toggle-form button {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .toggle-form button.active {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    .toggle-form button.active.off { background: #475569; }
+    .toggle-form button.active.auto { background: #2563eb; color: #fff; }
+    .toggle-form button.active.block { background: #dc2626; color: #fff; }
+    .force-btn {
+      border: 1px solid #16a34a;
+      background: transparent;
+      color: #4ade80;
+      padding: 9px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .force-btn:hover { background: #16a34a; color: #fff; }
+    .status-line {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .status-line strong { color: #f1f5f9; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #334155;
+      white-space: nowrap;
+    }
+    th {
+      color: #94a3b8;
+      font-weight: 500;
+      position: sticky;
+      top: 0;
+      background: #1e293b;
+    }
+    td.ua {
+      white-space: normal;
+      max-width: 320px;
+      color: #94a3b8;
+      font-size: 0.78rem;
+    }
+    .tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .tag.bot { background: #7f1d1d; color: #fecaca; }
+    .tag.human { background: #14532d; color: #bbf7d0; }
+    .tag.human_vpn { background: #713f12; color: #fde68a; }
+    .table-wrap {
+      max-height: 65vh;
+      overflow: auto;
+      border: 1px solid #334155;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Painel de protecao contra bots</h1>
+  <p class="sub">marcela.suaformacaoaqui.com</p>
+
+  <div class="panel">
+    <h2>Modo</h2>
+    <div class="toggle-row">
+      <form class="toggle-form" method="post" action="/painel/mode">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" name="mode" value="off" class="{{ 'active off' if mode == 'off' else '' }}">Desligado</button>
+        <button type="submit" name="mode" value="auto" class="{{ 'active auto' if mode == 'auto' else '' }}">Automatico</button>
+        <button type="submit" name="mode" value="block" class="{{ 'active block' if mode == 'block' else '' }}">Bloquear todos</button>
+      </form>
+      <form method="post" action="/painel/force_human">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="force-btn">Mandar tudo para humanos</button>
+      </form>
+    </div>
+    <div class="status-line">
+      Modo atual: <strong>
+        {% if mode == 'off' %}Desligado (todos veem a pagina humana)
+        {% elif mode == 'auto' %}Automatico (filtra bots sozinho)
+        {% elif mode == 'block' %}Bloquear todos (todos veem a pagina de bot)
+        {% elif mode == 'force_human' %}Forcado para humanos (todos veem a pagina humana)
+        {% endif %}
+      </strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Origem do contato</h2>
+    <div class="toggle-row">
+      <form class="toggle-form" method="post" action="/painel/contato">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="voltar" value="painel">
+        <button type="submit" name="source" value="fixo" class="{{ 'active off' if contato_source == 'fixo' else '' }}">Contato fixo</button>
+        <button type="submit" name="source" value="banco" class="{{ 'active auto' if contato_source == 'banco' else '' }}">Banco de dados</button>
+      </form>
+      <a class="force-btn" href="/painel/contato" style="display:inline-block;text-decoration:none;">Detalhes</a>
+    </div>
+    <div class="status-line">
+      Origem atual: <strong>
+        {% if contato_source == 'banco' %}
+          Banco de dados (rodizio entre {{ contato_total }} especialista{{ 's' if contato_total != 1 else '' }} ativo{{ 's' if contato_total != 1 else '' }})
+        {% else %}
+          Fixo (o contato que ja esta escrito na pagina)
+        {% endif %}
+      </strong>
+      {% if contato_source == 'banco' and contato_total == 0 %}
+      <br>Nenhum especialista ativo no banco - a pagina continua mostrando o contato fixo.
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Tags de rastreio (GA4 / Google Ads / GTM)</h2>
+    <div class="toggle-row">
+      <a class="force-btn" href="/painel/tracking" style="display:inline-block;text-decoration:none;">Configurar</a>
+    </div>
+    <div class="status-line">
+      Status atual: <strong>{{ 'Ativado' if trk.enabled else 'Desativado' }}</strong>
+      {% if trk.enabled %}
+      <br>Google Ads: {{ trk.gads_id or '(nao definido)' }}
+      <br>Rotulos de conversao: {{ trk.gads_label or '(nenhum)' }}
+      {% if trk.ga4_id %}<br>GA4: {{ trk.ga4_id }}{% endif %}
+      {% if trk.gtm_id %}<br>GTM: {{ trk.gtm_id }}{% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Log de acessos (ultimos {{ visits|length }})</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data/hora (UTC)</th>
+            <th>IP</th>
+            <th>Classificacao</th>
+            <th>Bot detectado</th>
+            <th>Pagina servida</th>
+            <th>Modo no momento</th>
+            <th>User-Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in visits %}
+          <tr>
+            <td>{{ v['ts'] }}</td>
+            <td>{{ v['ip'] }}</td>
+            <td><span class="tag {{ v['classification'] }}">{{ v['classification'] }}</span></td>
+            <td>{{ v['bot_name'] or '-' }}</td>
+            <td>{{ v['served_page'] }}</td>
+            <td>{{ v['mode_at_request'] }}</td>
+            <td class="ua">{{ v['user_agent'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Ambiente e segredos (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# Banco de dados (contem leads reais)
+*.db
+*.sqlite
+*.sqlite3
+leads.db
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+
+# Progresso de execucao do scanner (estado de runtime, nao versionar)
+progresso_scanner.json
+progresso_seeds.json
+progresso_weak.json
+# Registro de seeds coladas (contem frases-semente reais - NUNCA versionar)
+registro_seeds.json
+# Registro de chaves fracas encontradas (contem chaves privadas - NUNCA versionar)
+registro_weak.json
+# Filtro bloom gerado do no Bitcoin (grande e nao versionavel)
+funded_p2wpkh.bloom
+
+# seed1 (dados locais)
+seed1_achados.db*
+
+seed1_state.json
+
+# listas grandes de terceiros (SecLists) - rode baixar_listas_grandes.sh
+fontes_brain/pt_nomes_br.txt
+fontes_brain/pt_dicionario.txt
+fontes_brain/es_dicionario_rae.txt
+fontes_brain/es_palabras_lang.txt
+fontes_brain/es_senhas_lang.txt
+fontes_brain/senhas_universais.txt
+fontes_brain/pt_senhas_pwdb.txt
+fontes_brain/ru_senhas.txt
+fontes_brain/tr_senhas.txt
+fontes_brain/id_senhas.txt
+fontes_brain/ar_senhas.txt
+fontes_brain/de_senhas.txt
+fontes_brain/fr_senhas.txt
+fontes_brain/de_dicionario.txt
+fontes_brain/fr_dicionario.txt
+
+# seed3 (artefatos locais, nunca versionar)
+seed3_achados.db*
+seed3_state.json
+seed3_hits_raw.jsonl
+seed1_hits_raw.jsonl

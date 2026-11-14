@@ -1,0 +1,23 @@
+[Unit]
+Description=Raphael Souza Advocacia - site Flask (gunicorn)
+After=network.target
+
+[Service]
+# Usuario padrao de sites do aaPanel. Confirme com: ls -ld /www/wwwroot
+User=www
+Group=www
+
+WorkingDirectory=/www/raphaelsouzaadvocacia.adv.br
+ExecStart=/www/raphaelsouzaadvocacia.adv.br/venv/bin/gunicorn --config gunicorn.conf.py wsgi:application
+
+# O proprio app le o .env (python-dotenv), entao nao e preciso EnvironmentFile.
+# Se preferir que o systemd leia o .env, descomente a linha abaixo - mas atencao:
+# o systemd nao interpreta aspas da mesma forma que o dotenv.
+# EnvironmentFile=/www/raphaelsouzaadvocacia.adv.br/.env
+
+Restart=always
+RestartSec=3
+KillSignal=SIGQUIT
+
+[Install]
+WantedBy=multi-user.target

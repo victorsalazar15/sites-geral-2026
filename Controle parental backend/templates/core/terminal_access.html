@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+{% block title %}Terminal remoto — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar ao aparelho</a>
+<h1 class="h3 mt-2 mb-1 d-flex align-items-center gap-2">
+    {% include "core/_platform_icon.html" with device=device size=22 %}
+    <span>Terminal remoto — {{ device.name }}</span>
+</h1>
+<p class="text-muted mb-3">Conta: {{ device.owner.email }}</p>
+
+{% if not tunnel %}
+<div class="card mb-4">
+    <div class="card-body">
+        <p class="mb-2">
+            <span class="badge bg-secondary">Nao configurado</span>
+        </p>
+        <p class="text-muted mb-0">
+            Esse aparelho ainda nao registrou um tunel SSH reverso. Isso
+            acontece automaticamente na primeira vez que a versao 1.2.12
+            (ou superior) do app for instalada no notebook do filho.
+        </p>
+    </div>
+</div>
+{% else %}
+<div class="card mb-3">
+    <div class="card-body py-2">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span id="status-dot" class="d-inline-block rounded-circle"
+                      style="width:12px; height:12px; background:{% if tunnel_up %}#1f9d55{% else %}#999{% endif %};
+                      {% if tunnel_up %}box-shadow: 0 0 0 3px rgba(31,157,85,.15);{% endif %}"></span>
+                <strong id="status-text">
+                    {% if tunnel_up %}Online{% else %}Offline{% endif %}
+                </strong>
+                <span class="text-muted small">
+                    Porta {{ tunnel.port }} &middot; {{ tunnel.username|default:"Administrator" }}
+                </span>
+            </div>
+            <div class="d-flex gap-2">
+                {% if tunnel_up %}
+                <button id="btn-connect" class="btn btn-sm btn-primary" onclick="connectTerminal()">
+                    Conectar terminal
+                </button>
+                <button id="btn-disconnect" class="btn btn-sm btn-outline-danger d-none" onclick="disconnectTerminal()">
+                    Desconectar
+                </button>
+                <button id="btn-fullscreen" class="btn btn-sm btn-outline-secondary d-none" onclick="toggleFullscreen()">
+                    Tela cheia
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if tunnel_up %}
+<div id="terminal-wrapper" class="mb-4" style="display:none;">
+    <div id="terminal-container" style="background:#1e1e1e; border-radius:6px; padding:4px; min-height:400px;"></div>
+    <div id="terminal-status" class="small text-muted mt-1"></div>
+</div>
+{% else %}
+<div class="card mb-4">
+    <div class="card-body">
+        <p class="text-muted mb-2">
+            O PC esta offline (tunel inativo). O terminal so funciona
+            quando o PC esta ligado e com o servico
+            <em>NetworkTunnelService</em> rodando.
+        </p>
+        <h2 class="h6 mb-2">Comando SSH manual (rodar NO VPS, como root):</h2>
+        <pre class="p-3 bg-light border rounded small mb-0" style="white-space:pre-wrap; word-break:break-all;">{{ vps_cmd }}</pre>
+    </div>
+</div>
+{% endif %}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h2 class="h6 mb-2">Proxy SOCKS5 (navegar com o IP do PC)</h2>
+        <p class="small text-muted mb-2">
+            Roteia o trafego do seu navegador pelo tunel SSH ate o PC.
+            Sites veem o IP do PC, nao o da VPS -- essencial para replay de cookies.
+        </p>
+        {% if socks_running %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="d-inline-block rounded-circle" style="width:10px; height:10px; background:#1f9d55;"></span>
+            <strong class="small">Ativo na porta {{ socks_port }}</strong>
+        </div>
+        <p class="small mb-2">
+            Configure seu navegador: <strong>SOCKS5</strong> &rarr;
+            <code>controle.confiaro.com:{{ socks_port }}</code>
+        </p>
+        <form method="post" action="{% url 'socks_proxy_toggle' device.id %}" class="d-inline">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="stop">
+            <button class="btn btn-sm btn-outline-danger" type="submit">Parar proxy SOCKS</button>
+        </form>
+        {% elif tunnel_up %}
+        <form method="post" action="{% url 'socks_proxy_toggle' device.id %}" class="d-inline">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="start">
+            <button class="btn btn-sm btn-primary" type="submit">Iniciar proxy SOCKS</button>
+        </form>
+        {% else %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="d-inline-block rounded-circle" style="width:10px; height:10px; background:#aaa;"></span>
+            <strong class="small text-muted">Indisponivel (PC offline)</strong>
+        </div>
+        <p class="small text-muted mb-2">
+            Quando o PC estiver online, o botao para iniciar o proxy aparece aqui.
+            A porta reservada e <code>{{ socks_port }}</code>.
+        </p>
+        <button class="btn btn-sm btn-primary" type="button" disabled>Iniciar proxy SOCKS</button>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h2 class="h6 mb-2">Como funciona</h2>
+        <ol class="small text-muted mb-0">
+            <li>O service <strong>NetworkTunnelService</strong> no PC mantem
+                aberto um tunel SSH reverso (<code>ssh -N -R {{ tunnel.port }}:localhost:22</code>)
+                pra VPS 24/7.</li>
+            <li>Ao clicar <em>Conectar terminal</em>, o painel abre uma
+                conexao WebSocket que, no servidor, inicia uma sessao SSH
+                pelo tunel ate o PC.</li>
+            <li>O <em>Proxy SOCKS5</em> roteia seu trafego web pelo mesmo
+                tunel, fazendo voce navegar com o IP do PC.</li>
+            <li>A autenticacao usa a chave <code>pc-access-key</code>
+                embarcada no instalador.</li>
+        </ol>
+    </div>
+</div>
+{% endif %}
+
+{% if tunnel_up %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css">
+<script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+<script>
+(function() {
+    var term = null;
+    var fitAddon = null;
+    var ws = null;
+    var deviceId = {{ device.id }};
+    var statusEl = document.getElementById("terminal-status");
+    var wrapperEl = document.getElementById("terminal-wrapper");
+    var btnConnect = document.getElementById("btn-connect");
+    var btnDisconnect = document.getElementById("btn-disconnect");
+    var btnFullscreen = document.getElementById("btn-fullscreen");
+
+    function setStatus(msg) {
+        if (statusEl) statusEl.textContent = msg;
+    }
+
+    function showTerminal(show) {
+        wrapperEl.style.display = show ? "block" : "none";
+        btnConnect.classList.toggle("d-none", show);
+        btnDisconnect.classList.toggle("d-none", !show);
+        btnFullscreen.classList.toggle("d-none", !show);
+    }
+
+    window.connectTerminal = function() {
+        if (ws && ws.readyState <= 1) return;
+
+        if (!term) {
+            term = new Terminal({
+                cursorBlink: true,
+                fontSize: 14,
+                fontFamily: "'Cascadia Code', 'Consolas', 'Courier New', monospace",
+                theme: {
+                    background: "#1e1e1e",
+                    foreground: "#cccccc",
+                    cursor: "#ffffff",
+                    selectionBackground: "rgba(255,255,255,0.2)"
+                },
+                scrollback: 5000,
+                convertEol: true
+            });
+            fitAddon = new FitAddon.FitAddon();
+            term.loadAddon(fitAddon);
+            term.open(document.getElementById("terminal-container"));
+            fitAddon.fit();
+
+            term.onData(function(data) {
+                if (ws && ws.readyState === 1) {
+                    ws.send(JSON.stringify({type: "input", data: data}));
+                }
+            });
+
+            term.onResize(function(size) {
+                if (ws && ws.readyState === 1) {
+                    ws.send(JSON.stringify({type: "resize", cols: size.cols, rows: size.rows}));
+                }
+            });
+
+            window.addEventListener("resize", function() {
+                if (fitAddon && wrapperEl.style.display !== "none") {
+                    fitAddon.fit();
+                }
+            });
+        } else {
+            term.clear();
+        }
+
+        showTerminal(true);
+        setStatus("Conectando...");
+
+        var proto = location.protocol === "https:" ? "wss:" : "ws:";
+        var url = proto + "//" + location.host + "/ws/terminal/" + deviceId + "/";
+        ws = new WebSocket(url);
+
+        ws.onopen = function() {
+            setStatus("Conectado");
+            term.focus();
+            setTimeout(function() {
+                if (fitAddon) {
+                    fitAddon.fit();
+                    var dims = fitAddon.proposeDimensions();
+                    if (dims && ws.readyState === 1) {
+                        ws.send(JSON.stringify({type: "resize", cols: dims.cols, rows: dims.rows}));
+                    }
+                }
+            }, 200);
+        };
+
+        ws.onmessage = function(ev) {
+            try {
+                var msg = JSON.parse(ev.data);
+                if (msg.type === "output") {
+                    term.write(msg.data);
+                } else if (msg.type === "error") {
+                    term.writeln("\r\n\x1b[31m" + msg.message + "\x1b[0m");
+                    setStatus("Erro: " + msg.message);
+                } else if (msg.type === "disconnect") {
+                    term.writeln("\r\n\x1b[33m" + msg.message + "\x1b[0m");
+                    setStatus("Desconectado");
+                }
+            } catch(e) {
+                term.write(ev.data);
+            }
+        };
+
+        ws.onclose = function(ev) {
+            if (ev.code === 4403) {
+                setStatus("Acesso negado (login necessario)");
+            } else if (ev.code === 4404) {
+                setStatus("Tunel nao encontrado para este aparelho");
+            } else if (ev.code === 4500) {
+                setStatus("Falha na conexao SSH com o PC");
+            } else {
+                setStatus("Desconectado (codigo " + ev.code + ")");
+            }
+        };
+
+        ws.onerror = function() {
+            setStatus("Erro na conexao WebSocket");
+        };
+    };
+
+    window.disconnectTerminal = function() {
+        if (ws) {
+            ws.close();
+            ws = null;
+        }
+        showTerminal(false);
+        setStatus("");
+    };
+
+    window.toggleFullscreen = function() {
+        var el = document.getElementById("terminal-container");
+        if (!document.fullscreenElement) {
+            el.requestFullscreen().then(function() {
+                if (fitAddon) fitAddon.fit();
+            });
+        } else {
+            document.exitFullscreen().then(function() {
+                if (fitAddon) fitAddon.fit();
+            });
+        }
+    };
+
+    document.addEventListener("fullscreenchange", function() {
+        if (fitAddon) {
+            setTimeout(function() { fitAddon.fit(); }, 100);
+        }
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

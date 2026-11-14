@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="{{ (session.get('lang') or 'es') }}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diretor Diploma - Diploma Superior</title>
+
+  <!-- libs -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='libs/intl-tel-input/16.0.13/css/intlTelInput.min.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- base style (resumo do seu layout + ajustes) -->
+  <style>
+    :root{
+      --green-700:#0f6d3d; --green-600:#12824a; --green-500:#16a34a; --green-400:#22c55e;
+      --green-300:#86efac; --green-50:#f0fdf4; --text:#0b1b13; --muted:#667b6f; --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    header, footer{background:linear-gradient(90deg,var(--green-700),var(--green-600));color:#fff}
+    header .wrap{display:flex;gap:16px;align-items:center;max-width:1100px;margin:0 auto;padding:10px 18px}
+    header .logo img{height:44px}
+    nav.menu-desktop ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav.menu-desktop a{color:#fff;text-decoration:none;font-weight:600}
+    .menu-hamburguer{display:none;color:#fff;font-size:1.6rem;cursor:pointer;margin-left:1rem}
+    @media (max-width:992px){ .menu-desktop{display:none} .menu-hamburguer{display:block} }
+    .menu-lateral{position:fixed;inset:0 30% 0 auto;max-width:360px;width:80vw;background:#fff;transform:translateX(110%);transition:.3s;z-index:1001;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+    .menu-lateral.open,.menu-lateral.ativo{transform:translateX(0)}
+    .menu-lateral .logo{height:38px;margin:18px}
+    .menu-lateral ul{list-style:none;padding:0 1rem;margin:0}
+    .menu-lateral a{display:block;padding:.9rem 0;color:var(--text);text-decoration:none;border-bottom:1px solid #f1f5f9}
+    .fechar-menu{position:absolute;top:8px;right:14px;font-size:2rem;cursor:pointer;line-height:1}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:1000}
+    .overlay.show,.overlay.ativo{opacity:1;pointer-events:auto}
+    .lang-switcher{position:relative;margin-left:auto}
+    .lang-switcher #langBtn{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;padding:.4rem .6rem;border-radius:.5rem;cursor:pointer}
+    .lang-switcher #langList{position:absolute;right:0;top:110%;background:linear-gradient(253deg,#0000,#060b2b);border:1px solid #eee;border-radius:.5rem;box-shadow:0 6px 20px rgba(0,0,0,.08);min-width:220px;max-height:60vh;overflow:auto;margin:0;padding:0}
+    .lang-switcher #langList.hidden{display:none}
+    .lang-switcher li{list-style:none;padding:.55rem .8rem;cursor:pointer}
+    .lang-switcher li:hover{background:#f6f7f9;color:#060b2b}
+    section{padding:48px 18px;max-width:1100px;margin:0 auto}
+    h2{color:var(--green-700);margin:0 0 14px}
+    .cta-section{text-align:center}
+    .btn-primary{background:var(--green-600);color:#fff;border:none;padding:.85rem 1.1rem;border-radius:.6rem;cursor:pointer;font-weight:700}
+    .btn-primary:hover{background:var(--green-700)}
+    .btn-fake{display:inline-block;background:var(--green-600);color:#fff;padding:.8rem 1.1rem;border-radius:.6rem;text-decoration:none;font-weight:700}
+    .btn-fake:hover{background:var(--green-700)}
+    #popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:1000}
+    #popup-overlay.active{display:block}
+    #popup-form{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1001}
+    #popup-form .popup-container{border-radius:16px;max-width:520px;width:92vw;box-shadow:0 25px 60px rgba(0,0,0,.28);padding:20px 18px;background:linear-gradient(to right, #302b63, #00dab5);color:#fff}
+    #popup-form input {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: .55rem;
+      padding: 12px 45px;
+    }
+    #fechar-popup{background:#e2e8f0;border:none;padding:.65rem .9rem;border-radius:.6rem;cursor:pointer}
+    #fechar-popup:hover{background:#cbd5e1}
+    .carrossel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    footer>div{max-width:1100px;margin:0 auto;padding:12px 18px}
+    .phone-group{display:flex;gap:8px;align-items:center}
+    #ddi{min-width:92px;padding:.55rem .5rem;border:1px solid #e2e8f0;border-radius:.55rem;background:#fff}
+    #whatsapp{flex:1}
+    .iti__country-list{background:#24243e!important}
+    .hidden{display:none!important}
+    .lang-switcher #langList{z-index:1202}
+
+    #popup-form {
+    position: fixed;
+    top: 50%;
+    bottom: -90px;
+    left: 50%;
+    width: 90%;
+    max-width: 400px;
+    background: linear-gradient(to right, #302b63, #00dab5) !important;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgb(0 83 255 / 20%) !important;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 1000;
+    opacity: 0;
+    /*pointer-events: none;*/
+    transition: opacity 0.3s 
+    ease-in-out, transform 0.3s 
+    ease-in-out;
+    }
+  </style>
+
+  <!-- CSS principal do site -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20250928d') }}"/>
+
+  <!-- Cookie/Consent Banner (encapsulado) -->
+  <style>
+    #cc-root{all:initial;position:fixed;left:16px;right:16px;bottom:16px;z-index:1100;display:none}
+    #cc-root,#cc-root *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    #cc-root #consent-banner{background:linear-gradient(45deg, #000, #0b00437a);border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16);overflow:hidden}
+    #cc-root .consent-header{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#12824a,#16a34a);color:#fff;padding:14px 16px}
+    #cc-root .consent-header .badge{background:rgba(255,255,255,.18);padding:.25rem .6rem;border-radius:999px;font-size:.78rem}
+    #cc-root .consent-title{font-weight:800}
+    #cc-root .consent-body{padding:14px 16px;color:#ffffff;line-height:1.45}
+    #cc-root .consent-categories{display:none;padding:0 16px 16px}
+    #cc-root .consent-categories.open{display:block}
+    #cc-root .toggle{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.6rem;padding:.6rem .7rem;margin:.4rem 0}
+    #cc-root .toggle small{color:#64748b}
+    #cc-root .switch{position:relative;display:inline-block;width:50px;height:28px}
+    #cc-root .switch input{opacity:0;width:0;height:0}
+    #cc-root .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#cbd5e1;transition:.2s;border-radius:999px}
+    #cc-root .slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;top:3px;background:#fff;transition:.2s;border-radius:50%}
+    #cc-root .switch input:checked + .slider{background:#16a34a}
+    #cc-root .switch input:checked + .slider:before{transform:translateX(22px)}
+    #cc-root .consent-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+    #cc-root .btn{border:none;border-radius:.6rem;padding:.7rem 1rem;font-weight:800;cursor:pointer}
+    #cc-root .btn-accept-all{background:#12824a;color:#fff}
+    #cc-root .btn-accept-all:hover{background:#0f6d3d}
+    #cc-root .btn-reject-all{background:#f1f5f9;color:#0f172a}
+    #cc-root .btn-reject-all:hover{background:#e2e8f0}
+    #cc-root .btn-customize{background:#eafaf0;border:1px solid #86efac;color:#0f6d3d}
+    @media (min-width:900px) {
+      #cc-root {
+        left:calc(50% - 520px/2);
+        right:auto;
+        width:520px;
+      }
+    }
+  </style>
+
+<style>
+/* === Botão flutuante WhatsApp === */
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #6fff9b 0, #25d366 40%, #128c7e 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:32px;
+  border:none;
+  cursor:pointer;
+  z-index:1200;
+  box-shadow:0 0 0 0 rgba(37,211,102,.7), 0 12px 30px rgba(0,0,0,.35);
+  animation:whats-pulse 1.8s infinite;
+}
+
+.whatsapp-float::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:inherit;
+  border:2px solid rgba(37,211,102,.6);
+  box-shadow:0 0 18px rgba(37,211,102,.7);
+  opacity:.9;
+  animation:whats-ring 1.8s infinite;
+}
+
+.whatsapp-float:hover{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 0 0 0 rgba(37,211,102,.7), 0 18px 40px rgba(0,0,0,.45);
+}
+
+@keyframes whats-pulse{
+  0%{transform:scale(1); box-shadow:0 0 0 0 rgba(37,211,102,.6);}
+  50%{transform:scale(1.05); box-shadow:0 0 18px 6px rgba(37,211,102,.45);}
+  100%{transform:scale(1); box-shadow:0 0 0 0 rgba(37,211,102,.0);}
+}
+
+@keyframes whats-ring{
+  0%{transform:scale(.9); opacity:.9;}
+  100%{transform:scale(1.25); opacity:0;}
+}
+</style>
+
+  <!-- jQuery (caso seu main.js use) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <!-- Snippet de tracking vindo do backend (GTAG/GTM/Ads/GA4) -->
+  <template id="tracking-template">
+    {{ tracking_snippet|safe }}
+  </template>
+
+  <!-- Flag de bot (do backend) -->
+  <script>window.__IS_BOT__ = {{ 'true' if is_bot|default(false) else 'false' }};</script>
+  <!-- Opcional: backend pode setar GDPR direto (true/false) -->
+  <script>window.__GDPR__ = {{ 'true' if gdpr|default(false) else 'false' }};</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"></div>
+    <nav class="menu-desktop">
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">Início</a></li>
+        <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+        <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+        <li><a href="/login" title="Área Administrativa"><i class="fas fa-user-shield" aria-hidden="true"></i><span class="visually-hidden" data-i18n="nav.admin">Admin</span></a></li>
+      </ul>
+    </nav>
+    <div class="lang-switcher">
+      <button id="langBtn" aria-haspopup="listbox" aria-expanded="false"><span id="langCurrent">PT-BR</span> ▾</button>
+      <ul id="langList" role="listbox" class="hidden">
+        <li role="option" data-lang="pt-BR">Português (Brasil)</li>
+        <li role="option" data-lang="pt-PT">Português (Portugal)</li>
+        <li role="option" data-lang="es">Español</li>
+        <li role="option" data-lang="en">English</li>
+        <li role="option" data-lang="it">Italiano</li>
+      </ul>
+    </div>
+    <div class="menu-hamburguer" onclick="abrirMenu()">☰</div>
+  </div>
+</header>
+
+<div id="menu-lateral" class="menu-lateral" aria-hidden="true">
+  <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+  <div class="fechar-menu" onclick="fecharMenu()" aria-label="Fechar menu">×</div>
+  <ul>
+    <li><a href="#home" onclick="fecharMenu()" data-i18n="nav.home">Início</a></li>
+    <li><a href="#sobre" onclick="fecharMenu()" data-i18n="nav.about">Sobre</a></li>
+    <li><a href="#servicos" onclick="fecharMenu()" data-i18n="nav.services">Serviços</a></li>
+    <li><a href="#contato" onclick="fecharMenu()" data-i18n="nav.contact">Contato</a></li>
+    <li><a href="/login" onclick="fecharMenu()"><i class="fas fa-user-shield"></i> <span data-i18n="nav.admin">Admin</span></a></li>
+  </ul>
+</div>
+<div id="overlay" class="overlay" onclick="fecharMenu()" aria-hidden="true"></div>
+
+<section id="contatos">
+  <h2 data-i18n="experts.title" class="h2title">Nossos Especialistas</h2>
+  <div class="contatos-carrossel" id="especialistas-container"></div>
+</section>
+
+<section id="explicacao">
+  <h2 data-i18n="why.title" class="h2title">Por que escolher nosso serviço?</h2>
+  <p data-i18n="why.body">Oferecemos soluções personalizadas para atender às suas necessidades.</p>
+  <div class="servicos-exibicao" id="servicos-container"></div>
+</section>
+
+<section class="cta-section fade-in" id="home">
+  <button id="cta-button" class="btn-primary" data-i18n="cta.button">Fale Conosco</button>
+  <h1 data-i18n="cta.heading">Transforme sua vida com nosso serviço</h1>
+  <p data-i18n="cta.tagline">Junte-se a milhares de clientes satisfeitos. Entre em contato agora!</p>
+</section>
+
+<div id="popup-overlay"></div>
+<div id="popup-form">
+  <div class="popup-container" id="popup-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title" data-i18n="modal.title">Fale com um Especialista</h2>
+    <label for="curso" data-i18n="modal.course_label">Curso de interesse:</label>
+    <input type="text" id="curso" placeholder="Digite o curso ou serviço" data-i18n-placeholder="modal.course_ph">
+    <div class="campo-contato" id="campo-whatsapp">
+      <label for="whatsapp">WhatsApp:</label>
+      <input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+55 11 99999-9999">
+    </div>
+    <div class="campo-contato" id="campo-telegram" style="display:none">
+      <label for="telegram">Telegram:</label>
+      <input type="text" id="telegram">
+    </div>
+    <div class="campo-contato" id="campo-email">
+      <label for="email" data-i18n="modal.email_label">E-mail:</label>
+      <input type="email" id="email" autocomplete="email" data-i18n-placeholder="modal.email_ph">
+    </div>
+    <div class="opcoes-contato">
+      <label><input type="radio" name="meio-contato" value="whatsapp" checked> WhatsApp</label>
+      <label><input type="radio" name="meio-contato" value="telegram"> Telegram</label>
+      <label><input type="radio" name="meio-contato" value="email"><span data-i18n="modal.email">E-mail</span></label>
+    </div>
+    <a id="enviar-contato" href="#" class="btn-fake" data-i18n="modal.send">Enviar</a>
+    <button id="fechar-popup" data-i18n="modal.close">Fechar</button>
+  </div>
+</div>
+
+<a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+<a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+<a id="link-email" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+
+<section id="provas-sociais">
+  <h2 data-i18n="socialproof.title" class="h2title">O que nossos clientes dizem</h2>
+  <div class="carrossel" id="carrossel-provas"></div>
+</section>
+
+<footer>
+  <div>
+    <p>&copy; 2007 - <span id="ano-atual"></span> | DiretorDiploma.com - <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+  </div>
+</footer>
+
+<!-- Banner -->
+<div id="cc-root" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc">
+  <div id="consent-banner">
+    <div class="consent-header">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 2l7 4v6c0 5-3.8 9.7-7 10c-3.2-.3-7-5-7-10V6l7-4zm0 6a1 1 0 00-1 1v4a1 1 0 002 0V9a1 1 0 00-1-1zm0 8a1.25 1.25 0 100 2.5A1.25 1.25 0 0012 16z"/></svg>
+      <div style="flex:1">
+        <strong id="consent-title" class="consent-title" data-i18n="consent.title">Privacidade & Cookies</strong>
+        <span class="badge" data-i18n="consent.badge">LGPD / GDPR</span>
+      </div>
+    </div>
+    <div class="consent-body" id="consent-desc" data-i18n="consent.body">
+      Usamos cookies/tecnologias para melhorar sua experiência, medir métricas (GA4) e mensurar campanhas (Google Ads/GTM).
+      Você pode aceitar tudo, recusar (quando aplicável) ou personalizar por categoria.
+    </div>
+    <div class="consent-categories" id="consent-categories">
+      <div class="toggle">
+        <div>
+          <strong data-i18n="consent.metrics.title">Métricas (GA4)</strong><br>
+          <small data-i18n="consent.metrics.help">Ajuda a entender acessos e melhorar o site.</small>
+        </div>
+        <label class="switch" aria-label="Ativar métricas" data-i18n-aria-label="consent.metrics.aria">
+          <input type="checkbox" id="consent-metrics" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle">
+        <div>
+          <strong data-i18n="consent.ads.title">Anúncios (Google Ads / GTM)</strong><br>
+          <small data-i18n="consent.ads.help">Mensuração de campanhas e conversões.</small>
+        </div>
+        <label class="switch" aria-label="Ativar anúncios" data-i18n-aria-label="consent.ads.aria">
+          <input type="checkbox" id="consent-ads" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn-reject-all" id="btn-reject-all" data-i18n="consent.actions.reject">Recusar tudo</button>
+      <button class="btn btn-customize" id="btn-customize" data-i18n="consent.actions.customize">Personalizar</button>
+      <button class="btn btn-accept-all" id="btn-accept-all" data-i18n="consent.actions.accept">Aceitar tudo</button>
+    </div>
+  </div>
+</div>
+
+<button id="whatsapp-float"
+        class="whatsapp-float"
+        type="button"
+        aria-label="Falar com especialista pelo WhatsApp">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</button>
+
+<!-- i18n (seu arquivo) -->
+<script src="{{ url_for('static', filename='js/i18n.js', v='20250928d') }}"></script>
+
+<script>
+/* ==================== UTIL & UI BÁSICA ==================== */
+function abrirMenu(){ document.getElementById('menu-lateral')?.classList.add('ativo'); document.getElementById('overlay')?.classList.add('ativo'); }
+function fecharMenu(){ document.getElementById('menu-lateral')?.classList.remove('ativo'); document.getElementById('overlay')?.classList.remove('ativo'); }
+window.abrirMenu=abrirMenu; window.fecharMenu=fecharMenu;
+document.getElementById('ano-atual').textContent = new Date().getFullYear();
+(function(){
+  const openBtn = document.getElementById('cta-button');
+  const overlay = document.getElementById('popup-overlay');
+  const modal   = document.getElementById('popup-form');
+  const closeBtn= document.getElementById('fechar-popup');
+  function open(){ overlay?.classList.add('active'); if(modal) modal.style.display='flex'; }
+  function close(){ overlay?.classList.remove('active'); if(modal) modal.style.display='none'; }
+  openBtn?.addEventListener('click', open); overlay?.addEventListener('click', close); closeBtn?.addEventListener('click', close);
+  document.querySelectorAll('input[name="meio-contato"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      document.getElementById('campo-whatsapp').style.display = r.value==='whatsapp'?'block':'none';
+      document.getElementById('campo-telegram').style.display = r.value==='telegram'?'block':'none';
+      document.getElementById('campo-email').style.display    = r.value==='email'   ?'block':'none';
+    });
+  });
+})();
+</script>
+
+<script>
+/* ==================== CONSENT MODE V2 (GDPR/EEA/UK SAFE) ==================== */
+(function(){
+  if ((String(window.__IS_BOT__)||'').toLowerCase()==='true') return;
+
+  // dataLayer sempre presente (sem enviar nada pessoal antes do consent)
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  window.gtag = gtag;
+
+  const KEY='consent.v2';
+  const ROOT=document.getElementById('cc-root');
+  const CATS=document.getElementById('consent-categories');
+  const BTN_ALL=document.getElementById('btn-accept-all');
+  const BTN_REJ=document.getElementById('btn-reject-all');
+  const BTN_CUS=document.getElementById('btn-customize');
+
+  const EEA = new Set(['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB']);
+
+  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){return null} }
+  function save(v){ localStorage.setItem(KEY, JSON.stringify(v)); window.__CONSENT__=v; }
+
+  function banner(show){ ROOT.style.display = show ? 'block':'none'; }
+
+  function setConsentDefault(mode){ // mode: 'eea' | 'row'
+    if(mode==='eea'){
+      gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+    }else{
+      // Fora da EEA: padrão liberado, mas respeitamos decisão salva se houver
+      gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    }
+  }
+
+  function updateConsent(grant){
+    const val = grant ? 'granted':'denied';
+    gtag('consent','update',{ad_storage:val,ad_user_data:val,ad_personalization:val,analytics_storage:val});
+  }
+
+  function injectTracking(){
+    // injeta snippet do template após consent adequado
+    const tpl=document.getElementById('tracking-template'); if(!tpl) return;
+    const tmp=document.createElement('div'); tmp.innerHTML = tpl.innerHTML || '';
+    // scripts
+    tmp.querySelectorAll('script').forEach(src=>{
+      const s=document.createElement('script');
+      for(const a of src.attributes){ s.setAttribute(a.name,a.value); }
+      s.text = src.text || '';
+      document.head.appendChild(s);
+    });
+    // noscript (conversões via imagem): injeta somente se não for EU (evita coleta sem consent)
+    const isEEA = !!window.__IS_EEA__;
+    if(!isEEA){
+      tmp.querySelectorAll('noscript').forEach(ns=>{ document.body.appendChild(ns.cloneNode(true)); });
+    }
+  }
+
+  function decideRegionThenInit(){
+    const stored=load();
+    // 1) Se houver decisão armazenada, aplica e injeta
+    if(stored){
+      const isGrant = !!(stored.metrics || stored.ads);
+      // Região: se backend disse explicitamente
+      const gdprFlag=(String(window.__GDPR__)).toLowerCase();
+      const inEEA = (gdprFlag==='true'||gdprFlag==='1') ? true : (gdprFlag==='false'||gdprFlag==='0') ? false : null;
+      if(inEEA===true){ window.__IS_EEA__=true; setConsentDefault('eea'); }
+      else if(inEEA===false){ window.__IS_EEA__=false; setConsentDefault('row'); }
+      else { /* sem flag: faz geo rápido abaixo, mas já prepara default neutro */ setConsentDefault('eea'); } // conservador
+      updateConsent(isGrant);
+      if(isGrant) injectTracking();
+      banner(false);
+      return;
+    }
+
+    // 2) Sem decisão → tenta usar flag do backend
+    const gdprFlag=(String(window.__GDPR__)).toLowerCase();
+    if(gdprFlag==='true'||gdprFlag==='1'){
+      window.__IS_EEA__=true; setConsentDefault('eea'); banner(true); BTN_REJ.style.display=''; return;
+    }
+    if(gdprFlag==='false'||gdprFlag==='0'){
+      window.__IS_EEA__=false; setConsentDefault('row'); banner(false); injectTracking(); save({metrics:true,ads:true,ts:Date.now(),region:'row'}); return;
+    }
+
+    // 3) Geo-IP rápido (2s timeout). Se falhar, assume EEA (seguro).
+    (async()=>{
+      try{
+        const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),2000);
+        const r=await fetch('https://ipapi.co/json/',{signal:ctl.signal}); clearTimeout(to);
+        if(r.ok){ const j=await r.json(); const cc=String(j.country_code||'').toUpperCase(); const inEEA=EEA.has(cc);
+          window.__IS_EEA__=inEEA;
+          if(inEEA){ setConsentDefault('eea'); banner(true); BTN_REJ.style.display=''; }
+          else { setConsentDefault('row'); injectTracking(); banner(false); save({metrics:true,ads:true,ts:Date.now(),region:'row'}); }
+        }else{ window.__IS_EEA__=true; setConsentDefault('eea'); banner(true); }
+      }catch(_){ window.__IS_EEA__=true; setConsentDefault('eea'); banner(true); }
+    })();
+  }
+
+  BTN_CUS?.addEventListener('click', ()=> CATS.classList.toggle('open'));
+  BTN_ALL?.addEventListener('click', ()=>{ save({metrics:true,ads:true,ts:Date.now()}); updateConsent(true); banner(false); injectTracking(); });
+  BTN_REJ?.addEventListener('click', ()=>{ save({metrics:false,ads:false,ts:Date.now()}); updateConsent(false); banner(false); });
+
+  decideRegionThenInit();
+})();
+</script>
+
+<script>
+/* ==================== i18n: traduz banner ao trocar idioma ==================== */
+(function(){
+  if (window.I18N && typeof I18N.setLang==='function' && !I18N.__patchedForEvent) {
+    const prev=I18N.setLang.bind(I18N);
+    I18N.setLang=function(lang){
+      const r=prev(lang);
+      try{ window.dispatchEvent(new CustomEvent('i18n:langchange',{detail:{lang:(I18N.getLang&&I18N.getLang())||lang}})); }catch(_){}
+      return r;
+    };
+    I18N.__patchedForEvent=true;
+  }
+  function tt(key, fallback){ try{ if(window.I18N && typeof I18N.t==='function'){const v=I18N.t(key); if(v&&typeof v==='string') return v;} }catch(_){ } return fallback; }
+  function translateBanner(){
+    const root=document.getElementById('cc-root'); if(!root) return;
+    const map=[
+      ['#consent-title','consent.title'],
+      ['.badge','consent.badge'],
+      ['#consent-desc','consent.body'],
+      ['#consent-categories .toggle:nth-of-type(1) strong','consent.metrics.title'],
+      ['#consent-categories .toggle:nth-of-type(1) small','consent.metrics.help'],
+      ['#consent-categories .toggle:nth-of-type(2) strong','consent.ads.title'],
+      ['#consent-categories .toggle:nth-of-type(2) small','consent.ads.help'],
+      ['#btn-reject-all','consent.actions.reject'],
+      ['#btn-customize','consent.actions.customize'],
+      ['#btn-accept-all','consent.actions.accept'],
+    ];
+    for(const [sel,key] of map){ const el=root.querySelector(sel); if(el) el.textContent=tt(key,el.textContent); }
+    root.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{ const k=el.getAttribute('data-i18n-aria-label'); const fb=el.getAttribute('aria-label')||''; el.setAttribute('aria-label',tt(k,fb)); });
+  }
+  document.addEventListener('DOMContentLoaded', translateBanner);
+  window.addEventListener('i18n:langchange', translateBanner);
+})();
+</script>
+
+<!-- intl-tel-input -->
+<script src="{{ url_for('static', filename='libs/intl-tel-input/16.0.13/js/intlTelInput.min.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const style=document.createElement('style'); style.textContent='.iti{width:100%}.iti__country-list{z-index:1205}'; document.head.appendChild(style);
+  const input=document.querySelector('#whatsapp'); if(!input||!window.intlTelInput) return;
+  const iti=window.intlTelInput(input,{
+    initialCountry: ("{{ country_code|default('es') }}").slice(0,2).toLowerCase(),
+    nationalMode:false, autoPlaceholder:"aggressive", formatOnDisplay:true,
+    utilsScript:"{{ url_for('static', filename='libs/intl-tel-input/16.0.13/js/utils.js') }}"
+  });
+  input.addEventListener('input', ()=>{ if(window.intlTelInputUtils){ try{ const f=iti.getNumber(intlTelInputUtils.numberFormat.INTERNATIONAL); if(f) input.value=f; }catch(_){} }});
+  window.buildWhatsappE164=function(){ return iti.isValidNumber()? iti.getNumber():''; };
+});
+</script>
+
+<script>
+/* ==================== i18n – seletor de idioma + provas sociais ==================== */
+(function(){
+  if(window.__LANG_ONLY_TEXT__) return; window.__LANG_ONLY_TEXT__=true;
+  function getInitLang(){ try{ if(window.I18N&&typeof I18N.getLang==='function') return I18N.getLang(); }catch(_){} var htmlLang=(document.documentElement.getAttribute('lang')||'').trim(); return htmlLang || "{{ (session.get('lang') or 'es') | safe }}"; }
+  async function atualizarTextosProvas(lang){
+    const container=document.getElementById('carrossel-provas'); if(!container) return;
+    try{
+      const resp=await fetch('/carrossel_provas?lang='+encodeURIComponent(lang||'es')+'&ts='+Date.now(),{credentials:'same-origin',headers:{'Accept':'application/json'},cache:'no-store'});
+      if(!resp.ok) return;
+      const ct=resp.headers.get('content-type')||''; if(!ct.includes('application/json')) return;
+      const data=await resp.json(); const items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]); if(!items.length) return;
+      let cards=[...container.querySelectorAll('.carrossel-item')]; if(!cards.length) cards=[...container.children];
+      function keyOf(card){ const id=card.getAttribute?.('data-id'); if(id) return String(id); const img=card.querySelector?.('img'); if(img){ const src=img.getAttribute('src')||''; const m=src.match(/\/([^\/?#]+)$/); if(m&&m[1]) return m[1]; } return null; }
+      const cardMap={}; cards.forEach(card=>{ let key=keyOf(card)||'__no_key__'; let nodes=[...card.querySelectorAll?.('.comentario')]; if(!nodes.length) nodes=[...card.querySelectorAll?.('figcaption')]; if(!nodes.length) return; (cardMap[key]||(cardMap[key]=[])).push(...nodes); });
+      const noKey=[...(cardMap['__no_key__']||[])]; let idx=0;
+      items.forEach(item=>{ const key=(item.id!=null?String(item.id):null)||(item.imagem||item.image||item.img||null); const texto=String(item.comentario||''); const final='“'+texto.replace(/"/g,'\\"')+'”'; const targets=(key&&cardMap[key])?cardMap[key]:null; if(targets&&targets.length){ targets.forEach(el=>el.textContent=final); } else if(noKey.length>idx){ noKey[idx++].textContent=final; } });
+    }catch(_){}
+  }
+  const list=document.getElementById('langList'); const curr=document.getElementById('langCurrent');
+  list && list.addEventListener('click', async ev=>{
+    const li=ev.target.closest?.('li[data-lang]'); if(!li||!list.contains(li)) return; ev.preventDefault(); ev.stopPropagation();
+    const langOriginal=li.getAttribute('data-lang')||'es'; const langNorm=(langOriginal.split('-')[0]||'es').toLowerCase();
+    try{ if(window.I18N && typeof I18N.setLang==='function') I18N.setLang(langNorm||'es'); }catch(_){}
+    if(curr) curr.textContent=(langOriginal||langNorm||'es').toUpperCase();
+    try{ await fetch('/set_lang',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({lang:langOriginal||langNorm||'es'})}); }catch(_){}
+    atualizarTextosProvas(langOriginal||langNorm||'es');
+  });
+  const INIT_LANG=getInitLang()||'es';
+  document.addEventListener('DOMContentLoaded', ()=>{ if(curr&&INIT_LANG) curr.textContent=String(INIT_LANG).toUpperCase(); atualizarTextosProvas(INIT_LANG); });
+  window.addEventListener('i18n:langchange', e=>{ const lang=(e?.detail?.lang)||INIT_LANG||'es'; atualizarTextosProvas(lang); });
+})();
+</script>
+
+<!-- seu main.js (se existir lógica extra) -->
+<script src="{{ url_for('static', filename='js/main.js', v='20250928d') }}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const btn = document.getElementById("whatsapp-float");
+  if (!btn) return;
+
+  btn.addEventListener("click", async function () {
+
+    try {
+      const resp = await fetch("/especialista_rr", {
+        credentials: "same-origin"
+      });
+
+      if (!resp.ok) return;
+
+      const data = await resp.json();
+      if (!data || !data.whatsapp) return;
+
+      const numero = data.whatsapp.replace(/\D/g, '');
+      const mensagem = encodeURIComponent("Olá, gostaria de mais informações.");
+
+      // 🔥 IMPORTANTE: mesma guia (resolve iOS)
+      window.location.href = `https://wa.me/${numero}?text=${mensagem}`;
+
+    } catch (err) {
+      console.error("Erro ao buscar especialista:", err);
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>

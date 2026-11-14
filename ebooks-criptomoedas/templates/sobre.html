@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre o escritório | Advocacia em criptoativos | {{ site.brand }}{% endblock %}
+{% block meta_description %}Conheça o escritório: atuação jurídica especializada em criptoativos, unindo conhecimento técnico de blockchain à experiência em direito tributário, sucessório e patrimonial.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Trilha de navegação">
+      <a href="{{ url_for('index') }}">Início</a> <span>/</span> <span>Sobre</span>
+    </nav>
+    <h1>Sobre o escritório</h1>
+    <p class="hero-lead">Direito e tecnologia no mesmo lugar, para quem leva
+    criptoativos a sério.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <p class="lead-text">
+      Somos um escritório com atuação dedicada a criptoativos. Reunimos
+      conhecimento técnico sobre blockchain, autocustódia e operações on-chain
+      com a solidez do direito tributário, sucessório e patrimonial.
+    </p>
+    <p class="lead-text">
+      Atendemos investidores, detentores de alto volume e empresas que precisam
+      de segurança jurídica para declarar, proteger, planejar a sucessão e se
+      defender em casos envolvendo cripto. O atendimento é nacional, com sigilo
+      e discrição em todas as etapas.
+    </p>
+
+    <div class="cards about-values">
+      <div class="card card-static">
+        <h3>Técnica</h3>
+        <p>Entendemos a linguagem do seu patrimônio: carteiras, multisig, redes e exchanges.</p>
+      </div>
+      <div class="card card-static">
+        <h3>Discrição</h3>
+        <p>Sigilo profissional e tratamento responsável de dados sensíveis.</p>
+      </div>
+      <div class="card card-static">
+        <h3>Responsabilidade</h3>
+        <p>Não prometemos resultado. Trabalhamos com clareza sobre riscos e caminhos.</p>
+      </div>
+    </div>
+
+    <div class="about-oab">
+      <p class="muted small">
+        {{ site.lawyer }} &middot; {{ site.oab }} &middot; {{ site.city }}.
+        Este site observa o Código de Ética e Disciplina da OAB. O conteúdo tem
+        caráter informativo e não substitui a análise individual de cada caso.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+[Unit]
+Description=Consulta de Protocolo - Confea (ambiente de teste antes de producao)
+After=network.target
+
+[Service]
+Type=simple
+
+# Ajuste o usuario/grupo do sistema que deve rodar o servico (ex.: www-data).
+# User=www-data
+# Group=www-data
+
+WorkingDirectory=/www/confea-teste-antes-producao
+
+# Defina uma chave de sessao fixa e secreta para que o login do admin
+# continue valido entre reinicios. Gere uma com: python -c "import secrets;print(secrets.token_hex(32))"
+Environment=REGISTRO_SECRET=TROQUE_POR_UMA_CHAVE_ALEATORIA
+
+# Chave secreta do reCAPTCHA v2 (consulta de profissional). A chave do site
+# (publica) fica no proprio app; aqui vai apenas a secret, que valida o token
+# no servidor. Obtida no painel https://www.google.com/recaptcha/admin.
+Environment=RECAPTCHA_SECRET=TROQUE_PELA_CHAVE_SECRETA_DO_RECAPTCHA
+
+# Executa o gunicorn DE DENTRO do venv do projeto.
+ExecStart=/www/confea-teste-antes-producao/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:7788 app:app
+
+# Persistencia: reinicia sozinho se cair e sobe junto com o servidor (ver enable).
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

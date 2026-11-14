@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Consulta Pública — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}" class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"       class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"   class="nav-link active">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}" class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}" class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"       class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"   class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}" class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="cp-hero">
+  <div class="cp-hero-watermark" aria-hidden="true">CRBM</div>
+  <div class="cp-shape cp-shape--1" aria-hidden="true"></div>
+  <div class="cp-shape cp-shape--2" aria-hidden="true"></div>
+  <div class="cp-shape cp-shape--3" aria-hidden="true"></div>
+
+  <div class="cp-hero-content">
+    <div class="cp-hero-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="21" r="12" stroke="white" stroke-width="2.2" fill="rgba(255,255,255,.15)"/>
+        <path d="M30 30l9 9" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M17 21h8M21 17v8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="cp-hero-title">Consulta Pública</h1>
+    <p class="cp-hero-subtitle">Pesquise profissionais e empresas inscritos no CRBM 1ª Região (MS e SP)</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CONTEÚDO PRINCIPAL
+════════════════════════════════════════════════ -->
+<main class="cp-main">
+
+  <!-- Card de busca -->
+  <div class="cp-search-card">
+
+    <div class="cp-card-header">
+      <div class="cp-card-header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M16.5 16.5l4 4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="cp-card-title">Consulta de Inscritos</h2>
+        <p class="cp-card-subtitle">Utilize um ou mais filtros para localizar profissionais ou empresas</p>
+      </div>
+    </div>
+
+    <form class="cp-form" method="POST" action="{{ url_for('main.consulta_publica') }}" id="formConsulta">
+
+      <!-- Tipo de inscrição -->
+      <div class="cp-tipo-group">
+        <label class="cp-tipo-label">Tipo de inscrito</label>
+        <div class="cp-tipo-tabs">
+          <button type="button" class="cp-tipo-tab {% if form_data.get('tipo','todos') == 'todos' %}cp-tipo-tab--active{% endif %}"
+                  onclick="setTipoConsulta('todos')">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zm8 0a3 3 0 11-6 0 3 3 0 016 0zM4.862 16.25c.196-.718.981-1.25 2.138-1.25h6c1.157 0 1.942.532 2.138 1.25A9.953 9.953 0 0110 18a9.953 9.953 0 01-5.138-1.75z"/></svg>
+            Todos
+          </button>
+          <button type="button" class="cp-tipo-tab {% if form_data.get('tipo') == 'profissional' %}cp-tipo-tab--active{% endif %}"
+                  onclick="setTipoConsulta('profissional')">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+            Profissional
+          </button>
+          <button type="button" class="cp-tipo-tab {% if form_data.get('tipo') == 'empresa' %}cp-tipo-tab--active{% endif %}"
+                  onclick="setTipoConsulta('empresa')">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg>
+            Empresa
+          </button>
+        </div>
+        <input type="hidden" name="tipo" id="tipoConsulta" value="{{ form_data.get('tipo', 'todos') }}" />
+      </div>
+
+      <!-- Campos de filtro -->
+      <div class="cp-fields">
+        <div class="cp-field cp-field--short">
+          <label class="cp-label" for="numero">Nº de Inscrição</label>
+          <div class="cp-input-wrap">
+            <span class="cp-input-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>
+            </span>
+            <input class="cp-input" type="text" id="numero" name="numero"
+                   placeholder="Ex.: 12345"
+                   value="{{ form_data.get('numero', '') }}" />
+          </div>
+        </div>
+
+        <div class="cp-field cp-field--long">
+          <label class="cp-label" for="nome">Nome / Razão Social</label>
+          <div class="cp-input-wrap">
+            <span class="cp-input-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+            </span>
+            <input class="cp-input" type="text" id="nome" name="nome"
+                   placeholder="Digite o nome ou parte dele"
+                   value="{{ form_data.get('nome', '') }}" />
+          </div>
+        </div>
+
+        <div class="cp-field cp-field--mid">
+          <label class="cp-label" for="cpf_cnpj">CPF / CNPJ</label>
+          <div class="cp-input-wrap">
+            <span class="cp-input-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a1 1 0 00-1 1v1a1 1 0 002 0V3a1 1 0 00-1-1zM4 4h3a3 3 0 006 0h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm2.5 7a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm2.45 4a2.5 2.5 0 10-4.9 0h4.9zM12 9a1 1 0 100 2h3a1 1 0 100-2h-3zm-1 4a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+            </span>
+            <input class="cp-input cp-input--mask" type="text" id="cpf_cnpj" name="cpf_cnpj"
+                   placeholder="000.000.000-00"
+                   value="{{ form_data.get('cpf_cnpj', '') }}" maxlength="18" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações -->
+      <div class="cp-actions">
+        <button type="button" class="cp-btn cp-btn--clear" onclick="limparConsulta()">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+          Limpar
+        </button>
+        <button type="submit" class="cp-btn cp-btn--search" id="btnConsultar">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+          <span id="btnConsultarText">Consultar</span>
+        </button>
+      </div>
+
+      <p class="cp-limit-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5.5v.5" stroke-linecap="round"/></svg>
+        Por questões de segurança, a consulta retorna no máximo <strong>100 registros</strong> por busca.
+      </p>
+    </form>
+  </div>
+
+  <!-- ── Área de resultados ─────────────────────── -->
+  {% if pesquisado %}
+  <div class="cp-results-wrap" id="resultados">
+
+    {% set total = resultados.total %}
+
+    <!-- Cabeçalho dos resultados -->
+    <div class="cp-results-header">
+      <div class="cp-results-count">
+        {% if total == 0 %}
+          <span class="cp-count-badge cp-count-badge--empty">0 registros</span>
+        {% elif total == 100 %}
+          <span class="cp-count-badge cp-count-badge--limit">100 registros (limite atingido)</span>
+        {% else %}
+          <span class="cp-count-badge">{{ total }} registro{{ 's' if total != 1 else '' }} encontrado{{ 's' if total != 1 else '' }}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if total == 0 %}
+    <!-- Estado vazio -->
+    <div class="cp-empty">
+      <div class="cp-empty-icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="28" r="18" stroke="currentColor" stroke-width="2.5" fill="none"/>
+          <path d="M41 41l14 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M22 28h12M28 22v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+        </svg>
+      </div>
+      <h3 class="cp-empty-title">Nenhum resultado encontrado</h3>
+      <p class="cp-empty-sub">Verifique os filtros e tente novamente. Tente buscar por nome parcial ou apenas o número de inscrição.</p>
+    </div>
+
+    {% else %}
+
+    <!-- Tabela de profissionais -->
+    {% if resultados.profissionais %}
+    <div class="cp-table-section">
+      <div class="cp-table-heading">
+        <div class="cp-table-heading-icon cp-table-heading-icon--blue">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
+        </div>
+        <h3>Profissionais <span class="cp-table-count">{{ resultados.profissionais|length }}</span></h3>
+      </div>
+      <div class="cp-table-wrap">
+        <table class="cp-table">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Nº Inscrição</th>
+              <th>Categoria</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for prof, usuario, categoria in resultados.profissionais %}
+            <tr>
+              <td class="cp-td-name">
+                <div class="cp-td-avatar cp-td-avatar--blue">{{ usuario.nome[0].upper() }}</div>
+                <div>
+                  <span class="cp-td-main">{{ usuario.nome }}</span>
+                  <span class="cp-td-sub">Pessoa Física</span>
+                </div>
+              </td>
+              <td class="cp-td-code">{{ prof.numero_registro or '—' }}</td>
+              <td>{{ categoria.nome if categoria else '—' }}</td>
+              <td>
+                <span class="cp-status cp-status--{{ prof.status.value.lower() }}">
+                  {{ prof.status.value }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Tabela de empresas -->
+    {% if resultados.empresas %}
+    <div class="cp-table-section">
+      <div class="cp-table-heading">
+        <div class="cp-table-heading-icon cp-table-heading-icon--teal">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg>
+        </div>
+        <h3>Empresas <span class="cp-table-count">{{ resultados.empresas|length }}</span></h3>
+      </div>
+      <div class="cp-table-wrap">
+        <table class="cp-table">
+          <thead>
+            <tr>
+              <th>Razão Social</th>
+              <th>Nº Inscrição</th>
+              <th>Categoria</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for emp, usuario, categoria in resultados.empresas %}
+            <tr>
+              <td class="cp-td-name">
+                <div class="cp-td-avatar cp-td-avatar--teal">{{ emp.razao_social[0].upper() }}</div>
+                <div>
+                  <span class="cp-td-main">{{ emp.razao_social }}</span>
+                  <span class="cp-td-sub">Pessoa Jurídica</span>
+                </div>
+              </td>
+              <td class="cp-td-code">{{ emp.numero_registro or '—' }}</td>
+              <td>{{ categoria.nome if categoria else '—' }}</td>
+              <td>
+                <span class="cp-status cp-status--{{ emp.status.value.lower() }}">
+                  {{ emp.status.value }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    {% endif %}<!-- /if total > 0 -->
+
+  </div><!-- /.cp-results-wrap -->
+  {% endif %}
+
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // Mobile menu
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+  }
+
+  // Tipo de consulta
+  window.setTipoConsulta = function(tipo) {
+    document.getElementById("tipoConsulta").value = tipo;
+    document.querySelectorAll(".cp-tipo-tab").forEach(btn => btn.classList.remove("cp-tipo-tab--active"));
+    event.currentTarget.classList.add("cp-tipo-tab--active");
+  };
+
+  // Limpar formulário
+  window.limparConsulta = function() {
+    document.getElementById("numero").value   = "";
+    document.getElementById("nome").value     = "";
+    document.getElementById("cpf_cnpj").value = "";
+    setTipoConsulta("todos");
+    document.querySelectorAll(".cp-tipo-tab")[0].classList.add("cp-tipo-tab--active");
+  };
+
+  // Máscara CPF/CNPJ
+  const cpfInput = document.getElementById("cpf_cnpj");
+  if (cpfInput) {
+    cpfInput.addEventListener("input", () => {
+      let v = cpfInput.value.replace(/\D/g, "");
+      if (v.length <= 11) {
+        v = v.replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+      } else {
+        v = v.replace(/(\d{2})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1.$2").replace(/(\d{3})(\d)/, "$1/$2").replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+      }
+      cpfInput.value = v;
+    });
+  }
+
+  // Loading no botão
+  document.getElementById("formConsulta")?.addEventListener("submit", () => {
+    const t = document.getElementById("btnConsultarText");
+    if (t) t.textContent = "Buscando...";
+  });
+
+  // Scroll suave para resultados
+  const resultArea = document.getElementById("resultados");
+  if (resultArea) {
+    setTimeout(() => resultArea.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+  }
+</script>
+
+</body>
+</html>

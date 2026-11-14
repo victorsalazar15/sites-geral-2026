@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>Nova mensagem do CRBM</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+  <![endif]-->
+  <style type="text/css">
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; display: block; }
+    body { margin: 0 !important; padding: 0 !important; background-color: #eef2f7; width: 100% !important; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; }
+    @media screen and (max-width: 620px) {
+      .email-wrap   { width: 100% !important; }
+      .email-body   { padding: 28px 20px !important; }
+      .email-footer { padding: 18px 20px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#eef2f7;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#eef2f7;">
+<tr><td align="center" style="padding:32px 12px 0;">
+
+  <table role="presentation" class="email-wrap" width="600" cellpadding="0" cellspacing="0"
+         style="max-width:600px;width:100%;border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.10);">
+
+    <!-- ═══ HEADER ════════════════════════════════════════════════════════════ -->
+    <tr>
+      <td bgcolor="#1a3d6e" style="background-color:#1a3d6e;padding:30px 40px 24px;text-align:center;">
+        <table role="presentation" width="60" cellpadding="0" cellspacing="0" style="margin:0 auto 14px;">
+          <tr><td style="background-color:#4d9fec;height:3px;border-radius:2px;"></td></tr>
+        </table>
+        <h1 style="margin:0 0 4px;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:700;letter-spacing:4px;text-transform:uppercase;">CRBM</h1>
+        <p style="margin:0;color:#8ab8e0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;">Conselho Regional de Biomedicina</p>
+        <table role="presentation" width="60" cellpadding="0" cellspacing="0" style="margin:14px auto 0;">
+          <tr><td style="background-color:#4d9fec;height:3px;border-radius:2px;"></td></tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- ═══ BANNER TIPO ════════════════════════════════════════════════════════ -->
+    <tr>
+      <td style="background-color:{{ tipo_color }};padding:12px 40px;text-align:center;">
+        <p style="margin:0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
+          Nova Mensagem &nbsp;&mdash;&nbsp; {{ tipo_label }}
+        </p>
+      </td>
+    </tr>
+
+    <!-- ═══ BODY ══════════════════════════════════════════════════════════════ -->
+    <tr>
+      <td bgcolor="#ffffff" class="email-body" style="background-color:#ffffff;padding:36px 40px 28px;">
+
+        <!-- Greeting -->
+        <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:700;color:#1a3d6e;">
+          Olá, {{ nome }}!
+        </p>
+        <p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#64748b;line-height:1.5;">
+          A equipe do CRBM enviou uma mensagem referente ao seu pré-cadastro.
+        </p>
+
+        <!-- Type badge -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+          <tr>
+            <td>
+              <span style="display:inline-block;background-color:{{ tipo_bg }};color:{{ tipo_color }};border:1.5px solid {{ tipo_border }};padding:5px 14px;border-radius:20px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+                {{ tipo_label }}
+              </span>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Message content -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+          <tr>
+            <td style="background-color:{{ tipo_bg }};border:1.5px solid {{ tipo_border }};border-radius:8px;padding:20px 22px;">
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#1e293b;line-height:1.8;white-space:pre-line;">{{ mensagem }}</p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Sender + date -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+          <tr>
+            <td style="background-color:#f8fafc;border-radius:6px;padding:12px 16px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#64748b;">
+                      <strong style="color:#334155;">De:</strong> {{ enviado_por }}
+                      &nbsp;&nbsp;
+                      <strong style="color:#334155;">Protocolo:</strong>
+                      <span style="font-family:'Courier New',Courier,monospace;color:#1a3d6e;font-weight:700;letter-spacing:1px;">{{ protocolo }}</span>
+                    </p>
+                  </td>
+                  <td align="right">
+                    <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#94a3b8;white-space:nowrap;">{{ data_hora }}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Action instruction -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
+          <tr>
+            <td bgcolor="#fffbeb" style="background-color:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 6px 6px 0;padding:14px 18px;">
+              <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#92400e;line-height:1.6;">
+                Caso esta mensagem exija alguma ação da sua parte (envio de documentos,
+                correção de dados, etc.), acesse a plataforma e siga as instruções indicadas.
+              </p>
+            </td>
+          </tr>
+        </table>
+
+        <!-- CTA Button -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+          <tr>
+            <td align="center">
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="{{ status_url }}" style="height:48px;v-text-anchor:middle;width:240px;" arcsize="12%" stroke="f" fillcolor="#1a3d6e">
+              <w:anchorlock/>
+              <center style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;">Ver na plataforma</center>
+              </v:roundrect>
+              <![endif]-->
+              <!--[if !mso]><!-->
+              <a href="{{ status_url }}"
+                 style="display:inline-block;background-color:#1a3d6e;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;letter-spacing:0.5px;mso-hide:all;">
+                Ver na plataforma
+              </a>
+              <!--<![endif]-->
+            </td>
+          </tr>
+        </table>
+
+        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;">
+          Se o botão não funcionar, acesse:<br>
+          <a href="{{ status_url }}" style="color:#2563eb;word-break:break-all;">{{ status_url }}</a>
+        </p>
+
+      </td>
+    </tr>
+
+    <!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+    <tr>
+      <td bgcolor="#f1f5f9" class="email-footer" style="background-color:#f1f5f9;padding:20px 40px;border-top:1px solid #e2e8f0;border-radius:0 0 10px 10px;text-align:center;">
+        <p style="margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#94a3b8;line-height:1.7;">
+          Este é um e-mail automático — por favor, não responda a esta mensagem.<br>
+          Você recebeu este e-mail pois realizou um pré-cadastro no CRBM.
+        </p>
+        <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#cbd5e1;">
+          &copy; 2025 CRBM &mdash; Conselho Regional de Biomedicina. Todos os direitos reservados.
+        </p>
+      </td>
+    </tr>
+
+  </table>
+</td></tr>
+<tr><td style="height:32px;"></td></tr>
+</table>
+
+</body>
+</html>

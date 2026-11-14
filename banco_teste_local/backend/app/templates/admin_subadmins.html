@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AçaíBank — Sub-administradores</title>
+  <style>
+    :root {
+      --purple: #6b2fb3;
+      --purple-dark: #4b1f80;
+      --purple-light: #ede4fb;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --text: #1f2430;
+      --text-muted: #6b7280;
+      --border: #e2e4ea;
+      --success-bg: #e3f8e9;
+      --success: #1f9d55;
+      --error-bg: #fbe7e7;
+      --error: #d64545;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0 0 3rem;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: white;
+      padding: 2rem 1.25rem 2.5rem;
+    }
+    header.hero .wordmark { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+    header.hero h1 { margin: 0.6rem 0 0.35rem; font-size: 1.5rem; font-weight: 700; }
+    header.hero p { margin: 0; color: rgba(255, 255, 255, 0.82); font-size: 0.9rem; max-width: 640px; line-height: 1.5; }
+    .nav-links { margin-top: 0.75rem; }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+      padding-bottom: 1px;
+    }
+
+    main { max-width: 1080px; margin: -1.75rem auto 0; padding: 0 1.25rem; }
+
+    .message {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.1rem; border-radius: 12px; margin-bottom: 1.25rem;
+      font-size: 0.92rem; font-weight: 500;
+    }
+    .message.success { background: var(--success-bg); color: var(--success); }
+    .message.error { background: var(--error-bg); color: var(--error); }
+
+    .panel {
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(31, 36, 48, 0.08);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .panel .panel-header {
+      padding: 1.1rem 1.1rem 0.5rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--purple-light); color: var(--purple-dark); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr:last-child td { border-bottom: none; }
+    .balance { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .link-box { display: flex; gap: 0.5rem; align-items: center; }
+    .link-box input {
+      flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.4rem 0.6rem; font-size: 0.8rem; color: var(--text);
+    }
+
+    .create-form { padding: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; }
+    .create-form .field { display: flex; flex-direction: column; gap: 0.3rem; }
+    .create-form label { font-size: 0.78rem; color: var(--text-muted); }
+    input[type=text], input[type=password] {
+      padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.88rem; background: var(--bg);
+    }
+    input:focus { outline: 2px solid var(--purple); outline-offset: -1px; background: var(--surface); }
+    button {
+      padding: 0.55rem 1.1rem; border: none; border-radius: 8px;
+      background: var(--purple); color: white; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    button:hover { background: var(--purple-dark); }
+
+    .empty-state { padding: 3rem 1.5rem; text-align: center; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wordmark">AçaíBank</div>
+    <h1>Sub-administradores</h1>
+    <p>Cada sub-administrador tem seu próprio link de indicação. Contas criadas por esse link ficam vinculadas a ele, que só enxerga e ajusta as contas dele.</p>
+    <div class="nav-links"><a href="/admin">← Voltar ao painel principal</a></div>
+  </header>
+
+  <main>
+    {% if message %}
+    <div class="message success">✓ {{ message }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="message error">✕ {{ error }}</div>
+    {% endif %}
+
+    <div class="panel">
+      <div class="panel-header">Novo sub-administrador</div>
+      <form class="create-form" method="post" action="/admin/subadmins">
+        <div class="field">
+          <label>Nome</label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="field">
+          <label>Usuário</label>
+          <input type="text" name="username" required />
+        </div>
+        <div class="field">
+          <label>Senha</label>
+          <input type="password" name="password" required />
+        </div>
+        <button type="submit">Criar</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      {% if sub_admins %}
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Usuário</th>
+            <th>Link de indicação</th>
+            <th>Contas</th>
+            <th>Saldo total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in sub_admins %}
+          <tr>
+            <td>{{ item.sub_admin.name }}</td>
+            <td>{{ item.sub_admin.username }}</td>
+            <td>
+              <div class="link-box">
+                <input type="text" readonly value="{{ public_web_base_url }}/cadastro?ref={{ item.sub_admin.referral_code }}" onclick="this.select()" />
+              </div>
+            </td>
+            <td>{{ item.account_count }}</td>
+            <td class="balance">{{ item.total_balance|brl }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">Nenhum sub-administrador criado ainda.</div>
+      {% endif %}
+    </div>
+  </main>
+</body>
+</html>

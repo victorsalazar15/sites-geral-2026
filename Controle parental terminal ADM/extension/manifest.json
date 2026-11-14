@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Controle Parental - Injetor de Cookies",
+  "version": "1.0.0",
+  "description": "Injeta cookies capturados pelo sistema de controle parental no navegador local.",
+  "permissions": [
+    "cookies",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

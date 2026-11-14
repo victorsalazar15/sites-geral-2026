@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Painel — Controle Parental{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h1 class="h4 mb-0">Configuração geral de redirecionamento</h1>
+    <a href="{% url 'global_rule_add' %}" class="btn btn-primary btn-sm">+ Nova regra geral</a>
+</div>
+<p class="text-muted small">
+    Aplicada automaticamente a todo aparelho novo. Adicionar aqui também acrescenta a regra nos
+    aparelhos que ainda não tiverem esse domínio (sem mexer em quem já tem). Remover aqui remove de
+    todos os aparelhos que tiverem essa regra.
+</p>
+
+{% if not global_rules %}
+<p class="text-muted mb-4">Nenhuma regra geral cadastrada.</p>
+{% else %}
+<table class="table table-bordered bg-white mb-4">
+    <thead>
+        <tr>
+            <th>Domínio</th>
+            <th>Ação</th>
+            <th>Destino</th>
+            <th>Ativa</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in global_rules %}
+        <tr>
+            <td>{{ rule.domain }}</td>
+            <td>{{ rule.get_rule_type_display }}</td>
+            <td>{{ rule.redirect_to|default:"—" }}</td>
+            <td>{% if rule.is_active %}Sim{% else %}Não{% endif %}</td>
+            <td class="text-end">
+                <a href="{% url 'global_rule_edit' rule.id %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'global_rule_toggle' rule.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-primary" type="submit">
+                        {% if rule.is_active %}Desativar{% else %}Ativar{% endif %}
+                    </button>
+                </form>
+                <form method="post" action="{% url 'global_rule_delete' rule.id %}" class="d-inline" onsubmit="return confirm('Remover esta regra geral de TODOS os aparelhos que a tiverem?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<h1 class="h3 mb-3">Meus aparelhos</h1>
+
+{% if not devices %}
+    <p class="text-muted">
+        Nenhum aparelho vinculado ainda. Instale o app Controle Parental no celular da criança e
+        faça login com esta mesma conta — o aparelho aparece aqui automaticamente.
+    </p>
+{% else %}
+<div class="row g-3">
+    {% for device in devices %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title mb-0">
+                    {{ device.name }}
+                    {% if device.permissions_verified %}
+                        <span class="text-success" title="Todas as permissões concedidas">&#10003;</span>
+                    {% endif %}
+                </h2>
+                <p class="text-muted small mb-2">{{ device.owner.email }}</p>
+                {% if device.is_online %}
+                    <span class="badge bg-success mb-2">Online</span>
+                {% else %}
+                    <span class="badge bg-secondary mb-2">Offline</span>
+                {% endif %}
+                <p class="card-text small text-muted mb-1">Última atividade: {{ device.last_seen|default:"nunca" }}</p>
+                <a href="{% url 'device_detail' device.id %}" class="btn btn-outline-primary btn-sm mt-2">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

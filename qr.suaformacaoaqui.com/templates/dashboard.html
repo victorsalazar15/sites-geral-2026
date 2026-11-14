@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - CapCoach QR</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark">
+
+<header class="topbar">
+<div class="logo">CapCoach <span>QR</span></div>
+<nav>
+<a href="/painel" class="btn">⬅ Painel</a>
+<a href="/logout" class="btn sair">Sair</a>
+</nav>
+</header>
+
+<main>
+
+<section class="lista">
+<h2>📊 Estatísticas de Acesso</h2>
+<canvas id="graficoAcessos"></canvas>
+</section>
+
+</main>
+
+<script>
+async function carregarDados(){
+    try{
+        const res = await fetch("/api/stats")
+        const data = await res.json()
+        criarGrafico(data.labels, data.values)
+    }catch{
+        criarGrafico(
+            ["Seg","Ter","Qua","Qui","Sex","Sab","Dom"],
+            [0,0,0,0,0,0,0]
+        )
+    }
+}
+
+function criarGrafico(labels, values){
+    const ctx = document.getElementById("graficoAcessos")
+
+    new Chart(ctx,{
+        type:"line",
+        data:{
+            labels:labels,
+            datasets:[{
+                label:"Scans de QR",
+                data:values,
+                borderWidth:2,
+                tension:0.3
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{
+                legend:{display:true}
+            }
+        }
+    })
+}
+
+carregarDados()
+</script>
+
+</body>
+</html>

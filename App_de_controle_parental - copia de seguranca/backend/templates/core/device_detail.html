@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'dashboard' %}" class="small">&larr; Voltar ao painel</a>
+<h1 class="h3 mt-2 mb-3">{{ device.name }}</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <p class="mb-1">
+            {% if device.is_online %}
+                <span class="badge bg-success">Online</span>
+            {% else %}
+                <span class="badge bg-secondary">Offline</span>
+            {% endif %}
+        </p>
+        <p class="text-muted small mb-1">Última atividade: {{ device.last_seen|default:"nunca" }}</p>
+        <p class="text-muted small mb-3">Versão do app: {{ device.app_version|default:"—" }}</p>
+
+        <form method="post" class="d-flex align-items-center gap-2 mb-3">
+            {% csrf_token %}
+            {{ rename_form.name }}
+            <button class="btn btn-outline-secondary btn-sm" type="submit">Renomear</button>
+        </form>
+
+        <div class="d-flex gap-2">
+            <a href="{% url 'sms_list' device.id %}" class="btn btn-outline-primary btn-sm">Ver SMS</a>
+            <a href="{% url 'notification_list' device.id %}" class="btn btn-outline-primary btn-sm">Ver notificações/e-mails</a>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h2 class="h5 mb-0">Regras de sites</h2>
+    <a href="{% url 'rule_add' device.id %}" class="btn btn-primary btn-sm">+ Nova regra</a>
+</div>
+
+{% if not rules %}
+<p class="text-muted">Nenhuma regra cadastrada.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Domínio</th>
+            <th>Ação</th>
+            <th>Destino</th>
+            <th>Ativa</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in rules %}
+        <tr>
+            <td>{{ rule.domain }}</td>
+            <td>{{ rule.get_rule_type_display }}</td>
+            <td>{{ rule.redirect_to|default:"—" }}</td>
+            <td>{% if rule.is_active %}Sim{% else %}Não{% endif %}</td>
+            <td class="text-end">
+                <a href="{% url 'rule_edit' device.id rule.id %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'rule_delete' device.id rule.id %}" class="d-inline" onsubmit="return confirm('Remover esta regra?');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Usuários de visualização — Controle Parental{% endblock %}
+{% block content %}
+
+<a href="{% url 'dashboard' %}" class="small">&larr; Voltar ao painel</a>
+
+<div class="d-flex justify-content-between align-items-center mb-2 mt-2">
+    <h1 class="h4 mb-0">Usuários de visualização</h1>
+    <a href="{% url 'viewer_add' %}" class="btn btn-primary btn-sm">+ Novo usuário</a>
+</div>
+<p class="text-muted small">
+    Contas de acesso <strong>somente leitura</strong> ao painel. Cada usuário só
+    enxerga as pessoas marcadas em "pode ver" — nada mais. Não pode criar, editar
+    nem apagar regras ou aparelhos.
+</p>
+
+{% if not viewers %}
+<p class="text-muted">Nenhum usuário de visualização cadastrado ainda.</p>
+{% else %}
+<table class="table table-bordered bg-white align-middle">
+    <thead>
+        <tr>
+            <th>Login</th>
+            <th>NÃO pode ver</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for viewer in viewers %}
+        <tr>
+            <td>{{ viewer.user.get_username }}</td>
+            <td>
+                {% for owner in viewer.blocked_owners.all %}
+                    <span class="badge bg-danger">{{ owner.get_username }}</span>
+                {% empty %}
+                    <span class="text-muted small">Ninguém bloqueado (vê todos)</span>
+                {% endfor %}
+            </td>
+            <td class="text-end">
+                <a href="{% url 'viewer_edit' viewer.id %}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'viewer_delete' viewer.id %}" class="d-inline" onsubmit="return confirm('Remover o usuário {{ viewer.user.get_username }}? Ele perderá o acesso ao painel.');">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+{% endblock %}

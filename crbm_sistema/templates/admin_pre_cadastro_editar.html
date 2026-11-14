@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Editar Registro — {{ pre_cad.nome or 'Sem nome' }} — CRBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <style>
+    /* ── layout ─────────────────────────────────────────── */
+    .edt-wrap   { max-width: 1000px; margin: 0 auto; padding: 28px 20px 80px; }
+    .edt-back   { display:inline-flex; align-items:center; gap:6px; font-size:.8rem; font-weight:700;
+                  color:#4a7a84; text-decoration:none; margin-bottom:18px; }
+    .edt-back:hover { color:var(--teal); }
+
+    /* ── header card ─────────────────────────────────────── */
+    .edt-header { background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);
+                  border-radius:10px; padding:20px 26px 16px; color:#fff; margin-bottom:24px;
+                  display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+    .edt-header-icon { width:40px; height:40px; border-radius:8px; background:rgba(255,255,255,.18);
+                       display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .edt-header-icon svg { width:20px; height:20px; stroke:#fff; }
+    .edt-header-name { font-family:var(--font-display); font-size:1.2rem; font-weight:800;
+                       letter-spacing:.04em; margin:0; }
+    .edt-header-sub  { font-size:.78rem; opacity:.75; margin-top:2px; }
+
+    /* ── flash ───────────────────────────────────────────── */
+    .edt-flash-list { list-style:none; padding:0; margin:0 0 16px; }
+    .edt-flash      { padding:10px 16px; border-radius:7px; font-size:.85rem; font-weight:600; margin-bottom:8px; }
+    .edt-flash--success { background:#dcfce7; color:#15803d; }
+    .edt-flash--danger  { background:#fee2e2; color:#b91c1c; }
+    .edt-flash--warning { background:#fef3c7; color:#b45309; }
+
+    /* ── tabs ────────────────────────────────────────────── */
+    .edt-tabs    { display:flex; gap:4px; margin-bottom:0; border-bottom:2px solid #e5eef2; }
+    .edt-tab     { padding:9px 18px; font-size:.82rem; font-weight:700; color:#6b8a92; cursor:pointer;
+                   border:none; background:none; border-bottom:2.5px solid transparent; margin-bottom:-2px;
+                   font-family:inherit; transition:color .15s, border-color .15s; }
+    .edt-tab:hover    { color:var(--teal); }
+    .edt-tab.active   { color:var(--teal-dark); border-bottom-color:var(--teal); }
+    .edt-tab-panel    { display:none; }
+    .edt-tab-panel.active { display:block; }
+
+    /* ── card ────────────────────────────────────────────── */
+    .edt-card    { background:#fff; border:1px solid #d6e4ec; border-radius:10px;
+                   padding:22px 24px; margin-top:0; }
+
+    /* ── section heading inside a tab ───────────────────── */
+    .edt-sec     { font-size:.72rem; font-weight:800; letter-spacing:.08em; color:#6b8a92;
+                   text-transform:uppercase; margin:0 0 12px; padding-top:18px; border-top:1px solid #e5eef2; }
+    .edt-sec:first-child { border-top:none; padding-top:0; }
+
+    /* ── grid helpers ────────────────────────────────────── */
+    .edt-grid    { display:grid; gap:10px; margin-bottom:4px; }
+    .edt-grid-2  { grid-template-columns: 1fr 1fr; }
+    .edt-grid-3  { grid-template-columns: 1fr 1fr 1fr; }
+    .edt-grid-4  { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    .edt-full    { grid-column: 1 / -1; }
+    @media (max-width: 640px) {
+      .edt-grid-2, .edt-grid-3, .edt-grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ── label + input ───────────────────────────────────── */
+    .edt-label   { font-size:.72rem; font-weight:700; color:#6b7280; display:block; margin-bottom:3px; }
+    .edt-input, .edt-select, .edt-textarea {
+      width:100%; padding:8px 10px; border:1.5px solid #c8d8e4; border-radius:6px;
+      font-size:.83rem; font-family:inherit; box-sizing:border-box; outline:none;
+      background:#fff; color:#1f2937; transition:border-color .15s;
+    }
+    .edt-input:focus, .edt-select:focus, .edt-textarea:focus {
+      border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,150,160,.08);
+    }
+    .edt-textarea { min-height:60px; resize:vertical; }
+    .edt-input[readonly] { background:#f8fbfc; color:#6b7280; cursor:default; }
+
+    /* ── footer actions ──────────────────────────────────── */
+    .edt-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+                   margin-top:24px; padding-top:18px; border-top:1px solid #e5eef2; }
+    .edt-save    { padding:10px 26px; background:var(--teal); color:#fff; border:none;
+                   border-radius:7px; font-size:.88rem; font-weight:700; cursor:pointer;
+                   font-family:inherit; transition:background .2s; display:flex; align-items:center; gap:7px; }
+    .edt-save:hover  { background:var(--teal-dark); }
+    .edt-cancel  { padding:10px 20px; background:#f3f4f6; color:#374151; border:none;
+                   border-radius:7px; font-size:.85rem; cursor:pointer; font-family:inherit;
+                   text-decoration:none; display:inline-flex; align-items:center; }
+    .edt-cancel:hover { background:#e5eef2; }
+    .edt-hint    { font-size:.72rem; color:#9ca3af; margin-left:auto; }
+    /* Campos de data com máscara DD/MM/AAAA */
+    input[placeholder="DD/MM/AAAA"] { font-variant-numeric: tabular-nums; letter-spacing:.04em; }
+  </style>
+</head>
+<body class="pcw-body">
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text"><span class="logo-sigla">crbm</span><span class="logo-num">1</span></div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('admin.pre_cadastros_lista') }}" class="nav-link active">Admin — Pré-Cadastros</a>
+      <a href="{{ url_for('main.dashboard') }}"           class="nav-link">Dashboard</a>
+      <a href="{{ url_for('auth.logout') }}"              class="nav-link">Sair</a>
+    </nav>
+  </div>
+</header>
+
+<div class="edt-wrap">
+
+  <a href="{{ url_for('admin.pre_cadastro_detalhe', pre_id=pre_cad.id) }}" class="edt-back">
+    ← Voltar ao detalhe
+  </a>
+
+  <!-- Flash -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul class="edt-flash-list">
+      {% for cat, msg in messages %}
+      <li class="edt-flash edt-flash--{{ cat }}">{{ msg }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Header -->
+  <div class="edt-header">
+    <div class="edt-header-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+    </div>
+    <div>
+      <p class="edt-header-name">{{ (pre_cad.nome or 'Sem nome') | upper }}</p>
+      <p class="edt-header-sub">
+        CPF:
+        {% set c = pre_cad.cpf or '' %}
+        {%- if c | length == 11 -%}{{ c[:3] }}.{{ c[3:6] }}.{{ c[6:9] }}-{{ c[9:] }}{%- else -%}{{ c }}{%- endif -%}
+        &nbsp;·&nbsp;Editando dados do registro
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Formulário principal ── -->
+  <form method="POST" action="{{ url_for('admin.pre_cadastro_editar', pre_id=pre_cad.id) }}">
+
+    <!-- Abas -->
+    <div class="edt-tabs">
+      <button type="button" class="edt-tab active" onclick="showTab('inscricao',this)">Inscrição</button>
+      <button type="button" class="edt-tab"        onclick="showTab('pessoais', this)">Dados Pessoais</button>
+      <button type="button" class="edt-tab"        onclick="showTab('contato',  this)">Contato & Endereço</button>
+      <button type="button" class="edt-tab"        onclick="showTab('formacao', this)">Formação</button>
+    </div>
+
+    <!-- ══ ABA 1 — INSCRIÇÃO ══════════════════════════════ -->
+    <div id="tab-inscricao" class="edt-tab-panel active">
+      <div class="edt-card">
+
+        {% set p2 = dados.get('p2', {}) %}
+
+        <p class="edt-sec">Dados Cadastrais</p>
+        <div class="edt-grid edt-grid-2">
+          <div>
+            <label class="edt-label">CPF (somente leitura)</label>
+            <input class="edt-input" type="text" value="{{ pre_cad.cpf or '' }}" readonly/>
+          </div>
+          <div>
+            <label class="edt-label">Protocolo</label>
+            <input class="edt-input" type="text" value="{{ pre_cad.protocolo or '' }}" readonly/>
+          </div>
+        </div>
+
+        <p class="edt-sec">Identificação</p>
+        <div class="edt-grid edt-grid-2">
+          <div class="edt-full">
+            <label class="edt-label">Nome Completo</label>
+            <input class="edt-input" type="text" name="nome"
+              value="{{ pre_cad.nome or p2.get('nome','') }}" placeholder="Nome completo"/>
+          </div>
+          <div class="edt-full">
+            <label class="edt-label">Nome Social (se houver)</label>
+            <input class="edt-input" type="text" name="p2_nome_social"
+              value="{{ p2.get('nome_social','') }}" placeholder="Nome social"/>
+          </div>
+          <div>
+            <label class="edt-label">E-mail</label>
+            <input class="edt-input" type="email" name="email"
+              value="{{ pre_cad.email or '' }}" placeholder="email@exemplo.com"/>
+          </div>
+          <div>
+            <label class="edt-label">Categoria</label>
+            <select class="edt-select" name="categoria">
+              {% for cat in ['BIOMÉDICO','TÉCNICO','TECNÓLOGO'] %}
+              <option value="{{ cat }}" {{ 'selected' if pre_cad.categoria == cat }}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Tipo de Inscrição</label>
+            {% set ti = pre_cad.tipo_inscricao or p2.get('tipo_inscricao','') %}
+            <select class="edt-select" name="tipo_inscricao">
+              <option value="">Selecione...</option>
+              <option value="definitivo_principal"   {% if ti=='definitivo_principal'   %}selected{% endif %}>Definitivo — Principal</option>
+              <option value="definitivo_suplementar" {% if ti=='definitivo_suplementar' %}selected{% endif %}>Definitivo — Suplementar</option>
+              <option value="provisorio_principal"   {% if ti=='provisorio_principal'   %}selected{% endif %}>Provisório — Principal</option>
+              <option value="provisorio_suplementar" {% if ti=='provisorio_suplementar' %}selected{% endif %}>Provisório — Suplementar</option>
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Passo Atual</label>
+            <input class="edt-input" type="text" value="{{ pre_cad.passo_atual or 1 }} / 7" readonly/>
+          </div>
+        </div>
+
+        <div class="edt-actions">
+          <button type="submit" class="edt-save">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+            Salvar Alterações
+          </button>
+          <a href="{{ url_for('admin.pre_cadastro_detalhe', pre_id=pre_cad.id) }}" class="edt-cancel">Cancelar</a>
+          <span class="edt-hint">Todas as abas são salvas juntas ao clicar em "Salvar"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ABA 2 — DADOS PESSOAIS ═════════════════════════ -->
+    <div id="tab-pessoais" class="edt-tab-panel">
+      <div class="edt-card">
+
+        {% set p3 = dados.get('p3', {}) %}
+
+        <!-- Documento de Identidade -->
+        <p class="edt-sec">Documento de Identidade (RG)</p>
+        <div class="edt-grid edt-grid-3">
+          <div>
+            <label class="edt-label">Número do RG</label>
+            <input class="edt-input" type="text" name="p3_doc_numero"
+              value="{{ p3.get('doc_numero','') }}" placeholder="Nº do documento"/>
+          </div>
+          <div>
+            <label class="edt-label">Órgão Emissor</label>
+            <input class="edt-input" type="text" name="p3_doc_orgao"
+              value="{{ p3.get('doc_orgao','') }}" placeholder="Ex.: SSP"/>
+          </div>
+          <div>
+            <label class="edt-label">UF Emissor</label>
+            <input class="edt-input" type="text" name="p3_doc_uf"
+              value="{{ p3.get('doc_uf','') }}" placeholder="SP" maxlength="2"
+              style="text-transform:uppercase"/>
+          </div>
+          <div>
+            <label class="edt-label">Data de Emissão</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p3_doc_data_emissao"
+              value="{{ p3.get('doc_data_emissao','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data de Validade</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p3_doc_data_validade"
+              value="{{ p3.get('doc_data_validade','') | date_val }}"/>
+          </div>
+        </div>
+
+        <!-- Dados Pessoais -->
+        <p class="edt-sec">Dados Pessoais</p>
+        <div class="edt-grid edt-grid-3">
+          <div>
+            <label class="edt-label">Data de Nascimento</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p3_data_nascimento"
+              value="{{ p3.get('data_nascimento','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Naturalidade (Cidade)</label>
+            <input class="edt-input" type="text" name="p3_naturalidade"
+              value="{{ p3.get('naturalidade','') }}" placeholder="Cidade de nascimento"/>
+          </div>
+          <div>
+            <label class="edt-label">País de Nascimento</label>
+            <input class="edt-input" type="text" name="p3_pais_nasc"
+              value="{{ p3.get('pais_nasc','Brasil') }}" placeholder="Brasil"/>
+          </div>
+          <div>
+            <label class="edt-label">Estado Civil</label>
+            <select class="edt-select" name="p3_estado_civil">
+              <option value="">— Selecione —</option>
+              {% for ec in ['Solteiro(a)','Casado(a)','Divorciado(a)','Viúvo(a)','União Estável','Separado(a)'] %}
+              <option value="{{ ec }}" {{ 'selected' if p3.get('estado_civil') == ec }}>{{ ec }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Sexo</label>
+            <select class="edt-select" name="p3_sexo">
+              <option value="">— Selecione —</option>
+              {% for s in ['Masculino','Feminino'] %}
+              <option value="{{ s }}" {{ 'selected' if p3.get('sexo') == s }}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Gênero</label>
+            <input class="edt-input" type="text" name="p3_genero"
+              value="{{ p3.get('genero','') }}" placeholder="Gênero declarado"/>
+          </div>
+          <div>
+            <label class="edt-label">Doador de Órgãos</label>
+            <select class="edt-select" name="p3_doador_orgaos">
+              <option value="">— Selecione —</option>
+              <option value="Sim" {{ 'selected' if p3.get('doador_orgaos') == 'Sim' }}>Sim</option>
+              <option value="Não" {{ 'selected' if p3.get('doador_orgaos') == 'Não' }}>Não</option>
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Orientação Sexual</label>
+            <input class="edt-input" type="text" name="p3_orientacao_sexual"
+              value="{{ p3.get('orientacao_sexual','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Identidade(s) de Gênero</label>
+            <input class="edt-input" type="text" name="p3_identidades_genero"
+              value="{{ p3.get('identidades_genero','') }}"/>
+          </div>
+        </div>
+
+        <!-- Filiação -->
+        <p class="edt-sec">Filiação</p>
+        <div class="edt-grid edt-grid-2">
+          <div>
+            <label class="edt-label">Nome da Mãe</label>
+            <input class="edt-input" type="text" name="p3_nome_mae"
+              value="{{ p3.get('nome_mae','') }}" placeholder="Nome completo da mãe"/>
+          </div>
+          <div>
+            <label class="edt-label">Segunda Mãe (opcional)</label>
+            <input class="edt-input" type="text" name="p3_nome_segunda_mae"
+              value="{{ p3.get('nome_segunda_mae','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Nome do Pai</label>
+            <input class="edt-input" type="text" name="p3_nome_pai"
+              value="{{ p3.get('nome_pai','') }}" placeholder="Nome completo do pai"/>
+          </div>
+          <div>
+            <label class="edt-label">Segundo Pai (opcional)</label>
+            <input class="edt-input" type="text" name="p3_nome_segundo_pai"
+              value="{{ p3.get('nome_segundo_pai','') }}"/>
+          </div>
+        </div>
+
+        <!-- Título de Eleitor -->
+        <p class="edt-sec">Título de Eleitor</p>
+        <div class="edt-grid edt-grid-4">
+          <div>
+            <label class="edt-label">Número</label>
+            <input class="edt-input" type="text" name="p3_titulo_numero"
+              value="{{ p3.get('titulo_numero','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Zona</label>
+            <input class="edt-input" type="text" name="p3_titulo_zona"
+              value="{{ p3.get('titulo_zona','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Seção</label>
+            <input class="edt-input" type="text" name="p3_titulo_secao"
+              value="{{ p3.get('titulo_secao','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data de Emissão</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p3_titulo_data_emissao"
+              value="{{ p3.get('titulo_data_emissao','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Cidade</label>
+            <input class="edt-input" type="text" name="p3_titulo_cidade"
+              value="{{ p3.get('titulo_cidade','') }}"/>
+          </div>
+        </div>
+
+        <!-- Reservista -->
+        <p class="edt-sec">Certificado de Reservista</p>
+        <div class="edt-grid edt-grid-4">
+          <div>
+            <label class="edt-label">Número</label>
+            <input class="edt-input" type="text" name="p3_reserv_numero"
+              value="{{ p3.get('reserv_numero','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Série</label>
+            <input class="edt-input" type="text" name="p3_reserv_serie"
+              value="{{ p3.get('reserv_serie','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">CSM</label>
+            <input class="edt-input" type="text" name="p3_reserv_csm"
+              value="{{ p3.get('reserv_csm','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data de Emissão</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p3_reserv_data_emissao"
+              value="{{ p3.get('reserv_data_emissao','') | date_val }}"/>
+          </div>
+        </div>
+
+        <!-- Áreas de Atuação -->
+        <p class="edt-sec">Áreas de Atuação</p>
+        <div style="margin-bottom:4px">
+          <label class="edt-label" style="margin-bottom:6px">Selecione uma ou mais áreas</label>
+          <select class="edt-select" name="p3_areas_atuacao[]" multiple
+                  style="height:auto;min-height:120px;padding:6px 8px;">
+            {# wizard salva como 'areas_atuacao[]'; admin pode salvar como 'areas_atuacao' #}
+          {% set areas_salvas = p3.get('areas_atuacao[]') or p3.get('areas_atuacao', []) %}
+            {% for area in [
+              'ACUPUNTURA','ANÁLISE AMBIENTAL','ANÁLISES BROMATOLÓGICAS','AUDITORIA',
+              'BANCO DE SANGUE','BIOFOTÔNICA','BIOLOGIA MOLECULAR','BIOMEDICINA ESTÉTICA',
+              'BIOQUÍMICA','CITOLOGIA ONCÓTICA','COMÉRCIO, IMPORTAÇÃO E EXPORTAÇÃO',
+              'CONSELHEIRO GENETICISTA','DOCÊNCIA E PESQUISA (BIOFÍSICA)',
+              'DOCÊNCIA E PESQUISA (EMBRIOLOGIA)','DOCÊNCIA E PESQUISA (FISIOLOGIA)',
+              'DOCÊNCIA E PESQUISA (HISTOLOGIA HUMANA)','DOCÊNCIA E PESQUISA (PATOLOGIA)',
+              'DOCÊNCIA E PESQUISA (PSICOBIOLOGIA)','DOCÊNCIA E PESQUISA (VIROLOGIA)',
+              'ESTÉTICA','FARMACOLOGIA',
+              'FISIOLOGIA DO ESPORTE E DA PRÁTICA DO EXERCÍCIO FÍSICO',
+              'GENÉTICA','GERONTOLOGIA BIOMÉDICA','GESTÃO DAS TECNOLOGIAS EM SAÚDE',
+              'HEMATOLOGIA','HISTOTECNOLOGIA CLÍNICA','IMAGENOLOGIA','IMUNOLOGIA',
+              'INFORMÁTICA DA SAÚDE','MICROBIOLOGIA','MICROBIOLOGIA DE ALIMENTOS',
+              'MONITORAMENTO NEUROFISIOLÓGICO TRANSOPERATÓRIO','PARASITOLOGIA',
+              'PATOLOGIA CLÍNICA (ANÁLISES CLÍNICAS)','PERFUSÃO EXTRACORPÓREA',
+              'PRÁTICAS INTEGRATIVAS E COMPLEMENTARES EM SAÚDE (PICS)',
+              'RADIOLOGIA','REPRODUÇÃO HUMANA','SANITARISTA','SAÚDE PÚBLICA',
+              'TOXICOLOGIA','TRANSPORTE RODOVIÁRIO DE CARGA E PRODUTOS PERIGOSOS',
+              'TRICOLOGIA ESTÉTICA','VISAGISMO'
+            ] %}
+            <option value="{{ area }}"
+              {{ 'selected' if area in areas_salvas }}>{{ area }}</option>
+            {% endfor %}
+          </select>
+          <p style="font-size:.68rem;color:#9ca3af;margin-top:4px">
+            Segure Ctrl (Windows) ou Cmd (Mac) para selecionar múltiplas áreas.
+            Áreas já salvas aparecem destacadas.
+          </p>
+        </div>
+
+        <!-- Passaporte -->
+        <p class="edt-sec">Passaporte (se estrangeiro)</p>
+        <div class="edt-grid edt-grid-2">
+          <div>
+            <label class="edt-label">Número do Passaporte</label>
+            <input class="edt-input" type="text" name="p3_passaporte_numero"
+              value="{{ p3.get('passaporte_numero','') }}"/>
+          </div>
+        </div>
+
+        <!-- Conselho de origem -->
+        <p class="edt-sec">Registro em Outro Conselho (Transferência)</p>
+        <div class="edt-grid edt-grid-3">
+          <div>
+            <label class="edt-label">Conselho de Origem</label>
+            <input class="edt-input" type="text" name="p3_conselho_origem"
+              value="{{ p3.get('conselho_origem','') }}" placeholder="Ex.: CRBM-3"/>
+          </div>
+          <div>
+            <label class="edt-label">Nº de Registro de Origem</label>
+            <input class="edt-input" type="text" name="p3_num_registro_origem"
+              value="{{ p3.get('num_registro_origem','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data da Inscrição de Origem</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p3_data_inscricao_origem"
+              value="{{ p3.get('data_inscricao_origem','') | date_val }}"/>
+          </div>
+        </div>
+
+        <div class="edt-actions">
+          <button type="submit" class="edt-save">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+            Salvar Alterações
+          </button>
+          <a href="{{ url_for('admin.pre_cadastro_detalhe', pre_id=pre_cad.id) }}" class="edt-cancel">Cancelar</a>
+          <span class="edt-hint">Todas as abas são salvas juntas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ABA 3 — CONTATO & ENDEREÇO ════════════════════ -->
+    <div id="tab-contato" class="edt-tab-panel">
+      <div class="edt-card">
+
+        {% set p4 = dados.get('p4', {}) %}
+
+        <!-- Telefones -->
+        <p class="edt-sec">Telefones</p>
+        <div class="edt-grid edt-grid-3">
+          <div>
+            <label class="edt-label">Celular</label>
+            <input class="edt-input" type="tel" name="p4_tel_celular"
+              value="{{ p4.get('tel_celular','') }}" placeholder="(11) 9 0000-0000"/>
+          </div>
+          <div>
+            <label class="edt-label">Residencial</label>
+            <input class="edt-input" type="tel" name="p4_tel_residencial"
+              value="{{ p4.get('tel_residencial','') }}" placeholder="(11) 0000-0000"/>
+          </div>
+          <div>
+            <label class="edt-label">Comercial</label>
+            <input class="edt-input" type="tel" name="p4_tel_comercial"
+              value="{{ p4.get('tel_comercial','') }}" placeholder="(11) 0000-0000"/>
+          </div>
+          <div>
+            <label class="edt-label">E-mail de Contato</label>
+            <input class="edt-input" type="email" name="p4_email"
+              value="{{ p4.get('email','') }}" placeholder="email@exemplo.com"/>
+          </div>
+          <div>
+            <label class="edt-label">Sub-Região</label>
+            <input class="edt-input" type="text" name="p4_sub_regiao"
+              value="{{ p4.get('sub_regiao','') }}" placeholder="Sub-região CRBM"/>
+          </div>
+          <div>
+            <label class="edt-label">Tipo de Correspondência</label>
+            <select class="edt-select" name="p4_tipo_correspondencia">
+              <option value="">— Selecione —</option>
+              {% for tc in ['Residencial','Comercial'] %}
+              <option value="{{ tc }}" {{ 'selected' if p4.get('tipo_correspondencia') == tc }}>{{ tc }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Endereço Residencial -->
+        <p class="edt-sec">Endereço Residencial</p>
+        <div class="edt-grid edt-grid-4">
+          <div>
+            <label class="edt-label">CEP</label>
+            <input class="edt-input" type="text" name="p4_res_cep"
+              value="{{ p4.get('res_cep','') }}" placeholder="00000-000" maxlength="9"/>
+          </div>
+          <div style="grid-column:span 3">
+            <label class="edt-label">Logradouro</label>
+            <input class="edt-input" type="text" name="p4_res_logradouro"
+              value="{{ p4.get('res_logradouro','') }}" placeholder="Rua / Avenida / Alameda"/>
+          </div>
+          <div>
+            <label class="edt-label">Número</label>
+            <input class="edt-input" type="text" name="p4_res_numero"
+              value="{{ p4.get('res_numero','') }}" placeholder="Nº"/>
+          </div>
+          <div>
+            <label class="edt-label">Complemento</label>
+            <input class="edt-input" type="text" name="p4_res_complemento"
+              value="{{ p4.get('res_complemento','') }}" placeholder="Apto, Bloco..."/>
+          </div>
+          <div>
+            <label class="edt-label">Bairro</label>
+            <input class="edt-input" type="text" name="p4_res_bairro"
+              value="{{ p4.get('res_bairro','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Cidade</label>
+            <input class="edt-input" type="text" name="p4_res_cidade"
+              value="{{ p4.get('res_cidade','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">País</label>
+            <input class="edt-input" type="text" name="p4_res_pais"
+              value="{{ p4.get('res_pais','Brasil') }}" placeholder="Brasil"/>
+          </div>
+        </div>
+
+        <!-- Endereço Comercial -->
+        <p class="edt-sec">Endereço Comercial (opcional)</p>
+        <div class="edt-grid edt-grid-4">
+          <div>
+            <label class="edt-label">CEP</label>
+            <input class="edt-input" type="text" name="p4_com_cep"
+              value="{{ p4.get('com_cep','') }}" placeholder="00000-000" maxlength="9"/>
+          </div>
+          <div style="grid-column:span 3">
+            <label class="edt-label">Logradouro</label>
+            <input class="edt-input" type="text" name="p4_com_logradouro"
+              value="{{ p4.get('com_logradouro','') }}" placeholder="Rua / Avenida / Alameda"/>
+          </div>
+          <div>
+            <label class="edt-label">Número</label>
+            <input class="edt-input" type="text" name="p4_com_numero"
+              value="{{ p4.get('com_numero','') }}" placeholder="Nº"/>
+          </div>
+          <div>
+            <label class="edt-label">Complemento</label>
+            <input class="edt-input" type="text" name="p4_com_complemento"
+              value="{{ p4.get('com_complemento','') }}" placeholder="Sala, Andar..."/>
+          </div>
+          <div>
+            <label class="edt-label">Bairro</label>
+            <input class="edt-input" type="text" name="p4_com_bairro"
+              value="{{ p4.get('com_bairro','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Cidade</label>
+            <input class="edt-input" type="text" name="p4_com_cidade"
+              value="{{ p4.get('com_cidade','') }}"/>
+          </div>
+          <div>
+            <label class="edt-label">País</label>
+            <input class="edt-input" type="text" name="p4_com_pais"
+              value="{{ p4.get('com_pais','Brasil') }}" placeholder="Brasil"/>
+          </div>
+        </div>
+
+        <div class="edt-actions">
+          <button type="submit" class="edt-save">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+            Salvar Alterações
+          </button>
+          <a href="{{ url_for('admin.pre_cadastro_detalhe', pre_id=pre_cad.id) }}" class="edt-cancel">Cancelar</a>
+          <span class="edt-hint">Todas as abas são salvas juntas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ ABA 4 — FORMAÇÃO ══════════════════════════════ -->
+    <div id="tab-formacao" class="edt-tab-panel">
+      <div class="edt-card">
+        {% set p5 = dados.get('p5', {}) %}
+
+        <!-- ── Datalists ── -->
+        <datalist id="ies-admin-list">
+          <option>USP — Universidade de São Paulo</option>
+          <option>UNICAMP — Universidade Estadual de Campinas</option>
+          <option>UNESP — Universidade Estadual Paulista</option>
+          <option>UNIFESP — Universidade Federal de São Paulo</option>
+          <option>PUC-SP — Pontifícia Universidade Católica de SP</option>
+          <option>Universidade São Francisco</option>
+          <option>Universidade Anhembi Morumbi</option>
+          <option>Universidade Cruzeiro do Sul</option>
+          <option>UNIP — Universidade Paulista</option>
+          <option>UFMS — Universidade Federal de Mato Grosso do Sul</option>
+          <option>UEMS — Universidade Estadual de Mato Grosso do Sul</option>
+          <option>UCDB — Universidade Católica Dom Bosco</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DA AMAZÔNIA</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SÁ</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE BELO HORIZONTE</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE BRASÍLIA</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE GOIÁS</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE JI-PARANÁ</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE RIBEIRÃO PRETO</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SANTA CATARINA</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SERGIPE</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DE SÃO PAULO</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DO CEARÁ</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DO PANTANAL</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO DO RECIFE</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO JUIZ DE FORA</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO META DE RIO BRANCO - ESTÁCIO UNIMETA</option>
+          <option>CENTRO UNIVERSITÁRIO ESTÁCIO SÃO LUÍS</option>
+          <option>FACULDADE BRASÍLIA DE SÃO PAULO</option>
+          <option>FACULDADE DE MEDICINA ESTÁCIO DE CASTANHAL</option>
+          <option>FACULDADE DE MEDICINA ESTÁCIO DE JUAZEIRO DO NORTE</option>
+          <option>FACULDADE DE TECNOLOGIA ESTÁCIO DE CURITIBA</option>
+          <option>FACULDADE ESTÁCIO COTIA</option>
+          <option>FACULDADE ESTÁCIO DA PARAÍBA</option>
+          <option>FACULDADE ESTÁCIO DE ALAGOAS</option>
+          <option>FACULDADE ESTÁCIO DE ANANINDEUA</option>
+          <option>FACULDADE ESTÁCIO DE BELÉM</option>
+          <option>FACULDADE ESTÁCIO DE CUIABÁ</option>
+          <option>FACULDADE ESTÁCIO DE CURITIBA</option>
+          <option>FACULDADE ESTÁCIO DE FEIRA DE SANTANA</option>
+          <option>FACULDADE ESTÁCIO DE FLORIANÓPOLIS</option>
+          <option>FACULDADE ESTÁCIO DE GOIÂNIA</option>
+          <option>FACULDADE ESTÁCIO DE IMPERATRIZ</option>
+          <option>FACULDADE ESTÁCIO DE MANAUS</option>
+          <option>FACULDADE ESTÁCIO DE NATAL</option>
+          <option>FACULDADE ESTÁCIO DE SANTO ANDRÉ</option>
+          <option>FACULDADE ESTÁCIO DE SÁ DE CAMPO GRANDE</option>
+          <option>FACULDADE ESTÁCIO DE SÁ DE VILA VELHA</option>
+          <option>FACULDADE ESTÁCIO DE SÁ DE VITÓRIA</option>
+          <option>FACULDADE ESTÁCIO DE TERESINA</option>
+          <option>FACULDADE ESTÁCIO DO AMAZONAS</option>
+          <option>FACULDADE ESTÁCIO DO PARÁ</option>
+          <option>FACULDADE ESTÁCIO DO RIO GRANDE DO SUL</option>
+          <option>UNIVERSIDADE ESTÁCIO DE SÁ</option>
+          <option>UFMG — Universidade Federal de Minas Gerais</option>
+          <option>UFRJ — Universidade Federal do Rio de Janeiro</option>
+          <option>UNB — Universidade de Brasília</option>
+          <option>UFPR — Universidade Federal do Paraná</option>
+          <option>UFSC — Universidade Federal de Santa Catarina</option>
+          <option>UFRGS — Universidade Federal do Rio Grande do Sul</option>
+          <option>Outra instituição</option>
+        </datalist>
+        <datalist id="cursos-admin-list">
+          <option>Biomedicina</option>
+          <option>Análises Clínicas</option>
+          <option>Farmácia</option>
+          <option>Medicina</option>
+          <option>Enfermagem</option>
+          <option>Nutrição</option>
+        </datalist>
+
+        <p class="edt-sec">Informações Acadêmicas</p>
+
+        <!-- Instituição — campo full-width com sugestões -->
+        <div class="edt-grid" style="grid-template-columns:1fr;margin-bottom:10px">
+          <div>
+            <label class="edt-label">Instituição de Ensino (IES)</label>
+            <input class="edt-input" type="text" name="p5_instituicao"
+              value="{{ p5.get('instituicao','') }}"
+              placeholder="Digite para filtrar ou escreva livremente..."
+              list="ies-admin-list" autocomplete="off"/>
+            <span style="font-size:.68rem;color:#9ca3af;margin-top:2px;display:block">Sugestões disponíveis — você também pode digitar qualquer nome</span>
+          </div>
+        </div>
+
+        <!-- Campus | Curso | Nível -->
+        <div class="edt-grid edt-grid-3" style="margin-bottom:10px">
+          <div>
+            <label class="edt-label">Campus</label>
+            <select class="edt-select" name="p5_campus">
+              {% set cp = p5.get('campus','') %}
+              <option value="" {% if not cp or cp=='nao_informado' %}selected{% endif %}>NÃO INFORMADO</option>
+              <option {% if cp=='Campus Capital' %}selected{% endif %}>Campus Capital</option>
+              <option {% if cp=='Campus Interior' %}selected{% endif %}>Campus Interior</option>
+              <option {% if cp=='Campus EaD' %}selected{% endif %}>Campus EaD</option>
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Curso</label>
+            <input class="edt-input" type="text" name="p5_curso"
+              value="{{ p5.get('curso','') }}"
+              placeholder="Digite ou selecione..."
+              list="cursos-admin-list" autocomplete="off"/>
+          </div>
+          <div>
+            <label class="edt-label">Nível do Curso</label>
+            {% set nl = p5.get('nivel_curso','') %}
+            <select class="edt-select" name="p5_nivel_curso">
+              <option value="" {% if not nl %}selected{% endif %}>Selecione...</option>
+              {% for opt in ['Graduação (Bacharelado)','Graduação (Tecnólogo)','Graduação (Técnico)','Pós-Graduação (Lato Sensu)','Especialização','MBA','Mestrado','Doutorado'] %}
+              <option {% if nl==opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Datas + Ano + A Distância -->
+        <div class="edt-grid edt-grid-4" style="margin-bottom:10px">
+          <div>
+            <label class="edt-label">Data Início</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p5_data_inicio" value="{{ p5.get('data_inicio','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data Colação</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p5_data_colacao" value="{{ p5.get('data_colacao','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data Conclusão</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p5_data_conclusao" value="{{ p5.get('data_conclusao','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Ano de Conclusão</label>
+            <input class="edt-input" type="text" name="p5_ano_conclusao"
+              value="{{ p5.get('ano_conclusao','') }}" placeholder="Ex.: 2022" maxlength="4"/>
+          </div>
+        </div>
+
+        <!-- A Distância + Especialidade -->
+        <div class="edt-grid edt-grid-2" style="margin-bottom:10px">
+          <div>
+            <label class="edt-label">A Distância (EaD)?</label>
+            {% set ad = p5.get('a_distancia','') %}
+            <select class="edt-select" name="p5_a_distancia">
+              <option value="" {% if not ad %}selected{% endif %}>SELECIONE</option>
+              <option value="nao" {% if ad=='nao' %}selected{% endif %}>Não</option>
+              <option value="sim" {% if ad=='sim' %}selected{% endif %}>Sim</option>
+            </select>
+          </div>
+          <div>
+            <label class="edt-label">Especialidade</label>
+            {% set esp = p5.get('especialidade','') %}
+            <select class="edt-select" name="p5_especialidade">
+              <option value="nao_informado" {% if not esp or esp=='nao_informado' %}selected{% endif %}>NÃO INFORMADO</option>
+              {% for opt in ESPECIALIDADES %}
+              <option {% if esp==opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <p class="edt-sec">Documento Acadêmico</p>
+
+        <!-- Tipo de Documento -->
+        <div class="edt-grid edt-grid-2" style="margin-bottom:10px">
+          <div>
+            <label class="edt-label">Tipo de Documento</label>
+            {% set tdoc = p5.get('tipo_documento_acad','') %}
+            <select class="edt-select" name="p5_tipo_documento_acad">
+              <option value="" {% if not tdoc %}selected{% endif %}>Selecione...</option>
+              {% for opt in ['Diploma','Histórico Escolar','Certificado de Conclusão','Declaração de Colação','Protocolo de Entrada'] %}
+              <option {% if tdoc==opt %}selected{% endif %}>{{ opt }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- Livro | Folha | Nº Registro | Data Registro -->
+        <div class="edt-grid edt-grid-4" style="margin-bottom:10px">
+          <div>
+            <label class="edt-label">Livro</label>
+            <input class="edt-input" type="text" name="p5_livro"
+              value="{{ p5.get('livro','') }}" placeholder="Livro"/>
+          </div>
+          <div>
+            <label class="edt-label">Folha</label>
+            <input class="edt-input" type="text" name="p5_folha"
+              value="{{ p5.get('folha','') }}" placeholder="Folha"/>
+          </div>
+          <div>
+            <label class="edt-label">Nº de Registro</label>
+            <input class="edt-input" type="text" name="p5_num_registro_acad"
+              value="{{ p5.get('num_registro_acad','') }}" placeholder="Nº de registro"/>
+          </div>
+          <div>
+            <label class="edt-label">Data de Registro</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p5_data_registro"
+              value="{{ p5.get('data_registro','') | date_val }}"/>
+          </div>
+        </div>
+
+        <!-- Data Expedição | Data Entrega -->
+        <div class="edt-grid edt-grid-2">
+          <div>
+            <label class="edt-label">Data de Expedição</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p5_data_expedicao"
+              value="{{ p5.get('data_expedicao','') | date_val }}"/>
+          </div>
+          <div>
+            <label class="edt-label">Data de Entrega</label>
+            <input class="edt-input" type="text" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off" name="p5_data_entrega"
+              value="{{ p5.get('data_entrega','') | date_val }}"/>
+          </div>
+        </div>
+
+        <div class="edt-actions">
+          <button type="submit" class="edt-save">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+            Salvar Alterações
+          </button>
+          <a href="{{ url_for('admin.pre_cadastro_detalhe', pre_id=pre_cad.id) }}" class="edt-cancel">Cancelar</a>
+          <span class="edt-hint">Todas as abas são salvas juntas</span>
+        </div>
+      </div>
+    </div>
+
+  </form><!-- /form principal -->
+
+</div><!-- /edt-wrap -->
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.edt-tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.edt-tab').forEach(function(b){ b.classList.remove('active'); });
+  var panel = document.getElementById('tab-' + name);
+  if (panel) panel.classList.add('active');
+  if (btn)  btn.classList.add('active');
+}
+
+/* ── Máscara DD/MM/AAAA para campos de data ── */
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('input[placeholder="DD/MM/AAAA"]').forEach(function(el) {
+    el.addEventListener('input', function() {
+      var v = el.value.replace(/\D/g, '').slice(0, 8);
+      if (v.length >= 5)      el.value = v.slice(0,2) + '/' + v.slice(2,4) + '/' + v.slice(4);
+      else if (v.length >= 3) el.value = v.slice(0,2) + '/' + v.slice(2);
+      else                    el.value = v;
+    });
+  });
+});
+</script>
+</body>
+</html>

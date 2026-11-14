@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG Tiny 1.2//EN"
+  "http://www.w3.org/Graphics/SVG/1.2/DTD/svg12-tiny.dtd">
+<svg xmlns="http://www.w3.org/2000/svg"
+     version="1.2" baseProfile="tiny"
+     width="256" height="256" viewBox="0 0 256 256">
+  <!-- Fundo branco -->
+  <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+
+  <!-- Monograma "RA" inspirado no seu favicon (R verde claro, A verde escuro) -->
+
+  <!-- R -->
+  <path fill="#A6D61E" d="
+    M52 52
+    H118
+    C147 52 164 69 164 92
+    C164 110 153 124 134 130
+    L170 204
+    H139
+    L110 140
+    H88
+    V204
+    H52
+    Z
+
+    M88 82
+    V112
+    H116
+    C128 112 134 106 134 97
+    C134 88 127 82 115 82
+    Z
+  "/>
+
+  <!-- A -->
+  <path fill="#0B8A3A" d="
+    M172 52
+    H210
+    L242 204
+    H210
+    L205 180
+    H174
+    L167 204
+    H134
+    Z
+
+    M190 92
+    L179 150
+    H200
+    Z
+  "/>
+</svg>

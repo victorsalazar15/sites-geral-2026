@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Manifestação / Recurso — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}"                class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"                      class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"                  class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"                         class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}"     class="nav-link active nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}"                class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"                      class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"                  class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"                         class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}"     class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HERO  (amber theme)
+════════════════════════════════════════ -->
+<section class="cpr-hero" style="background: linear-gradient(135deg, #7c4a00 0%, #b45309 55%, #d97706 100%);">
+  <div class="cpr-hero-watermark" aria-hidden="true">CRBM</div>
+  <div class="cpr-shape cpr-shape--1" aria-hidden="true"></div>
+  <div class="cpr-shape cpr-shape--2" aria-hidden="true"></div>
+
+  <div class="cpr-breadcrumb">
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3l-5 5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Protocolos, Processos e Recursos
+    </a>
+    <span class="cpr-bc-sep">/</span>
+    <span>Manifestação / Recurso</span>
+  </div>
+
+  <div class="cpr-hero-content">
+    <div class="cpr-hero-icon" style="background:rgba(255,255,255,.15)">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="36" height="28" rx="4" stroke="white" stroke-width="2.2" fill="rgba(255,255,255,.12)"/>
+        <path d="M6 18l18 12 18-12" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="38" cy="12" r="8" fill="rgba(255,255,255,.2)" stroke="white" stroke-width="1.8"/>
+        <path d="M35 12l2 2 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="cpr-hero-title">Manifestação / Recurso</h1>
+      <p class="cpr-hero-subtitle">Para cadastrar ou consultar uma manifestação/recurso, informe o número do processo e a chave de acesso</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTEÚDO
+════════════════════════════════════════ -->
+<main class="cpr-main">
+
+  <div class="cpr-card">
+
+    <div class="cpr-card-header">
+      <div class="cpr-card-icon" style="background:var(--amber-bg);color:var(--amber)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="cpr-card-title">Acesso à Manifestação / Recurso</h2>
+        <p class="cpr-card-subtitle">Informe o número do processo e a chave de acesso recebida</p>
+      </div>
+    </div>
+
+    <!-- Alerta informativo -->
+    <div style="background:var(--amber-bg);border:1px solid rgba(196,122,21,.25);border-radius:var(--radius);padding:12px 16px;display:flex;gap:10px;align-items:flex-start;margin-bottom:24px">
+      <svg viewBox="0 0 20 20" fill="currentColor" style="width:18px;height:18px;flex-shrink:0;color:var(--amber);margin-top:1px"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      <p style="font-size:13px;color:var(--amber);line-height:1.6;margin:0">
+        A <strong>chave de acesso</strong> foi fornecida no momento da abertura da manifestação/recurso. Guarde-a com segurança para acompanhar o andamento.
+      </p>
+    </div>
+
+    <form method="POST" action="{{ url_for('main.manifestacao_recurso') }}" id="formManifestacao">
+
+      <div class="cpr-fields" style="grid-template-columns: 1fr 1fr">
+        <div class="cpr-field">
+          <label class="cpr-label" for="num_processo">Número do Processo</label>
+          <input class="cpr-input" type="text" id="num_processo" name="num_processo"
+                 placeholder="Ex.: 2025/000123"
+                 value="{{ form_data.get('num_processo','') }}" required />
+        </div>
+        <div class="cpr-field">
+          <label class="cpr-label" for="chave_acesso">Chave de Acesso</label>
+          <div style="position:relative">
+            <input class="cpr-input" type="password" id="chave_acesso" name="chave_acesso"
+                   placeholder="Informe a chave de acesso"
+                   value="{{ form_data.get('chave_acesso','') }}"
+                   style="padding-right:44px"
+                   required />
+            <button type="button" id="toggleChave"
+                    style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--gray-400);padding:4px"
+                    onclick="toggleChaveVisibility()" aria-label="Mostrar/ocultar chave">
+              <svg id="eyeIcon" viewBox="0 0 20 20" fill="currentColor" style="width:18px;height:18px">
+                <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cpr-actions-row">
+        <div class="cpr-actions">
+          <button type="button" class="cpr-btn cpr-btn--ghost" onclick="limparForm()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            Limpar
+          </button>
+          <button type="submit" class="cpr-btn cpr-btn--primary" id="btnConsultar"
+                  style="background:var(--amber)">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            <span id="btnText">Consultar</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- ── Resultado ─────────────────────────── -->
+    {% if pesquisado %}
+    <div class="cpr-divider"></div>
+
+    {% if resultado %}
+      <!-- resultado real quando modelo estiver disponível -->
+      <div style="padding:20px;text-align:center;color:var(--gray-600)">
+        <p>Manifestação encontrada. Detalhes em breve.</p>
+      </div>
+    {% else %}
+      <div class="cpr-empty" id="resultado">
+        <div class="cpr-empty-icon" style="background:var(--amber-bg);color:var(--amber)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <p class="cpr-empty-title">Nenhuma manifestação encontrada</p>
+        <p class="cpr-empty-sub">
+          Não encontramos uma manifestação com os dados informados.<br>
+          Verifique o número do processo e a chave de acesso.
+        </p>
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button type="button" class="cpr-btn cpr-btn--ghost" onclick="limparForm()">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+            Tentar Novamente
+          </button>
+          <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="cpr-btn cpr-btn--outline">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+            Voltar
+          </a>
+        </div>
+      </div>
+    {% endif %}
+    {% endif %}
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+
+  // Toggle visibilidade da chave
+  function toggleChaveVisibility() {
+    const input = document.getElementById("chave_acesso");
+    const isPass = input.type === "password";
+    input.type = isPass ? "text" : "password";
+    document.getElementById("eyeIcon").innerHTML = isPass
+      ? '<path d="M3.707 2.293a1 1 0 00-1.414 1.414l14 14a1 1 0 001.414-1.414l-1.473-1.473A10.014 10.014 0 0019.542 10C18.268 5.943 14.478 3 10 3a9.958 9.958 0 00-4.512 1.074l-1.78-1.781zm4.261 4.26l1.514 1.515a2.003 2.003 0 012.45 2.45l1.514 1.514a4 4 0 00-5.478-5.478z"/><path d="M12.454 16.697L9.75 13.992a4 4 0 01-3.742-3.741L2.335 6.578A9.98 9.98 0 00.458 10c1.274 4.057 5.065 7 9.542 7 .847 0 1.669-.105 2.454-.303z"/>'
+      : '<path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>';
+  }
+
+  function limparForm() {
+    document.getElementById("num_processo").value = "";
+    document.getElementById("chave_acesso").value  = "";
+  }
+
+  document.getElementById("formManifestacao")?.addEventListener("submit", () => {
+    const t = document.getElementById("btnText");
+    if (t) t.textContent = "Consultando...";
+    document.getElementById("btnConsultar").disabled = true;
+  });
+
+  const res = document.getElementById("resultado");
+  if (res) setTimeout(() => res.scrollIntoView({ behavior: "smooth", block: "nearest" }), 200);
+</script>
+
+</body>
+</html>

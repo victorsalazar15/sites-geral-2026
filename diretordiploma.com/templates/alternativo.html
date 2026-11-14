@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="{{ (session.get('lang') or 'es') }}">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diretor Diploma - Diploma Superior</title>
+
+  <!-- Open Graph (preview compartilhamento) -->
+  <meta property="og:title" content="Formação Rápida, Garantida e Acessível"/>
+  <meta property="og:description" content="100% reconhecido pelo MEC. Consultável na faculdade. Consulte por conta própria."/>
+  <meta property="og:image" content="http://suaformacaoaqui.com/static/images/og-cover.png"/>
+  <meta property="og:url" content="http://suaformacaoaqui.com"/>
+  <meta property="og:type" content="website"/>
+
+  <!-- WhatsApp / Twitter compatibilidade -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Formação Rápida, Garantida e Acessível"/>
+  <meta name="twitter:description" content="100% reconhecido pelo MEC. Consultável na faculdade. Consulte por conta própria."/>
+  <meta name="twitter:image" content="http://suaformacaoaqui.com/static/images/og-cover.png"/>
+
+  <!-- libs -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='libs/intl-tel-input/16.0.13/css/intlTelInput.min.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- base style (resumo do seu layout + ajustes) -->
+  <style>
+    :root{
+      --green-700:#0f6d3d; --green-600:#12824a; --green-500:#16a34a; --green-400:#22c55e;
+      --green-300:#86efac; --green-50:#f0fdf4; --text:#0b1b13; --muted:#667b6f; --bg:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#fff;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    header, footer{background:linear-gradient(90deg,var(--green-700),var(--green-600));color:#fff}
+    header .wrap{display:flex;gap:16px;align-items:center;max-width:1100px;margin:0 auto;padding:10px 18px; margin-top:25px}
+    header .logo img{height:44px}
+    nav.menu-desktop ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+    nav.menu-desktop a{color:#fff;text-decoration:none;font-weight:600}
+    .menu-hamburguer{display:none;color:#fff;font-size:1.6rem;cursor:pointer;margin-left:1rem}
+    @media (max-width:992px){ .menu-desktop{display:none} .menu-hamburguer{display:block} }
+    .menu-lateral{position:fixed;inset:0 30% 0 auto;max-width:360px;width:80vw;background:#fff;transform:translateX(110%);transition:.3s;z-index:1001;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+    .menu-lateral.open,.menu-lateral.ativo{transform:translateX(0)}
+    .menu-lateral .logo{height:38px;margin:18px}
+    .menu-lateral ul{list-style:none;padding:0 1rem;margin:0}
+    .menu-lateral a{display:block;padding:.9rem 0;color:var(--text);text-decoration:none;border-bottom:1px solid #f1f5f9}
+    .fechar-menu{position:absolute;top:8px;right:14px;font-size:2rem;cursor:pointer;line-height:1}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:1000}
+    .overlay.show,.overlay.ativo{opacity:1;pointer-events:auto}
+    .lang-switcher{position:relative;margin-left:auto}
+    .lang-switcher #langBtn{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;padding:.4rem .6rem;border-radius:.5rem;cursor:pointer}
+    .lang-switcher #langList{position:absolute;right:0;top:110%;background:linear-gradient(253deg,#0000,#060b2b);border:1px solid #eee;border-radius:.5rem;box-shadow:0 6px 20px rgba(0,0,0,.08);min-width:220px;max-height:60vh;overflow:auto;margin:0;padding:0}
+    .lang-switcher #langList.hidden{display:none}
+    .lang-switcher li{list-style:none;padding:.55rem .8rem;cursor:pointer}
+    .lang-switcher li:hover{background:#f6f7f9;color:#060b2b}
+    section{padding:48px 18px;max-width:1100px;margin:0 auto}
+    h2{color:var(--green-700);margin:0 0 14px}
+    .cta-section{text-align:center}
+    .btn-primary{background:var(--green-600);color:#fff;border:none;padding:.85rem 1.1rem;border-radius:.6rem;cursor:pointer;font-weight:700}
+    .btn-primary:hover{background:var(--green-700)}
+    .btn-fake{display:inline-block;background:var(--green-600);color:#fff;padding:.8rem 1.1rem;border-radius:.6rem;text-decoration:none;font-weight:700}
+    .btn-fake:hover{background:var(--green-700)}
+    #popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:1000}
+    #popup-overlay.active{display:block}
+    #popup-form{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1001}
+    #popup-form .popup-container{border-radius:16px;max-width:520px;width:92vw;box-shadow:0 25px 60px rgba(0,0,0,.28);padding:20px 18px;background:linear-gradient(to right, #302b63, #00dab5);color:#fff}
+    #popup-form input {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: .55rem;
+      padding: 12px 45px;
+    }
+    #fechar-popup{background:#e2e8f0;border:none;padding:.65rem .9rem;border-radius:.6rem;cursor:pointer}
+    #fechar-popup:hover{background:#cbd5e1}
+    .carrossel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+    footer>div{max-width:1100px;margin:0 auto;padding:12px 18px}
+    .phone-group{display:flex;gap:8px;align-items:center}
+    #ddi{min-width:92px;padding:.55rem .5rem;border:1px solid #e2e8f0;border-radius:.55rem;background:#fff}
+    #whatsapp{flex:1}
+    .iti__country-list{background:#24243e!important}
+    .hidden{display:none!important}
+    .lang-switcher #langList{z-index:1202}
+
+    #popup-form {
+    position: fixed;
+    top: 50%;
+    bottom: -90px;
+    left: 50%;
+    width: 90%;
+    max-width: 400px;
+    background: linear-gradient(to right, #302b63, #00dab5) !important;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgb(0 83 255 / 20%) !important;
+    transform: translate(-50%, -50%) scale(0.9);
+    z-index: 1000;
+    opacity: 0;
+    /*pointer-events: none;*/
+    transition: opacity 0.3s 
+    ease-in-out, transform 0.3s 
+    ease-in-out;
+    }
+  </style>
+
+  <!-- CSS principal do site -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20260425d') }}"/>
+
+  <!-- Cookie/Consent Banner (encapsulado) -->
+  <style>
+    #cc-root{all:initial;position:fixed;left:16px;right:16px;bottom:16px;z-index:1100;display:none}
+    #cc-root,#cc-root *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    #cc-root #consent-banner{background:linear-gradient(45deg, #000, #0b00437a);border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16);overflow:hidden}
+    #cc-root .consent-header{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#12824a,#16a34a);color:#fff;padding:14px 16px}
+    #cc-root .consent-header .badge{background:rgba(255,255,255,.18);padding:.25rem .6rem;border-radius:999px;font-size:.78rem}
+    #cc-root .consent-title{font-weight:800}
+    #cc-root .consent-body{padding:14px 16px;color:#ffffff;line-height:1.45}
+    #cc-root .consent-categories{display:none;padding:0 16px 16px}
+    #cc-root .consent-categories.open{display:block}
+    #cc-root .toggle{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.6rem;padding:.6rem .7rem;margin:.4rem 0}
+    #cc-root .toggle small{color:#64748b}
+    #cc-root .switch{position:relative;display:inline-block;width:50px;height:28px}
+    #cc-root .switch input{opacity:0;width:0;height:0}
+    #cc-root .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#cbd5e1;transition:.2s;border-radius:999px}
+    #cc-root .slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;top:3px;background:#fff;transition:.2s;border-radius:50%}
+    #cc-root .switch input:checked + .slider{background:#16a34a}
+    #cc-root .switch input:checked + .slider:before{transform:translateX(22px)}
+    #cc-root .consent-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+    #cc-root .btn{border:none;border-radius:.6rem;padding:.7rem 1rem;font-weight:800;cursor:pointer}
+    #cc-root .btn-accept-all{background:#12824a;color:#fff}
+    #cc-root .btn-accept-all:hover{background:#0f6d3d}
+    #cc-root .btn-reject-all{background:#f1f5f9;color:#0f172a}
+    #cc-root .btn-reject-all:hover{background:#e2e8f0}
+    #cc-root .btn-customize{background:#eafaf0;border:1px solid #86efac;color:#0f6d3d}
+    @media (min-width:900px) {
+      #cc-root {
+        left:calc(50% - 520px/2);
+        right:auto;
+        width:520px;
+      }
+    }
+  </style>
+
+<style>
+/* === Botão flutuante WhatsApp === */
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #6fff9b 0, #25d366 40%, #128c7e 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:32px;
+  border:none;
+  cursor:pointer;
+  z-index:1200;
+  box-shadow:0 0 0 0 rgba(37,211,102,.7), 0 12px 30px rgba(0,0,0,.35);
+  animation:whats-pulse 1.8s infinite;
+}
+
+.whatsapp-float::before{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius:inherit;
+  border:2px solid rgba(37,211,102,.6);
+  box-shadow:0 0 18px rgba(37,211,102,.7);
+  opacity:.9;
+  animation:whats-ring 1.8s infinite;
+}
+
+.whatsapp-float:hover{
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 0 0 0 rgba(37,211,102,.7), 0 18px 40px rgba(0,0,0,.45);
+}
+
+@keyframes whats-pulse{
+  0%{transform:scale(1); box-shadow:0 0 0 0 rgba(37,211,102,.6);}
+  50%{transform:scale(1.05); box-shadow:0 0 18px 6px rgba(37,211,102,.45);}
+  100%{transform:scale(1); box-shadow:0 0 0 0 rgba(37,211,102,.0);}
+}
+
+@keyframes whats-ring{
+  0%{transform:scale(.9); opacity:.9;}
+  100%{transform:scale(1.25); opacity:0;}
+}
+
+</style>
+
+  <!-- jQuery (caso seu main.js use) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+  <!-- Snippet de tracking vindo do backend (GTAG/GTM/Ads/GA4) -->
+  <template id="tracking-template">
+    {{ tracking_snippet|safe }}
+  </template>
+
+  <!-- Flag de bot (do backend) -->
+  <script>window.__IS_BOT__ = {{ 'true' if is_bot|default(false) else 'false' }};</script>
+  <!-- Opcional: backend pode setar GDPR direto (true/false) -->
+  <script>window.__GDPR__ = {{ 'true' if gdpr|default(false) else 'false' }};</script>
+</head>
+<body>
+
+<header>
+
+<div class="barra-contato">
+
+  <!-- WHATSAPP -->
+  <span class="contato-item" id="contato-whats">
+
+    <svg viewBox="0 0 32 32" class="contato-icon">
+      <path d="M16 .396C7.163.396 0 7.559 0 16.396c0 2.893.756 5.615 2.077 7.977L0 32l7.835-2.052a15.94 15.94 0 0 0 8.165 2.264c8.837 0 16-7.163 16-16S24.837.396 16 .396zm0 29.091a13.04 13.04 0 0 1-6.63-1.803l-.474-.281-4.653 1.219 1.242-4.534-.309-.467a13.025 13.025 0 1 1 10.824 5.866zm7.232-9.771c-.396-.198-2.347-1.159-2.709-1.291-.362-.132-.626-.198-.891.198s-1.023 1.291-1.254 1.556c-.231.264-.462.297-.858.099-.396-.198-1.673-.617-3.187-1.968-1.178-1.05-1.973-2.347-2.204-2.743-.231-.396-.025-.609.173-.807.178-.177.396-.462.594-.693.198-.231.264-.396.396-.66.132-.264.066-.495-.033-.693-.099-.198-.891-2.149-1.221-2.94-.321-.771-.647-.666-.891-.678l-.759-.013c-.264 0-.693.099-1.056.495s-1.386 1.353-1.386 3.3c0 1.947 1.419 3.828 1.617 4.092.198.264 2.797 4.271 6.782 5.987.948.409 1.688.653 2.266.836.952.303 1.819.261 2.504.158.764-.114 2.347-.959 2.678-1.884.33-.925.33-1.719.231-1.884-.099-.165-.363-.264-.759-.462z"/>
+    </svg>
+
+    <span class="whats-text"></span>
+
+  </span>
+
+
+  <!-- TELEGRAM -->
+  <span class="contato-item" id="contato-telegram">
+
+    <svg viewBox="0 0 24 24" class="contato-icon">
+      <path d="M9.993 15.2 9.8 19.2c.3 0 .4-.1.6-.3l2.8-2.7 5.8 4.2c1.1.6 1.8.3 2.1-1l3.8-17.8c.4-1.6-.6-2.3-1.7-1.9L1.5 9.4c-1.6.6-1.6 1.5-.3 1.9l5.6 1.7 13-8.2c.6-.4 1.2-.2.8.2"/>
+    </svg>
+
+    <span class="telegram-text"></span>
+
+  </span>
+
+</div>
+
+  <div class="wrap">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+    </div>
+
+    <nav class="menu-desktop">
+      <ul>
+        <li><a href="#home" data-i18n="nav.home">Início</a></li>
+        <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+        <li><a href="#servicos" data-i18n="nav.services">Serviços</a></li>
+        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+        <li>
+          <a href="/login" title="Área Administrativa">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span class="visually-hidden" data-i18n="nav.admin">Admin</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="lang-switcher">
+      <button id="langBtn" aria-haspopup="listbox" aria-expanded="false">
+        <span id="langCurrent">PT-BR</span> ▾
+      </button>
+      <ul id="langList" role="listbox" class="hidden">
+        <li role="option" data-lang="pt-BR">Português (Brasil)</li>
+        <li role="option" data-lang="pt-PT">Português (Portugal)</li>
+        <li role="option" data-lang="es">Español</li>
+        <li role="option" data-lang="en">English</li>
+        <li role="option" data-lang="it">Italiano</li>
+      </ul>
+    </div>
+
+    <div class="menu-hamburguer" onclick="abrirMenu()">☰</div>
+  </div>
+
+</header>
+
+<div id="menu-lateral" class="menu-lateral" aria-hidden="true">
+  <img class="logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+  <div class="fechar-menu" onclick="fecharMenu()" aria-label="Fechar menu">×</div>
+  <ul>
+    <li><a href="#home" onclick="fecharMenu()" data-i18n="nav.home">Início</a></li>
+    <li><a href="#sobre" onclick="fecharMenu()" data-i18n="nav.about">Sobre</a></li>
+    <li><a href="#servicos" onclick="fecharMenu()" data-i18n="nav.services">Serviços</a></li>
+    <li><a href="#contato" onclick="fecharMenu()" data-i18n="nav.contact">Contato</a></li>
+    <li><a href="/login" onclick="fecharMenu()"><i class="fas fa-user-shield"></i> <span data-i18n="nav.admin">Admin</span></a></li>
+  </ul>
+</div>
+<div id="overlay" class="overlay" onclick="fecharMenu()" aria-hidden="true"></div>
+
+<section id="contatos">
+  <h2 data-i18n="experts.title" class="h2title">Nossos Especialistas</h2>
+  <div class="contatos-carrossel" id="especialistas-container"></div>
+</section>
+
+<section id="explicacao">
+  <h2 data-i18n="why.title" class="h2title">Por que escolher nosso serviço?</h2>
+  <p data-i18n="why.body">Oferecemos soluções personalizadas para atender às suas necessidades.</p>
+  <div class="servicos-exibicao" id="servicos-container"></div>
+</section>
+
+<section class="cta-section fade-in" id="home">
+  <button id="cta-button" class="btn-primary" data-i18n="cta.button">Fale Conosco</button>
+  <h1 data-i18n="cta.heading">Transforme sua vida com nosso serviço</h1>
+  <p data-i18n="cta.tagline">Junte-se a milhares de clientes satisfeitos. Entre em contato agora!</p>
+</section>
+
+<div id="popup-overlay"></div>
+<div id="popup-form">
+  <div class="popup-container" id="popup-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title" data-i18n="modal.title">Fale com um Especialista</h2>
+    <label for="curso" data-i18n="modal.course_label">Curso de interesse:</label>
+    <input type="text" id="curso" placeholder="Digite o curso ou serviço" data-i18n-placeholder="modal.course_ph">
+    <div class="campo-contato" id="campo-whatsapp">
+      <label for="whatsapp">WhatsApp:</label>
+      <input type="tel" id="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+55 11 99999-9999">
+    </div>
+    <div class="campo-contato" id="campo-telegram" style="display:none">
+      <label for="telegram">Telegram:</label>
+      <input type="text" id="telegram">
+    </div>
+    <div class="campo-contato" id="campo-email">
+      <label for="email" data-i18n="modal.email_label">E-mail:</label>
+      <input type="email" id="email" autocomplete="email" data-i18n-placeholder="modal.email_ph">
+    </div>
+    <div class="opcoes-contato">
+      <label><input type="radio" name="meio-contato" value="whatsapp" checked> WhatsApp</label>
+      <label><input type="radio" name="meio-contato" value="telegram"> Telegram</label>
+      <label><input type="radio" name="meio-contato" value="email"><span data-i18n="modal.email">E-mail</span></label>
+    </div>
+    <a id="enviar-contato" href="#" class="btn-fake" data-i18n="modal.send">Enviar</a>
+    <button id="fechar-popup" data-i18n="modal.close">Fechar</button>
+  </div>
+</div>
+
+<a id="link-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+<a id="link-telegram" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+<a id="link-email" href="#" target="_blank" rel="noopener noreferrer" style="display:none"></a>
+
+<section id="provas-sociais">
+  <h2 data-i18n="socialproof.title" class="h2title">O que nossos clientes dizem</h2>
+  <div class="carrossel" id="carrossel-provas"></div>
+</section>
+
+<footer>
+  <div>
+    <p>&copy; 2007 - <span id="ano-atual"></span> | DiretorDiploma.com - <span data-i18n="footer.rights">Todos os direitos reservados.</span></p>
+  </div>
+</footer>
+
+<!-- Banner -->
+<div id="cc-root" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc">
+  <div id="consent-banner">
+    <div class="consent-header">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 2l7 4v6c0 5-3.8 9.7-7 10c-3.2-.3-7-5-7-10V6l7-4zm0 6a1 1 0 00-1 1v4a1 1 0 002 0V9a1 1 0 00-1-1zm0 8a1.25 1.25 0 100 2.5A1.25 1.25 0 0012 16z"/></svg>
+      <div style="flex:1">
+        <strong id="consent-title" class="consent-title" data-i18n="consent.title">Privacidade & Cookies</strong>
+        <span class="badge" data-i18n="consent.badge">LGPD / GDPR</span>
+      </div>
+    </div>
+    <div class="consent-body" id="consent-desc" data-i18n="consent.body">
+      Usamos cookies/tecnologias para melhorar sua experiência, medir métricas (GA4) e mensurar campanhas (Google Ads/GTM).
+      Você pode aceitar tudo, recusar (quando aplicável) ou personalizar por categoria.
+    </div>
+    <div class="consent-categories" id="consent-categories">
+      <div class="toggle">
+        <div>
+          <strong data-i18n="consent.metrics.title">Métricas (GA4)</strong><br>
+          <small data-i18n="consent.metrics.help">Ajuda a entender acessos e melhorar o site.</small>
+        </div>
+        <label class="switch" aria-label="Ativar métricas" data-i18n-aria-label="consent.metrics.aria">
+          <input type="checkbox" id="consent-metrics" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle">
+        <div>
+          <strong data-i18n="consent.ads.title">Anúncios (Google Ads / GTM)</strong><br>
+          <small data-i18n="consent.ads.help">Mensuração de campanhas e conversões.</small>
+        </div>
+        <label class="switch" aria-label="Ativar anúncios" data-i18n-aria-label="consent.ads.aria">
+          <input type="checkbox" id="consent-ads" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn-reject-all" id="btn-reject-all" data-i18n="consent.actions.reject">Recusar tudo</button>
+      <button class="btn btn-customize" id="btn-customize" data-i18n="consent.actions.customize">Personalizar</button>
+      <button class="btn btn-accept-all" id="btn-accept-all" data-i18n="consent.actions.accept">Aceitar tudo</button>
+    </div>
+  </div>
+</div>
+
+<button id="whatsapp-float"
+        class="whatsapp-float"
+        type="button"
+        aria-label="Falar com especialista pelo WhatsApp">
+  <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</button>
+
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+
+// 🔥 FORÇA CONSENTIMENTO TOTAL
+gtag('consent', 'default', {
+  ad_storage: 'granted',
+  analytics_storage: 'granted',
+  ad_user_data: 'granted',
+  ad_personalization: 'granted'
+});
+</script>
+
+<!-- i18n (seu arquivo) -->
+<script src="{{ url_for('static', filename='js/i18n.js', v='20250928d') }}"></script>
+
+<script>
+/* ==================== UTIL & UI BÁSICA ==================== */
+function abrirMenu(){ document.getElementById('menu-lateral')?.classList.add('ativo'); document.getElementById('overlay')?.classList.add('ativo'); }
+function fecharMenu(){ document.getElementById('menu-lateral')?.classList.remove('ativo'); document.getElementById('overlay')?.classList.remove('ativo'); }
+window.abrirMenu=abrirMenu; window.fecharMenu=fecharMenu;
+document.getElementById('ano-atual').textContent = new Date().getFullYear();
+(function(){
+  const openBtn = document.getElementById('cta-button');
+  const overlay = document.getElementById('popup-overlay');
+  const modal   = document.getElementById('popup-form');
+  const closeBtn= document.getElementById('fechar-popup');
+  function open(){ overlay?.classList.add('active'); if(modal) modal.style.display='flex'; }
+  function close(){ overlay?.classList.remove('active'); if(modal) modal.style.display='none'; }
+  openBtn?.addEventListener('click', open); overlay?.addEventListener('click', close); closeBtn?.addEventListener('click', close);
+  document.querySelectorAll('input[name="meio-contato"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      document.getElementById('campo-whatsapp').style.display = r.value==='whatsapp'?'block':'none';
+      document.getElementById('campo-telegram').style.display = r.value==='telegram'?'block':'none';
+      document.getElementById('campo-email').style.display    = r.value==='email'   ?'block':'none';
+    });
+  });
+})();
+</script>
+
+<script>
+/* ==================== i18n: traduz banner ao trocar idioma ==================== */
+(function(){
+  if (window.I18N && typeof I18N.setLang==='function' && !I18N.__patchedForEvent) {
+    const prev=I18N.setLang.bind(I18N);
+    I18N.setLang=function(lang){
+      const r=prev(lang);
+      try{ window.dispatchEvent(new CustomEvent('i18n:langchange',{detail:{lang:(I18N.getLang&&I18N.getLang())||lang}})); }catch(_){}
+      return r;
+    };
+    I18N.__patchedForEvent=true;
+  }
+  function tt(key, fallback){ try{ if(window.I18N && typeof I18N.t==='function'){const v=I18N.t(key); if(v&&typeof v==='string') return v;} }catch(_){ } return fallback; }
+  function translateBanner(){
+    const root=document.getElementById('cc-root'); if(!root) return;
+    const map=[
+      ['#consent-title','consent.title'],
+      ['.badge','consent.badge'],
+      ['#consent-desc','consent.body'],
+      ['#consent-categories .toggle:nth-of-type(1) strong','consent.metrics.title'],
+      ['#consent-categories .toggle:nth-of-type(1) small','consent.metrics.help'],
+      ['#consent-categories .toggle:nth-of-type(2) strong','consent.ads.title'],
+      ['#consent-categories .toggle:nth-of-type(2) small','consent.ads.help'],
+      ['#btn-reject-all','consent.actions.reject'],
+      ['#btn-customize','consent.actions.customize'],
+      ['#btn-accept-all','consent.actions.accept'],
+    ];
+    for(const [sel,key] of map){ const el=root.querySelector(sel); if(el) el.textContent=tt(key,el.textContent); }
+    root.querySelectorAll('[data-i18n-aria-label]').forEach(el=>{ const k=el.getAttribute('data-i18n-aria-label'); const fb=el.getAttribute('aria-label')||''; el.setAttribute('aria-label',tt(k,fb)); });
+  }
+  document.addEventListener('DOMContentLoaded', translateBanner);
+  window.addEventListener('i18n:langchange', translateBanner);
+})();
+</script>
+
+<!-- intl-tel-input -->
+<script src="{{ url_for('static', filename='libs/intl-tel-input/16.0.13/js/intlTelInput.min.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  const style=document.createElement('style'); style.textContent='.iti{width:100%}.iti__country-list{z-index:1205}'; document.head.appendChild(style);
+  const input=document.querySelector('#whatsapp'); if(!input||!window.intlTelInput) return;
+  const iti=window.intlTelInput(input,{
+    initialCountry: ("{{ country_code|default('es') }}").slice(0,2).toLowerCase(),
+    nationalMode:false, autoPlaceholder:"aggressive", formatOnDisplay:true,
+    utilsScript:"{{ url_for('static', filename='libs/intl-tel-input/16.0.13/js/utils.js') }}"
+  });
+  input.addEventListener('input', ()=>{ if(window.intlTelInputUtils){ try{ const f=iti.getNumber(intlTelInputUtils.numberFormat.INTERNATIONAL); if(f) input.value=f; }catch(_){} }});
+  window.buildWhatsappE164=function(){ return iti.isValidNumber()? iti.getNumber():''; };
+});
+</script>
+
+<script>
+/* ==================== i18n – seletor de idioma + provas sociais ==================== */
+(function(){
+  if(window.__LANG_ONLY_TEXT__) return; window.__LANG_ONLY_TEXT__=true;
+  function getInitLang(){ try{ if(window.I18N&&typeof I18N.getLang==='function') return I18N.getLang(); }catch(_){} var htmlLang=(document.documentElement.getAttribute('lang')||'').trim(); return htmlLang || "{{ (session.get('lang') or 'es') | safe }}"; }
+  async function atualizarTextosProvas(lang){
+    const container=document.getElementById('carrossel-provas'); if(!container) return;
+    try{
+      const resp=await fetch('/carrossel_provas?lang='+encodeURIComponent(lang||'es')+'&ts='+Date.now(),{credentials:'same-origin',headers:{'Accept':'application/json'},cache:'no-store'});
+      if(!resp.ok) return;
+      const ct=resp.headers.get('content-type')||''; if(!ct.includes('application/json')) return;
+      const data=await resp.json(); const items=Array.isArray(data)?data:(Array.isArray(data.items)?data.items:[]); if(!items.length) return;
+      let cards=[...container.querySelectorAll('.carrossel-item')]; if(!cards.length) cards=[...container.children];
+      function keyOf(card){ const id=card.getAttribute?.('data-id'); if(id) return String(id); const img=card.querySelector?.('img'); if(img){ const src=img.getAttribute('src')||''; const m=src.match(/\/([^\/?#]+)$/); if(m&&m[1]) return m[1]; } return null; }
+      const cardMap={}; cards.forEach(card=>{ let key=keyOf(card)||'__no_key__'; let nodes=[...card.querySelectorAll?.('.comentario')]; if(!nodes.length) nodes=[...card.querySelectorAll?.('figcaption')]; if(!nodes.length) return; (cardMap[key]||(cardMap[key]=[])).push(...nodes); });
+      const noKey=[...(cardMap['__no_key__']||[])]; let idx=0;
+      items.forEach(item=>{ const key=(item.id!=null?String(item.id):null)||(item.imagem||item.image||item.img||null); const texto=String(item.comentario||''); const final='“'+texto.replace(/"/g,'\\"')+'”'; const targets=(key&&cardMap[key])?cardMap[key]:null; if(targets&&targets.length){ targets.forEach(el=>el.textContent=final); } else if(noKey.length>idx){ noKey[idx++].textContent=final; } });
+    }catch(_){}
+  }
+  const list=document.getElementById('langList'); const curr=document.getElementById('langCurrent');
+  list && list.addEventListener('click', async ev=>{
+    const li=ev.target.closest?.('li[data-lang]'); if(!li||!list.contains(li)) return; ev.preventDefault(); ev.stopPropagation();
+    const langOriginal=li.getAttribute('data-lang')||'es'; const langNorm=(langOriginal.split('-')[0]||'es').toLowerCase();
+    try{ if(window.I18N && typeof I18N.setLang==='function') I18N.setLang(langNorm||'es'); }catch(_){}
+    if(curr) curr.textContent=(langOriginal||langNorm||'es').toUpperCase();
+    try{ await fetch('/set_lang',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({lang:langOriginal||langNorm||'es'})}); }catch(_){}
+    atualizarTextosProvas(langOriginal||langNorm||'es');
+  });
+  const INIT_LANG=getInitLang()||'es';
+  document.addEventListener('DOMContentLoaded', ()=>{ if(curr&&INIT_LANG) curr.textContent=String(INIT_LANG).toUpperCase(); atualizarTextosProvas(INIT_LANG); });
+  window.addEventListener('i18n:langchange', e=>{ const lang=(e?.detail?.lang)||INIT_LANG||'es'; atualizarTextosProvas(lang); });
+})();
+</script>
+
+<!-- seu main.js (se existir lógica extra) -->
+<script src="{{ url_for('static', filename='js/main.js', v='20250928d') }}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const btn = document.getElementById("whatsapp-float");
+  if (!btn) return;
+
+  btn.addEventListener("click", function () {
+
+    // 🔥 ABRE ABA IMEDIATA (ESSENCIAL iOS)
+    const novaAba = window.open('', '_blank');
+
+    (async () => {
+
+      try {
+
+        const resp = await fetch("/especialista_rr", {
+          credentials: "same-origin",
+          cache: "no-store"
+        });
+
+        if (!resp.ok) {
+          if (novaAba) novaAba.close();
+          return;
+        }
+
+        const data = await resp.json();
+
+        if (!data || !data.whatsapp) {
+          if (novaAba) novaAba.close();
+          return;
+        }
+
+        const numero = data.whatsapp.replace(/\D/g, '');
+
+        const mensagem = encodeURIComponent(
+          "Olá! Encontrei vocês pelo site https://diretordiploma.com e tenho interesse. Poderia me passar mais informações?"
+        );
+
+        const urlFinal = `https://wa.me/${numero}?text=${mensagem}`;
+
+        // =====================================================
+        // 🔥 CONTROLE DE REDIRECIONAMENTO (ANTI DUPLICAÇÃO)
+        // =====================================================
+        let redirecionou = false;
+
+        const redirectSeguro = () => {
+          if (redirecionou) return;
+          redirecionou = true;
+
+          if (novaAba) {
+            novaAba.location.href = urlFinal;
+          }
+        };
+
+        // =====================================================
+        // 🔥 TRACKING COMPLETO (EVENTO + CONVERSÃO REAL)
+        // =====================================================
+        try {
+
+          if (typeof gtag === "function") {
+
+            // 🔹 Evento custom (Analytics)
+            gtag('event', 'click_whatsapp', {
+              event_category: 'engagement',
+              event_label: 'botao_flutuante'
+            });
+
+            // 🔥 CONVERSÃO REAL (Google Ads)
+            gtag('event', 'conversion', {
+              'send_to': 'AW-17474491272/uQNfCOKjz6IcEIinvoxB',
+              'event_callback': redirectSeguro
+            });
+
+            // 🔥 fallback caso callback falhe
+            setTimeout(redirectSeguro, 900);
+
+          } else {
+
+            // sem gtag → redireciona direto
+            redirectSeguro();
+
+          }
+
+        } catch (err) {
+
+          console.error("Erro conversão:", err);
+
+          // fallback total
+          redirectSeguro();
+
+        }
+
+      } catch (err) {
+
+        console.error("Erro geral:", err);
+
+        if (novaAba) novaAba.close();
+
+      }
+
+    })();
+
+  });
+
+});
+</script>
+
+<script>
+(function () {
+
+  // =========================================================
+  // 🔥 GOOGLE ADS CONVERSÃO (ROBUSTO + SAFE)
+  // =========================================================
+  function gtag_report_conversion(url) {
+    try {
+      if (typeof gtag !== "function") return;
+
+      const callback = function () {
+        if (url) window.location = url;
+      };
+
+      gtag('event', 'conversion', {
+        'send_to': 'AW-17474491272/uQNfCOKjz6IcEIinvoxB',
+        'value': 1.0,
+        'currency': 'BRL',
+        'event_callback': callback
+      });
+
+    } catch (e) {
+      console.warn("Erro conversão:", e);
+    }
+  }
+
+  // =========================================================
+  // 📋 COPIAR TEXTO (ULTRA RESILIENTE)
+  // =========================================================
+  async function copiar(texto) {
+    if (!texto) return;
+
+    try {
+      await navigator.clipboard.writeText(texto);
+      feedback("Copiado");
+    } catch (e) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        feedback("Copiado");
+      } catch (err) {
+        console.warn("Falha copiar:", err);
+      }
+    }
+  }
+
+  // =========================================================
+  // 🎯 FEEDBACK VISUAL (OVERLAY PREMIUM)
+  // =========================================================
+  function feedback(msg) {
+
+    if (document.getElementById("copy-overlay")) return;
+
+    const overlay = document.createElement("div");
+    overlay.id = "copy-overlay";
+    overlay.style.cssText = `
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      animation: fadeOverlay 0.2s ease;
+    `;
+
+    const box = document.createElement("div");
+    box.textContent = msg || "Copiado";
+    box.style.cssText = `
+      background: #00ffc6;
+      color: #000;
+      padding: 18px 28px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      transform: scale(0.9);
+      animation: popIn 0.25s ease forwards;
+    `;
+
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
+
+    if (!document.getElementById("copy-anim-style")) {
+      const style = document.createElement("style");
+      style.id = "copy-anim-style";
+      style.innerHTML = `
+        @keyframes fadeOverlay {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes popIn {
+          from { transform: scale(0.85); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes popOut {
+          from { transform: scale(1); opacity: 1; }
+          to { transform: scale(0.85); opacity: 0; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    setTimeout(() => {
+      box.style.animation = "popOut 0.2s ease forwards";
+      overlay.style.opacity = "0";
+      setTimeout(() => overlay.remove(), 200);
+    }, 1200);
+  }
+
+  // =========================================================
+  // ✈️ TELEGRAM
+  // =========================================================
+  function normalizarTelegram(valor) {
+    if (!valor) return "";
+    return valor
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .replace(/^t\.me\//, "")
+      .replace(/^@+/, "");
+  }
+
+  function formatarTelegram(valor) {
+    const user = normalizarTelegram(valor);
+    return user ? "@" + user : "";
+  }
+
+  function copiarTelegram(valor) {
+    const texto = formatarTelegram(valor);
+    copiar(texto);
+    gtag_report_conversion();
+  }
+
+  // =========================================================
+  // 📱 WHATSAPP
+  // =========================================================
+  function normalizarWhats(valor) {
+    if (!valor) return "";
+    return valor.replace(/\D/g, "");
+  }
+
+  function removerDDI55(num) {
+    return num.startsWith("55") ? num.slice(2) : num;
+  }
+
+function formatarWhats(valor) {
+  let num = normalizarWhats(valor);
+  num = removerDDI55(num);
+
+  if (num.length === 11) {
+    return `(${num.slice(0,2)}) ${num.slice(2,7)}-${num.slice(7)}`;
+  }
+
+  if (num.length === 10) {
+    return `(${num.slice(0,2)}) ${num.slice(2,6)}-${num.slice(6)}`;
+  }
+
+  return num;
+}
+
+  function copiarWhats(valor) {
+    const numero = normalizarWhats(valor);
+    copiar(numero);
+    gtag_report_conversion();
+  }
+
+  // =========================================================
+  // 🧠 SISTEMA ORIGINAL (CACHE + ROTAÇÃO)
+  // =========================================================
+  let contatosCache = [];
+  let contatosUsados = [];
+
+  async function buscarContatos() {
+    try {
+      const res = await fetch('/contatos');
+      const data = await res.json();
+
+      contatosCache = Array.isArray(data) ? data : [];
+      contatosUsados = [];
+
+    } catch (e) {
+      console.warn("Erro ao buscar contatos:", e);
+    }
+  }
+
+  function getContatoAleatorio() {
+    if (!contatosCache.length) return null;
+
+    if (contatosUsados.length === contatosCache.length) {
+      contatosUsados = [];
+    }
+
+    let disponiveis = contatosCache.filter(c => !contatosUsados.includes(c));
+
+    if (!disponiveis.length) disponiveis = contatosCache;
+
+    const contato = disponiveis[Math.floor(Math.random() * disponiveis.length)];
+
+    contatosUsados.push(contato);
+
+    return contato;
+  }
+
+  // =========================================================
+  // ⚡ RENDER FINAL (NÃO QUEBRA NADA)
+  // =========================================================
+  function aplicarContatoNaBarra(contato) {
+
+    if (!contato) return;
+
+    const whatsEl = document.querySelector('#contato-whats');
+    const tgEl = document.querySelector('#contato-telegram');
+
+    // WHATS
+    if (whatsEl && contato.whatsapp) {
+      const txt = formatarWhats(contato.whatsapp);
+
+      const span = whatsEl.querySelector('.whats-text');
+      if (span) span.textContent = txt;
+
+      whatsEl.setAttribute('data-whats', contato.whatsapp);
+      whatsEl.onclick = () => copiarWhats(contato.whatsapp);
+    }
+
+    // TELEGRAM
+    if (tgEl && contato.telegram) {
+      const txt = formatarTelegram(contato.telegram);
+
+      const span = tgEl.querySelector('.telegram-text');
+      if (span) span.textContent = txt;
+
+      tgEl.setAttribute('data-telegram', contato.telegram);
+      tgEl.onclick = () => copiarTelegram(contato.telegram);
+    }
+  }
+
+  // =========================================================
+  // 🚀 INIT PRINCIPAL
+  // =========================================================
+  async function initBarraContato() {
+
+    await buscarContatos();
+
+    const contato = getContatoAleatorio();
+
+    aplicarContatoNaBarra(contato);
+  }
+
+  // =========================================================
+  // 🧠 EXECUÇÃO SEGURA (ANTI BUG)
+  // =========================================================
+  function start() {
+
+    // imediato
+    initBarraContato();
+
+    // DOM pronto
+    document.addEventListener("DOMContentLoaded", initBarraContato);
+
+    // fallback lento
+    setTimeout(initBarraContato, 400);
+    setTimeout(initBarraContato, 1000);
+  }
+
+  start();
+
+  // =========================================================
+  // 🌐 GLOBAL
+  // =========================================================
+  window.copiarWhats = copiarWhats;
+  window.copiarTelegram = copiarTelegram;
+
+})();
+</script>
+
+</body>
+</html>

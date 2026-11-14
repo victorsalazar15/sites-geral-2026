@@ -1,0 +1,137 @@
+acre
+alagoas
+amapa
+amazonas
+bahia
+ceara
+espirito santo
+goias
+maranhao
+mato grosso
+mato grosso do sul
+minas gerais
+para
+paraiba
+parana
+pernambuco
+piaui
+rio de janeiro
+rio grande do norte
+rio grande do sul
+rondonia
+roraima
+santa catarina
+sao paulo
+sergipe
+tocantins
+distrito federal
+brasilia
+aracaju
+belo horizonte
+boa vista
+campo grande
+cuiaba
+florianopolis
+joao pessoa
+macapa
+palmas
+porto velho
+rio branco
+sao luis
+teresina
+vitoria
+aparecida
+guarulhos
+osasco
+santo andre
+sao bernardo do campo
+campinas
+ribeirao preto
+sorocaba
+santos
+jundiai
+piracicaba
+bauru
+franca
+niteroi
+nova iguacu
+duque de caxias
+petropolis
+campos dos goytacazes
+volta redonda
+uberlandia
+uberaba
+juiz de fora
+contagem
+betim
+montes claros
+ipatinga
+divinopolis
+londrina
+maringa
+foz do iguacu
+cascavel
+ponta grossa
+caxias do sul
+pelotas
+canoas
+santa maria
+novo hamburgo
+joinville
+blumenau
+chapeco
+criciuma
+feira de santana
+vitoria da conquista
+ilheus
+porto seguro
+camacari
+jequie
+caruaru
+olinda
+jaboatao
+petrolina
+garanhuns
+mossoro
+parnamirim
+sobral
+juazeiro do norte
+maraba
+santarem
+ananindeua
+imperatriz
+cristo redentor
+pao de acucar
+corcovado
+copacabana
+ipanema
+leblon
+maracana
+pelourinho
+amazonia
+pantanal
+chapada diamantina
+chapada dos veadeiros
+cataratas do iguacu
+fernando de noronha
+lencois maranhenses
+praia dos carneiros
+jericoacoara
+morro de sao paulo
+baia de todos os santos
+serra da mantiqueira
+vale do paraiba
+sertao
+nordeste
+centro oeste
+sul
+sudeste
+norte
+pindamonhangaba
+paraty
+ouro preto
+tiradentes
+gramado
+canela
+bonito
+caldas novas

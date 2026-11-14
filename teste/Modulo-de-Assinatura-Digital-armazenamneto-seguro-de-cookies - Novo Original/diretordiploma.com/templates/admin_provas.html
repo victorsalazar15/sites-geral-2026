@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Painel • Provas Sociais</title>
+
+<link rel="stylesheet" href="/static/css/admin_provas.css">
+
+</head>
+
+<body>
+
+<div class="admin-app">
+
+<header class="topbar">
+
+<div class="logo">
+Provas Sociais
+</div>
+
+<div class="actions">
+
+<button id="refreshBtn" class="btn-refresh">
+Atualizar
+</button>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+
+<nav class="painel-abas">
+  <a href="/painel"           class="aba">Painel Principal</a>
+  <a href="/privado/admin"    class="aba ativa">Provas Sociais</a>
+  <a href="/painel/redirects" class="aba">Redirecionamentos</a>
+  <a href="/painel/sessoes"   class="aba">Cookies / Caches</a>
+</nav>
+
+
+
+<!-- ================= UPLOAD ================= -->
+
+<section class="box upload">
+
+<header class="box-header">
+<h2>Enviar nova prova</h2>
+</header>
+
+<div class="box-body">
+
+<form id="uploadForm" class="form-upload">
+
+<div class="campo">
+
+<label>Arquivo</label>
+
+<input
+type="file"
+name="arquivo"
+id="arquivo"
+accept="image/*,video/*"
+required
+>
+
+</div>
+
+
+<div class="campo">
+
+<label>Título / Categoria</label>
+
+<input
+type="text"
+name="titulo"
+id="tituloInput"
+list="listaTitulos"
+placeholder="Digite ou escolha um título"
+required
+>
+
+<datalist id="listaTitulos"></datalist>
+
+</div>
+
+
+<div class="campo">
+
+<button type="submit" class="btn-enviar">
+Enviar prova
+</button>
+
+</div>
+
+</form>
+
+<div id="uploadStatus" class="upload-status"></div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= ARQUIVOS ================= -->
+
+<section class="box arquivos">
+
+<header class="box-header">
+<h2>Arquivos enviados</h2>
+</header>
+
+<div class="box-body">
+
+<div id="listaArquivos">
+
+<div class="loading">
+Carregando arquivos...
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= VENDEDORES ================= -->
+
+<section class="box vendedores">
+
+<header class="box-header">
+<h2>Links dos vendedores</h2>
+</header>
+
+<div class="box-body">
+
+<div id="listaVendedores">
+
+<div class="loading">
+Carregando vendedores...
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+</main>
+
+</div>
+
+
+
+<script src="/static/js/admin_provas.js"></script>
+
+<script>
+
+/* =========================================================
+   CARREGAR TITULOS EXISTENTES
+   ========================================================= */
+
+async function carregarTitulos(){
+
+try{
+
+const r = await fetch("/privado/titulos");
+
+if(!r.ok) return;
+
+const titulos = await r.json();
+
+const datalist = document.getElementById("listaTitulos");
+
+datalist.innerHTML = "";
+
+titulos.forEach(t => {
+
+const option = document.createElement("option");
+
+option.value = t;
+
+datalist.appendChild(option);
+
+});
+
+}catch(e){
+console.error("Erro ao carregar títulos");
+}
+
+}
+
+document.addEventListener("DOMContentLoaded", carregarTitulos);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Regras de monitoramento ativas{% endblock %}
+{% block content %}
+<a href="{% url 'all_browsing_list' %}" class="small">&larr; Voltar para sites acessados</a>
+<h1 class="h4 mt-2 mb-3">Regras de monitoramento ativas ("Só observar")</h1>
+<p class="text-muted small mb-3">Tudo que está com "Só observar" ligado agora, geral e por aparelho, junto numa lista só — pra você não perder o controle de qual regra ficou ativa em qual lugar.</p>
+
+<h2 class="h6 mt-4 mb-2">Regras gerais (valem pra qualquer aparelho)</h2>
+{% if not global_rules %}
+<p class="text-muted small">Nenhuma regra geral de monitoramento ativa.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Domínio</th>
+            <th>Capturando conteúdo</th>
+            <th>Atualizado em</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in global_rules %}
+        <tr>
+            <td>{{ rule.domain }}{{ rule.path }}</td>
+            <td>{% if rule.capture_body %}<span class="badge bg-success">sim</span>{% else %}<span class="text-muted">não</span>{% endif %}</td>
+            <td class="text-nowrap">{{ rule.updated_at }}</td>
+            <td class="text-end">
+                <a href="{% url 'global_rule_edit' rule.id %}?next={{ request.get_full_path|urlencode }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'global_rule_delete' rule.id %}" class="d-inline" onsubmit="return confirm('Remover esta regra geral (e as de aparelho do mesmo domínio)?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<h2 class="h6 mt-4 mb-2">Regras por aparelho específico</h2>
+<p class="text-muted small">Essas só funcionam de verdade ao nível de DNS/bloqueio — a captura de conteúdo por aparelho específico não funciona nessa rede (ver limitação de IPv6 já explicada). Vale revisar e remover as que sobraram.</p>
+{% if not device_rules %}
+<p class="text-muted small">Nenhuma regra de monitoramento por aparelho ativa.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Aparelho</th>
+            <th>Domínio</th>
+            <th>Capturando conteúdo</th>
+            <th>Atualizado em</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for rule in device_rules %}
+        <tr>
+            <td><a href="{% url 'device_detail' rule.device.id %}">{{ rule.device.name }}</a></td>
+            <td>{{ rule.domain }}{{ rule.path }}</td>
+            <td>{% if rule.capture_body %}<span class="badge bg-success">sim</span>{% else %}<span class="text-muted">não</span>{% endif %}</td>
+            <td class="text-nowrap">{{ rule.updated_at }}</td>
+            <td class="text-end">
+                <a href="{% url 'rule_edit' rule.device.id rule.id %}?next={{ request.get_full_path|urlencode }}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                <form method="post" action="{% url 'rule_delete' rule.device.id rule.id %}" class="d-inline" onsubmit="return confirm('Remover esta regra?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Remover</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

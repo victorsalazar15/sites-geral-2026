@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Painel Admin — Pré-Cadastros — CRBM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <style>
+    /* ── Admin layout ── */
+    .adm-wrap    { max-width: 1200px; margin: 0 auto; padding: 28px 20px 60px; }
+    .adm-topbar  { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; flex-wrap:wrap; gap:12px; }
+    .adm-title   { font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--teal-dark); margin:0; }
+    .adm-subtitle{ font-size:.82rem; color:#6b8a92; margin-top:2px; }
+    /* Chips de filtro */
+    .adm-filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+    .adm-chip    { display:inline-flex; align-items:center; gap:5px; padding:5px 13px; border-radius:20px; border:1.5px solid #d6e4ec; background:#fff; font-size:.78rem; font-weight:700; cursor:pointer; text-decoration:none; color:#4a7a84; transition:all .18s; }
+    .adm-chip:hover     { border-color:var(--teal); color:var(--teal); }
+    .adm-chip.active    { background:var(--teal); border-color:var(--teal); color:#fff; }
+    .adm-chip-count     { background:rgba(255,255,255,.3); border-radius:10px; padding:1px 6px; font-size:.72rem; }
+    .adm-chip.active .adm-chip-count { background:rgba(255,255,255,.25); }
+    /* Busca */
+    .adm-search-row { display:flex; gap:10px; margin-bottom:20px; }
+    .adm-search-input{ flex:1; padding:9px 14px; border:1.5px solid #c8d8e4; border-radius:7px; font-size:.85rem; font-family:inherit; outline:none; transition:border-color .2s; }
+    .adm-search-input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,150,160,.1); }
+    .adm-search-btn { padding:9px 20px; background:var(--teal); color:#fff; border:none; border-radius:7px; font-size:.85rem; font-weight:700; cursor:pointer; font-family:inherit; }
+    /* Tabela */
+    .adm-table-wrap { overflow-x:auto; background:#fff; border:1px solid #d6e4ec; border-radius:10px; box-shadow:0 1px 4px rgba(0,90,100,.06); }
+    .adm-table   { width:100%; border-collapse:collapse; font-size:.82rem; }
+    .adm-table th{ padding:11px 14px; text-align:left; font-size:.72rem; font-weight:800; letter-spacing:.07em; color:#6b8a92; text-transform:uppercase; border-bottom:2px solid #e5eef2; background:#f8fbfc; white-space:nowrap; }
+    .adm-table td{ padding:11px 14px; border-bottom:1px solid #f0f5f7; vertical-align:middle; }
+    .adm-table tr:last-child td { border-bottom:none; }
+    .adm-table tr:hover td { background:#f5fbfc; }
+    .adm-row-link{ text-decoration:none; color:inherit; display:contents; }
+    .adm-table td a { color:var(--teal-dark); font-weight:700; text-decoration:none; }
+    .adm-table td a:hover { text-decoration:underline; }
+    /* Status pills */
+    .adm-pill        { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:12px; font-size:.72rem; font-weight:800; letter-spacing:.04em; white-space:nowrap; }
+    .adm-pill svg    { width:11px; height:11px; stroke:currentColor; flex-shrink:0; }
+    .adm-pill--yellow{ background:#fef3c7; color:#b45309; }
+    .adm-pill--blue  { background:#dbeafe; color:#1e40af; }
+    .adm-pill--green { background:#dcfce7; color:#15803d; }
+    .adm-pill--red   { background:#fee2e2; color:#b91c1c; }
+    .adm-pill--gray  { background:#f3f4f6; color:#374151; }
+    /* Empty state */
+    .adm-empty { text-align:center; padding:48px 20px; color:#9ca3af; }
+    .adm-empty-icon { font-size:2.5rem; margin-bottom:10px; }
+    /* Flash messages */
+    .adm-flash-list { list-style:none; padding:0; margin:0 0 16px; }
+    .adm-flash { padding:10px 16px; border-radius:7px; font-size:.85rem; font-weight:600; margin-bottom:8px; }
+    .adm-flash--success { background:#dcfce7; color:#15803d; }
+    .adm-flash--danger  { background:#fee2e2; color:#b91c1c; }
+    .adm-flash--warning { background:#fef3c7; color:#b45309; }
+  </style>
+</head>
+<body class="pcw-body">
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text"><span class="logo-sigla">crbm</span><span class="logo-num">1</span></div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.pre_cadastro') }}"   class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('admin.pre_cadastros_lista') }}" class="nav-link active">Admin — Pré-Cadastros</a>
+      <a href="{{ url_for('main.dashboard') }}"      class="nav-link">Dashboard</a>
+      <a href="{{ url_for('auth.logout') }}"         class="nav-link">Sair</a>
+    </nav>
+  </div>
+</header>
+
+<div class="adm-wrap">
+
+  <!-- Flash messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <ul class="adm-flash-list">
+      {% for cat, msg in messages %}
+      <li class="adm-flash adm-flash--{{ cat }}">{{ msg }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Topo -->
+  <div class="adm-topbar">
+    <div>
+      <h1 class="adm-title">Painel de Pré-Cadastros</h1>
+      <p class="adm-subtitle">Gerencie solicitações de inscrição, envie notificações e defira ou indefira registros.</p>
+    </div>
+    <a href="{{ url_for('main.pre_cadastro') }}" class="pcc-btn pcc-btn--ghost" style="font-size:.8rem;padding:8px 16px">
+      ← Portal Público
+    </a>
+  </div>
+
+  <!-- Filtros rápidos por status -->
+  <div class="adm-filters">
+    <a href="{{ url_for('admin.pre_cadastros_lista') }}"
+       class="adm-chip {% if not status_filter %}active{% endif %}">
+      TODOS <span class="adm-chip-count">{{ contagens.TODOS }}</span>
+    </a>
+    {% for s in StatusPreCadastro %}
+    {% set info = STATUS_INFO[s] %}
+    <a href="{{ url_for('admin.pre_cadastros_lista', status=s.value) }}"
+       class="adm-chip {% if status_filter == s.value %}active{% endif %}">
+      {{ info.label }} <span class="adm-chip-count">{{ contagens[s.value] }}</span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Busca -->
+  <form method="GET" action="{{ url_for('admin.pre_cadastros_lista') }}" class="adm-search-row">
+    <input class="adm-search-input" type="text" name="q" placeholder="Buscar por nome, CPF ou protocolo..."
+           value="{{ busca }}" {% if status_filter %}
+    /><input type="hidden" name="status" value="{{ status_filter }}"/>{% else %}/>{% endif %}
+    <button class="adm-search-btn" type="submit">Buscar</button>
+  </form>
+
+  <!-- Tabela -->
+  <div class="adm-table-wrap">
+    {% if pre_cadastros %}
+    <table class="adm-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Categoria</th>
+          <th>Tipo de Inscrição</th>
+          <th>Passo</th>
+          <th>Status</th>
+          <th>Protocolo</th>
+          <th>Atualizado em</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for pc in pre_cadastros %}
+        {% set info = STATUS_INFO[pc.status] %}
+        {% set cpf = pc.cpf or '' %}
+        <tr>
+          <td><strong>{{ pc.nome or '—' }}</strong></td>
+          <td style="font-family:monospace">
+            {%- if cpf | length == 11 -%}
+              {{ cpf[:3] }}.{{ cpf[3:6] }}.{{ cpf[6:9] }}-{{ cpf[9:] }}
+            {%- else -%}{{ cpf }}{%- endif -%}
+          </td>
+          <td>{{ pc.categoria or '—' }}</td>
+          <td>{{ pc.tipo_inscricao_label }}</td>
+          <td style="text-align:center">{{ pc.passo_atual or 1 }}/7</td>
+          <td>
+            <span class="adm-pill adm-pill--{{ info.cor }}">
+              {%- if info.cor == 'yellow' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7" stroke-width="3.5"/></svg>
+              {%- elif info.cor == 'blue' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              {%- elif info.cor == 'green' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              {%- elif info.cor == 'red' -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              {%- else -%}
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+              {%- endif -%}
+              {{ info.label }}
+            </span>
+          </td>
+          <td style="font-family:monospace;font-size:.78rem">{{ pc.protocolo or '—' }}</td>
+          <td style="white-space:nowrap;font-size:.78rem">
+            {{ pc.data_atualizacao.strftime('%d/%m/%Y %H:%M') if pc.data_atualizacao else '—' }}
+          </td>
+          <td>
+            <a href="{{ url_for('admin.pre_cadastro_detalhe', pre_id=pc.id) }}">Ver →</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="adm-empty">
+      <div class="adm-empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="40" height="40"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <p>Nenhum pré-cadastro encontrado.</p>
+    </div>
+    {% endif %}
+  </div>
+
+</div><!-- /adm-wrap -->
+</body>
+</html>

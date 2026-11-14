@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+        Permite que ESTE app instale outros pacotes (o módulo de assinatura digital)
+        sem que o usuário precise habilitar "fontes desconhecidas" a cada instalação.
+        O usuário ainda aprova esta permissão uma única vez, na tela do Android,
+        na primeira tentativa de instalação.
+    -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!--
+        Obrigatório a partir do Android 11 (API 30): sem isso, PackageManager não
+        consegue ver se o módulo de assinatura está instalado nem abri-lo, mesmo
+        que ele exista no aparelho (Package Visibility).
+    -->
+    <queries>
+        <package android:name="${signerModulePackage}" />
+    </queries>
+
+    <application
+        android:name=".AssinadorApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Assinador"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Assinador.Splash"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Necessário para entregar o APK baixado ao instalador do sistema (Android 7+). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

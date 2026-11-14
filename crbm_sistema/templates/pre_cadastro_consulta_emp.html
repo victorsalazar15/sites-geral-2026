@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Consulta Pré-Cadastro — Empresa | CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}"           class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"                 class="nav-link active">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"             class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"                    class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}"           class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"                 class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"             class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"                    class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="pcc-hero">
+  <div class="pcc-hero-watermark" aria-hidden="true">CRBM</div>
+  <div class="pcc-shape pcc-shape--1" aria-hidden="true"></div>
+  <div class="pcc-shape pcc-shape--2" aria-hidden="true"></div>
+
+  <!-- Breadcrumb -->
+  <div class="pcc-breadcrumb">
+    <a href="{{ url_for('main.pre_cadastro') }}">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3l-5 5 5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Pré-Cadastro
+    </a>
+    <span class="pcc-bc-sep">/</span>
+    <span>Consulta Empresa</span>
+  </div>
+
+  <div class="pcc-hero-content">
+    <div class="pcc-hero-icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="18" width="32" height="22" rx="3" stroke="white" stroke-width="2.2" fill="rgba(255,255,255,.15)"/>
+        <path d="M16 18v-4a8 8 0 0116 0v4" stroke="white" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M24 26v4" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="34" cy="34" r="8" fill="rgba(255,255,255,.15)" stroke="white" stroke-width="2"/>
+        <path d="M31 34h6M34 31v6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1 class="pcc-hero-title">Consulta Pré-Cadastro</h1>
+    <p class="pcc-hero-subtitle">Verifique o andamento da solicitação de inscrição de uma empresa junto ao CRBM 1ª Região</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTEÚDO
+════════════════════════════════════════ -->
+<main class="pcc-main">
+
+  <!-- Card de busca -->
+  <div class="pcc-card">
+
+    <div class="pcc-card-header">
+      <div class="pcc-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5l4 4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="pcc-card-title">Verificar Andamento — Empresa</h2>
+        <p class="pcc-card-subtitle">Informe o CNPJ e selecione a categoria para localizar o pré-cadastro da empresa</p>
+      </div>
+    </div>
+
+    <form class="pcc-form" method="POST"
+          action="{{ url_for('main.pre_cadastro_consulta_emp') }}"
+          id="formConsultaEmp">
+
+      <div class="pcc-fields">
+
+        <div class="pcc-field">
+          <label class="pcc-label" for="cnpj">CNPJ <span class="pcc-req">*</span></label>
+          <div class="pcc-input-wrap">
+            <span class="pcc-input-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 0v12h8V4H6zm2 2h4v2H8V6zm0 4h4v2H8v-2z"/></svg>
+            </span>
+            <input class="pcc-input pcc-input--mask" type="text" id="cnpj" name="cnpj"
+                   placeholder="00.000.000/0000-00" maxlength="18"
+                   value="{{ form_data.get('cnpj','') }}" required />
+          </div>
+        </div>
+
+        <div class="pcc-field pcc-field--grow">
+          <label class="pcc-label" for="categoria_id">Categoria</label>
+          <div class="pcc-input-wrap">
+            <span class="pcc-input-icon">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h6a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+            </span>
+            <select class="pcc-input pcc-select" id="categoria_id" name="categoria_id">
+              <option value="">Selecione...</option>
+              {% for cat in categorias %}
+                {% if cat.tipo_pessoa.value == 'PJ' %}
+                <option value="{{ cat.id }}"
+                  {% if form_data.get('categoria_id') == cat.id|string %}selected{% endif %}>
+                  {{ cat.nome }}
+                </option>
+                {% endif %}
+              {% endfor %}
+            </select>
+            <span class="pcc-select-arrow">
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pcc-actions">
+        <a href="{{ url_for('main.pre_cadastro') }}" class="pcc-btn pcc-btn--ghost">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+          Voltar
+        </a>
+        <button type="submit" class="pcc-btn pcc-btn--primary" id="btnVerificar">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+          <span id="btnText">Verificar Andamento</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- ── Resultado ─────────────────────────── -->
+    {% if pesquisado %}
+    <div class="pcc-result-wrap" id="resultado">
+
+      {% if resultado and resultado.encontrado %}
+        {% set emp     = resultado.emp %}
+        {% set usuario = resultado.usuario %}
+        {% set cat     = resultado.categoria %}
+
+      <div class="pcc-result pcc-result--{{ emp.status.value.lower() }}">
+
+        <!-- Ícone de status -->
+        <div class="pcc-result-icon">
+          {% if emp.status.value == 'ATIVO' %}
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="currentColor" opacity=".15"/><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><path d="M12 20l6 6 10-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {% elif emp.status.value == 'PENDENTE' %}
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="currentColor" opacity=".15"/><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><path d="M20 12v8l5 3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {% else %}
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="currentColor" opacity=".15"/><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><path d="M14 14l12 12M26 14l-12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          {% endif %}
+        </div>
+
+        <div class="pcc-result-body">
+          <div class="pcc-result-badge pcc-status-badge--{{ emp.status.value.lower() }}">
+            {{ emp.status.value }}
+          </div>
+          <h3 class="pcc-result-title">{{ emp.razao_social }}</h3>
+
+          <div class="pcc-result-grid">
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">{% if emp.status.value == 'ENVIADO' %}Situação do Pré-Cadastro{% else %}Situação do Registro{% endif %}</span>
+              <span class="pcc-result-value">
+                <span class="pcc-status-pill pcc-status-pill--{{ emp.status.value.lower() }}">
+                  {{ emp.status.value }}
+                </span>
+              </span>
+            </div>
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">Categoria</span>
+              <span class="pcc-result-value">{{ cat.nome if cat else '—' }}</span>
+            </div>
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">CNPJ</span>
+              <span class="pcc-result-value pcc-code">
+                {% set c = emp.cnpj %}
+                {% if c|length == 14 %}
+                  {{ c[:2] }}.{{ c[2:5] }}.{{ c[5:8] }}/{{ c[8:12] }}-{{ c[12:14] }}
+                {% else %}
+                  {{ c }}
+                {% endif %}
+              </span>
+            </div>
+            {% if emp.numero_registro %}
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">Nº de Registro</span>
+              <span class="pcc-result-value pcc-code">{{ emp.numero_registro }}</span>
+            </div>
+            {% endif %}
+            {% if emp.data_inscricao %}
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">Data de Inscrição</span>
+              <span class="pcc-result-value">{{ emp.data_inscricao.strftime('%d/%m/%Y') }}</span>
+            </div>
+            {% endif %}
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">Data do Cadastro</span>
+              <span class="pcc-result-value">{{ emp.data_criacao.strftime('%d/%m/%Y') }}</span>
+            </div>
+            <div class="pcc-result-item">
+              <span class="pcc-result-label">Responsável</span>
+              <span class="pcc-result-value">{{ usuario.nome }}</span>
+            </div>
+          </div>
+
+          {% if emp.status.value == 'PENDENTE' %}
+          <div class="pcc-result-tip pcc-result-tip--warning">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            O pré-cadastro da empresa está em análise pelo conselho. Em breve você receberá um retorno.
+          </div>
+          {% elif emp.status.value == 'ATIVO' %}
+          <div class="pcc-result-tip pcc-result-tip--success">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Pré-cadastro aprovado! Acesse o portal para concluir a inscrição completa da empresa.
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+
+      {% else %}
+      <div class="pcc-result pcc-result--notfound">
+        <div class="pcc-result-icon pcc-result-icon--gray">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#e5e7eb"/><circle cx="18" cy="18" r="8" stroke="#9ca3af" stroke-width="2" fill="none"/><path d="M24 24l6 6" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="pcc-result-body">
+          <h3 class="pcc-result-title" style="color:var(--gray-600)">Nenhum pré-cadastro encontrado</h3>
+          <p style="font-size:13.5px; color:var(--gray-400); line-height:1.6; margin-top:6px">
+            Não encontramos um pré-cadastro com os dados informados. Verifique o CNPJ e a categoria selecionada. Caso ainda não tenha iniciado, clique em <strong>Novo Cadastro</strong> no Pré-Cadastro.
+          </p>
+          <a href="{{ url_for('main.pre_cadastro') }}" class="pcc-btn pcc-btn--outline" style="margin-top:16px">
+            <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/></svg>
+            Voltar ao Pré-Cadastro
+          </a>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+    {% endif %}
+
+  </div><!-- /.pcc-card -->
+
+</main>
+
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+
+  // Máscara CNPJ
+  const cnpjEl = document.getElementById("cnpj");
+  if (cnpjEl) {
+    cnpjEl.addEventListener("input", () => {
+      let v = cnpjEl.value.replace(/\D/g, "").slice(0, 14);
+      v = v.replace(/(\d{2})(\d)/, "$1.$2")
+           .replace(/(\d{3})(\d)/, "$1.$2")
+           .replace(/(\d{3})(\d)/, "$1/$2")
+           .replace(/(\d{4})(\d{1,2})$/, "$1-$2");
+      cnpjEl.value = v;
+    });
+  }
+
+  // Loading no botão
+  document.getElementById("formConsultaEmp")?.addEventListener("submit", () => {
+    const t = document.getElementById("btnText");
+    if (t) t.textContent = "Verificando...";
+  });
+
+  // Scroll suave para resultado
+  const res = document.getElementById("resultado");
+  if (res) setTimeout(() => res.scrollIntoView({ behavior: "smooth", block: "nearest" }), 200);
+</script>
+
+</body>
+</html>

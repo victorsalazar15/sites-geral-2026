@@ -1,0 +1,93 @@
+{% extends "conta/base_conta.html" %}
+{% block titulo %}Extrato - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="saudacao">
+    <h1>Extrato</h1>
+    <p>Todos os lancamentos da sua conta.</p>
+</div>
+
+<div class="cartao-saldo">
+    <div>
+        <div class="rotulo-saldo">Saldo disponivel</div>
+        <div class="valor-saldo">R$ {{ saldo | moeda }}</div>
+    </div>
+    <div class="acoes-saldo">
+        {% if saldo > 0 %}
+            <a href="/conta/sacar" class="botao botao-branco botao-pequeno">Sacar</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if saques %}
+<div class="bloco">
+    <h2>Meus saques</h2>
+    <div class="rolagem">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Solicitado</th>
+                <th class="num">Valor</th>
+                <th>Destino</th>
+                <th>Situacao</th>
+                <th>Processado</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for s in saques %}
+                <tr>
+                    <td>{{ s.solicitado_em | data }}</td>
+                    <td class="num">R$ {{ s.valor | moeda }}</td>
+                    <td>{{ s.destino_descricao }}</td>
+                    <td>
+                        <span class="etiqueta et-{{ s.status.value }}">{{ s.status.rotulo }}</span>
+                        {% if s.status.value == 'recusado' and s.observacoes %}
+                            <div style="font-size:12px;color:var(--tinta-fraca);margin-top:4px">
+                                {{ s.observacoes }}
+                            </div>
+                        {% endif %}
+                    </td>
+                    <td>{{ s.processado_em | data if s.processado_em else '-' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+
+<div class="bloco">
+    <h2>Lancamentos</h2>
+    <div class="rolagem">
+        <table class="tabela">
+            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Descricao</th>
+                <th>Tipo</th>
+                <th class="num">Valor</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for m in movimentacoes %}
+                <tr>
+                    <td>{{ m.criado_em | data }}</td>
+                    <td>{{ m.descricao }}</td>
+                    <td>{{ m.tipo.rotulo }}</td>
+                    <td class="num mov-valor {{ 'mov-entrada' if m.entrada else 'mov-saida' }}">
+                        {{ '+' if m.entrada else '-' }} R$ {{ (m.valor if m.entrada else -m.valor) | moeda }}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="vazio">
+                        Nenhum lancamento ainda. O saldo aparece aqui depois que voce assinar o
+                        contrato de um emprestimo aprovado.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block titulo %}{{ cliente.nome }} - Clientes{% endblock %}
+{% block cabecalho %}{{ cliente.nome }}{% endblock %}
+{% block acoes %}
+<a href="/emprestimos/novo?cliente_id={{ cliente.id }}" class="btn btn-primario">Novo emprestimo</a>
+<a href="/clientes/{{ cliente.id }}/editar" class="btn">Editar</a>
+<form method="post" action="/clientes/{{ cliente.id }}/excluir"
+      onsubmit="return confirm('Excluir o cliente e todos os seus emprestimos?');">
+    <button type="submit" class="btn btn-perigo">Excluir</button>
+</form>
+{% endblock %}
+
+{% block conteudo %}
+<div class="painel">
+    <div class="linha-info">
+        <div class="info-item"><div class="rotulo">CPF</div><div class="dado">{{ cliente.cpf }}</div></div>
+        <div class="info-item"><div class="rotulo">Telefone</div><div class="dado">{{ cliente.telefone or '-' }}</div></div>
+        <div class="info-item"><div class="rotulo">E-mail</div><div class="dado">{{ cliente.email or '-' }}</div></div>
+        <div class="info-item"><div class="rotulo">Nascimento</div><div class="dado">{{ cliente.data_nascimento | data if cliente.data_nascimento else '-' }}</div></div>
+        <div class="info-item"><div class="rotulo">Cliente desde</div><div class="dado">{{ cliente.criado_em | data }}</div></div>
+        <div class="info-item"><div class="rotulo">Acesso ao portal</div>
+            <div class="dado">
+                {% if cliente.tem_acesso %}
+                    <span class="tag tag-aprovada">Ativo</span>
+                {% else %}
+                    <span class="tag tag-pendente">Sem acesso</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="info-item"><div class="rotulo">Endereco</div><div class="dado">{{ cliente.endereco or '-' }}</div></div>
+    </div>
+    {% if cliente.observacoes %}
+        <div style="margin-top:16px">
+            <div class="rotulo" style="font-size:11px;color:var(--texto-fraco);text-transform:uppercase">Observacoes</div>
+            <div style="margin-top:4px">{{ cliente.observacoes }}</div>
+        </div>
+    {% endif %}
+</div>
+
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Total emprestado</div>
+        <div class="valor">R$ {{ totais.emprestado | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Total pago</div>
+        <div class="valor pos">R$ {{ totais.pago | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Saldo em aberto</div>
+        <div class="valor aviso">R$ {{ totais.aberto | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Saldo na conta do cliente</div>
+        <div class="valor {{ 'pos' if cliente.saldo > 0 }}">R$ {{ cliente.saldo | moeda }}</div>
+    </div>
+</div>
+
+{% if cliente.contas_bancarias %}
+<div class="painel">
+    <h2>Destinos de recebimento cadastrados</h2>
+    <table>
+        <thead>
+        <tr><th>Tipo</th><th>Detalhes</th><th>Titular</th><th>Principal</th></tr>
+        </thead>
+        <tbody>
+        {% for c in cliente.contas_bancarias %}
+            <tr>
+                <td>{{ c.tipo.rotulo }}</td>
+                <td>{{ c.resumo }}</td>
+                <td>{{ c.titular }} - {{ c.cpf_titular }}</td>
+                <td>{{ 'Sim' if c.principal else '-' }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<div class="painel">
+    <h2>Emprestimos</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Liberacao</th>
+            <th class="num">Principal</th>
+            <th class="num">Taxa</th>
+            <th class="num">Parcelas</th>
+            <th class="num">Em aberto</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for emp in cliente.emprestimos | sort(attribute='id', reverse=true) %}
+            <tr>
+                <td>{{ emp.id }}</td>
+                <td>{{ emp.data_liberacao | data }}</td>
+                <td class="num">R$ {{ emp.valor_principal | moeda }}</td>
+                <td class="num">{{ emp.taxa_juros_mensal | taxa }}% a.m.</td>
+                <td class="num">{{ emp.num_parcelas }}x</td>
+                <td class="num">R$ {{ emp.saldo_aberto | moeda }}</td>
+                <td><span class="tag tag-{{ emp.status.value }}">{{ emp.status.rotulo }}</span></td>
+                <td class="num"><a href="/emprestimos/{{ emp.id }}" class="btn btn-mini">Abrir</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="vazio">Nenhum emprestimo para este cliente.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

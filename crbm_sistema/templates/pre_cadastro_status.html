@@ -1,0 +1,982 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Acompanhar Pré-Cadastro — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&family=Roboto+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <style>
+    /* ─── Layout wrapper ─────────────────────────────────────────────────── */
+    .st-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+
+    /* ─── Breadcrumb ─────────────────────────────────────────────────────── */
+    .st-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: #6b8a92;
+      margin-bottom: 22px;
+    }
+    .st-breadcrumb a { color: var(--teal); text-decoration: none; }
+    .st-breadcrumb a:hover { text-decoration: underline; }
+    .st-breadcrumb-sep { color: #c8d8e4; }
+
+    /* ─── Cartão de identidade ───────────────────────────────────────────── */
+    .st-identity {
+      background: linear-gradient(135deg, var(--teal-dark) 0%, #0d8a91 60%, #17adb5 100%);
+      border-radius: 14px;
+      padding: 22px 26px;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Avatar / foto de perfil */
+    .st-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .st-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+      border: 2.5px solid rgba(255,255,255,.35);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .st-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .st-avatar svg { width: 32px; height: 32px; }
+
+    /* Botão de editar foto (só para o dono) */
+    .st-avatar-edit-btn {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 26px; height: 26px;
+      background: #fff;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
+      transition: background .15s, transform .12s;
+      padding: 0;
+    }
+    .st-avatar-edit-btn:hover { background: #e0f5f6; transform: scale(1.12); }
+    .st-avatar-edit-btn svg { width: 13px; height: 13px; stroke: var(--teal-dark); }
+
+    /* Input de file oculto */
+    #fotoInput { display: none; }
+
+    /* Preview overlay ao hover */
+    .st-avatar-wrap:hover .st-avatar-edit-btn { opacity: 1; }
+    .st-identity-body { flex: 1; min-width: 0; }
+    .st-identity-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: .01em;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+    .st-identity-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .st-identity-chip {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: .72rem;
+      line-height: 1.3;
+    }
+    .st-identity-chip-label {
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      opacity: .7;
+      text-transform: uppercase;
+      margin-bottom: 1px;
+    }
+    .st-identity-chip-value { font-weight: 700; }
+
+    /* Nome social */
+    .st-identity-social {
+      font-size: .74rem;
+      opacity: .78;
+      font-style: italic;
+      margin-bottom: 8px;
+      letter-spacing: .01em;
+    }
+
+    /* Áreas de atuação */
+    .st-areas-block {
+      margin-top: 10px;
+    }
+    .st-areas-lbl {
+      font-size: .6rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      opacity: .65;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .st-areas-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .st-area-tag {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      white-space: nowrap;
+    }
+
+    /* ─── Status + protocolo ─────────────────────────────────────────────── */
+    .st-status-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .st-status-badge {
+      flex: 1;
+      min-width: 180px;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+    }
+    .st-status-badge--yellow { background: #fef9ec; border: 1.5px solid #fde68a; color: #b45309; }
+    .st-status-badge--blue   { background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1d4ed8; }
+    .st-status-badge--green  { background: #f0fdf4; border: 1.5px solid #bbf7d0; color: #15803d; }
+    .st-status-badge--red    { background: #fff1f2; border: 1.5px solid #fecdd3; color: #be123c; }
+    .st-status-badge--gray   { background: #f9fafb; border: 1.5px solid #e5e7eb; color: #374151; }
+    .st-status-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      background: currentColor;
+    }
+    .st-status-icon svg { stroke: #fff; width: 18px; height: 18px; }
+    .st-status-icon--yellow { background: #fde68a; }
+    .st-status-icon--yellow svg { stroke: #b45309; }
+    .st-status-icon--blue   { background: #bfdbfe; }
+    .st-status-icon--blue svg   { stroke: #1d4ed8; }
+    .st-status-icon--green  { background: #bbf7d0; }
+    .st-status-icon--green svg  { stroke: #15803d; }
+    .st-status-icon--red    { background: #fecdd3; }
+    .st-status-icon--red svg    { stroke: #be123c; }
+    .st-status-icon--gray   { background: #e5e7eb; }
+    .st-status-icon--gray svg   { stroke: #374151; }
+    .st-status-label {
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      opacity: .7;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .st-status-value { font-size: 1.05rem; font-weight: 800; letter-spacing: .01em; }
+
+    .st-protocol-box {
+      background: #f8fbfc;
+      border: 1.5px solid #deedf2;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 160px;
+    }
+    .st-protocol-label {
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      color: #6b8a92;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .st-protocol-value {
+      font-family: 'Roboto Mono', monospace;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--teal-dark);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .st-protocol-date {
+      font-size: .72rem;
+      color: #9ca3af;
+      margin-top: 3px;
+    }
+
+    /* ─── Seção de histórico (PRINCIPAL) ─────────────────────────────────── */
+    .st-history {
+      background: #fff;
+      border: 1.5px solid #deedf2;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .st-history-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, #f0f9fb 0%, #fff 100%);
+      border-bottom: 1.5px solid #deedf2;
+    }
+    .st-history-icon {
+      width: 32px; height: 32px;
+      background: var(--teal-bg, #e6f7f8);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .st-history-icon svg { width: 16px; height: 16px; stroke: var(--teal-dark); }
+    .st-history-title {
+      font-family: var(--font-display);
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin: 0;
+    }
+    .st-history-subtitle {
+      font-size: .74rem;
+      color: #6b8a92;
+      margin-top: 1px;
+    }
+    .st-history-badge {
+      margin-left: auto;
+      background: var(--teal);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+
+    /* Empty state */
+    .st-history-empty {
+      padding: 44px 28px;
+      text-align: center;
+    }
+    .st-history-empty-icon {
+      width: 60px; height: 60px;
+      background: #f0f9fb;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .st-history-empty-icon svg { width: 28px; height: 28px; stroke: #9bb3b8; }
+    .st-history-empty-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      color: #4a6a71;
+      margin-bottom: 6px;
+    }
+    .st-history-empty-text {
+      font-size: .83rem;
+      color: #9bb3b8;
+      line-height: 1.6;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* Timeline */
+    .st-timeline { padding: 6px 20px 20px; }
+    .st-tl-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f5f7;
+      position: relative;
+    }
+    .st-tl-item:last-child { border-bottom: none; }
+
+    /* Linha vertical da timeline */
+    .st-tl-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 48px;
+      bottom: 0;
+      width: 2px;
+      background: #e5eef2;
+    }
+
+    .st-tl-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .st-tl-dot--info    { background: #dbeafe; color: #1e40af; }
+    .st-tl-dot--alerta  { background: #fef3c7; color: #b45309; }
+    .st-tl-dot--motivo  { background: #fee2e2; color: #b91c1c; }
+    .st-tl-dot--retorno { background: #dcfce7; color: #15803d; }
+
+    .st-tl-body { flex: 1; min-width: 0; }
+    .st-tl-type {
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .st-tl-type--info    { color: #1e40af; }
+    .st-tl-type--alerta  { color: #b45309; }
+    .st-tl-type--motivo  { color: #b91c1c; }
+    .st-tl-type--retorno { color: #15803d; }
+    .st-tl-type-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-size: .66rem;
+    }
+    .st-tl-type--info    .st-tl-type-pill { background: #dbeafe; }
+    .st-tl-type--alerta  .st-tl-type-pill { background: #fef3c7; }
+    .st-tl-type--motivo  .st-tl-type-pill { background: #fee2e2; }
+    .st-tl-type--retorno .st-tl-type-pill { background: #dcfce7; }
+
+    .st-tl-msg {
+      font-size: .88rem;
+      color: #1e3a3e;
+      line-height: 1.6;
+      background: #f8fbfc;
+      border: 1px solid #e8f0f2;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 5px;
+    }
+    .st-tl-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .st-tl-date { font-size: .72rem; color: #9ca3af; }
+    .st-tl-by   { font-size: .7rem; color: #6b8a92; }
+
+    /* ─── Seção de etapas (colapsável / secundária) ──────────────────────── */
+    .st-steps-toggle {
+      width: 100%;
+      background: #f8fbfc;
+      border: 1.5px solid #deedf2;
+      border-radius: 12px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: .88rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .st-steps-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .st-steps-toggle svg { transition: transform .25s; }
+    .st-steps-toggle.open svg { transform: rotate(180deg); }
+
+    .st-steps-body {
+      display: none;
+      background: #fff;
+      border: 1.5px solid #deedf2;
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 8px 0 8px;
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+    .st-steps-body.open { display: block; }
+
+    .st-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 11px 18px;
+      border-bottom: 1px solid #f0f5f7;
+    }
+    .st-step-item:last-child { border-bottom: none; }
+    .st-step-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .st-step-icon--done    { background: #dcfce7; }
+    .st-step-icon--done svg { stroke: #15803d; }
+    .st-step-icon--pending { background: #f3f4f6; }
+    .st-step-icon--pending svg { stroke: #9ca3af; }
+    .st-step-title { font-size: .8rem; font-weight: 800; color: #1e3a3e; margin-bottom: 2px; }
+    .st-step-desc  { font-size: .74rem; color: #6b8a92; line-height: 1.45; }
+
+    .st-atencao {
+      margin: 4px 18px 4px 59px;
+      background: #fff8e1;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: .74rem;
+      color: #7c5c00;
+      line-height: 1.5;
+    }
+
+    /* ─── Botão de ação ──────────────────────────────────────────────────── */
+    .st-action-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .st-btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 13px 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,150,160,.22);
+      transition: background .18s, box-shadow .18s, transform .12s;
+      letter-spacing: .02em;
+    }
+    .st-btn-action:hover {
+      background: var(--teal-dark);
+      box-shadow: 0 6px 20px rgba(0,110,120,.3);
+      transform: translateY(-1px);
+    }
+    .st-btn-action svg { width: 17px; height: 17px; flex-shrink: 0; }
+
+    /* ─── Nota de atualização ────────────────────────────────────────────── */
+    .st-refresh-note {
+      text-align: center;
+      font-size: .74rem;
+      color: #9bb3b8;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body class="pcw-body">
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}"            class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"                  class="nav-link active">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"              class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"                     class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}"            class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"                  class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"              class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"                     class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}" class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════
+     CONTEÚDO
+═══════════════════════════════════════ -->
+<div class="st-wrap">
+
+  <!-- Breadcrumb -->
+  <nav class="st-breadcrumb">
+    <a href="{{ url_for('main.pre_cadastro') }}">Pré-Cadastro</a>
+    <span class="st-breadcrumb-sep">/</span>
+    <a href="{{ url_for('main.pre_cadastro_consulta_prof') }}">Consultar</a>
+    <span class="st-breadcrumb-sep">/</span>
+    <span>Acompanhamento</span>
+  </nav>
+
+  <!-- ─── Identidade ───────────────────────────────────────────── -->
+  <div class="st-identity">
+
+    <!-- Avatar / foto de perfil -->
+    {% if is_owner %}
+    {# Dono logado: avatar clicável com botão de edição #}
+    <form id="fotoForm" method="POST"
+          action="{{ url_for('main.pre_cadastro_foto', pre_id=pre_cad.id) }}"
+          enctype="multipart/form-data" style="display:contents">
+      <input type="file" id="fotoInput" name="foto"
+             accept=".jpg,.jpeg,.png,.webp,.gif"
+             onchange="document.getElementById('fotoForm').submit()"/>
+      <div class="st-avatar-wrap" title="Clique para alterar sua foto">
+        <div class="st-avatar" onclick="document.getElementById('fotoInput').click()" style="cursor:pointer">
+          {% if pre_cad.foto_perfil %}
+            <img src="{{ url_for('static', filename='uploads/profile/' ~ pre_cad.foto_perfil) }}"
+                 alt="Foto de perfil"/>
+          {% else %}
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          {% endif %}
+        </div>
+        <button type="button" class="st-avatar-edit-btn"
+                onclick="document.getElementById('fotoInput').click()"
+                title="Alterar foto">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </button>
+      </div>
+    </form>
+    {% else %}
+    {# Visitante: avatar somente leitura #}
+    <div class="st-avatar">
+      {% if pre_cad.foto_perfil %}
+        <img src="{{ url_for('static', filename='uploads/profile/' ~ pre_cad.foto_perfil) }}"
+             alt="Foto de perfil"/>
+      {% else %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="st-identity-body">
+      <h1 class="st-identity-name">{{ (pre_cad.nome or 'Nome não informado') | upper }}</h1>
+
+      {# Nome social — exibe somente se preenchido #}
+      {% set p2 = dados.get('p2', {}) %}
+      {% if p2.get('nome_social') %}
+      <p class="st-identity-social">Nome social: {{ p2.get('nome_social') }}</p>
+      {% endif %}
+
+      <div class="st-identity-chips">
+
+        {# CPF #}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">CPF</span>
+          <span class="st-identity-chip-value">
+            {%- set c = pre_cad.cpf or '' -%}
+            {%- if c | length == 11 -%}{{ c[:3] }}.{{ c[3:6] }}.{{ c[6:9] }}-{{ c[9:] }}{%- else -%}{{ c }}{%- endif -%}
+          </span>
+        </div>
+
+        {# Categoria #}
+        {% if pre_cad.categoria %}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">Categoria</span>
+          <span class="st-identity-chip-value">{{ pre_cad.categoria }}</span>
+        </div>
+        {% endif %}
+
+        {# Tipo de inscrição — label legível #}
+        {% if pre_cad.tipo_inscricao %}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">Tipo de Inscrição</span>
+          <span class="st-identity-chip-value">{{ pre_cad.tipo_inscricao_label }}</span>
+        </div>
+        {% endif %}
+
+        {# E-mail #}
+        {% if pre_cad.email %}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">E-mail</span>
+          <span class="st-identity-chip-value">{{ pre_cad.email }}</span>
+        </div>
+        {% endif %}
+
+        {# Formação: Curso + IES #}
+        {% set p5 = dados.get('p5', {}) %}
+        {% if p5.get('curso') %}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">Curso</span>
+          <span class="st-identity-chip-value">{{ p5.get('curso') }}</span>
+        </div>
+        {% endif %}
+        {% if p5.get('instituicao') %}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">Instituição (IES)</span>
+          <span class="st-identity-chip-value">{{ p5.get('instituicao') }}</span>
+        </div>
+        {% endif %}
+        {% if p5.get('ano_conclusao') %}
+        <div class="st-identity-chip">
+          <span class="st-identity-chip-label">Ano de Conclusão</span>
+          <span class="st-identity-chip-value">{{ p5.get('ano_conclusao') }}</span>
+        </div>
+        {% endif %}
+
+      </div>
+
+      {# Áreas de atuação — bloco separado com tags #}
+      {% set p3 = dados.get('p3', {}) %}
+      {% set areas = p3.get('areas_atuacao[]') or p3.get('areas_atuacao', []) %}
+      {% if areas %}
+      <div class="st-areas-block">
+        <span class="st-areas-lbl">Áreas de Atuação</span>
+        <div class="st-areas-tags">
+          {% for area in areas %}
+          <span class="st-area-tag">{{ area }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- ─── Status + Protocolo ───────────────────────────────────── -->
+  <div class="st-status-row">
+    <div class="st-status-badge st-status-badge--{{ status_info.cor }}">
+      <div class="st-status-icon st-status-icon--{{ status_info.cor }}">
+        {% if status_info.cor == 'yellow' %}
+          <!-- Tag / etiqueta — PENDENTE -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7" stroke-width="3"/>
+          </svg>
+        {% elif status_info.cor == 'blue' %}
+          <!-- Relógio — EM ANÁLISE -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        {% elif status_info.cor == 'green' %}
+          <!-- Check com círculo — DEFERIDO -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        {% elif status_info.cor == 'red' %}
+          <!-- X com círculo — INDEFERIDO -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        {% else %}
+          <!-- Documento / lápis — EM ANDAMENTO -->
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+            <polyline points="10 9 9 9 8 9"/>
+          </svg>
+        {% endif %}
+      </div>
+      <div>
+        <div class="st-status-label">{% if status_info.cor == 'yellow' %}Situação do Pré-Cadastro{% else %}Situação do Registro{% endif %}</div>
+        <div class="st-status-value">{{ status_info.label }}</div>
+      </div>
+    </div>
+
+    {% if pre_cad.protocolo %}
+    <div class="st-protocol-box">
+      <span class="st-protocol-label">Nº do Protocolo</span>
+      <span class="st-protocol-value">{{ pre_cad.protocolo }}</span>
+      {% if pre_cad.data_atualizacao %}
+      <span class="st-protocol-date">Atualizado em {{ pre_cad.data_atualizacao.strftime('%d/%m/%Y %H:%M') }}</span>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       HISTÓRICO DO CRBM — seção principal, sempre visível
+  ═══════════════════════════════════════════════════════════════ -->
+  <div class="st-history">
+    <div class="st-history-header">
+      <div class="st-history-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+      </div>
+      <div>
+        <h2 class="st-history-title">Histórico de Comunicações do CRBM</h2>
+        <p class="st-history-subtitle">Mensagens e atualizações enviadas pelo conselho</p>
+      </div>
+      {% if notificacoes %}
+      <span class="st-history-badge">{{ notificacoes | length }} mensagem{{ 's' if notificacoes | length != 1 }}</span>
+      {% endif %}
+    </div>
+
+    {% if notificacoes %}
+    <!-- ── Timeline de notificações ── -->
+    <div class="st-timeline">
+      {% for notif in notificacoes %}
+      {% set tl = notif.tipo.value | lower %}
+      <div class="st-tl-item">
+        <div class="st-tl-dot st-tl-dot--{{ tl }}">
+          {% if tl == 'retorno' %}
+            <!-- Check — retorno positivo -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          {% elif tl == 'motivo' %}
+            <!-- Exclamação — motivo/exigência -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" width="13" height="13">
+              <line x1="12" y1="5" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17" stroke-width="4"/>
+            </svg>
+          {% elif tl == 'alerta' %}
+            <!-- Triângulo — alerta -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="13" height="13">
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3.5"/>
+            </svg>
+          {% else %}
+            <!-- Círculo com i — informação -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="13" height="13">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12.01" y2="8" stroke-width="3.5"/>
+              <line x1="12" y1="12" x2="12" y2="16"/>
+            </svg>
+          {% endif %}
+        </div>
+        <div class="st-tl-body">
+          <div class="st-tl-type st-tl-type--{{ tl }}">
+            <span class="st-tl-type-pill">
+              {% if tl == 'retorno' %}RETORNO DO CRBM
+              {% elif tl == 'motivo' %}MOTIVO / EXIGÊNCIA
+              {% elif tl == 'alerta' %}ALERTA
+              {% else %}INFORMAÇÃO{% endif %}
+            </span>
+          </div>
+          <div class="st-tl-msg">{{ notif.mensagem }}</div>
+          <div class="st-tl-footer">
+            <span class="st-tl-date">{{ notif.data_envio.strftime('%d/%m/%Y às %H:%M') }}</span>
+            {% if notif.enviado_por %}
+            <span class="st-tl-by">CRBM 1ª Região</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <!-- ── Estado vazio ── -->
+    <div class="st-history-empty">
+      <div class="st-history-empty-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        </svg>
+      </div>
+      <p class="st-history-empty-title">Aguardando avaliação do CRBM</p>
+      <p class="st-history-empty-text">
+        Seu pré-cadastro foi recebido e está em fila de análise.
+        Assim que o conselho enviar uma resposta ou solicitação, ela aparecerá aqui.
+        {% if pre_cad.protocolo %}
+        <br/><strong style="font-family:'Courier New',monospace;letter-spacing:.1em;">{{ pre_cad.protocolo | upper }}</strong>
+        {% endif %}
+      </p>
+    </div>
+    {% endif %}
+  </div><!-- /st-history -->
+
+  <!-- ══════════════════════════════════════════════════════════════
+       ETAPAS PREENCHIDAS — colapsável (informação secundária)
+  ═══════════════════════════════════════════════════════════════ -->
+  {% set passo = pre_cad.passo_atual %}
+  {% set etapas_concluidas = [passo >= 2, passo >= 3, passo >= 4, passo >= 5, passo >= 6].count(true) %}
+
+  <button class="st-steps-toggle" id="stepsToggle" onclick="toggleSteps()" type="button">
+    <span style="display:inline-flex;align-items:center;gap:8px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="flex-shrink:0">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+        <polyline points="10 9 9 9 8 9"/>
+      </svg>
+      Etapas do pré-cadastro
+      <span style="background:#e0f5f6;color:var(--teal-dark);border-radius:8px;padding:1px 8px;font-size:.72rem;">{{ etapas_concluidas }}/5 concluídas</span>
+    </span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+         width="16" height="16" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  </button>
+  <div class="st-steps-body" id="stepsBody">
+
+    <div class="st-step-item">
+      <div class="st-step-icon {{ 'st-step-icon--done' if passo >= 2 else 'st-step-icon--pending' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+          {% if passo >= 2 %}<polyline points="20 6 9 17 4 12"/>{% else %}<circle cx="12" cy="12" r="9"/>{% endif %}
+        </svg>
+      </div>
+      <div>
+        <div class="st-step-title">Inscrição e Identificação</div>
+        <div class="st-step-desc">Tipo de inscrição e dados de identificação.</div>
+      </div>
+    </div>
+
+    <div class="st-step-item">
+      <div class="st-step-icon {{ 'st-step-icon--done' if passo >= 3 else 'st-step-icon--pending' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+          {% if passo >= 3 %}<polyline points="20 6 9 17 4 12"/>{% else %}<circle cx="12" cy="12" r="9"/>{% endif %}
+        </svg>
+      </div>
+      <div>
+        <div class="st-step-title">Dados Pessoais</div>
+        <div class="st-step-desc">Identificação e documentos pessoais.</div>
+      </div>
+    </div>
+
+    <div class="st-step-item">
+      <div class="st-step-icon {{ 'st-step-icon--done' if passo >= 4 else 'st-step-icon--pending' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+          {% if passo >= 4 %}<polyline points="20 6 9 17 4 12"/>{% else %}<circle cx="12" cy="12" r="9"/>{% endif %}
+        </svg>
+      </div>
+      <div>
+        <div class="st-step-title">Contato</div>
+        <div class="st-step-desc">Endereço, telefones e e-mail.</div>
+      </div>
+    </div>
+
+    <div class="st-step-item">
+      <div class="st-step-icon {{ 'st-step-icon--done' if passo >= 5 else 'st-step-icon--pending' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+          {% if passo >= 5 %}<polyline points="20 6 9 17 4 12"/>{% else %}<circle cx="12" cy="12" r="9"/>{% endif %}
+        </svg>
+      </div>
+      <div>
+        <div class="st-step-title">Formação Acadêmica</div>
+        <div class="st-step-desc">Instituição de ensino e dados de graduação.</div>
+      </div>
+    </div>
+
+    <div class="st-atencao">
+      <strong>ATENÇÃO!</strong> O campo Diploma Digital/XML (etapa 5) é opcional —
+      deixe em branco se seu diploma estiver em formato PDF ou para Registro Provisório.
+    </div>
+
+    <div class="st-step-item">
+      <div class="st-step-icon {{ 'st-step-icon--done' if passo >= 6 else 'st-step-icon--pending' }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+          {% if passo >= 6 %}<polyline points="20 6 9 17 4 12"/>{% else %}<circle cx="12" cy="12" r="9"/>{% endif %}
+        </svg>
+      </div>
+      <div>
+        <div class="st-step-title">Documentos</div>
+        <div class="st-step-desc">Anexo de documentos pessoais e de formação.</div>
+      </div>
+    </div>
+
+  </div><!-- /stepsBody -->
+
+  <!-- ─── Botão de ação ───────────────────────────────────────── -->
+  <div class="st-action-row">
+    {% if pre_cad.status.value == 'EM_ANDAMENTO' %}
+      <a href="{{ url_for('main.pre_cadastro_novo_biomedico') }}" class="st-btn-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/>
+          <path d="M14 2v6h6M12 11v6M9 14h6"/>
+        </svg>
+        CONTINUAR PRÉ-CADASTRO
+      </a>
+    {% else %}
+      <button type="button" class="st-btn-action" onclick="location.reload()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+        </svg>
+        ATUALIZAR STATUS
+      </button>
+    {% endif %}
+  </div>
+
+  <p class="st-refresh-note">
+    Clique em "Atualizar Status" para verificar novas mensagens do CRBM.
+  </p>
+
+</div><!-- /st-wrap -->
+
+<script>
+  /* Hamburger */
+  (function () {
+    const btn  = document.getElementById("hamburger");
+    const menu = document.getElementById("mobileMenu");
+    if (btn && menu) {
+      btn.addEventListener("click", function () {
+        menu.classList.toggle("open");
+        btn.classList.toggle("open");
+      });
+    }
+  })();
+
+  /* Toggle etapas */
+  function toggleSteps() {
+    const btn  = document.getElementById("stepsToggle");
+    const body = document.getElementById("stepsBody");
+    btn.classList.toggle("open");
+    body.classList.toggle("open");
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Gradle / build
+.gradle/
+build/
+local.properties
+
+# Assinatura Android (SEGREDO - nunca versionar)
+keystore/
+*.jks
+*.keystore
+keystore.properties
+
+# Segredos / ambiente
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

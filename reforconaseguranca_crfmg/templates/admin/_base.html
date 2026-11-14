@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Painel Administrativo - CRF/MG{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo_crfmg.png') }}">
+
+    <link href="{{ url_for('static', filename='vendor/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/all.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/jquery.growl.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/sweetalert2.min.css') }}" rel="stylesheet">
+
+    <style>
+        :root {
+            --admin-bg: #f3f4f7;
+            --admin-bar: #1e2a6f;
+            --admin-bar-dark: #162055;
+            --admin-border: #e6e9ee;
+            --admin-muted: #667085;
+        }
+        body { background: var(--admin-bg); min-height: 100vh; }
+        .admin-topbar {
+            background: var(--admin-bar);
+            color: #fff;
+            padding: .85rem 0;
+        }
+        .admin-topbar a { color: #fff; text-decoration: none; }
+        .admin-topbar__brand { font-weight: 700; display: flex; align-items: center; gap: .6rem; }
+        .admin-topbar__logout {
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: .4rem;
+            padding: .35rem .85rem;
+            font-size: .85rem;
+        }
+        .admin-topbar__logout:hover { background: rgba(255,255,255,.22); }
+        .admin-content { padding: 2rem 0 3rem; }
+        .admin-badge {
+            font-size: .78rem;
+            padding: .35rem .75rem;
+            border-radius: 999px;
+            font-weight: 700;
+            letter-spacing: .02em;
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .admin-badge--pendente { background: #fff6e0; color: #8a5b00; border: 1px solid #f3d38a; }
+        .admin-badge--deferido { background: #e6f6ec; color: #146c34; border: 1px solid #a7ddba; }
+        .admin-badge--indeferido { background: #fdeaea; color: #a3231f; border: 1px solid #f2b3b1; }
+        .admin-badge--regular { background: #e6f6ec; color: #146c34; border: 1px solid #a7ddba; }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header class="admin-topbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{{ url_for('admin.dashboard') }}" class="admin-topbar__brand">
+            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+            <span>CRF/MG &middot; Painel Administrativo</span>
+        </a>
+        {% if session.get('is_admin') %}
+        <div class="d-flex align-items-center gap-2">
+            <a href="{{ url_for('admin.agendamentos') }}" class="admin-topbar__logout">Agendamentos</a>
+            <a href="{{ url_for('admin.logs') }}" class="admin-topbar__logout">Ver log</a>
+            <form method="post" action="{{ url_for('admin.logout') }}" class="mb-0">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="admin-topbar__logout">Sair</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</header>
+
+<div class="admin-content">
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for categoria, mensagem in messages %}
+                <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+                    {{ mensagem }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='vendor/js/jquery-4.0.0.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/bootstrap.bundle.min.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

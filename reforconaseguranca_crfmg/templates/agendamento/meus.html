@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Meus Agendamentos - CRF/MG{% endblock %}
+
+{% block head %}
+<style>
+    .agendamento-item {
+        border: 1px solid var(--card-border, #e6e9ee);
+        border-radius: .75rem;
+        padding: 1.1rem 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .agendamento-item.is-passado { opacity: .6; }
+    .agendamento-item__protocolo { font-size: .78rem; color: var(--muted, #667085); font-weight: 700; letter-spacing: .02em; }
+    .agendamento-item__data {
+        font-weight: 700;
+        color: var(--wizard-active, #1e2a6f);
+        white-space: nowrap;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page py-4 py-md-5">
+<div class="container container-narrow">
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <a href="{{ url_for('agendamento.wizard') }}" class="btn btn-outline-primary btn-sm">
+            <i class="fas fa-plus me-1" aria-hidden="true"></i>Novo agendamento
+        </a>
+        <form method="post" action="{{ url_for('agendamento.sair') }}" class="mb-0">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-right-from-bracket me-1" aria-hidden="true"></i>Sair
+            </button>
+        </form>
+    </div>
+
+    <header class="mb-4">
+        <h1 class="h3 fw-bold mb-1"><i class="fas fa-calendar-check me-2" style="color: var(--wizard-active, #1e2a6f);" aria-hidden="true"></i>Meus Agendamentos</h1>
+        <p class="text-muted mb-0">Atendimentos presenciais marcados no CRF/MG.</p>
+    </header>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            {% if agendamentos %}
+            <div class="d-flex flex-column gap-3">
+                {% for item in agendamentos %}
+                <div class="agendamento-item {{ 'is-passado' if item.passado else '' }}">
+                    <div>
+                        <span class="agendamento-item__protocolo">{{ item.protocolo }}</span>
+                        <div class="fw-semibold">{{ item.servico.nome if item.servico else '-' }}</div>
+                        <div class="text-muted small">{{ item.local.nome if item.local else '-' }}</div>
+                    </div>
+                    <div class="text-sm-end">
+                        <div class="agendamento-item__data">{{ item.data_fmt }} às {{ item.horario }}</div>
+                        {% if item.passado %}<span class="text-muted small">Já realizado</span>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Você ainda não tem nenhum agendamento. <a href="{{ url_for('agendamento.wizard') }}">Marcar um agendamento</a>.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Diploma — Frente e Verso</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fontes (clássicas para diploma) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS geral do diploma (paisagem, duas páginas, proporção travada) -->
+  <link rel="stylesheet" href="/aluno/static/css/diplomas.css">
+</head>
+<body>
+  <!-- Barra (não imprime) -->
+  <header class="toolbar no-print" role="toolbar" aria-label="Barra de ações">
+    <div class="left">
+      <button id="btnVoltar" class="btn btn-outline" type="button" aria-label="Voltar">Voltar</button>
+    </div>
+    <div class="right">
+      <button id="btnImprimir" class="btn" type="button" aria-label="Imprimir">Imprimir</button>
+    </div>
+  </header>
+
+  <!-- Container de documento com parâmetros de moldura e safe-area -->
+  <!-- Os valores (%) de safe-area são convertidos pelo JS para px no modo tela
+       e usados como % no @media print (A4 landscape). -->
+  <main id="doc"
+        class="document"
+        data-user-id="{{ request.args.get('user_id','') }}"
+
+        data-frame-url-front="/aluno/static/img/moldura_frente.webp"
+        data-safe-front-top="6"
+        data-safe-front-right="5"
+        data-safe-front-bottom="6"
+        data-safe-front-left="5"
+
+        data-frame-url-verso="/aluno/static/img/moldura_verso.webp"
+        data-safe-verso-top="7"
+        data-safe-verso-right="6"
+        data-safe-verso-bottom="7"
+        data-safe-verso-left="6"
+  >
+
+    <!-- ========= PÁGINA 1 — FRENTE ========= -->
+    <section class="sheet a4 landscape face--front" aria-label="Diploma — Frente">
+      <div class="design">
+        <!-- A .canvas tem tamanho base fixo (ex.: 2970×2100) e recebe transform: scale() via CSS var -->
+        <div class="canvas">
+          <!-- A .page é a safe-area dentro da moldura -->
+          <div class="page">
+            <header class="cabecalho" aria-live="polite">
+              <div class="linha pequena">REPÚBLICA FEDERATIVA DO BRASIL</div>
+              <div class="linha pequena">MINISTÉRIO DA EDUCAÇÃO</div>
+              <h1 class="ies" id="instituicao">—</h1>
+            </header>
+
+            <article class="corpo">
+              <p id="paragrafo1">Carregando…</p>
+              <p class="centro" id="linhaLocalData">—</p>
+              <p class="centro" id="linhaRegistro">—</p>
+              <p class="centro menores" id="linhaIds">—</p>
+            </article>
+
+            <footer class="rodape">
+              <div class="ass-col">
+                <div class="linha-ass" aria-hidden="true"></div>
+                <div class="assinatura-nome" id="responsavel_nome">—</div>
+                <div class="assinatura-cargo">
+                  CPF <span id="responsavel_cpf">—</span> · Responsável pelo Registro
+                </div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= PÁGINA 2 — VERSO ========= -->
+    <section class="sheet a4 landscape face--back" aria-label="Diploma — Verso">
+      <div class="design">
+        <div class="canvas">
+          <div class="page">
+            <header class="cabecalho cabecalho--verso">
+              <h2 class="titulo-verso">REGISTRO DO DIPLOMA</h2>
+              <p class="sub-verso" id="verso_instituicao">—</p>
+            </header>
+            
+            <section class="grid-verso">
+            <div class="ies-col">
+            <div><strong>Código MEC:</strong> <span id="ies_codigo_mec">—</span></div>
+            <div><strong>CNPJ:</strong> <span id="ies_cnpj">—</span></div>
+            <div><strong>Endereço do curso:</strong> <span id="endereco_universidade">—</span></div>
+            </div>
+            </section>
+
+            <section class="grid-verso">
+              <div class="kv">
+                <span class="k">Nome do diplomado(a)</span>
+                <span class="v" id="v_nome">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">CPF</span>
+                <span class="v" id="v_cpf">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">RG</span>
+                <span class="v" id="v_rg">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Curso</span>
+                <span class="v" id="v_curso">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Grau conferido</span>
+                <span class="v" id="v_modalidade">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Data da colação</span>
+                <span class="v" id="v_data_colacao">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Data do registro</span>
+                <span class="v" id="v_data_registro">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Livro</span>
+                <span class="v" id="v_livro">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Folha</span>
+                <span class="v" id="v_folha">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Nº Sequencial</span>
+                <span class="v" id="v_sequencia">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Processo</span>
+                <span class="v" id="v_processo">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">CNPJ da IES</span>
+                <span class="v" id="v_cnpj">—</span>
+              </div>
+
+              <div class="kv">
+                <span class="k">Código MEC</span>
+                <span class="v" id="v_mec">—</span>
+              </div>
+
+              <div class="kv kv--wide">
+                <span class="k">Endereço do curso</span>
+                <span class="v" id="v_endereco">—</span>
+              </div>
+
+              <div class="kv kv--wide">
+                <span class="k">Validação</span>
+                <span class="v" id="v_validacao">Diploma ID: — · Código: —</span>
+              </div>
+            </section>
+
+            <footer class="rodape rodape--verso">
+              <div class="ass-col">
+                <div class="linha-ass" aria-hidden="true"></div>
+                <div class="assinatura-nome" id="v_assinatura_nome">—</div>
+                <div class="assinatura-cargo">Responsável pelo Registro</div>
+              </div>
+              <div class="qr-col">
+                <!-- Se quiser, o JS injeta <img id="qr"> com um QR Code de validação -->
+                <div id="qrPlaceholder" class="qr-placeholder" aria-hidden="true"></div>
+              </div>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <p style="padding:1rem; text-align:center; font-family: system-ui">
+      Este documento requer JavaScript para carregar os dados do diploma.
+    </p>
+  </noscript>
+
+  <!-- JS separado -->
+  <script src="/aluno/static/js/diplomas.js" defer></script>
+</body>
+</html>

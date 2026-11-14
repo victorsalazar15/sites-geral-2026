@@ -1,0 +1,27 @@
+{% macro wizard_stepper(current_step) %}
+{% set steps = [
+    (1, 'Dados Pessoais', 'inscricao.passo01'),
+    (2, 'Endereco', 'inscricao.passo02'),
+    (3, 'Inscricao', 'inscricao.passo03'),
+    (4, 'Escolaridade', 'inscricao.passo04'),
+    (5, 'Termos', 'inscricao.passo05'),
+] %}
+<nav class="wizard-stepper mb-3 mb-md-4" aria-label="Etapas da inscricao">
+    <ol class="wizard-stepper__list list-unstyled mb-0">
+        {% for num, label, endpoint in steps %}
+        <li class="wizard-stepper__item {% if num < current_step %}is-complete{% elif num == current_step %}is-active{% else %}is-pending{% endif %}" id="inscricao-pf-step-{{ num }}">
+            {% if num <= current_step %}
+            <a href="{{ url_for(endpoint) }}" class="wizard-stepper__circle" aria-label="Ir para a etapa {{ num }}, {{ label }}" {% if num == current_step %}aria-current="page"{% endif %}>{{ num }}</a>
+            {% else %}
+            <span class="wizard-stepper__circle">{{ num }}</span>
+            {% endif %}
+            <span class="wizard-stepper__label">{{ label }}</span>
+        </li>
+        {% endfor %}
+    </ol>
+</nav>
+
+<div class="wizard-progress mb-4 d-md-none" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="{{ current_step }}">
+    <div class="wizard-progress__fill" style="width: {{ (current_step / 5 * 100) | round(0, 'floor') | int }}%;"></div>
+</div>
+{% endmacro %}

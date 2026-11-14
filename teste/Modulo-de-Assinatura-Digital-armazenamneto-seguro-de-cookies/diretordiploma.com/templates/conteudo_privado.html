@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Provas Reais | Resultados Comprovados</title>
+
+<meta name="description" content="Veja provas reais, documentos e resultados verificados. Transparência total e comprovação visual de cada processo realizado.">
+<meta name="keywords" content="provas sociais, resultados comprovados, verificação documental, comprovação, resultados reais">
+<meta name="author" content="Diretor Diploma">
+
+<link rel="canonical" href="https://diretordiploma.com/privado/?id=3">
+
+<link rel="stylesheet" href="/static/css/provas.css">
+
+<!-- ==============================
+OPEN GRAPH (Facebook / WhatsApp / Telegram)
+============================== -->
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+
+<meta property="og:title" content="Resultados Reais Comprovados">
+<meta property="og:description" content="Veja provas reais, documentos verificados e resultados obtidos. Transparência total.">
+
+<meta property="og:url" content="https://diretordiploma.com/privado/?id=3">
+<meta property="og:site_name" content="Diretor Diploma">
+
+<!-- Imagem principal (compatível com tudo) -->
+
+<meta property="og:image" content="https://diretordiploma.com/static/images/social-preview.jpg">
+<meta property="og:image:secure_url" content="https://diretordiploma.com/static/images/social-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Versão WebP (opcional para crawlers que suportam) -->
+
+<meta property="og:image" content="https://diretordiploma.com/static/images/social-preview.webp">
+<meta property="og:image:type" content="image/webp">
+
+<!-- ==============================
+TWITTER CARD
+============================== -->
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="Resultados Reais Comprovados">
+<meta name="twitter:description" content="Provas visuais, documentos verificados e resultados reais.">
+
+<meta name="twitter:image" content="https://diretordiploma.com/static/images/social-preview.jpg">
+
+<meta name="twitter:site" content="@diretordiploma">
+
+<!-- ==============================
+ROBOTS
+============================== -->
+
+<meta name="robots" content="index,follow">
+
+<!-- ==============================
+SCHEMA.ORG
+============================== -->
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebPage",
+ "name":"Provas Reais e Resultados Comprovados",
+ "description":"Página com provas sociais, documentos e resultados verificados.",
+ "url":"https://diretordiploma.com/privado/?id=3",
+ "image":"https://diretordiploma.com/static/images/social-preview.jpg",
+ "publisher":{
+   "@type":"Organization",
+   "name":"Diretor Diploma",
+   "logo":{
+     "@type":"ImageObject",
+     "url":"https://diretordiploma.com/static/images/logo.png"
+   }
+ }
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="top">
+
+<div class="logo-area">
+
+<img src="/static/images/logo.png" class="logo">
+
+</div>
+
+<div class="vendedor">
+{{ vendedor.nome }}
+</div>
+
+</header>
+
+<section class="media">
+
+<div class="grid" id="provasContainer">
+
+<div class="loading">
+Carregando provas...
+</div>
+
+</div>
+
+</section>
+
+<section class="contatos">
+
+<h3>Contato do representante</h3>
+
+<div class="buttons">
+
+<a 
+href="https://wa.me/{{ vendedor.whatsapp }}" 
+class="btn whatsapp"
+target="_blank"
+rel="noopener"
+referrerpolicy="no-referrer"
+>
+WhatsApp
+</a>
+
+<a 
+href="https://t.me/{{ vendedor.telegram }}" 
+class="btn telegram"
+target="_blank"
+rel="noopener"
+referrerpolicy="no-referrer"
+>
+Telegram
+</a>
+
+</div>
+
+</section>
+
+</div>
+
+<script src="/static/js/provas.js"></script>
+
+<script>
+
+/* ===============================
+   PROTEÇÕES BÁSICAS DO PLAYER
+=============================== */
+
+document.addEventListener("contextmenu", function(e){
+e.preventDefault();
+});
+
+document.addEventListener("dragstart", function(e){
+e.preventDefault();
+});
+
+document.addEventListener("keydown", function(e){
+
+const tecla = e.key.toLowerCase();
+
+if(
+e.key === "PrintScreen" ||
+(e.ctrlKey && ["s","u","c","p"].includes(tecla)) ||
+(e.ctrlKey && e.shiftKey && ["i","j","c"].includes(tecla)) ||
+(e.key === "F12")
+){
+e.preventDefault();
+}
+
+});
+
+</script>
+
+<!-- =========================================================
+     MODAL VISUALIZADOR
+========================================================= -->
+
+<div id="mediaViewer" class="viewer hidden">
+
+<div class="viewer-overlay"></div>
+
+<div class="viewer-content">
+
+<button class="viewer-close" id="viewerClose">✕</button>
+
+<button class="viewer-prev" id="viewerPrev">‹</button>
+
+<div class="viewer-media" id="viewerMedia"></div>
+
+<button class="viewer-next" id="viewerNext">›</button>
+
+</div>
+
+</div>
+
+</body>
+</html>

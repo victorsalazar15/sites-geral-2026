@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Emprestimo Pessoal{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="marca">
+            <span class="marca-nome">Emprestimo Pessoal</span>
+            <span class="marca-sub">Gestao de carteira</span>
+        </div>
+        <nav>
+            <a href="/painel" class="{{ 'ativo' if secao == 'dashboard' }}">Painel</a>
+            <a href="/solicitacoes" class="{{ 'ativo' if secao == 'solicitacoes' }}">Propostas{% if propostas_novas %}<span class="contador">{{ propostas_novas }}</span>{% endif %}</a>
+            <a href="/clientes" class="{{ 'ativo' if secao == 'clientes' }}">Clientes</a>
+            <a href="/emprestimos" class="{{ 'ativo' if secao == 'emprestimos' }}">Emprestimos</a>
+            <a href="/emprestimos/novo" class="{{ 'ativo' if secao == 'novo-emprestimo' }}">Novo emprestimo</a>
+            <a href="/cobrancas" class="{{ 'ativo' if secao == 'cobrancas' }}">Cobrancas</a>
+            <a href="/saques" class="{{ 'ativo' if secao == 'saques' }}">Saques{% if saques_pendentes %}<span class="contador">{{ saques_pendentes }}</span>{% endif %}</a>
+            <a href="/simulador" class="{{ 'ativo' if secao == 'simulador' }}">Simulador</a>
+        </nav>
+        <div class="rodape-sidebar">
+            <span class="usuario">{{ usuario.nome if usuario else '' }}</span>
+            <a href="/" target="_blank" rel="noopener" style="font-size:13px">Ver site</a>
+            <a href="/logout" class="sair">Sair</a>
+        </div>
+    </aside>
+
+    <main class="conteudo">
+        <header class="topo">
+            <h1>{% block cabecalho %}{% endblock %}</h1>
+            <div class="acoes-topo">{% block acoes %}{% endblock %}</div>
+        </header>
+
+        {% for msg in mensagens %}
+            <div class="alerta alerta-{{ msg.categoria }}">{{ msg.texto }}</div>
+        {% endfor %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+</div>
+<script src="/static/js/mascaras.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

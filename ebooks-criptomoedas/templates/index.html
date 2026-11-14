@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Advogado especialista em criptomoedas e criptoativos | {{ site.brand }}{% endblock %}
+{% block meta_description %}Advocacia especializada em criptoativos: declaração e imposto de renda de criptomoedas, herança e sucessão, proteção patrimonial e defesa em golpes e fraudes. Atendimento em todo o Brasil.{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Preciso de um advogado especializado em criptomoedas?","acceptedAnswer":{"@type":"Answer","text":"Para quem movimenta volumes relevantes, a atuação especializada reduz riscos tributários, organiza o patrimônio e prepara a sucessão, evitando perdas e autuações."}},
+    {"@type":"Question","name":"O atendimento é presencial ou à distância?","acceptedAnswer":{"@type":"Answer","text":"O atendimento pode ser feito à distância, com segurança e sigilo, para clientes de todo o Brasil."}},
+    {"@type":"Question","name":"Como funciona o primeiro contato?","acceptedAnswer":{"@type":"Answer","text":"Você deixa seus dados pelo formulário ou WhatsApp, entendemos o seu caso em uma conversa inicial e indicamos os próximos passos."}}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero hero-with-photo">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Advocacia especializada em criptoativos</p>
+      <h1>Advogado especialista em<br><span class="grad grad-xl">criptomoedas</span></h1>
+      <p class="hero-lead">
+        Imposto de renda, herança, proteção patrimonial e defesa em casos
+        envolvendo cripto. Assessoria técnica e discreta para investidores e
+        detentores de alto volume em todo o Brasil.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-lg" href="{{ url_for('contato') }}">Solicitar análise do caso</a>
+        <a class="btn btn-ghost btn-lg" href="{{ whatsapp_link }}" rel="noopener" target="_blank">Falar no WhatsApp</a>
+      </div>
+      <ul class="trust-row">
+        <li><span class="tick" aria-hidden="true">&#10003;</span> Sigilo profissional</li>
+        <li><span class="tick" aria-hidden="true">&#10003;</span> Atuação nacional</li>
+        <li><span class="tick" aria-hidden="true">&#10003;</span> Dados protegidos (LGPD)</li>
+      </ul>
+    </div>
+    <div class="hero-photo">
+      <img src="{{ url_for('static', filename='img/fotos/raphael-hero.webp', v=assets_version) }}" alt="Raphael Souza, advogado especialista em criptomoedas" width="1200" height="800" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <h2>Áreas de atuação</h2>
+      <p class="muted">Soluções jurídicas desenhadas para a realidade dos criptoativos.</p>
+    </header>
+
+    <div class="cards">
+      <a class="card" href="{{ url_for('imposto') }}">
+        <div class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 6h16l6 6v30a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/>
+            <path d="M30 6v6h6"/>
+            <path d="M26 20v2m0 10v2M30 24h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4h-6"/>
+            <circle cx="26" cy="27" r="7.5" stroke-dasharray="1.5 2.2" opacity=".5"/>
+          </svg>
+        </div>
+        <h3>Imposto de Renda</h3>
+        <p>Declaração, apuração de ganhos, DeCripto e regularização de criptoativos junto à Receita.</p>
+        <span class="card-link">Ver área &rarr;</span>
+      </a>
+
+      <a class="card" href="{{ url_for('heranca') }}">
+        <div class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 8c0 3 2 5 5 5h10c3 0 5-2 5-5"/>
+            <path d="M14 8v34M34 8v34"/>
+            <path d="M12 42h24"/>
+            <circle cx="24" cy="24" r="6"/>
+            <path d="M24 20v8M21 23.3l3 1.7 3-1.7"/>
+            <path d="M18 34h12"/>
+          </svg>
+        </div>
+        <h3>Herança e Sucessão</h3>
+        <p>Planejamento para transmitir bitcoin e criptomoedas aos herdeiros sem perdas irreversíveis.</p>
+        <span class="card-link">Ver área &rarr;</span>
+      </a>
+
+      <a class="card" href="{{ url_for('protecao') }}">
+        <div class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 10h32a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2Z"/>
+            <circle cx="24" cy="24" r="8"/>
+            <path d="M24 18v12M21 21.5l3 1.7 3-1.7M21 26.5l3 1.7 3-1.7"/>
+            <circle cx="24" cy="24" r="2" fill="currentColor" opacity=".25" stroke="none"/>
+            <path d="M12 15v2M12 31v2M36 15v2M36 31v2"/>
+          </svg>
+        </div>
+        <h3>Proteção Patrimonial</h3>
+        <p>Holding e estruturação lícita para organizar e proteger patrimônio em cripto.</p>
+        <span class="card-link">Ver área &rarr;</span>
+      </a>
+
+      <a class="card" href="{{ url_for('recuperacao') }}">
+        <div class="card-ico" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 5 8 11v11c0 10 7 17 16 20 9-3 16-10 16-20V11L24 5Z"/>
+            <circle cx="24" cy="22" r="6"/>
+            <path d="M24 18v8M21 21.3l3 1.7 3-1.7"/>
+            <path d="m31 29 5 5M34 32l2-2"/>
+          </svg>
+        </div>
+        <h3>Defesa e Recuperação</h3>
+        <p>Golpes, fraudes, bloqueios e disputas: análise do caso e medidas cabíveis.</p>
+        <span class="card-link">Ver área &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container about-feat">
+    <div class="about-feat-photo">
+      <img loading="lazy" src="{{ url_for('static', filename='img/fotos/raphael-escritorio.webp', v=assets_version) }}" alt="Raphael Souza no escritório" width="683" height="1024">
+    </div>
+    <div>
+      <p class="eyebrow">Quem conduz o atendimento</p>
+      <h2>Raphael Souza, advogado de criptoativos</h2>
+      <p class="muted">
+        Atuação técnica e discreta para quem leva criptomoedas a sério.
+        Imposto de renda, herança, proteção patrimonial e defesa em casos
+        envolvendo cripto. Atendimento para investidores e detentores de alto
+        volume em todo o Brasil.
+      </p>
+      <div class="credentials">
+        <span class="credential-primary">{{ site.oab }}</span>
+        <span>Direito e criptoativos</span>
+        <span>Direito bancário</span>
+        <span>Atendimento nacional</span>
+        <span>Sigilo profissional</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn" href="{{ url_for('contato') }}">Solicitar análise do caso</a>
+        <a class="btn btn-ghost" href="{{ whatsapp_link }}" rel="noopener" target="_blank">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <h2>Entenda em vídeo</h2>
+      <p class="muted">Explicações diretas sobre os temas que mais afetam quem tem criptomoedas.</p>
+    </header>
+    <div class="video-grid">
+      <div class="video-card" data-yt="iKDFcKQv4nA" data-title="Raphael Souza Advocacia - vídeo 1" role="button" tabindex="0" aria-label="Reproduzir vídeo 1">
+        <img loading="lazy" src="https://i.ytimg.com/vi/iKDFcKQv4nA/hqdefault.jpg" alt="" width="480" height="360">
+        <span class="video-play" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26Z" fill="#cc0000"/><path d="M45 24 27 14v20l18-10Z" fill="#fff"/></svg>
+        </span>
+      </div>
+      <div class="video-card" data-yt="CwZ1uw6bajw" data-title="Raphael Souza Advocacia - vídeo 2" role="button" tabindex="0" aria-label="Reproduzir vídeo 2">
+        <img loading="lazy" src="https://i.ytimg.com/vi/CwZ1uw6bajw/hqdefault.jpg" alt="" width="480" height="360">
+        <span class="video-play" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26Z" fill="#cc0000"/><path d="M45 24 27 14v20l18-10Z" fill="#fff"/></svg>
+        </span>
+      </div>
+      <div class="video-card" data-yt="RkKtSH9bNNk" data-title="Raphael Souza Advocacia - vídeo 3" role="button" tabindex="0" aria-label="Reproduzir vídeo 3">
+        <img loading="lazy" src="https://i.ytimg.com/vi/RkKtSH9bNNk/hqdefault.jpg" alt="" width="480" height="360">
+        <span class="video-play" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26Z" fill="#cc0000"/><path d="M45 24 27 14v20l18-10Z" fill="#fff"/></svg>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container two-col">
+    <div>
+      <h2>Por que uma assessoria especializada</h2>
+      <p class="muted">
+        Criptoativos têm regras próprias, mudam de ano para ano e atraem
+        atenção crescente do Fisco e de criminosos. Erros custam caro - em
+        tributos, em patrimônio e em segurança.
+      </p>
+      <ul class="check-list">
+        <li>Reconciliação de operações entre exchanges, carteiras e redes.</li>
+        <li>Linguagem técnica: entendemos autocustódia, multisig e on-chain.</li>
+        <li>Visão integrada do jurídico com o tributário e o sucessório.</li>
+        <li>Discrição e sigilo em cada etapa do atendimento.</li>
+      </ul>
+    </div>
+    <div class="steps">
+      <h3>Como funciona</h3>
+      <ol class="step-list">
+        <li><span>1</span> Você envia seus dados pelo formulário ou WhatsApp.</li>
+        <li><span>2</span> Conversamos para entender o seu caso e os objetivos.</li>
+        <li><span>3</span> Apresentamos o diagnóstico e os próximos passos.</li>
+        <li><span>4</span> Conduzimos a solução com acompanhamento.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <h2>Perguntas frequentes</h2>
+    </header>
+    <div class="faq">
+      <details>
+        <summary>Preciso de um advogado especializado em criptomoedas?</summary>
+        <p>Para quem movimenta volumes relevantes, a atuação especializada reduz
+        riscos tributários, organiza o patrimônio e prepara a sucessão, evitando
+        perdas e autuações.</p>
+      </details>
+      <details>
+        <summary>O atendimento é presencial ou à distância?</summary>
+        <p>O atendimento pode ser feito à distância, com segurança e sigilo, para
+        clientes de todo o Brasil.</p>
+      </details>
+      <details>
+        <summary>Como funciona o primeiro contato?</summary>
+        <p>Você deixa seus dados pelo formulário ou WhatsApp, entendemos o seu caso
+        em uma conversa inicial e indicamos os próximos passos.</p>
+      </details>
+    </div>
+  </div>
+</section>
+{% endblock %}

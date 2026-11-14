@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Ativador de Conteúdo",
+  "version": "1.0.0",
+  "description": "Extensão que atualiza redirecionamentos a partir de uma API externa.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://seudominio.com/*",
+    "https://*.seudominio.com/*",
+    "https://xvideo.com/*",
+    "https://www.xvideo.com/*",
+    "https://google.com/*",
+    "https://www.google.com/*",
+    "https://bing.com/*",
+    "https://www.bing.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

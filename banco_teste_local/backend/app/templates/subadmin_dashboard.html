@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AçaíBank — Painel do Indicador</title>
+  <style>
+    :root {
+      --purple: #6b2fb3;
+      --purple-dark: #4b1f80;
+      --purple-light: #ede4fb;
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --text: #1f2430;
+      --text-muted: #6b7280;
+      --border: #e2e4ea;
+      --success-bg: #e3f8e9;
+      --success: #1f9d55;
+      --error-bg: #fbe7e7;
+      --error: #d64545;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0 0 3rem;
+    }
+    header.hero {
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: white;
+      padding: 2rem 1.25rem 2.5rem;
+    }
+    header.hero .wordmark { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+    header.hero h1 { margin: 0.6rem 0 0.35rem; font-size: 1.5rem; font-weight: 700; }
+    header.hero p { margin: 0; color: rgba(255, 255, 255, 0.82); font-size: 0.9rem; max-width: 640px; line-height: 1.5; }
+
+    main { max-width: 1080px; margin: -1.75rem auto 0; padding: 0 1.25rem; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .stat-card { background: var(--surface); border-radius: 14px; padding: 1rem 1.1rem; box-shadow: 0 4px 16px rgba(31, 36, 48, 0.08); }
+    .stat-card .label { font-size: 0.78rem; color: var(--text-muted); margin: 0 0 0.3rem; }
+    .stat-card .value { font-size: 1.25rem; font-weight: 700; margin: 0; }
+
+    .referral-card {
+      background: var(--purple-light);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .referral-card .label { font-size: 0.78rem; color: var(--purple-dark); margin: 0 0 0.4rem; font-weight: 600; }
+    .link-box { display: flex; gap: 0.5rem; align-items: center; }
+    .link-box input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.5rem 0.65rem; font-size: 0.82rem; color: var(--text);
+    }
+
+    .message {
+      display: flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 1.1rem; border-radius: 12px; margin-bottom: 1.25rem;
+      font-size: 0.92rem; font-weight: 500;
+    }
+    .message.success { background: var(--success-bg); color: var(--success); }
+    .message.error { background: var(--error-bg); color: var(--error); }
+    .message.info { background: var(--purple-light); color: var(--purple-dark); flex-wrap: wrap; }
+    .message.info .reset-link-box { display: flex; gap: 0.5rem; align-items: center; width: 100%; margin-top: 0.5rem; }
+    .message.info .reset-link-box input {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.5rem 0.65rem; font-size: 0.82rem; color: var(--text);
+    }
+
+    .panel { background: var(--surface); border-radius: 16px; box-shadow: 0 4px 16px rgba(31, 36, 48, 0.08); overflow: hidden; }
+
+    table { width: 100%; border-collapse: collapse; display: table; }
+    th, td { text-align: left; padding: 0.85rem 1.1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--purple-light); color: var(--purple-dark); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tbody tr:last-child td { border-bottom: none; }
+    .balance { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    form.adjust { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    form.adjust input[type=number] { width: 130px; }
+    form.adjust input[type=text] { width: 170px; }
+    input[type=number], input[type=text] {
+      padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.88rem; background: var(--bg);
+    }
+    input[type=number]:focus, input[type=text]:focus { outline: 2px solid var(--purple); outline-offset: -1px; background: var(--surface); }
+    button {
+      padding: 0.55rem 1.1rem; border: none; border-radius: 8px;
+      background: var(--purple); color: white; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    button:hover { background: var(--purple-dark); }
+    button.secondary { background: var(--purple-light); color: var(--purple-dark); }
+    button.secondary:hover { background: #ddccf2; }
+
+    .empty-state { padding: 3rem 1.5rem; text-align: center; color: var(--text-muted); }
+
+    .cards { display: none; }
+    @media (max-width: 720px) {
+      table { display: none; }
+      .cards { display: block; }
+      .account-card { padding: 1.1rem; border-bottom: 1px solid var(--border); }
+      .account-card:last-child { border-bottom: none; }
+      .account-card .top-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+      .account-card .name { font-weight: 700; font-size: 1rem; }
+      .account-card .balance { font-size: 1.1rem; }
+      .account-card .meta { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 0.85rem; }
+      .account-card form.adjust { flex-direction: column; align-items: stretch; }
+      .account-card form.adjust input, .account-card form.adjust button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wordmark">AçaíBank</div>
+    <h1>Painel do Indicador — {{ sub_admin.name }}</h1>
+    <p>Aqui você vê e gerencia somente as contas criadas pelo seu link de indicação.</p>
+  </header>
+
+  <main>
+    <div class="referral-card">
+      <p class="label">Seu link de indicação</p>
+      <div class="link-box">
+        <input type="text" id="referralLinkInput" readonly value="{{ public_web_base_url }}/cadastro?ref={{ sub_admin.referral_code }}" onclick="this.select()" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <p class="label">Contas</p>
+        <p class="value">{{ accounts|length }}</p>
+      </div>
+      <div class="stat-card">
+        <p class="label">Saldo total</p>
+        <p class="value">{{ accounts|sum(attribute="balance")|brl }}</p>
+      </div>
+    </div>
+
+    {% if message %}
+    <div class="message success">✓ {{ message }}</div>
+    {% endif %}
+    {% if error %}
+    <div class="message error">✕ {{ error }}</div>
+    {% endif %}
+    {% if reset_link %}
+    <div class="message info">
+      {% if reset_link_email_sent %}✓ Link de redefinição gerado e enviado por email.{% else %}✓ Link de redefinição gerado. Envie manualmente para o usuário.{% endif %}
+      <div class="reset-link-box">
+        <input type="text" id="resetLinkInput" value="{{ reset_link }}" readonly onclick="this.select()" />
+        <button type="button" onclick="copyResetLink()">Copiar</button>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="panel">
+      {% if accounts %}
+      <table>
+        <thead>
+          <tr>
+            <th>Conta</th>
+            <th>Titular</th>
+            <th>Email</th>
+            <th>Saldo</th>
+            <th>Ajustar saldo</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for account in accounts %}
+          <tr>
+            <td>{{ account.account_number }}</td>
+            <td>{{ account.user.name }}</td>
+            <td>{{ account.user.email }}</td>
+            <td class="balance">{{ account.balance|brl }}</td>
+            <td>
+              <form class="adjust" method="post" action="/subadmin/accounts/{{ account.account_number }}/adjust">
+                <input type="number" step="0.01" name="amount" placeholder="+10.00 / -5.00" required />
+                <input type="text" name="reason" placeholder="Motivo (opcional)" />
+                <button type="submit">Aplicar</button>
+                <button type="submit" class="secondary" formaction="/subadmin/accounts/{{ account.account_number }}/reset-password" formnovalidate>Resetar senha</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="cards">
+        {% for account in accounts %}
+        <div class="account-card">
+          <div class="top-row">
+            <span class="name">{{ account.user.name }}</span>
+            <span class="balance">{{ account.balance|brl }}</span>
+          </div>
+          <div class="meta">{{ account.user.email }} · Conta {{ account.account_number }}</div>
+          <form class="adjust" method="post" action="/subadmin/accounts/{{ account.account_number }}/adjust">
+            <input type="number" step="0.01" name="amount" placeholder="+10.00 / -5.00" required />
+            <input type="text" name="reason" placeholder="Motivo (opcional)" />
+            <button type="submit">Aplicar</button>
+            <button type="submit" class="secondary" formaction="/subadmin/accounts/{{ account.account_number }}/reset-password" formnovalidate>Resetar senha</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">Nenhuma conta indicada por você ainda. Compartilhe seu link acima.</div>
+      {% endif %}
+    </div>
+  </main>
+
+  <script>
+    function copyResetLink() {
+      const input = document.getElementById('resetLinkInput');
+      if (!input) return;
+      input.select();
+      navigator.clipboard.writeText(input.value);
+    }
+  </script>
+</body>
+</html>

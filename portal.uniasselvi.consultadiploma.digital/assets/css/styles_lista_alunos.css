@@ -1,0 +1,225 @@
+/* 🔹 Estilo Geral */
+body {
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width: 80%;
+    margin: 30px auto;
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+
+/* 🔹 Layout da Barra de Pesquisa (Agora à Esquerda) */
+.search-container {
+    display: flex;
+    justify-content: flex-start; /* Alinha à esquerda */
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+}
+
+.search-form input {
+    width: 300px;
+    padding: 12px;
+    border: 2px solid #00db30;
+    border-radius: 8px 0 0 8px;
+    background: #252525;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-form input:focus {
+    border-color: #00ff38;
+    box-shadow: 0 0 8px rgba(0, 255, 56, 0.6);
+}
+
+.search-form button {
+    background: #00db30;
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    border-radius: 0 8px 8px 0;
+    transition: 0.3s;
+}
+
+.search-form button:hover {
+    background: #00ff38;
+}
+
+/* 🔹 Estilo da Tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #252525;
+    border-radius: 8px;
+    overflow: hidden;
+}
+th, td {
+    padding: 12px;
+    border: 1px solid #444;
+    text-align: center;
+}
+th {
+    background: #00db30;
+    color: white;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+tr:nth-child(even) {
+    background: #2c2c2c;
+}
+tr:hover {
+    background: rgba(0, 219, 48, 0.2);
+    transition: 0.3s;
+}
+.ativo { color: green; font-weight: bold; }
+.inativo { color: red; font-weight: bold; }
+
+/* 🔹 Botões */
+button {
+    margin: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s ease-in-out;
+}
+.btn-edit { background: #f0ad4e; color: white; }
+.btn-desativar { background: #dc3545; color: white; }
+.btn-ativar { background: #28a745; color: white; }
+.btn-excluir { background: #ff0000; color: white; }
+
+/* Efeito Hover nos Botões */
+button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* Botão de Editar*/
+.btn-edit {
+    margin: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: 0.3s ease-in-out;
+    text-decoration: none;
+}
+
+/* Efeito Hover nos Botões */
+.btn-edit:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* 🔹 Estilos do Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.popup-content {
+    background: #3b3b3b;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+.popup-content h3 {
+    margin-bottom: 15px;
+    color: #00db30;
+}
+.popup-content button {
+    padding: 10px;
+    margin: 5px;
+    width: 80px;
+    border-radius: 5px;
+}
+
+/* 🔹 Responsividade */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+    }
+
+    .search-container {
+        justify-content: center; /* Centraliza no mobile */
+    }
+
+    .search-form input {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .search-form button {
+        padding: 10px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    button {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+}
+
+
+/* 🔔 Estilização da Notificação */
+.notification {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    padding: 15px 20px;
+    background-color: #28a745; /* Verde para sucesso */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.notification.error {
+    background-color: #dc3545; /* Vermelho para erro */
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none;
+}

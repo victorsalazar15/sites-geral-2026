@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Diploma — Frente e Verso</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS (paisagem, duas páginas, proporção travada) -->
+  <link rel="stylesheet" href="{{ url_for('aluno_static.aluno_static', filename='css/diplomas.css') }}">
+
+<link rel="preload" href="{{ url_for('aluno_static.aluno_static', filename='fonts/Inter-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: 'Inter';
+  src: url('{{ url_for("aluno_static.aluno_static", filename="fonts/Inter-Variable.woff2") }}') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root { --font-base: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+body { font-family: EngraversGothic BT; }
+</style>
+
+</head>
+<body class="{{ 'pdf-mode' if request.args.get('pdf') else '' }}">
+
+<!-- Toolbar (não imprime) -->
+<header class="toolbar no-print" role="toolbar" aria-label="Barra de ações">
+    <div class="left">
+      <button id="btnVoltar" class="btn btn-outline" type="button" aria-label="Voltar">Voltar</button>
+    </div>
+<div class="right">
+<button id="btnUpload" class="btn" type="button" aria-label="Gerar documento">Gerar agora</button>
+</div>
+
+<!-- Seletor de tipo de documento + file pickers (ocultos) -->
+<select id="docTypePicker" style="display:none">
+  <option value="diploma">diploma</option>
+  <option value="historico">historico</option>
+  <option value="declaracao_conclusao">declaracao_conclusao</option>
+  <option value="certidao_colacao">certidao_colacao</option>
+  <option value="xml">xml</option>
+</select>
+
+<input id="filePickerGeneric" type="file" style="display:none"
+       accept=".pdf,.png,.jpg,.jpeg,.webp,.tiff,.heic,.heif">
+<input id="filePickerXML" type="file" style="display:none" accept=".xml">
+
+<!-- Botão na toolbar (lado direito, junto do "Gerar agora") -->
+<button id="btnAdjustAssDiplomado" class="btn btn-outline" type="button" aria-haspopup="dialog" aria-controls="modalAssDiplomado">
+  Ajustar assinatura
+</button>
+
+</header>
+
+  <!-- Documento com parâmetros (frame e safe-area por página) -->
+<main id="doc"
+      class="document"
+      data-user-id="{{ request.args.get('user_id','') }}">
+
+    <!-- =========================================================
+         PÁGINA 1 — FRENTE (com moldura)
+    ========================================================== -->
+<section class="sheet a4 landscape face--front" aria-label="Diploma — Frente">
+  <div class="design">
+    <div class="canvas">
+      <div class="page">
+
+        <!-- Marca d’água (logo Estácio) -->
+        <div class="marca watermark-front" aria-hidden="true">
+          <img id="front_watermark_src" src="/aluno/static/img/estacio-watermark.webp" alt="" />
+        </div>
+
+        <!-- Topo institucional -->
+        <header class="cabecalho cabecalho--frente" aria-live="polite">
+          <div class="linha pequena" id="br_titulo">REPÚBLICA FEDERATIVA DO BRASIL</div>
+          <div class="linha pequena" id="mec_titulo">MINISTÉRIO DA EDUCAÇÃO</div>
+          <h1 class="ies titulo" id="instituicao"></h1>
+        </header>
+
+        <!-- Corpo textual da frente -->
+        <article class="corpo corpo--frente" id="texto_frente">
+          <p class="linha">
+            O Reitor da <span class="strong" id="instituicao_extenso"></span>
+            <span class="campus" id="campus"></span>,
+            no uso de suas atribuições e tendo em vista a conclusão do Curso de
+            <span class="strong" id="curso_superior_front"></span>,
+            em <span id="data_conclusao_front"></span>, confere o título de
+            <span class="strong" id="grau_conferido_front"></span>
+            a <span class="strong destaque" id="nome_diplomado_front"></span>,
+            cédula de identidade nº <span id="rg_front"></span>,
+            órgão expedidor <span id="orgao_expedidor_front"></span>,
+            nascido(a) em <span id="data_nascimento_front"></span>,
+            natural de <span id="naturalidade_front"></span>,
+            e outorga-lhe o presente Diploma, a fim de que possa gozar de todos os direitos e prerrogativas legais.
+          </p>
+        </article>
+
+        <!-- Local e data (rodapé textual central) -->
+        <div class="local-data local-data--frente">
+          <span id="cidade_front"></span>,
+          <span id="data_extenso_front"></span>.
+        </div>
+
+<!-- Assinaturas (frente) -->
+<footer class="assinaturas assinaturas--frente">
+
+  <!-- DIPLOMADO (ajustável em mm) -->
+  <div class="ass-col ass-col--esq ass-diplomado" data-assinatura="diplomado">
+    <div class="ass-img ass-img--diplomado">
+      <img id="assin_diplomado_img"
+           class="assinatura diplomado"
+           alt="Assinatura do diplomado(a)"
+           hidden
+           loading="lazy" decoding="async"
+           onerror="this.hidden=true; this.removeAttribute('src');">
+    </div>
+    <div class="linha-ass"></div>
+    <div class="ass-nome" id="assin_diplomado_nome">—</div>
+    <div class="ass-cargo">Diplomado(a)</div>
+  </div>
+
+  <!-- REITOR (mantém como está) -->
+  <div class="ass-col ass-col--dir">
+    <div class="ass-img">
+      <img id="assin_reitor_img"
+           src="/aluno/static/img/assin_reitor.webp"
+           alt="Assinatura do Reitor(a)">
+    </div>
+    <div class="linha-ass"></div>
+    <div class="ass-nome" id="assin_reitor_nome">—</div>
+    <div class="ass-cargo">Reitor(a)</div>
+  </div>
+
+</footer>
+
+<!-- Logomarca Estácio (rodapé frente) -->
+<div class="logo-estacio logo-estacio--frente" aria-hidden="true">
+<img src="/aluno/static/img/estacio-logo.webp" alt="Estácio" class="logo">
+</div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PÁGINA 2 — VERSO (sem moldura)
+    ========================================================== -->
+<div class="vdpl" data-scope="verso">
+  <section class="sheet a4 landscape face--back" aria-label="Diploma — Verso">
+    <div class="design">
+      <div class="canvas">
+        <div class="vdpl-page">
+
+          <!-- Marca d’água (logo Estácio) -->
+          <div class="vdpl-watermark" aria-hidden="true">
+            <img id="back_watermark_src" src="/aluno/static/img/estacio-watermark.webp" alt="" />
+          </div>
+
+<!-- Coluna de textos oficiais à esquerda -->
+<section class="vdpl-leftcol">
+  <div class="vdpl-authorities">
+    <div class="vdpl-name-role">
+      <span class="vdpl-role">Reitor(a):</span>
+      <span class="vdpl-value" id="reitor_nome_verso"></span>
+    </div>
+
+    <div class="vdpl-name-role">
+      <span class="vdpl-role">Secretário(a) Geral:</span>
+      <span class="vdpl-value" id="secretario_nome_verso"></span>
+    </div>
+  </div>
+
+  <div class="vdpl-legaltext" id="bloco_texto_oficial">
+    <p>Curso: <span class="vdpl-strong" id="curso_verso"></span></p>
+    <div id="reconhecimento_mec"></div>
+    <p id="artigo_ref">Art. 35 Decreto 5.773/06 (Redação dada pelo Art. 2 Decreto 6.303/07)</p>
+    <p>Apostila</p>
+    <p>O(a) diplomado(a) concluiu nesta Universidade a habilitação em<br>
+      <span class="vdpl-strong" id="habilitacao_verso"></span>
+    </p>
+<p id="cidade"><span id="cidade_verso"></span>, <span id="data_verso"></span></p>
+  </div>
+</section>
+
+<!-- Section fixa do QR (fora da .vdpl-leftcol) -->
+<section class="vdpl-validate-fixed">
+  <!-- Caixa QR + Tabela de código (IDÊNTICO) -->
+  <div class="vdpl-validate">
+    <!-- PÁGINA 2 — QR VISÍVEL -->
+    <div class="vdpl-qr">
+      <!-- chama o proxy local que busca a imagem na API do QR -->
+      <img
+        id="qr_img"
+        alt="QR de validação"
+        src="/aluno/diplomas/qr_img/{{ request.args.get('user_id','') }}.png"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high">
+    </div>
+
+    <div class="vdpl-codes">
+      <div class="vdpl-code-item">
+        <span class="vdpl-k">(Código) Nome da IES:</span>
+        <span class="vdpl-v" id="ies_nome_codigo"></span>
+      </div>
+      <div class="vdpl-code-item">
+        <span class="vdpl-k">(Código) Grau:</span>
+        <span class="vdpl-v" id="grau_codigo"></span>
+      </div>
+      <div class="vdpl-code-item">
+        <span class="vdpl-k">Carga horária mínima:</span>
+        <span class="vdpl-v" id="carga_horaria"></span>
+      </div>
+      <div class="vdpl-code-item">
+        <span class="vdpl-v" id="artigo_ref_dup"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rodapé de validação (IDÊNTICO) -->
+  <div class="vdpl-validate-footer">
+    <div class="vdpl-text">
+      <p>
+        Código de Autenticidade: <span id="codigo_autenticidade"></span><br>
+        Número de Registro: <span id="numero_registro"></span>
+      </p>
+    </div>
+    <div class="vdpl-brand">
+      <span>estacio.br</span>
+    </div>
+  </div>
+</section>
+
+<!-- Painel central de registro (caixa com contorno) -->
+<section class="vdpl-panel" aria-label="Painel de Registro">
+  <div class="vdpl-panel-title">UNIVERSIDADE ESTÁCIO DE SÁ</div>
+
+  <div class="vdpl-panel-text">
+    <p>
+      DIPLOMA registrado sob nº <span id="reg_num"></span><br>
+      Folha nº <span id="reg_folha"></span> Livro <span id="reg_livro"></span><br>
+      Localização KPA no Sistema informatizado de Registro de Diplomas em
+      <span id="reg_data"></span><br>
+      Processo nº <span id="reg_processo"></span>
+      nos termos do art. 48 §1º Lei 9394 de 20/12/1996
+    </p>
+    <p>Sec. de Registro de Diplomas <span id="reg_data2"></span></p>
+  </div>
+
+  <div class="vdpl-panel-sigs">
+    <div class="vdpl-asscol">
+      <div class="vdpl-assimg">
+        <!-- Assinatura 1: Funcionário responsável -->
+        <img id="assin_func_resp"
+             src="/aluno/static/img/assin_funcionario.webp"
+             alt="Assinatura do Funcionário responsável"
+             loading="lazy" decoding="async">
+      </div>
+      <div class="vdpl-assline"></div>
+      <div class="vdpl-assrole">
+        Funcionário responsável<br><span class="vdpl-sub">Assinatura Autorizada</span>
+      </div>
+    </div>
+
+    <div class="vdpl-asscol">
+      <div class="vdpl-assimg">
+        <!-- Assinatura 2: Secretário(a) da S.R.D. (mesma arte usada no mini-painel) -->
+        <img id="assin_secretaria_rd"
+             src="/aluno/static/img/assin_secretaria.webp"
+             alt="Assinatura do(a) Secretário(a) da S.R.D."
+             loading="lazy" decoding="async">
+      </div>
+      <div class="vdpl-assline"></div>
+      <div class="vdpl-assrole">Secretário(a) da S.R.D.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Painel pequeno à direita -->
+<section class="vdpl-minipanel" aria-label="Painel Habilitação">
+  <div class="vdpl-minitext">
+    <p>
+      O Registro de nº <span id="hab_reg_num"></span><br>
+      em <span id="hab_reg_data"></span>, refere-se a<br>
+      habilitação em<br>
+      <span class="vdpl-strong" id="hab_curso"></span>
+    </p>
+    <p>SRD <span id="hab_srd_data"></span></p>
+  </div>
+
+  <div class="vdpl-minisig">
+    <!-- Assinatura 2 repetida aqui -->
+    <img id="assin_sec_mini"
+         src="/aluno/static/img/assin_secretaria.webp"
+         alt="Assinatura do(a) Secretário(a) da S.R.D. (mini)"
+         loading="lazy" decoding="async">
+         <div class="vdpl-assline"></div>
+    <div class="vdpl-assrole">Secretário(a) da S.R.D.</div>
+  </div>
+</section>
+
+<!-- Selos / carimbos e numeração -->
+<section class="vdpl-seals" aria-label="Selos e carimbos">
+  <!-- Carimbo UNESA (inalterado) -->
+  <div class="vdpl-seal vdpl-seal--carimbo">
+    <img class="vdpl-seal-img" src="/aluno/static/img/carimbo.webp" alt="Carimbo UNESA">
+    <div class="vdpl-seal-center" id="carimbo_centro" aria-live="polite"></div>
+  </div>
+
+  <!-- Selo de Registro de Diplomas (usa a imagem selo.png e texto por cima) -->
+<div class="vdpl-seal vdpl-seal--registro-diplomas">
+  <img class="vdpl-seal-img" src="/aluno/static/img/selo.png" alt="Selo de Registro de Diplomas">
+
+  <!-- NOVO: logo por cima do selo -->
+  <div class="vdpl-seal-logo">
+    <img id="selo_logo" src="/aluno/static/img/estacio-logo.webp" alt="Logo da IES">
+  </div>
+
+  <div class="vdpl-seal-overlay">
+    <div class="vdpl-seal-title">Registro de Diplomas</div>
+    <div class="vdpl-detail" id="selo_numero"></div>
+  </div>
+</div>
+
+  <!-- Numeração em vermelho -->
+  <div class="vdpl-rednum" id="numero_vermelho"></div>
+</section>
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  </main>
+  <!-- Modal: Ajuste da assinatura do diplomado (adicione antes do </body>) -->
+<div id="modalAssDiplomado" class="modal no-print" role="dialog" aria-modal="true" aria-labelledby="modalAssDiplomadoTitle" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-dialog" role="document">
+    <header class="modal-header">
+      <h2 id="modalAssDiplomadoTitle">Tamanho da assinatura (Diplomado)</h2>
+      <button class="modal-close" type="button" aria-label="Fechar" data-close="1">×</button>
+    </header>
+
+    <div class="modal-body">
+      <p class="muted">Ajuste a <strong>largura</strong> em milímetros. A altura será proporcional.</p>
+
+      <div class="slider-row">
+        <label for="assinWidthMm" class="slider-label">
+          Largura: <output id="assinWidthOut" for="assinWidthMm">45</output> mm
+        </label>
+        <input id="assinWidthMm"
+               type="range"
+               min="20"
+               max="120"
+               step="1"
+               value="45"
+               aria-describedby="assinWidthHelp">
+        <div id="assinWidthHelp" class="help">Mín 20 mm — Máx 120 mm</div>
+      </div>
+
+      <div class="preview-row">
+        <div class="preview-card">
+          <div class="preview-title">Pré-visualização</div>
+          <div class="preview-area">
+            <!-- usa a mesma imagem real da assinatura do diplomado -->
+            <img id="assinPreviewImg" alt="Pré-visualização da assinatura do diplomado">
+            <div class="preview-baseline"></div>
+          </div>
+          <div class="preview-mm">≈ <span id="assinPreviewMm">45</span> mm</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button id="assinReset" class="btn btn-outline" type="button">Restaurar padrão (45 mm)</button>
+      <div class="grow"></div>
+      <button class="btn btn-outline" type="button" data-close="1">Cancelar</button>
+      <button id="assinSave" class="btn" type="button">Salvar</button>
+    </footer>
+  </div>
+</div>
+
+
+  <noscript>
+    <p style="padding:1rem; text-align:center; font-family: system-ui">
+      Este documento requer JavaScript para carregar os dados do diploma.
+    </p>
+  </noscript>
+
+  <!-- JS separado -->
+  <script src="/aluno/static/js/diplomas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Inscrição de Farmacêutico - CRF/MG{% endblock %}
+
+{% block head %}
+<style>
+    .inscricao-pf-tipo-card {
+        display: block;
+        border: 1.5px solid var(--card-border, #e6e9ee);
+        border-radius: .5rem;
+        padding: 1rem 1.25rem;
+        cursor: pointer;
+        margin-bottom: .75rem;
+        transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .inscricao-pf-tipo-card:hover { border-color: var(--wizard-active, #1e2a6f); }
+    .inscricao-pf-tipo-card input[type="radio"] { margin-right: .6rem; accent-color: var(--wizard-active, #1e2a6f); }
+    .inscricao-pf-tipo-card.is-checked {
+        border-color: var(--wizard-active, #1e2a6f);
+        box-shadow: 0 0 0 1px var(--wizard-active, #1e2a6f);
+        background: var(--card-bg, #f6f7f9);
+    }
+    .inscricao-pf-tipo-card .tipo-titulo { font-weight: 600; }
+    .inscricao-pf-tipo-card .tipo-subtitulo { color: var(--muted, #667085); font-size: .875rem; margin-left: 1.7rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page inscricao-pf-page-00 py-4 py-md-5">
+<div class="container container-narrow">
+    <header class="mb-4 mb-md-5 inscricao-pf-header">
+        <h1 class="inscricao-pf-header__title fw-bold mb-2">
+            <span class="inscricao-pf-header__icon" aria-hidden="true"><i class="fas fa-user-plus"></i></span>
+            <span>Inscrição de Farmacêutico</span>
+        </h1>
+    </header>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3 p-md-4 p-lg-5">
+                    <p class="inscricao-pf-step-lead mb-4">Preencha os dados abaixo para iniciar sua inscrição no CRF/MG</p>
+
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                    <div class="alert alert-danger" role="alert">
+                        <ul class="mb-0">
+                            {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    <form method="post" action="{{ url_for('inscricao.passo00_post') }}" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            <label for="{{ form.cpf.id }}" class="form-label">CPF <span class="req-asterisco">*</span></label>
+                            {{ form.cpf(class="form-control" + (" is-invalid" if form.cpf.errors else ""), inputmode="numeric", autocomplete="off", placeholder="000.000.000-00") }}
+                            {% for erro in form.cpf.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="form-label d-block">Inscrever-me como: <span class="req-asterisco">*</span></span>
+                            {% for subfield in form.tipo_inscricao %}
+                            <label class="inscricao-pf-tipo-card{{ ' is-checked' if subfield.checked else '' }}">
+                                {{ subfield }}
+                                <span class="tipo-titulo">{{ subfield.label.text }}</span>
+                                <div class="tipo-subtitulo">
+                                    {% if subfield.data == 'farmaceutico' %}Profissional graduado em Farmácia{% else %}Profissional com curso técnico{% endif %}
+                                </div>
+                            </label>
+                            {% endfor %}
+                            {% for erro in form.tipo_inscricao.errors %}<div class="invalid-feedback d-block">{{ erro }}</div>{% endfor %}
+                        </div>
+
+                        <button type="submit" class="btn btn-continuar text-white w-100 mt-2">CONTINUAR</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="inscricao-pf-docs">
+                <h2><i class="fas fa-triangle-exclamation"></i> Relação de documentos para inscrição de farmacêutico:</h2>
+                <ol>
+                    <li>Para inscrição definitiva (Reativação, Transferência e secundária): diploma original e cópia frente e verso e todos os documentos citados abaixo exceto o item 2;</li>
+                    <li>Para inscrição provisória: Certidão original expedida pela universidade ou faculdade comprovando a conclusão do curso e a data de colação de grau.</li>
+                    <li>Cópia do Histórico Escolar do Curso de bacharelado em Farmácia;</li>
+                    <li>Requerimento de inscrição preenchido;</li>
+                    <li>Duas fotos 3x4 de frente, recentes com fundo branco para as inscrições definitivas e reativação (A ser apresentado durante o comparecimento presencial)</li>
+                    <li>Documentos pessoais:
+                        <ul>
+                            <li>Documento de Identidade oficial com foto (RG ou CNH ou Carteira de Trabalho).</li>
+                            <li>CPF;</li>
+                            <li>Título de eleitor;</li>
+                            <li>Certificado de reservista (homem);</li>
+                            <li>Certidão de casamento, caso haja troca de nome;</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inscricao_passo00.js') }}"></script>
+{% endblock %}

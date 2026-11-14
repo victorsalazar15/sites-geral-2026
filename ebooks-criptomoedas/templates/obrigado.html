@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Mensagem recebida | {{ site.brand }}{% endblock %}
+{% block meta_description %}Recebemos o seu contato. Em breve retornaremos.{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex, follow">
+{% if analytics.conv_form %}
+<script>
+  // Conversao de formulario: dispara quando o lead JA foi gravado e o visitante
+  // chegou a esta pagina de confirmacao (mais confiavel que disparar no submit).
+  window.addEventListener("load", function () {
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "conversion", { send_to: {{ analytics.conv_form|tojson }} });
+    }
+  });
+</script>
+{% endif %}{% endblock %}
+
+{% block content %}
+<section class="page-hero center">
+  <div class="container narrow">
+    <div class="success-badge" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="url(#sg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="24" cy="24" r="21"/><path d="M15 24.5l6 6 12-13"/>
+        <defs><linearGradient id="sg" x1="3" y1="3" x2="45" y2="45"><stop stop-color="#5ad1c8"/><stop offset="1" stop-color="#c8a85a"/></linearGradient></defs>
+      </svg>
+    </div>
+    <h1>Mensagem recebida</h1>
+    <p class="hero-lead">Obrigado pelo contato. Recebemos a sua solicitação e
+    retornaremos em até 1 dia útil.</p>
+    <div class="hero-actions center">
+      <a class="btn" href="{{ whatsapp_link }}" rel="noopener" target="_blank">Adiantar pelo WhatsApp</a>
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">Voltar ao início</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "admin/_base.html" %}
+{% block title %}Login - Painel Administrativo{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm mt-5">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-shield fa-2x mb-3" style="color: var(--admin-bar);" aria-hidden="true"></i>
+                    <h1 class="h5 fw-bold mb-0">Acesso restrito</h1>
+                    <p class="text-muted small mb-0">Painel administrativo CRF/MG</p>
+                </div>
+
+                <form method="post" novalidate>
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="senha" class="form-label">Senha</label>
+                        {{ form.senha(class="form-control" + (" is-invalid" if form.senha.errors else ""), id="senha", placeholder="Digite a senha") }}
+                        {% for erro in form.senha.errors %}<div class="invalid-feedback">{{ erro }}</div>{% endfor %}
+                    </div>
+                    <button type="submit" class="btn w-100 text-white" style="background: var(--admin-bar);">Entrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

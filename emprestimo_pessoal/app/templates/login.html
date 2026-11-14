@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar - Emprestimo Pessoal</title>
+    <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+<div class="tela-login">
+    <form class="caixa-login" method="post" action="/login">
+        <h1>Emprestimo Pessoal</h1>
+        <p class="sub">Acesse para gerenciar sua carteira</p>
+
+        {% if erro %}<div class="alerta alerta-erro">{{ erro }}</div>{% endif %}
+
+        <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" value="{{ email or '' }}" required autofocus>
+        </div>
+        <div class="campo">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required>
+        </div>
+        <button type="submit" class="btn btn-primario">Entrar</button>
+        <p style="text-align:center;margin:18px 0 0;font-size:13px">
+            <a href="/" style="color:var(--texto-fraco)">Voltar ao site</a>
+        </p>
+    </form>
+</div>
+</body>
+</html>

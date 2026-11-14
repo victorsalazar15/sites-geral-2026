@@ -1,0 +1,376 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif
+}
+
+body{
+background:#0f1115;
+color:#ffffff;
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 30px;
+background:#171a21;
+border-bottom:1px solid #2a2e37
+}
+
+.logo{
+font-size:20px;
+font-weight:bold;
+letter-spacing:.5px
+}
+
+.actions button{
+background:#2b7cff;
+border:none;
+padding:10px 16px;
+border-radius:6px;
+color:white;
+cursor:pointer;
+font-size:14px;
+transition:.2s
+}
+
+.actions button:hover{
+background:#1f5ed8
+}
+
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.container{
+max-width:1200px;
+margin:30px auto;
+padding:0 20px;
+display:grid;
+gap:30px
+}
+
+.box{
+background:#171a21;
+border:1px solid #2a2e37;
+border-radius:8px;
+padding:22px
+}
+
+.box h2{
+font-size:18px;
+margin-bottom:15px
+}
+
+
+/* =========================================================
+   PAINEL ABAS
+========================================================= */
+
+.painel-abas{
+display:flex;
+gap:10px;
+padding:15px 20px;
+border-bottom:1px solid #2a2e37
+}
+
+.painel-abas .aba{
+padding:10px 18px;
+background:#1f2430;
+text-decoration:none;
+color:#ccc;
+border-radius:8px 8px 0 0;
+font-weight:600;
+transition:.2s
+}
+
+.painel-abas .aba:hover{
+background:#2a2f3a;
+color:#fff
+}
+
+.painel-abas .aba.ativa{
+background:#171a21;
+border:1px solid #2a2e37;
+border-bottom:none;
+color:#fff
+}
+
+
+/* =========================================================
+   UPLOAD
+========================================================= */
+
+.box.upload{
+background:#171a21;
+border:1px solid #2a2e37;
+border-radius:8px;
+padding:0;
+overflow:hidden
+}
+
+.box-header{
+padding:18px 22px;
+border-bottom:1px solid #2a2e37;
+background:#1c2028
+}
+
+.box-header h2{
+font-size:18px;
+font-weight:600
+}
+
+.box-body{
+padding:22px
+}
+
+
+/* =========================================================
+   FORM UPLOAD
+========================================================= */
+
+.form-upload{
+display:flex;
+flex-direction:column;
+gap:18px
+}
+
+.campo{
+display:flex;
+flex-direction:column;
+gap:6px
+}
+
+.campo label{
+font-size:14px;
+color:#bbb
+}
+
+
+/* INPUT FILE */
+
+#arquivo{
+padding:10px;
+border-radius:6px;
+border:1px solid #2a2e37;
+background:#0f1115;
+color:#ccc;
+cursor:pointer;
+transition:.2s
+}
+
+#arquivo:hover{
+border-color:#3c4250
+}
+
+
+/* INPUT TEXTO */
+
+#tituloInput{
+padding:12px;
+border-radius:6px;
+border:1px solid #2a2e37;
+background:#0f1115;
+color:#fff;
+font-size:14px;
+outline:none;
+transition:.2s
+}
+
+#tituloInput:focus{
+border-color:#2b7cff;
+box-shadow:0 0 0 1px rgba(43,124,255,.3)
+}
+
+
+/* BOTÃO ENVIAR */
+
+.btn-enviar{
+margin-top:4px;
+padding:12px 18px;
+border:none;
+border-radius:6px;
+font-size:14px;
+font-weight:600;
+background:#27c26c;
+color:#fff;
+cursor:pointer;
+transition:.2s
+}
+
+.btn-enviar:hover{
+background:#1fa357
+}
+
+
+/* STATUS */
+
+.upload-status{
+margin-top:10px;
+font-size:13px;
+color:#888;
+min-height:18px
+}
+
+
+/* =========================================================
+   GRID DE ARQUIVOS
+========================================================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+gap:15px
+}
+
+.card{
+background:#0f1115;
+border:1px solid #2a2e37;
+border-radius:6px;
+padding:10px;
+text-align:center;
+transition:.2s
+}
+
+.card:hover{
+border-color:#3c4250;
+transform:translateY(-2px)
+}
+
+.card img{
+width:100%;
+border-radius:4px
+}
+
+.card video{
+width:100%;
+border-radius:4px
+}
+
+.card .nome{
+font-size:12px;
+margin-top:6px;
+color:#888
+}
+
+
+/* =========================================================
+   VENDEDORES
+========================================================= */
+
+.vendedor{
+display:flex;
+flex-direction:column;
+gap:6px;
+background:#0f1115;
+border:1px solid #2a2e37;
+padding:10px;
+border-radius:6px;
+margin-bottom:10px
+}
+
+.vendedor .nome{
+font-weight:600;
+font-size:14px
+}
+
+.vendedor input{
+background:#000;
+border:1px solid #333;
+padding:8px;
+color:#fff;
+border-radius:4px;
+font-size:13px
+}
+
+.vendedor button{
+width:120px;
+background:#2b7cff;
+border:none;
+padding:7px;
+border-radius:4px;
+color:white;
+cursor:pointer;
+font-size:13px;
+transition:.2s
+}
+
+.vendedor button:hover{
+background:#1f5ed8
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading{
+color:#888;
+font-size:14px
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width:800px){
+
+.container{
+gap:20px
+}
+
+.grid{
+grid-template-columns:repeat(auto-fill,minmax(140px,1fr))
+}
+
+.topbar{
+padding:15px 20px
+}
+
+.logo{
+font-size:18px
+}
+
+}
+
+@media (max-width:500px){
+
+.container{
+padding:0 12px
+}
+
+.box{
+padding:16px
+}
+
+}
+
+
+/* Botão apagar */
+.btn-apagar{
+margin-top:8px;
+background:#ff3b3b;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+font-size:13px;
+}
+
+.btn-apagar:hover{
+background:#d90000;
+}

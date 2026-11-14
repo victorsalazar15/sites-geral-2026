@@ -1,0 +1,63 @@
+from django.contrib.auth.models import User
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
+from rest_framework import serializers
+
+from .models import ChildDevice, NotificationLog, SiteRule, SmsLog
+
+
+class AuthRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    password = serializers.CharField(write_only=True)
+    device_identifier = serializers.CharField(max_length=200)
+    device_name = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    app_version = serializers.CharField(max_length=20, required=False, allow_blank=True)
+
+
+class RegisterSerializer(AuthRequestSerializer):
+    def validate_email(self, value):
+        if User.objects.filter(username__iexact=value).exists():
+            raise serializers.ValidationError("Já existe uma conta com esse e-mail.")
+        return value
+
+    def validate_password(self, value):
+        try:
+            validate_password(value)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(list(exc.messages))
+        return value
+
+
+class SiteRuleSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = SiteRule
+        fields = ["id", "domain", "rule_type", "redirect_to", "is_active", "updated_at"]
+
+
+class SmsLogInputSerializer(serializers.Serializer):
+    sender = serializers.CharField(max_length=100)
+    body = serializers.CharField(allow_blank=True)
+    sms_timestamp = serializers.DateTimeField()
+
+
+class SmsLogUploadSerializer(serializers.Serializer):
+    device_identifier = serializers.CharField(max_length=200)
+    items = SmsLogInputSerializer(many=True)
+
+
+class NotificationLogInputSerializer(serializers.Serializer):
+    source_app = serializers.CharField(max_length=150)
+    title = serializers.CharField(max_length=500, required=False, allow_blank=True)
+    text = serializers.CharField(required=False, allow_blank=True)
+    sub_text = serializers.CharField(max_length=255, required=False, allow_blank=True)
+    posted_at = serializers.DateTimeField()
+
+
+class NotificationLogUploadSerializer(serializers.Serializer):
+    device_identifier = serializers.CharField(max_length=200)
+    items = NotificationLogInputSerializer(many=True)
+
+
+class HeartbeatSerializer(serializers.Serializer):
+    device_identifier = serializers.CharField(max_length=200)
+    app_version = serializers.CharField(max_length=20, required=False, allow_blank=True)

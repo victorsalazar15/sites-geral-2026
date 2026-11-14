@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Assinador Digital</string>
+
+    <string name="title_checking">Verificando instalação…</string>
+    <string name="subtitle_checking">Só um instante.</string>
+
+    <string name="title_not_installed">Módulo de assinatura não encontrado</string>
+    <string name="subtitle_not_installed">Baixe e instale o aplicativo de assinatura digital para continuar.</string>
+    <string name="button_download_install">Baixar e instalar</string>
+
+    <string name="title_permission_needed">Permissão necessária</string>
+    <string name="subtitle_permission_needed">Para instalar o módulo de assinatura, autorize este app a instalar outros aplicativos. Isso só precisa ser feito uma vez.</string>
+    <string name="button_open_settings">Abrir configurações</string>
+
+    <string name="title_downloading">Baixando módulo…</string>
+    <string name="subtitle_downloading_progress">%1$d%% concluído</string>
+
+    <string name="title_installing">Instalando…</string>
+    <string name="subtitle_installing">Confirme a instalação quando o Android solicitar.</string>
+
+    <string name="title_installed">Tudo pronto</string>
+    <string name="subtitle_installed">O módulo de assinatura digital está instalado.</string>
+    <string name="button_open_module">Abrir assinatura digital</string>
+
+    <string name="title_update_available">Atualização disponível</string>
+    <string name="subtitle_update_available">Uma nova versão do módulo de assinatura digital está disponível.</string>
+    <string name="button_update">Atualizar</string>
+
+    <string name="title_error">Não foi possível concluir</string>
+    <string name="button_retry">Tentar novamente</string>
+
+    <string name="error_generic">Ocorreu um erro. Verifique sua conexão e tente novamente.</string>
+    <string name="error_download">Falha ao baixar o módulo de assinatura.</string>
+    <string name="error_install">Falha ao instalar o módulo de assinatura.</string>
+</resources>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pt-br" class="h-full">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Painel — Registro do Aluno</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eefaff',
+              100: '#d9f2ff',
+              200: '#b6e5ff',
+              300: '#82d2ff',
+              400: '#45b8ff',
+              500: '#189ef2',
+              600: '#0d80cf',
+              700: '#0f68a8',
+              800: '#125786',
+              900: '#123f5d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body class="min-h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-[Inter]">
+  <!-- HEADER -->
+  <header class="border-b bg-white/70 dark:bg-slate-900/70 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl grid place-items-center bg-brand-100 text-brand-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a7 7 0 0 0-7 7v2H4a2 2 0 0 0-2 2v7h7v-7H7V9a5 5 0 1 1 10 0v4h-2v7h7v-7a2 2 0 0 0-2-2h-1V9a7 7 0 0 0-7-7z"/>
+        </svg>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <h1 class="text-lg font-extrabold truncate">Painel de Registro — Admin</h1>
+        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">
+          Edição completa e consolidada do aluno (progresso + rastreio incluídos)
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input id="q" class="input w-56" placeholder="Buscar… (nome, email, doc)" aria-label="Buscar por nome, email ou documento"/>
+        <button id="btnBuscar" class="btn">Buscar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-6">
+    <!-- SHARE BOX -->
+    <section id="shareBox"
+             class="card p-4 border border-slate-200 dark:border-slate-700 rounded-2xl bg-white/80 dark:bg-slate-900/80"
+             hidden>
+      <h3 class="card-title text-sm font-semibold">Compartilhar com o aluno</h3>
+      <p class="card-subtitle text-xs text-slate-500 dark:text-slate-400 mb-3">
+        Copie o link abaixo e envie para o aluno acessar o formulário de registro.
+      </p>
+
+      <div class="share-row flex items-center gap-3">
+        <input id="shareUrl" type="text" readonly value="" class="input flex-1" aria-label="URL para compartilhar"/>
+        <button id="copyShare" class="btn primary">Copiar URL</button>
+      </div>
+
+      <p id="copyMsg" class="note text-xs text-emerald-600 mt-3" hidden>✅ Link copiado!</p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- LISTA (ESQUERDA) -->
+      <aside class="lg:col-span-4 card p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-semibold text-sm">Alunos</h2>
+          <span id="metaLista" class="badge text-xs">—</span>
+        </div>
+
+        <div id="lista" class="space-y-3 max-h-[70vh] overflow-auto pr-2"></div>
+
+        <div class="mt-4 flex items-center justify-between">
+          <button id="prev" class="btn-ghost px-4 py-2 text-sm disabled:opacity-50" aria-label="Página anterior">«</button>
+          <span id="pgInfo" class="text-xs text-slate-500">pág —/—</span>
+          <button id="next" class="btn-ghost px-4 py-2 text-sm disabled:opacity-50" aria-label="Próxima página">»</button>
+        </div>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <section class="lg:col-span-8 card p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80">
+        <!-- TABS -->
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-2 mb-4">
+          <button class="tab-btn active" data-tab="geral" aria-label="Aba Geral">Geral</button>
+          <button class="tab-btn" data-tab="contato" aria-label="Aba Contato/Endereço">Contato/Endereço</button>
+          <button class="tab-btn" data-tab="processos" aria-label="Aba Processos">Documentos</button>
+          <button class="tab-btn" data-tab="etapas" aria-label="Aba Etapas">Etapas</button>
+          <button class="tab-btn" data-tab="uploads" aria-label="Aba Uploads">Uploads</button>
+          <button class="tab-btn" data-tab="rastreio" aria-label="Aba Rastreio">Rastreio</button>
+          <button class="tab-btn" data-tab="meta" aria-label="Aba IP & Meta">IP & Meta</button>
+        </div>
+
+        <!-- HEADER DO ALUNO -->
+        <div id="alunoHdr" class="flex flex-col md:flex-row items-start md:items-center justify-between mb-4 gap-4">
+          <div class="min-w-0 flex-1">
+            <h3 id="alunoNome" class="font-bold text-lg truncate">—</h3>
+            <div class="text-xs text-slate-500 dark:text-slate-400 truncate mt-1">
+              <span id="alunoEmail">—</span>
+              <span class="mx-1">•</span>
+              <span id="alunoPais">—</span>
+              <span class="mx-1">•</span>
+              <span id="alunoDoc">—</span>
+            </div>
+          </div>
+
+          <div class="flex items-center flex-wrap gap-3 justify-end w-full md:w-auto">
+            <a id="btnGoRegistration"
+               href="/registration"
+               target="_blank"
+               rel="noopener"
+               class="btn-ghost text-xs px-3 py-1.5 rounded-lg"
+               aria-label="Abrir formulário de registro">
+              Formulário
+            </a>
+            <a id="btnGoPainelUi"
+               href="/painel/ui"
+               target="_blank"
+               rel="noopener"
+               class="btn-ghost text-xs px-3 py-1.5 rounded-lg"
+               aria-label="Abrir painel do aluno">
+              Painel aluno
+            </a>
+            <button id="btnSalvarGeral" class="btn text-xs px-3 py-1.5 rounded-lg" aria-label="Salvar alterações gerais">Salvar Alterações</button>
+            <button id="btnReload" class="btn-ghost text-xs px-3 py-1.5 rounded-lg" aria-label="Recarregar dados">Recarregar</button>
+          </div>
+        </div>
+
+        <!-- PAINEL DE TABS -->
+        <div id="painel" class="space-y-6">
+          <!-- GERAL -->
+          <div id="tab-geral">
+            <div id="geralForm" class="kv grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- O JS (renderGeral) preenche todos os campos dinamicamente aqui -->
+            </div>
+          </div>
+
+          <!-- CONTATO / ENDEREÇO -->
+          <div id="tab-contato" class="hidden">
+            <p class="text-xs text-slate-500 mb-3">
+              Atalhos rápidos de contato com o aluno e endereços cadastrados.
+            </p>
+            <div id="contatoActions" class="mb-4 flex flex-wrap gap-3"></div>
+            <div id="endBlock" class="space-y-4"></div>
+          </div>
+
+          <!-- DOCUMENTOS (antiga aba Processos, agora com uploads) -->
+          <div id="tab-processos" class="hidden">
+            <p class="text-xs text-slate-500 mb-4">
+              Upload e gerenciamento dos documentos principais do aluno (diploma, histórico, declaração e XML).
+            </p>
+            <div id="procBlock" class="space-y-6">
+              <!-- O JS vai preencher aqui com cards de cada documento -->
+            </div>
+          </div>
+
+          <!-- ETAPAS -->
+          <div id="tab-etapas" class="hidden">
+            <p class="text-xs text-slate-500 mb-3">
+              Em cada card de etapa você pode ajustar <strong>rótulo</strong>,
+              <strong>status</strong> (pendente/andamento/concluída),
+              <strong>peso</strong> e datas. Ao salvar a etapa o sistema
+              recalcula automaticamente o <strong>progresso_total</strong> do
+              processo e isso aparece para o aluno na consulta por e-mail.
+            </p>
+            <div id="etapasBlock" class="space-y-4"></div>
+          </div>
+
+          <!-- UPLOADS -->
+          <div id="tab-uploads" class="hidden">
+            <p class="text-xs text-slate-500 mb-3">
+              Arquivos enviados pelo aluno (documentos, selfies, etc).
+            </p>
+            <div id="uploadsBlock" class="space-y-4"></div>
+          </div>
+
+          <!-- RASTREIO -->
+          <div id="tab-rastreio" class="hidden">
+            <p class="text-xs text-slate-500 mb-3">
+              Registros na tabela <code>rastreios</code>. Lembrando:
+              o código principal também é salvo em <code>processos.rastreio_codigo</code>
+              para aparecer no painel do aluno na etapa "Documentação Enviada".
+            </p>
+            <div id="rastreioBlock" class="space-y-4"></div>
+          </div>
+
+          <!-- META / IP / UTM -->
+          <div id="tab-meta" class="hidden">
+            <p class="text-xs text-slate-500 mb-3">
+              Dados técnicos do lead (IP, UTM, device, hashes, etc) direto de
+              <code>dados_global</code>.
+            </p>
+            <div id="metaBlock" class="space-y-4"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL EDITAR REGISTRO GENÉRICO -->
+  <dialog id="editDlg" class="w-[95vw] md:w-[70vw] rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl">
+    <form method="dialog" class="space-y-4">
+      <h3 id="editTitle" class="text-lg font-bold">Editar</h3>
+      <div id="editFields" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button class="btn-ghost px-4 py-2 rounded-lg" aria-label="Cancelar edição">Cancelar</button>
+        <button id="editSave" class="btn primary px-4 py-2 rounded-lg" aria-label="Salvar edição">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL CONFIRMAÇÃO -->
+  <dialog id="confirmDlg" class="w-[90vw] md:w-[26rem] rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl">
+    <form method="dialog" class="space-y-4">
+      <h3 id="confirmTitle" class="text-lg font-bold">Confirmar ação</h3>
+      <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-300">
+        Tem certeza?
+      </p>
+      <div class="mt-4 flex items-center justify-end gap-3">
+        <button value="no" class="btn-ghost px-4 py-2 rounded-lg" aria-label="Cancelar confirmação">Cancelar</button>
+        <button value="yes"
+                class="btn bg-red-600 text-white hover:bg-red-700 px-4 py-2 rounded-lg"
+                aria-label="Confirmar ação">
+          Confirmar
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- JS DO PAINEL ADMIN -->
+  <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

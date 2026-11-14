@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ empresa['nome'] }} - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-empresa">
+    <div>
+        <span class="selo {{ reputacao.selo_classe }}">{{ reputacao.selo }}</span>
+        <h1>{{ empresa['nome'] }}</h1>
+        <p class="empresa-meta">{{ empresa['categoria'] }} - {{ empresa['cidade'] }}</p>
+        {% if empresa['descricao'] %}
+            <p>{{ empresa['descricao'] }}</p>
+        {% endif %}
+    </div>
+    {% if usuario_atual and usuario_atual['tipo'] == 'consumidor' %}
+        <a href="{{ url_for('nova_reclamacao', empresa_id=empresa['id']) }}" class="btn btn-primario">Reclamar desta empresa</a>
+    {% endif %}
+</div>
+
+<div class="indicadores">
+    <div class="indicador">
+        <strong>{{ reputacao.total }}</strong>
+        <span>Reclamações recebidas</span>
+    </div>
+    <div class="indicador">
+        <strong>{% if reputacao.pct_respondidas is not none %}{{ reputacao.pct_respondidas }}%{% else %}-{% endif %}</strong>
+        <span>Respondidas</span>
+    </div>
+    <div class="indicador">
+        <strong>{% if reputacao.pct_resolvidas is not none %}{{ reputacao.pct_resolvidas }}%{% else %}-{% endif %}</strong>
+        <span>Problemas resolvidos</span>
+    </div>
+    <div class="indicador">
+        <strong>{% if reputacao.media_nota is not none %}{{ reputacao.media_nota }}{% else %}-{% endif %}</strong>
+        <span>Nota média (1 a 5)</span>
+    </div>
+</div>
+
+<section class="secao">
+    <h2 class="secao-titulo">Reclamações</h2>
+    {% if reclamacoes %}
+        <div class="grade">
+            {% for r in reclamacoes %}
+                <article class="cartao reclamacao-item">
+                    <span class="status status-{{ r['status'] }}">{{ STATUS_LABELS[r['status']] }}</span>
+                    <h3><a href="{{ url_for('ver_reclamacao', reclamacao_id=r['id']) }}">{{ r['titulo'] }}</a></h3>
+                    <p class="reclamacao-meta">Por {{ r['consumidor_nome'].split(' ')[0] }} em {{ r['criado_em'][:10] }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="vazio">Essa empresa ainda não recebeu reclamações.</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Fundo branco -->
+  <circle cx="50" cy="50" r="50" fill="#ffffff"/>
+
+  <!-- Cruz: 4 folhas lenticulares (amêndoa) formando um + orgânico.
+       Centro: (50, 55). Verde atrás, dourado na frente. -->
+
+  <!-- VERDE — braço inferior-esquerdo, folha grande (~8h) -->
+  <path d="M 50 55 Q 16 44 8 78 Q 42 88 50 55 Z" fill="#1a5c3a"/>
+
+  <!-- VERDE — braço superior-direito, folha média (~2h) -->
+  <path d="M 50 55 Q 56 22 88 20 Q 82 54 50 55 Z" fill="#1a5c3a"/>
+
+  <!-- DOURADO — braço superior, pétala principal simétrica (~12h) -->
+  <path d="M 50 55 Q 25 28 50 4 Q 75 28 50 55 Z" fill="#9e7a30"/>
+
+  <!-- DOURADO — haste inferior, folha pequena (~6h) -->
+  <path d="M 50 55 Q 38 73 50 90 Q 62 73 50 55 Z" fill="#9e7a30"/>
+
+</svg>

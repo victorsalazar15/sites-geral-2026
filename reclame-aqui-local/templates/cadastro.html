@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cadastro - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<h1 class="secao-titulo">Criar conta</h1>
+
+<form class="formulario" method="post" action="{{ url_for('cadastro') }}">
+    <div class="hp-campo" aria-hidden="true">
+        <label for="hp-website-cad">Não preencha este campo</label>
+        <input type="text" name="website" id="hp-website-cad" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="campo">
+        <label for="tipo">Tipo de conta</label>
+        <select name="tipo" id="tipo" onchange="alternarEmpresa()">
+            <option value="consumidor" {% if form.get('tipo', 'consumidor') == 'consumidor' %}selected{% endif %}>Consumidor</option>
+            <option value="empresa" {% if form.get('tipo') == 'empresa' %}selected{% endif %}>Empresa</option>
+        </select>
+    </div>
+
+    <div class="campo">
+        <label for="nome">Seu nome completo</label>
+        <input type="text" name="nome" id="nome" required value="{{ form.get('nome', '') }}">
+    </div>
+
+    <div class="campo">
+        <label for="email">E-mail</label>
+        <input type="email" name="email" id="email" required value="{{ form.get('email', '') }}">
+    </div>
+
+    <div class="campo">
+        <label for="senha">Senha</label>
+        <input type="password" name="senha" id="senha" required minlength="6">
+        <span class="campo-dica">Mínimo de 6 caracteres.</span>
+    </div>
+
+    <fieldset class="campo-grupo" id="dados-empresa" style="display: none;">
+        <legend>Dados da empresa</legend>
+        <div class="campo">
+            <label for="empresa_nome">Nome da empresa</label>
+            <input type="text" name="empresa_nome" id="empresa_nome" value="{{ form.get('empresa_nome', '') }}">
+        </div>
+        <div class="campo">
+            <label for="empresa_categoria">Categoria</label>
+            <select name="empresa_categoria" id="empresa_categoria">
+                <option value="">Selecione</option>
+                {% for c in categorias %}
+                    <option value="{{ c }}" {% if form.get('empresa_categoria') == c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="campo">
+            <label for="empresa_cidade">Cidade</label>
+            <input type="text" name="empresa_cidade" id="empresa_cidade" value="{{ form.get('empresa_cidade', '') }}">
+        </div>
+        <div class="campo">
+            <label for="empresa_descricao">Descrição (opcional)</label>
+            <textarea name="empresa_descricao" id="empresa_descricao">{{ form.get('empresa_descricao', '') }}</textarea>
+        </div>
+    </fieldset>
+
+    <div>
+        <button type="submit" class="btn btn-primario">Criar conta</button>
+    </div>
+    <p>Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+</form>
+
+<script>
+function alternarEmpresa() {
+    var tipo = document.getElementById("tipo").value;
+    document.getElementById("dados-empresa").style.display =
+        tipo === "empresa" ? "grid" : "none";
+}
+alternarEmpresa();
+</script>
+{% endblock %}

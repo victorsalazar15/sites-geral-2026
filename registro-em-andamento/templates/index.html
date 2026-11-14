@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Consultar protocolo{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="hero-selo">Acompanhamento em tempo real</span>
+    <h1>Acompanhe sua solicitação de registro</h1>
+    <p class="hero-sub">
+      Informe o número do protocolo recebido para visualizar em que etapa a sua
+      solicitação se encontra.
+    </p>
+
+    <form class="busca" method="get" action="{{ url_for('acompanhar') }}" novalidate>
+      <div class="busca-campo">
+        <label for="protocolo">Número do protocolo</label>
+        <input id="protocolo" name="protocolo" type="text"
+               autocomplete="off" spellcheck="false" placeholder="PR1008802026"
+               value="{{ valor or '' }}" required>
+      </div>
+      <button class="btn btn-primario" type="submit">
+        <svg viewBox="0 0 20 20" class="ico" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M13.2 13.2L17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span>Acompanhar</span>
+      </button>
+    </form>
+
+    {% if erro %}
+    <p class="hero-erro" role="alert">{{ erro }}</p>
+    {% endif %}
+
+    <p class="hero-dica">
+      O número do protocolo é enviado ao concluir a solicitação, no formato
+      <span class="mono">PRxxxxxxxxxx</span>.
+    </p>
+  </div>
+</section>
+{% endblock %}

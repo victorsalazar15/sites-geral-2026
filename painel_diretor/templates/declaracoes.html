@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title></title>
+
+<link rel="stylesheet" href="{{ url_for('aluno_static.aluno_static', filename='css/declaracoes.css') }}?v={{ cache_bust }}">
+
+</head>
+
+<body class="{{ 'pdf-mode' if pdf_mode else '' }}">
+
+<!-- TOOLBAR -->
+<header class="toolbar no-print">
+  <div class="left">
+    <button onclick="history.back()" class="btn btn-outline">Voltar</button>
+  </div>
+
+  <div class="right">
+    <button onclick="gerarPDF()" class="btn">Gerar agora</button>
+  </div>
+</header>
+
+<main class="documento">
+
+  <!-- TOPO -->
+  <div class="topo">
+
+    <div class="logo-box">
+      <img src="{{ logo_ies or '/aluno/static/img/estacio-logo.webp' }}" alt="Logo">
+    </div>
+
+    <div class="instituicao">
+      {{ instituicao }}
+    </div>
+
+    <div class="endereco">
+      {{ endereco_universidade }}
+    </div>
+
+  </div>
+
+  <!-- TÍTULO -->
+  <div class="titulo">DECLARAÇÃO</div>
+
+  <!-- TEXTO -->
+  <div class="texto">
+
+    <p>
+      Declaramos que <b>{{ nome }}</b>,
+      matrícula {{ matricula or codigo_consulta }},
+      CPF {{ cpf }},
+      concluiu o curso de <b>{{ curso_superior }}</b>,
+      na {{ instituicao }}
+      {% if modalidade_curso %}, na modalidade {{ modalidade_curso }}{% endif %}.
+    </p>
+
+    <p>
+      O curso
+      {% if data_inicio_curso %}
+        teve início em {{ data_inicio_curso }}
+      {% endif %}
+      e término em {{ data_conclusao_formatada }}
+      {% if carga_horaria %}
+        , com carga horária de {{ carga_horaria }} horas
+      {% endif %}.
+    </p>
+
+    <div class="mec">
+      {{ reconhecimento_mec | replace('\n','<br>') | safe }}
+    </div>
+
+    <p class="lei">
+      Art. 35 Decreto 5.773/06 (Redação dada pelo Art.2 Decreto 6.303/07).
+    </p>
+
+    <p>
+      Por ser verdade, firmamos a presente.
+    </p>
+
+  </div>
+
+  <!-- RODAPÉ -->
+  <div class="rodape">
+
+    <div class="local-data">
+      {{ cidade_conclusao_superior }}{% if estado_sigla %} - {{ estado_sigla }}{% endif %},
+      {{ data_registro_formatada }}
+    </div>
+
+    <div class="assinatura">
+    
+      <div class="img-assinatura">
+        <img src="/aluno/static/img/assinatura_secretario.png" alt="Assinatura">
+      </div>
+    
+      <div class="cargo">
+        SECRETÁRIA SETORIAL DE ALUNOS
+      </div>
+    
+    </div>
+
+    <!-- VALIDAÇÃO -->
+    <div class="validacao">
+      <p>
+        Para verificação da autenticidade deste documento, informe o código abaixo nos canais oficiais da instituição.
+      </p>
+
+      <p>
+        Código de validação:
+        <strong>{{ codigo_consulta }}</strong>
+      </p>
+    </div>
+
+    <!-- QR -->
+    <div class="qr">
+      <img src="{{ url_validacao_qr_img_local or url_validacao_qr_proxy }}">
+    </div>
+
+  </div>
+
+</main>
+
+<!-- JS SÓ PARA BOTÃO -->
+<script>
+function gerarPDF() {
+  const userId = new URLSearchParams(window.location.search).get("user_id");
+
+  fetch("/aluno/declaracoes/api/pdf_static", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: new URLSearchParams({ user_id: userId })
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      window.open(data.pdf, "_blank");
+    } else {
+      alert("Erro ao gerar PDF");
+    }
+  });
+}
+</script>
+
+</body>
+</html>

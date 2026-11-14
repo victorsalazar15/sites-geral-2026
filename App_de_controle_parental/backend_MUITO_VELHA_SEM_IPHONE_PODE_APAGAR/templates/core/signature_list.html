@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Assinaturas — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar para {{ device.name }}</a>
+<h1 class="h4 mt-2 mb-3">Assinaturas digitais — {{ device.name }}</h1>
+
+{% if not signatures %}
+<p class="text-muted">Nenhuma assinatura registrada ainda.</p>
+{% else %}
+<table class="table table-bordered bg-white">
+    <thead>
+        <tr>
+            <th>Assinado em</th>
+            <th>Nome completo</th>
+            <th>CPF</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for signature in signatures %}
+        <tr>
+            <td class="text-nowrap">{{ signature.signed_at }}</td>
+            <td>{{ signature.full_name }}</td>
+            <td>{{ signature.cpf }}</td>
+            <td class="text-end">
+                <a href="{% url 'signature_detail' device.id signature.id %}" class="btn btn-sm btn-outline-primary">Ver</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+{% endblock %}

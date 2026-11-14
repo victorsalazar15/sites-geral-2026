@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block titulo %}Saques{% endblock %}
+{% block cabecalho %}Saques{% endblock %}
+
+{% block conteudo %}
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Saques pendentes</div>
+        <div class="valor {{ 'aviso' if pendentes }}">{{ pendentes }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Valor a transferir</div>
+        <div class="valor aviso">R$ {{ total_pendente | moeda }}</div>
+    </div>
+</div>
+
+<form class="filtros" method="get" action="/saques">
+    <div class="campo">
+        <label for="status">Status</label>
+        <select id="status" name="status" onchange="this.form.submit()">
+            <option value="">Todos</option>
+            <option value="solicitado" {{ 'selected' if status == 'solicitado' }}>Solicitados</option>
+            <option value="pago" {{ 'selected' if status == 'pago' }}>Pagos</option>
+            <option value="recusado" {{ 'selected' if status == 'recusado' }}>Recusados</option>
+        </select>
+    </div>
+    <button type="submit" class="btn">Filtrar</button>
+    {% if status %}<a href="/saques" class="btn">Limpar</a>{% endif %}
+</form>
+
+<div class="painel">
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Solicitado</th>
+            <th>Cliente</th>
+            <th class="num">Valor</th>
+            <th>Destino</th>
+            <th>Status</th>
+            <th>Acao</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for s in saques %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.solicitado_em | data }}</td>
+                <td>
+                    <a href="/clientes/{{ s.cliente_id }}">{{ s.cliente.nome }}</a>
+                    <div style="font-size:11px;color:var(--texto-fraco)">{{ s.cliente.cpf }}</div>
+                </td>
+                <td class="num">R$ {{ s.valor | moeda }}</td>
+                <td style="font-size:12px">{{ s.destino_descricao }}</td>
+                <td>
+                    <span class="tag tag-{{ s.status.value }}">{{ s.status.rotulo }}</span>
+                    {% if s.comprovante %}
+                        <div style="font-size:11px;color:var(--texto-fraco);margin-top:3px">
+                            {{ s.comprovante }}
+                        </div>
+                    {% endif %}
+                    {% if s.observacoes %}
+                        <div style="font-size:11px;color:var(--texto-fraco);margin-top:3px">
+                            {{ s.observacoes }}
+                        </div>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if s.status.value == 'solicitado' %}
+                        <form method="post" action="/saques/{{ s.id }}/pagar" class="form-inline"
+                              onsubmit="return confirm('Confirma que a transferencia ja foi feita?');">
+                            <input type="text" name="comprovante" placeholder="ID da transferencia"
+                                   style="width:150px">
+                            <button type="submit" class="btn btn-mini btn-primario">Marcar pago</button>
+                        </form>
+                        <form method="post" action="/saques/{{ s.id }}/recusar" class="form-inline"
+                              style="margin-top:6px">
+                            <input type="text" name="motivo" placeholder="Motivo da recusa"
+                                   style="width:150px" required>
+                            <button type="submit" class="btn btn-mini btn-perigo">Recusar</button>
+                        </form>
+                    {% else %}
+                        <span style="color:var(--texto-fraco);font-size:12px">
+                            {{ s.processado_em | data if s.processado_em else '-' }}
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7" class="vazio">Nenhum saque solicitado.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

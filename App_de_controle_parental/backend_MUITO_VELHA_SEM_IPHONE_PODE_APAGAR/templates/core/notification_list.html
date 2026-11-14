@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Notificações — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'device_detail' device.id %}" class="small">&larr; Voltar para {{ device.name }}</a>
+<h1 class="h4 mt-2 mb-3">Notificações / E-mails — {{ device.name }}</h1>
+
+<form method="get" class="mb-3">
+    <div class="input-group" style="max-width: 400px;">
+        <input type="text" name="q" class="form-control" placeholder="Buscar app, título ou texto" value="{{ query }}">
+        <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+    </div>
+</form>
+
+{% if not page.object_list %}
+<p class="text-muted">Nenhuma notificação registrada.</p>
+{% else %}
+<table class="table table-bordered bg-white align-middle">
+    <thead>
+        <tr>
+            <th>Data/Hora</th>
+            <th>App</th>
+            <th>Título</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for group in page.object_list %}
+        <tr>
+            <td class="text-nowrap">{{ group.latest }}</td>
+            <td>{{ group.source_app }}</td>
+            <td>{{ group.title|default:"—" }}</td>
+            <td class="text-end text-nowrap">
+                {% if group.count > 1 %}
+                    <span class="badge bg-secondary me-1">&times;{{ group.count }}</span>
+                {% endif %}
+                <button class="btn btn-sm btn-outline-primary" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#detail-{{ forloop.counter }}">
+                    Detalhes
+                </button>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="4" class="p-0 border-0">
+                <div class="collapse" id="detail-{{ forloop.counter }}">
+                    <div class="p-3 bg-light border-bottom">
+                        {% if group.count > 1 %}
+                        <p class="mb-2 small text-muted">Recebida {{ group.count }} vezes — cada uma abaixo:</p>
+                        {% endif %}
+                        {% for occurrence in group.occurrences %}
+                        <div class="mb-3 pb-3 {% if not forloop.last %}border-bottom{% endif %}">
+                            <p class="mb-1 small text-muted">{{ occurrence.posted_at }}</p>
+                            <p class="mb-2"><strong>Texto completo:</strong><br>{{ occurrence.text|default:"—"|linebreaksbr }}</p>
+                            {% if occurrence.sub_text %}
+                            <p class="mb-0"><strong>Informação adicional (conta/remetente):</strong> {{ occurrence.sub_text }}</p>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        {% if page.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}&q={{ query }}">Anterior</a></li>
+        {% endif %}
+        <li class="page-item disabled"><span class="page-link">Página {{ page.number }} de {{ page.paginator.num_pages }}</span></li>
+        {% if page.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&q={{ query }}">Próxima</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ reclamacao['titulo'] }} - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<article class="cartao">
+    <span class="status status-{{ reclamacao['status'] }}">{{ STATUS_LABELS[reclamacao['status']] }}</span>
+    <h1>{{ reclamacao['titulo'] }}</h1>
+    <p class="reclamacao-meta">
+        Contra <a href="{{ url_for('pagina_empresa', empresa_id=reclamacao['emp_id']) }}">{{ reclamacao['empresa_nome'] }}</a>
+        - por {{ reclamacao['consumidor_nome'].split(' ')[0] }} em {{ reclamacao['criado_em'][:16] }}
+    </p>
+    <p style="margin-top: 12px; white-space: pre-line;">{{ reclamacao['descricao'] }}</p>
+    {% if reclamacao['nota'] %}
+        <p class="reclamacao-meta" style="margin-top: 10px;">
+            Avaliação do consumidor: nota {{ reclamacao['nota'] }} de 5.
+        </p>
+    {% endif %}
+</article>
+
+<section class="conversa">
+    {% for resp in respostas %}
+        <div class="mensagem {% if resp['autor_tipo'] == 'empresa' %}mensagem-empresa{% else %}mensagem-consumidor{% endif %}">
+            <div class="mensagem-cabecalho">
+                <span class="mensagem-autor">
+                    {{ resp['autor_nome'] }}
+                    {% if resp['autor_tipo'] == 'empresa' %}(empresa){% else %}(consumidor){% endif %}
+                </span>
+                <span>{{ resp['criado_em'][:16] }}</span>
+            </div>
+            <p style="white-space: pre-line;">{{ resp['texto'] }}</p>
+        </div>
+    {% endfor %}
+</section>
+
+{% if pode_responder %}
+<section class="secao" style="margin-top: 24px;">
+    <h2 class="secao-titulo">Responder</h2>
+    <form class="formulario" method="post" action="{{ url_for('responder', reclamacao_id=reclamacao['id']) }}">
+        <div class="campo">
+            <textarea name="texto" required placeholder="Escreva sua mensagem"></textarea>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primario">Enviar mensagem</button>
+        </div>
+    </form>
+</section>
+{% endif %}
+
+{% if pode_finalizar %}
+<section class="secao" style="margin-top: 24px;">
+    <h2 class="secao-titulo">Finalizar reclamação</h2>
+    <form class="formulario cartao" method="post" action="{{ url_for('finalizar_reclamacao', reclamacao_id=reclamacao['id']) }}">
+        <div class="campo">
+            <label>O seu problema foi resolvido?</label>
+            <div class="avaliacao-opcoes">
+                <label><input type="radio" name="resolvida" value="sim" required> Sim, foi resolvido</label>
+                <label><input type="radio" name="resolvida" value="nao"> Não foi resolvido</label>
+            </div>
+        </div>
+        <div class="campo">
+            <label>Qual nota você dá para o atendimento? (1 = péssimo, 5 = ótimo)</label>
+            <div class="avaliacao-opcoes">
+                {% for n in range(1, 6) %}
+                    <label><input type="radio" name="nota" value="{{ n }}" required> {{ n }}</label>
+                {% endfor %}
+            </div>
+        </div>
+        <div>
+            <button type="submit" class="btn btn-primario">Enviar avaliação</button>
+        </div>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

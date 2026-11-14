@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apostila de Haia e Tradução Juramentada | Assessoria Completa de Documentos</title>
+<meta name="description" content="Apostilamento de Haia e tradução juramentada para Portugal, Estados Unidos, Espanha e mais de 120 países. Assessoria completa em diplomas, certidões e procurações. Fale agora pelo WhatsApp.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ site_url }}/">
+<meta name="theme-color" content="#0b3d5c">
+
+{% set img = {
+  'hero':   url_for('static', filename='img/apostila-traducao-hero.webp'),
+  'cnj':    url_for('static', filename='img/como-fica-seu-documento.webp'),
+  'faixa':  url_for('static', filename='img/traducao-juramentada-faixa.webp'),
+  'selos':  url_for('static', filename='img/tradutor-publico-juramentado.webp'),
+  'forms':  url_for('static', filename='img/formularios-apostila.webp')
+} %}
+
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='img/icon-192.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+<link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Apostila de Haia">
+<meta property="og:title" content="Apostila de Haia e Tradução Juramentada | Assessoria Completa">
+<meta property="og:description" content="Apostilamento e tradução juramentada para Portugal, EUA, Espanha e mais de 120 países. Documento aceito no exterior, sem burocracia.">
+<meta property="og:url" content="{{ site_url }}/">
+<meta property="og:image" content="{{ site_url }}{{ img.hero }}">
+<meta property="og:image:width" content="668">
+<meta property="og:image:height" content="665">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site_url }}{{ img.hero }}">
+
+<link rel="preload" as="image" href="{{ img.hero }}">
+
+{% if google.ativo %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ google.tags[0] }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+{%- for t in google.tags %}
+  gtag('config', '{{ t }}');
+{%- endfor %}
+</script>
+{% endif %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ site_url }}/#servico",
+      "name": "Apostila de Haia e Tradução Juramentada",
+      "description": "Assessoria completa em apostilamento de Haia e tradução juramentada de documentos para uso no exterior.",
+      "url": "{{ site_url }}/",
+      "image": "{{ site_url }}{{ img.hero }}",
+      "areaServed": { "@type": "Country", "name": "Brasil" },
+      "availableLanguage": ["pt-BR", "en", "es"],
+      "serviceType": ["Apostilamento de Haia", "Tradução juramentada", "Assessoria documental para o exterior"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ site_url }}/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "O que é a Apostila de Haia?",
+          "acceptedAnswer": { "@type": "Answer", "text": "É um selo emitido em cartório que comprova a autenticidade de um documento brasileiro para que ele tenha validade legal nos países que assinaram a Convenção de Haia. Com a apostila, o documento é aceito no exterior sem precisar passar por consulado." } },
+        { "@type": "Question", "name": "Qual a diferença entre apostila e tradução juramentada?",
+          "acceptedAnswer": { "@type": "Answer", "text": "São coisas diferentes e geralmente as duas são necessárias. A apostila atesta que o documento é autêntico; a tradução juramentada põe o conteúdo no idioma do país de destino com fé pública." } },
+        { "@type": "Question", "name": "Quais documentos podem ser apostilados?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Diplomas, históricos escolares, certidões de nascimento, casamento e óbito, procurações, antecedentes criminais, carteira de vacinação, contratos e documentos empresariais, entre outros." } },
+        { "@type": "Question", "name": "A apostila vale para qualquer país?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Vale para os mais de 120 países signatários da Convenção de Haia, incluindo Portugal, Estados Unidos, Espanha, Itália e Alemanha. Para países que não assinaram, o caminho é a legalização consular." } },
+        { "@type": "Question", "name": "Quanto tempo demora?",
+          "acceptedAnswer": { "@type": "Answer", "text": "O apostilamento costuma sair em poucos dias úteis. A tradução juramentada depende do volume e do idioma. Informamos o prazo antes de você fechar qualquer coisa." } },
+        { "@type": "Question", "name": "Preciso ir presencialmente?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Não. Atendemos todo o Brasil de forma remota. Você envia os documentos, cuidamos do processo e devolvemos tudo pronto." } },
+        { "@type": "Question", "name": "A apostila vence?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A apostila em si não tem prazo de validade. O que pode vencer é o documento apostilado: certidões costumam ser aceitas com no máximo 90 dias de emissão." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  --azul:#0b3d5c; --azul-claro:#12648f; --azul-fraco:#e8f2f8; --azul-escuro:#08283b;
+  --texto:#16232c; --suave:#5a6b77; --linha:#dce6ed;
+  --verde:#1f9d55; --verde-escuro:#177a41; --dourado:#c8961e;
+  --areia:#f7f9fb; --branco:#fff;
+  --raio:14px; --largura:1140px;
+  --sombra:0 18px 50px rgba(11,61,92,.13);
+  --sombra-forte:0 26px 70px rgba(11,61,92,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  color:var(--texto);background:var(--branco);line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+/* .wrap e .topo dividem o MESMO elemento (<div class="wrap topo">). Por isso
+   .wrap so mexe no padding horizontal em longhand: com o shorthand "padding",
+   a regra que viesse por ultimo zerava o padding vertical do topo. */
+.wrap{max-width:var(--largura);margin:0 auto;padding-left:22px;padding-right:22px}
+h1,h2,h3{line-height:1.25;color:var(--azul)}
+h1{font-size:clamp(1.9rem,4.4vw,3.1rem);letter-spacing:-.5px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:14px}
+h3{font-size:1.12rem;margin-bottom:8px}
+p{margin-bottom:14px}
+section{padding:70px 0;border-bottom:1px solid var(--linha);position:relative}
+.sub{color:var(--suave);max-width:65ch}
+img{max-width:100%;height:auto;display:block}
+
+/* ---- animacao de entrada ---- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .flutuando{animation:none !important}
+  html{scroll-behavior:auto}
+}
+
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);
+}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:12px;padding-bottom:12px}
+/* Marca em duas linhas: o nome principal e, abaixo e menor, o complemento.
+   Em uma linha so, "Apostila de Haia e traducao juramentada" quebrava feio no
+   celular ou espremia o resto do topo. */
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.marca img{width:34px;height:34px;flex:none}
+.marca-texto{display:flex;flex-direction:column;line-height:1.16;min-width:0}
+.marca-texto strong{color:var(--azul);font-weight:700;font-size:1.02rem;letter-spacing:-.2px;white-space:nowrap}
+.marca-texto small{color:var(--suave);font-weight:600;font-size:.72rem;white-space:nowrap}
+/* texto do botao muda conforme a largura, em vez de encolher a fonte */
+.so-mobile{display:none}
+@media(max-width:640px){.so-desktop{display:none}.so-mobile{display:inline}}
+.menu{display:flex;gap:22px}
+.menu a{color:var(--suave);text-decoration:none;font-size:.94rem;font-weight:500;position:relative}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--azul-claro);transition:width .25s ease}
+.menu a:hover{color:var(--azul)}
+.menu a:hover::after{width:100%}
+@media(max-width:1040px){.menu{display:none}}
+
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:999px;
+  font-weight:700;text-decoration:none;font-size:1rem;border:2px solid transparent;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-zap{background:var(--verde);color:#fff;box-shadow:0 6px 20px rgba(31,157,85,.34)}
+.btn-zap:hover{background:var(--verde-escuro);box-shadow:0 12px 30px rgba(31,157,85,.42)}
+.btn-linha{border-color:var(--azul);color:var(--azul)}
+.btn-linha:hover{background:var(--azul);color:#fff}
+.btn-claro{border-color:rgba(255,255,255,.6);color:#fff}
+.btn-claro:hover{background:#fff;color:var(--azul)}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+
+/* ---- hero ---- */
+.hero{
+  background:
+    radial-gradient(1000px 480px at 78% 18%, #d5e9f5 0%, transparent 62%),
+    linear-gradient(165deg,var(--azul-fraco) 0%,#fff 60%);
+  padding:74px 0 66px;border-bottom:1px solid var(--linha);overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+.selo{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linha);
+  color:var(--azul);font-size:.83rem;font-weight:600;padding:7px 15px;border-radius:999px;margin-bottom:20px;
+  box-shadow:0 3px 10px rgba(11,61,92,.06);
+}
+.ponto{width:8px;height:8px;border-radius:50%;background:var(--verde);flex:none;
+  box-shadow:0 0 0 0 rgba(31,157,85,.6);animation:pulsa 2.4s infinite}
+@keyframes pulsa{
+  0%{box-shadow:0 0 0 0 rgba(31,157,85,.55)}
+  70%{box-shadow:0 0 0 9px rgba(31,157,85,0)}
+  100%{box-shadow:0 0 0 0 rgba(31,157,85,0)}
+}
+.hero p.lead{font-size:1.14rem;color:var(--suave);max-width:56ch;margin:18px 0 26px}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.confia{display:flex;gap:26px;flex-wrap:wrap;margin-top:32px;padding-top:26px;border-top:1px solid var(--linha)}
+.confia div{min-width:118px}
+.confia strong{display:block;font-size:1.5rem;color:var(--azul);line-height:1.2}
+.confia span{font-size:.85rem;color:var(--suave)}
+
+.palco{position:relative;display:flex;justify-content:center}
+.palco::before{
+  content:"";position:absolute;inset:6% 8% 10%;border-radius:50%;
+  background:radial-gradient(circle,rgba(18,100,143,.30),transparent 68%);
+  filter:blur(42px);z-index:0;
+}
+.palco img{position:relative;z-index:1;border-radius:var(--raio);border:1px solid var(--linha);
+  box-shadow:var(--sombra-forte);background:#fff}
+.flutuando{animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+.etiqueta{
+  position:absolute;z-index:3;background:rgba(255,255,255,.97);border:1px solid var(--linha);border-radius:11px;
+  padding:9px 14px;font-size:.82rem;font-weight:600;color:var(--azul);
+  box-shadow:0 10px 26px rgba(11,61,92,.17);display:flex;align-items:center;gap:8px;white-space:nowrap;
+}
+.etiqueta.a{top:8%;left:-4%}
+.etiqueta.b{bottom:16%;right:-4%}
+@media(max-width:1100px){.etiqueta.a{left:2%}.etiqueta.b{right:2%}}
+@media(max-width:560px){.etiqueta{display:none}}
+.pastilha{width:8px;height:8px;border-radius:50%;flex:none}
+.pastilha.ouro{background:var(--dourado)}
+.pastilha.verde{background:var(--verde)}
+
+.legenda{margin-top:12px;font-size:.82rem;color:var(--suave);text-align:center}
+
+/* ---- grades ---- */
+.grade{display:grid;gap:22px;margin-top:34px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:980px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--areia);border:1px solid var(--linha);border-radius:var(--raio);padding:26px;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sombra);border-color:#c6dcea}
+.card .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(140deg,var(--azul),var(--azul-claro));
+  display:flex;align-items:center;justify-content:center;margin-bottom:15px;box-shadow:0 6px 16px rgba(11,61,92,.24)}
+.card p{color:var(--suave);font-size:.95rem;margin:0}
+
+/* ---- moldura de imagem reutilizavel ---- */
+.moldura{position:relative;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);
+  box-shadow:var(--sombra);background:#fff}
+.moldura img{transition:transform .55s ease}
+.moldura:hover img{transform:scale(1.045)}
+.moldura .brilho{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%);
+  transform:translateX(-115%);
+}
+.moldura:hover .brilho{transform:translateX(115%);transition:transform 1s ease}
+
+/* ---- secao explicativa ---- */
+.explica{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center;margin-top:32px}
+/* Variantes de proporcao. Ficam em CLASSE, nunca em style="" inline: estilo inline
+   vence media query, e era exatamente isso que mantinha duas colunas no celular,
+   espremendo o texto em uma palavra por linha. */
+@media(min-width:941px){
+  .explica.img-maior{grid-template-columns:1.12fr .88fr}
+  .explica.texto-maior{grid-template-columns:1.05fr .95fr}
+}
+@media(max-width:940px){.explica{grid-template-columns:1fr;gap:30px}}
+.lista-num{list-style:none;counter-reset:n}
+.lista-num li{position:relative;padding:0 0 22px 54px;counter-increment:n}
+.lista-num li::before{
+  content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;
+  background:var(--azul-fraco);color:var(--azul);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.95rem;border:1px solid #c6dcea;
+}
+.lista-num strong{display:block;color:var(--azul);margin-bottom:2px}
+.lista-num span{color:var(--suave);font-size:.95rem}
+
+/* ---- faixa larga com imagem ---- */
+.faixa{
+  position:relative;padding:0;border:0;min-height:290px;display:flex;align-items:center;
+  background-size:cover;background-position:center;background-attachment:scroll;
+}
+.faixa::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(8,40,59,.95) 0%,rgba(8,40,59,.82) 42%,rgba(8,40,59,.35) 100%)}
+.faixa .wrap{position:relative;z-index:2;padding-top:56px;padding-bottom:56px}
+.faixa h2{color:#fff;max-width:20ch}
+.faixa p{color:#c9dfee;max-width:52ch}
+
+/* ---- comparativo ---- */
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+@media(max-width:760px){.compara{grid-template-columns:1fr}}
+.col-comp{border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:#fff;
+  transition:transform .2s ease,box-shadow .2s ease}
+.col-comp:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.col-comp .titulo{background:linear-gradient(135deg,var(--azul),#0f5077);color:#fff;padding:16px 22px;font-weight:700}
+.col-comp.trad .titulo{background:linear-gradient(135deg,var(--azul-claro),#1a7cb0)}
+.col-comp .corpo{padding:20px 22px}
+.col-comp .corpo p{font-size:.95rem;color:var(--suave)}
+.col-comp .corpo p:last-child{margin-bottom:0}
+
+.lista-check{list-style:none}
+.lista-check li{display:flex;gap:11px;align-items:flex-start;padding:9px 0;font-size:.96rem;border-bottom:1px dashed var(--linha)}
+.lista-check li:last-child{border-bottom:0}
+.lista-check svg{flex:none;margin-top:3px}
+
+.passos{counter-reset:p;display:grid;gap:20px;margin-top:38px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.passos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.passos{grid-template-columns:1fr}}
+.passo{position:relative;padding:28px 22px 22px;background:#fff;border:1px solid var(--linha);border-radius:var(--raio);
+  transition:transform .2s ease,box-shadow .2s ease}
+.passo:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+.passo::before{
+  counter-increment:p;content:counter(p);position:absolute;top:-16px;left:22px;
+  width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,var(--azul),var(--azul-claro));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;
+  box-shadow:0 6px 16px rgba(11,61,92,.28);
+}
+.passo h3{margin-top:8px}
+.passo p{color:var(--suave);font-size:.93rem;margin:0}
+
+.paises{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+.pais{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:9px 18px;font-size:.93rem;
+  font-weight:600;color:var(--azul);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.pais:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(11,61,92,.12);border-color:#b9d4e6}
+
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+@media(max-width:860px){.docs{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.docs{grid-template-columns:1fr}}
+.doc{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--linha);border-radius:10px;
+  padding:14px 16px;font-size:.95rem;font-weight:500;transition:transform .15s ease,box-shadow .15s ease}
+.doc:hover{transform:translateX(4px);box-shadow:0 6px 16px rgba(11,61,92,.10)}
+.doc svg{flex:none}
+
+details{background:var(--areia);border:1px solid var(--linha);border-radius:12px;margin-bottom:12px;overflow:hidden;
+  transition:border-color .2s ease}
+details[open]{border-color:#b9d4e6}
+summary{cursor:pointer;padding:18px 22px;font-weight:650;color:var(--azul);list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--azul-claro);flex:none;line-height:1;
+  transition:transform .2s ease}
+details[open] summary::after{content:"\2212"}
+details .corpo{padding:0 22px 20px;color:var(--suave);font-size:.96rem}
+
+/* ---- cta final ---- */
+.cta{border:0;color:#fff;position:relative;text-align:center;overflow:hidden;
+  background:linear-gradient(135deg,var(--azul-escuro) 0%,var(--azul) 55%,#0f5077 100%)}
+.cta .fundo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.13;
+  filter:grayscale(1)}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{color:#fff}
+.cta p{color:#c9dfee;max-width:60ch;margin:0 auto 28px}
+
+footer{background:var(--azul-escuro);color:#9db8ca;padding:46px 0 30px;font-size:.9rem}
+footer a{color:#cfe3f0;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.rodape-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;margin-bottom:30px}
+@media(max-width:760px){.rodape-grid{grid-template-columns:1fr;gap:24px}}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+footer ul{list-style:none}
+footer li{margin-bottom:7px}
+.legal{border-top:1px solid #14405c;padding-top:18px;font-size:.82rem;color:#7fa0b5}
+
+.flutua{
+  position:fixed;right:20px;bottom:20px;z-index:60;display:inline-flex;align-items:center;gap:10px;
+  background:var(--verde);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;
+  border-radius:999px;box-shadow:0 10px 30px rgba(31,157,85,.45);font-size:.97rem;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.flutua:hover{background:var(--verde-escuro);transform:translateY(-3px);box-shadow:0 16px 38px rgba(31,157,85,.5)}
+@media(max-width:520px){.flutua span{display:none}.flutua{padding:16px;border-radius:50%}}
+.aviso-sem-contato{background:#fff4e5;border:1px solid #f0c48a;color:#7a4b06;padding:14px 18px;border-radius:10px;margin-top:18px;font-size:.92rem}
+
+/* =========================================================================
+   MOBILE
+   A maior parte do acesso vem de celular, entao daqui pra baixo cada bloco e
+   ajustado explicitamente em vez de so herdar o layout de desktop encolhido.
+   ========================================================================= */
+.acoes-topo{display:flex;align-items:center;gap:12px;flex:none}
+
+/* Menu: tres tracos em escada, sem moldura em volta.
+   Os tracos sao posicionados em absoluto (nao em flex) porque so assim o X do
+   estado aberto fecha certinho: os dois tracos das pontas vao para a MESMA
+   coordenada e giram sobre o proprio centro. Com flex+translate o X saia torto. */
+.abrir-menu{
+  display:none;position:relative;background:none;border:0;padding:0;cursor:pointer;
+  width:44px;height:44px;flex:none;-webkit-tap-highlight-color:transparent;
+}
+.abrir-menu span{
+  position:absolute;right:9px;height:2px;border-radius:2px;background:var(--azul);
+  transition:width .3s cubic-bezier(.22,1,.36,1),
+             top .3s cubic-bezier(.22,1,.36,1),
+             transform .3s cubic-bezier(.22,1,.36,1),
+             opacity .18s ease;
+}
+.abrir-menu span:nth-child(1){top:15px;width:26px}
+.abrir-menu span:nth-child(2){top:21px;width:19px}
+.abrir-menu span:nth-child(3){top:27px;width:13px}
+.abrir-menu:hover span{width:26px}
+
+/* aberto: o do meio some e os das pontas se cruzam no centro exato */
+.abrir-menu[aria-expanded="true"] span:nth-child(1){top:21px;width:24px;transform:rotate(45deg)}
+.abrir-menu[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(0)}
+.abrir-menu[aria-expanded="true"] span:nth-child(3){top:21px;width:24px;transform:rotate(-45deg)}
+
+@media(max-width:1040px){
+  /* o menu sumia por completo abaixo dessa largura: o visitante de celular
+     ficava sem navegacao nenhuma. Agora vira painel sanfonado. */
+  .abrir-menu{display:block}
+  /* Painel desce de cima para baixo e recolhe de baixo para cima.
+     max-height sozinho dava um efeito duro; junto com transform-origin no topo
+     e opacidade o movimento fica continuo. A curva (.22,1,.36,1) desacelera no
+     fim, que e o que da a sensacao de coisa moderna. */
+  .menu{
+    display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--linha);
+    box-shadow:0 22px 48px rgba(11,61,92,.16);
+    transform-origin:top;transform:scaleY(.97) translateY(-10px);
+    opacity:0;visibility:hidden;pointer-events:none;max-height:0;overflow:hidden;
+    transition:opacity .22s ease,
+               transform .34s cubic-bezier(.22,1,.36,1),
+               max-height .34s cubic-bezier(.22,1,.36,1),
+               visibility 0s linear .34s;
+  }
+  .menu.aberto{
+    opacity:1;visibility:visible;pointer-events:auto;
+    transform:none;max-height:78vh;overflow:auto;
+    transition:opacity .2s ease,
+               transform .34s cubic-bezier(.22,1,.36,1),
+               max-height .34s cubic-bezier(.22,1,.36,1),
+               visibility 0s;
+  }
+  .menu a{
+    padding:16px 22px;font-size:1rem;color:var(--texto);font-weight:500;
+    border-bottom:1px solid #eef3f7;
+    opacity:0;transform:translateY(-8px);
+    transition:opacity .26s ease,transform .26s ease,background .15s ease,padding-left .15s ease;
+  }
+  .menu a:last-child{border-bottom:0}
+  .menu a:active{background:var(--azul-fraco);padding-left:26px}
+  .menu a::after{display:none}
+  /* itens entram em cascata, um logo depois do outro */
+  .menu.aberto a{opacity:1;transform:none}
+  .menu.aberto a:nth-child(1){transition-delay:.06s}
+  .menu.aberto a:nth-child(2){transition-delay:.10s}
+  .menu.aberto a:nth-child(3){transition-delay:.14s}
+  .menu.aberto a:nth-child(4){transition-delay:.18s}
+  .menu.aberto a:nth-child(5){transition-delay:.22s}
+  .menu.aberto a:nth-child(6){transition-delay:.26s}
+  .menu.aberto a:nth-child(7){transition-delay:.30s}
+}
+
+@media(max-width:760px){
+  /* respiro extra em volta do botao e do menu (validado no DevTools).
+     Nao vale para desktop, onde a barra ja tem altura suficiente. */
+  .acoes-topo{margin-top:6px;margin-bottom:6px}
+  section{padding:48px 0}
+  .wrap{padding-left:18px;padding-right:18px}
+  .hero{padding:42px 0 46px}
+  .hero p.lead{font-size:1.05rem;margin:14px 0 22px}
+  .acoes{gap:10px}
+  .acoes .btn{width:100%;justify-content:center}
+  .confia{gap:14px;margin-top:26px;padding-top:20px}
+  .confia div{min-width:0;flex:1 1 28%}
+  .confia strong{font-size:1.28rem}
+  .confia span{font-size:.79rem}
+  .grade{gap:16px;margin-top:26px}
+  .card{padding:22px}
+  .passos{gap:28px;margin-top:34px}
+  .lista-num li{padding:0 0 20px 46px}
+  .lista-num li::before{width:32px;height:32px}
+  .faixa{min-height:0}
+  .faixa .wrap{padding-top:42px;padding-bottom:42px}
+  /* no celular a imagem da faixa fica atras de pouco texto: gradiente lateral
+     deixava a leitura ruim, entao vira sobreposicao vertical uniforme */
+  .faixa::after{background:linear-gradient(180deg,rgba(8,40,59,.93),rgba(8,40,59,.88))}
+  .faixa h2{max-width:none}
+  .docs{gap:10px}
+  .doc{padding:12px 14px}
+  summary{padding:15px 18px;font-size:.97rem}
+  details .corpo{padding:0 18px 17px}
+  .compara{gap:14px;margin-top:24px}
+  .palco::before{inset:12% 12% 14%}
+  .legenda{margin-bottom:0}
+  footer{padding:38px 0 26px}
+}
+
+@media(max-width:520px){
+  .wrap{padding-left:20px;padding-right:20px}   /* a logo estava colada na borda */
+  /* Respiro vertical: o botao e o menu estavam encostando em cima e embaixo.
+     10px aqui + os 6px de margem de .acoes-topo = 16px de folga, que foi o
+     resultado aprovado no DevTools. Mais que isso deixa a barra fixa alta
+     demais e come tela no celular. */
+  .topo{padding-top:10px;padding-bottom:10px;gap:10px}
+  .marca{gap:8px}
+  .marca img{width:30px;height:30px}
+  .marca-texto strong{font-size:.9rem}
+  .marca-texto small{font-size:.66rem}
+  /* o botao do topo ocupava quase a largura toda e empurrava a marca */
+  .btn-zap.btn-sm{padding:10px 15px;font-size:.85rem}
+  .abrir-menu{width:40px;height:42px}
+  .abrir-menu span{right:7px}
+  .abrir-menu span:nth-child(1){top:14px;width:24px}
+  .abrir-menu span:nth-child(2){top:20px;width:17px}
+  .abrir-menu span:nth-child(3){top:26px;width:12px}
+  .abrir-menu[aria-expanded="true"] span:nth-child(1),
+  .abrir-menu[aria-expanded="true"] span:nth-child(3){top:20px;width:22px}
+  h1{font-size:1.6rem}
+  h2{font-size:1.34rem}
+  .selo{font-size:.76rem;padding:6px 12px;margin-bottom:16px}
+  .paises{gap:8px}
+  .pais{padding:7px 13px;font-size:.86rem}
+  .flutua{right:14px;bottom:14px}
+  /* espaco pro botao flutuante nao cobrir o fim do conteudo */
+  footer .legal{padding-bottom:56px}
+}
+
+/* telas bem estreitas (iPhone SE e similares) */
+@media(max-width:370px){
+  .marca-texto strong{font-size:.84rem}
+  .marca-texto small{font-size:.62rem}
+  .marca img{width:27px;height:27px}
+  .btn-zap.btn-sm{padding:8px 12px;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+{% set zap = whatsapp_link %}
+{% macro icone_zap(t) %}<svg width="{{ t }}" height="{{ t }}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.29-.77.95-.94 1.15-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.29-.02-.45.13-.6.13-.13.3-.35.44-.52.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.29-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.34zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23z"/></svg>{% endmacro %}
+{% macro check() %}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>{% endmacro %}
+
+<header>
+  <div class="wrap topo">
+    <a class="marca" href="#" aria-label="Apostila de Haia e tradução juramentada">
+      <img src="{{ url_for('static', filename='img/icon-192.png') }}" width="34" height="34" alt="">
+      <span class="marca-texto">
+        <strong>Apostila de Haia</strong>
+        <small>e tradução juramentada</small>
+      </span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#documento">O documento</a>
+      <a href="#diferenca">Apostila x tradução</a>
+      <a href="#documentos">Documentos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#destinos">Destinos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <div class="acoes-topo">
+      {% if zap %}
+        <a class="btn btn-zap btn-sm" href="{{ zap }}" target="_blank" rel="noopener" data-zap="topo">
+          <span class="so-desktop">Falar no WhatsApp</span>
+          <span class="so-mobile">Falar agora</span>
+        </a>
+      {% endif %}
+      <button class="abrir-menu" type="button" id="abrir-menu"
+              aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="selo"><span class="ponto"></span> Atendimento em todo o Brasil, 100% remoto</div>
+      <h1>Apostila de Haia e tradução juramentada, sem burocracia</h1>
+      <p class="lead">
+        Vai estudar, trabalhar, casar ou morar fora? Seu documento brasileiro só tem
+        valor legal no exterior depois de apostilado e traduzido corretamente.
+        Cuidamos de todo o processo do começo ao fim, e você acompanha cada etapa.
+      </p>
+      <div class="acoes">
+        {% if zap %}
+          <a class="btn btn-zap" href="{{ zap }}" target="_blank" rel="noopener" data-zap="hero">
+            {{ icone_zap(20) }} Falar agora no WhatsApp
+          </a>
+        {% endif %}
+        <a class="btn btn-linha" href="#documento">Ver como fica o documento</a>
+      </div>
+
+      {% if not zap %}
+        <div class="aviso-sem-contato">Contato temporariamente indisponível. Atualize a página em instantes.</div>
+      {% endif %}
+
+      <div class="confia">
+        <div><strong>+120</strong><span>países aceitam a apostila</span></div>
+        <div><strong>100%</strong><span>online, sem sair de casa</span></div>
+        <div><strong>Todos</strong><span>os idiomas mais pedidos</span></div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <figure class="palco">
+        <span class="etiqueta a"><span class="pastilha ouro"></span> Selo de apostila</span>
+        <img class="flutuando" src="{{ img.hero }}" width="668" height="665"
+             alt="Documento brasileiro apostilado com selo da Apostila de Haia e tradução juramentada anexa"
+             fetchpriority="high" decoding="async">
+        <span class="etiqueta b"><span class="pastilha verde"></span> Tradução juramentada</span>
+      </figure>
+      <p class="legenda">Exemplo de certidão apostilada e traduzida. Dados ilustrativos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <h2 class="reveal">O que fazemos por você</h2>
+    <p class="sub reveal">Três frentes que resolvem, juntas, a exigência documental de praticamente qualquer país.</p>
+    <div class="grade g3">
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8 13 6 22l6-3 6 3-2-9"/></svg></div>
+        <h3>Apostilamento de Haia</h3>
+        <p>O selo que dá validade internacional ao seu documento brasileiro. Fazemos em cartório autorizado, com registro consultável online.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
+        <h3>Tradução juramentada</h3>
+        <p>Feita por tradutor público matriculado na Junta Comercial, com fé pública. É a única tradução que órgãos estrangeiros aceitam.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg></div>
+        <h3>Assessoria documental</h3>
+        <p>Orientação sobre qual documento o seu destino exige, em que ordem fazer cada etapa e o que costuma dar errado. Antes de você gastar.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="documento" style="background:var(--areia)">
+  <div class="wrap">
+    <h2 class="reveal">Como fica o seu documento no final</h2>
+    <p class="sub reveal">Não é só um carimbo. Veja o que o país de destino realmente recebe.</p>
+
+    <div class="explica img-maior">
+      <figure class="moldura reveal">
+        <img src="{{ img.cnj }}" width="787" height="531" loading="lazy" decoding="async"
+             alt="Documentos apostilados em papel de segurança do CNJ, com selo da Apostila de Haia e QR Code de autenticidade">
+        <span class="brilho"></span>
+      </figure>
+
+      <ol class="lista-num reveal">
+        <li>
+          <strong>O documento original</strong>
+          <span>Certidão, diploma, procuração ou histórico, emitido por órgão brasileiro. Se for documento particular, antes passa por reconhecimento de firma.</span>
+        </li>
+        <li>
+          <strong>A folha da apostila</strong>
+          <span>Emitida em cartório autorizado pelo CNJ, no padrão internacional da Convenção de Haia, em português, inglês e francês. Traz numeração própria.</span>
+        </li>
+        <li>
+          <strong>O código de autenticidade</strong>
+          <span>Cada apostila recebe um número e um QR Code que qualquer autoridade estrangeira consulta no site do CNJ para confirmar que é verdadeira.</span>
+        </li>
+        <li>
+          <strong>A tradução juramentada anexa</strong>
+          <span>O conteúdo no idioma do país de destino, com fé pública. Quando exigido, a própria tradução também é apostilada e segue junto.</span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" style="background-image:url('{{ img.faixa }}')">
+  <div class="wrap">
+    <h2 class="reveal">Tradução com fé pública, aceita por órgão estrangeiro</h2>
+    <p class="reveal">
+      Tradução comum não serve. Só o tradutor público matriculado na Junta Comercial
+      pode emitir a tradução juramentada, com termo de abertura, numeração e assinatura
+      que dão valor legal ao documento fora do Brasil.
+    </p>
+    {% if zap %}
+      <a class="btn btn-claro reveal" href="{{ zap }}" target="_blank" rel="noopener" data-zap="faixa">
+        {{ icone_zap(20) }} Pedir orçamento
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<section id="diferenca">
+  <div class="wrap">
+    <h2 class="reveal">Apostila e tradução não são a mesma coisa</h2>
+    <p class="sub reveal">É a confusão que mais faz gente perder tempo e dinheiro. Na prática, quase sempre você precisa das duas.</p>
+
+    <div class="explica texto-maior">
+      <div>
+        <div class="compara" style="grid-template-columns:1fr;margin-top:0">
+          <div class="col-comp reveal">
+            <div class="titulo">Apostila de Haia</div>
+            <div class="corpo">
+              <p><strong>O que faz:</strong> prova que o documento é autêntico e que quem assinou tinha competência para isso.</p>
+              <p><strong>Quem emite:</strong> cartório autorizado pelo CNJ.</p>
+              <p><strong>Sem ela:</strong> o país de destino não tem como saber se o documento é verdadeiro, e recusa.</p>
+            </div>
+          </div>
+          <div class="col-comp trad reveal">
+            <div class="titulo">Tradução juramentada</div>
+            <div class="corpo">
+              <p><strong>O que faz:</strong> põe o conteúdo no idioma local com valor legal, item por item.</p>
+              <p><strong>Quem emite:</strong> tradutor público matriculado na Junta Comercial.</p>
+              <p><strong>Sem ela:</strong> o órgão estrangeiro não consegue ler o documento oficialmente, e recusa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="moldura reveal">
+        <img src="{{ img.selos }}" width="800" height="450" loading="lazy" decoding="async"
+             alt="Vias de tradução juramentada com selos dourados aplicados pelo tradutor público">
+        <span class="brilho"></span>
+      </figure>
+    </div>
+
+    <div class="card reveal" style="margin-top:26px;background:var(--azul-fraco);border-color:#c6dcea">
+      <h3>A ordem importa</h3>
+      <p style="color:var(--texto)">
+        Primeiro apostila o documento, depois traduz, e então apostila a tradução. Quem
+        faz na ordem errada costuma ter que refazer tudo e pagar duas vezes. Essa é uma
+        das primeiras coisas que conferimos no seu caso.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="documentos" style="background:var(--areia)">
+  <div class="wrap">
+    <h2 class="reveal">Documentos que mais apostilamos</h2>
+    <p class="sub reveal">Se o seu não estiver na lista, é só perguntar. Praticamente todo documento público ou reconhecido em cartório pode ser apostilado.</p>
+    <div class="docs">
+      {% for d in [
+        'Diploma de graduação e pós','Histórico escolar','Certidão de nascimento',
+        'Certidão de casamento','Certidão de óbito','Antecedentes criminais',
+        'Procuração','Carteira de vacinação','Contrato social e atas',
+        'Declaração de curso livre','Certificado técnico','Documentos médicos'
+      ] %}
+        <div class="doc reveal">{{ check() }} {{ d }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2 class="reveal">Como funciona</h2>
+    <p class="sub reveal">Quatro passos. Você manda o documento e acompanha; o resto é com a gente.</p>
+    <div class="passos">
+      <div class="passo reveal"><h3>Você fala com a gente</h3><p>Chama no WhatsApp e conta para onde vai e qual documento precisa. A análise inicial não custa nada.</p></div>
+      <div class="passo reveal"><h3>Recebe o plano e o prazo</h3><p>Dizemos exatamente o que seu destino exige, em que ordem fazer, quanto custa e quanto tempo leva.</p></div>
+      <div class="passo reveal"><h3>Cuidamos do processo</h3><p>Apostilamento em cartório, tradução juramentada e apostilamento da tradução, quando for o caso.</p></div>
+      <div class="passo reveal"><h3>Documento pronto na sua mão</h3><p>Entregamos digital e físico, no endereço que você indicar, dentro ou fora do Brasil.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="destinos" style="background:var(--areia)">
+  <div class="wrap">
+    <h2 class="reveal">Para onde você vai</h2>
+    <p class="sub reveal">
+      A Convenção de Haia é aceita por mais de 120 países. Estes são os destinos que
+      mais atendemos, mas fazemos para qualquer um deles. Se o país não for signatário,
+      o caminho é a legalização consular, e também cuidamos disso.
+    </p>
+    <div class="paises reveal">
+      {% for p in ['Portugal','Estados Unidos','Espanha','Itália','Alemanha','França',
+                   'Reino Unido','Irlanda','Canadá','Argentina','Chile','Austrália',
+                   'Japão','e mais de 120 países'] %}
+        <span class="pais">{{ p }}</span>
+      {% endfor %}
+    </div>
+
+    <div class="grade g2" style="margin-top:38px">
+      <article class="card reveal">
+        <h3>Portugal</h3>
+        <p>Destino número um de brasileiros. Diploma, histórico e certidões apostilados são exigidos para equivalência de estudos, visto e cidadania. Tradução costuma ser dispensada pelo idioma comum, mas a apostila é obrigatória.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Estados Unidos e Espanha</h3>
+        <p>Exigem apostila e tradução juramentada para inglês ou espanhol. A ordem importa: apostila primeiro, tradução depois, e a tradução também apostilada. Fazer fora de ordem costuma obrigar a refazer tudo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="reveal">Dúvidas frequentes</h2>
+    <p class="sub reveal" style="margin-bottom:28px">As perguntas que mais recebem resposta errada por aí.</p>
+
+    <div class="reveal">
+      <details open>
+        <summary>O que é a Apostila de Haia?</summary>
+        <div class="corpo">É um selo emitido em cartório que comprova a autenticidade de um documento brasileiro para que ele tenha validade legal nos países que assinaram a Convenção de Haia. Com a apostila, o documento é aceito no exterior sem precisar passar por consulado.</div>
+      </details>
+      <details>
+        <summary>Qual a diferença entre apostila e tradução juramentada?</summary>
+        <div class="corpo">São coisas diferentes e geralmente as duas são necessárias. A apostila atesta que o documento é autêntico; a tradução juramentada põe o conteúdo no idioma do país de destino com fé pública. Apostila sem tradução costuma ser recusada quando o idioma é diferente, e tradução sem apostila não comprova autenticidade.</div>
+      </details>
+      <details>
+        <summary>Quais documentos podem ser apostilados?</summary>
+        <div class="corpo">Diplomas, históricos escolares, certidões de nascimento, casamento e óbito, procurações, antecedentes criminais, carteira de vacinação, contratos e documentos empresariais, entre outros. Documentos particulares precisam antes de reconhecimento de firma em cartório.</div>
+      </details>
+      <details>
+        <summary>A apostila vale para qualquer país?</summary>
+        <div class="corpo">Vale para os mais de 120 países signatários da Convenção de Haia, incluindo Portugal, Estados Unidos, Espanha, Itália e Alemanha. Para países que não assinaram, o caminho é a legalização consular, que também fazemos.</div>
+      </details>
+      <details>
+        <summary>Quanto tempo demora?</summary>
+        <div class="corpo">O apostilamento costuma sair em poucos dias úteis. A tradução juramentada depende do volume e do idioma. Analisamos seu caso e informamos o prazo antes de você fechar qualquer coisa.</div>
+      </details>
+      <details>
+        <summary>Preciso ir presencialmente?</summary>
+        <div class="corpo">Não. Atendemos todo o Brasil de forma remota. Você envia os documentos, cuidamos do processo e devolvemos tudo pronto, físico ou digital, conforme a exigência do país de destino.</div>
+      </details>
+      <details>
+        <summary>A apostila vence?</summary>
+        <div class="corpo">A apostila em si não tem prazo de validade. O que pode vencer é o documento apostilado: certidões, por exemplo, costumam ser aceitas com no máximo 90 dias de emissão por muitos órgãos estrangeiros. Vale conferir antes de apostilar.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="fundo" style="background-image:url('{{ img.forms }}')"></div>
+  <div class="wrap">
+    <h2 class="reveal">Fale com quem faz isso todo dia</h2>
+    <p class="reveal">
+      Mande o nome do documento e o país de destino. Você recebe a orientação completa
+      e o orçamento sem compromisso, direto no WhatsApp.
+    </p>
+    {% if zap %}
+      <a class="btn btn-zap reveal" href="{{ zap }}" target="_blank" rel="noopener" data-zap="cta_final">
+        {{ icone_zap(20) }} Chamar no WhatsApp
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="rodape-grid">
+      <div>
+        <h4>Apostila de Haia e Tradução Juramentada</h4>
+        <p style="color:#9db8ca">
+          Assessoria completa em apostilamento e tradução juramentada de documentos
+          para uso no exterior. Atendimento remoto em todo o Brasil.
+        </p>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Apostilamento de Haia</a></li>
+          <li><a href="#servicos">Tradução juramentada</a></li>
+          <li><a href="#diferenca">Apostila x tradução</a></li>
+          <li><a href="#documentos">Documentos atendidos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          {% if zap %}<li><a href="{{ zap }}" target="_blank" rel="noopener" data-zap="rodape">WhatsApp</a></li>{% endif %}
+          <li><a href="mailto:{{ email_contato }}">{{ email_contato }}</a></li>
+          <li><a href="#faq">Dúvidas frequentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      Este site presta serviço de assessoria em apostilamento e tradução juramentada.
+      Não somos cartório nem órgão público. O apostilamento é executado por cartório
+      autorizado pelo CNJ e a tradução por tradutor público matriculado na Junta Comercial.
+      As imagens são ilustrativas e têm os dados pessoais suprimidos.
+    </div>
+  </div>
+</footer>
+
+{% if zap %}
+<a class="flutua" href="{{ zap }}" target="_blank" rel="noopener" data-zap="flutuante" aria-label="Falar no WhatsApp">
+  {{ icone_zap(24) }}<span>WhatsApp</span>
+</a>
+{% endif %}
+
+<script>
+(function () {
+  // ---- menu do celular ----
+  var botao = document.getElementById('abrir-menu');
+  var menu = document.getElementById('menu');
+  if (botao && menu) {
+    botao.addEventListener('click', function () {
+      var aberto = menu.classList.toggle('aberto');
+      botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    });
+    // fecha ao escolher um item, senao o painel cobre a secao de destino
+    menu.addEventListener('click', function (ev) {
+      if (ev.target.tagName !== 'A') return;
+      menu.classList.remove('aberto');
+      botao.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // ---- entrada suave dos blocos ----
+  var alvos = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    alvos.forEach(function (el) { el.classList.add('visivel'); });
+  } else {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visivel');
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    alvos.forEach(function (el, i) {
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+      obs.observe(el);
+    });
+  }
+
+  // ---- conversao: clique em QUALQUER contato ----
+  // Pega pelo destino do link (wa.me, tel:, mailto:) e nao so pelo data-zap, para
+  // que botao novo criado depois ja conte conversao sem precisar ser marcado.
+  // O data-zap continua servindo para identificar a POSICAO na pagina (hero,
+  // faixa, cta_final...) e ver qual botao converte mais.
+  var SELETOR_CONTATO = 'a[data-zap], a[href*="wa.me/"], a[href*="api.whatsapp.com"], a[href^="tel:"], a[href^="mailto:"]';
+
+  document.addEventListener('click', function (ev) {
+    var alvo = ev.target.closest(SELETOR_CONTATO);
+    if (!alvo || typeof window.gtag !== 'function') return;
+
+    var href = alvo.getAttribute('href') || '';
+    var canal = 'outro';
+    if (href.indexOf('wa.me/') > -1 || href.indexOf('api.whatsapp.com') > -1) canal = 'whatsapp';
+    else if (href.indexOf('tel:') === 0) canal = 'telefone';
+    else if (href.indexOf('mailto:') === 0) canal = 'email';
+
+    var origem = alvo.getAttribute('data-zap') || 'sem_posicao';
+
+    gtag('event', '{{ google.evento_zap }}', {
+      event_category: 'contato',
+      event_label: origem,
+      canal: canal,
+      posicao: origem
+    });
+
+    {% if google.conversao_zap %}
+    gtag('event', 'conversion', {
+      send_to: '{{ google.conversao_zap }}',
+      value: {{ google.valor }},
+      currency: '{{ google.moeda }}'
+    });
+    {% endif %}
+  }, true);
+})();
+</script>
+
+</body>
+</html>

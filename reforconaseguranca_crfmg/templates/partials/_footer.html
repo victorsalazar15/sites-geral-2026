@@ -1,0 +1,84 @@
+    <footer class="site-footer" role="contentinfo">
+        <footer class="footer">
+            <div class="container-footer">
+
+                <!-- ESQUERDA -->
+                <div class="footer-left">
+                    <img src="{{ url_for('static', filename='img/marca-horizontal-extenso-negativo.png') }}" class="logo-footer">
+
+                    <div class="social-icons">
+
+                        <a href="https://portal.crfmg.org.br/ouvidoria" class="link-icone2">
+                            <img src="{{ url_for('static', filename='img/ouvidoria_branco.ico') }}" alt="Ouvidoria">
+                        </a>
+
+                        <a href="https://www.facebook.com/crfminas" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/@crfminasgerais" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/crfmg/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/company/crfmg/" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- MEIO -->
+                <div class="footer-middle">
+                    <div class="acesso-info-footer">
+                        <img src="{{ url_for('static', filename='img/acesso-Informacao-branco-logo.png') }}" class="icone-acesso">
+                        <img src="{{ url_for('static', filename='img/logo_sei_branca.png') }}" class="icone-acesso sei">
+                    </div>
+
+                    <a href="{{ url_for('restrito.selecionar') }}" class="btn-mapa-site">
+                        <i class="fa-solid fa-user-lock"></i> ACESSO RESTRITO
+                    </a>
+
+                    <a href="https://portal.crfmg.org.br/mapa-do-site" class="btn-mapa-site">
+                        <i class="fa-solid fa-map"></i> MAPA DO SITE
+                    </a>
+                </div>
+
+                <!-- DIREITA -->
+                <div class="footer-right">
+                    <h4>CONSELHO REGIONAL DE FARMÁCIA DO ESTADO DE MINAS GERAIS</h4>
+                    <p>Rua Rodrigues Caldas, 493 | Santo Agostinho | CEP 30190-120 | Belo Horizonte/MG</p>
+                    <p>Telefone: (31) 3218-1000</p>
+                    <p>Horário de Funcionamento: de segunda a sexta, de 08h às 17h</p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- BASE -->
+        <div class="footer-bottom">
+            <p>CRF/MG © 2026 | Todos os direitos reservados</p>
+        </div>
+
+
+        <div class="btn-topo-container">
+            <button class="btn-topo" id="btnTopo">
+                <i class="fa-solid fa-chevron-up"></i>
+            </button>
+
+
+
+        </div>
+    </footer>
+
+    <div class="cookie-consent" id="cookieConsent" role="region" aria-label="Aviso sobre cookies">
+        <p class="cookie-consent__text">
+            O CRF/MG não utiliza cookies para identificação pessoal ou rastreamento dos visitantes, apenas cookies essenciais ao funcionamento do site e à produção de estatísticas de navegação.
+        </p>
+        <div class="cookie-consent__actions">
+            <button class="cookie-consent__button" type="button" id="cookieConsentOk">OK</button>
+            <a class="cookie-consent__link" href="https://portal.crfmg.org.br/politica-de-privacidade">Ver Política de Privacidade</a>
+        </div>
+    </div>

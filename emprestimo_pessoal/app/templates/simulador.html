@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block titulo %}Simulador{% endblock %}
+{% block cabecalho %}Simulador de emprestimo{% endblock %}
+
+{% block conteudo %}
+{% if erro %}<div class="alerta alerta-erro">{{ erro }}</div>{% endif %}
+
+<form class="painel" method="get" action="/simulador">
+    <div class="form-grade">
+        <div class="campo">
+            <label for="valor">Valor emprestado (R$)</label>
+            <input type="number" id="valor" name="valor" step="0.01" min="0.01" required value="{{ valor }}">
+        </div>
+        <div class="campo">
+            <label for="taxa">Taxa (% ao mes)</label>
+            <input type="number" id="taxa" name="taxa" step="0.0001" min="0" required value="{{ taxa }}">
+        </div>
+        <div class="campo">
+            <label for="parcelas">Parcelas</label>
+            <input type="number" id="parcelas" name="parcelas" min="1" max="360" required value="{{ parcelas }}">
+        </div>
+        <div class="campo">
+            <label for="sistema">Sistema</label>
+            <select id="sistema" name="sistema">
+                <option value="price" {{ 'selected' if sistema == 'price' }}>Price - parcela fixa</option>
+                <option value="sac" {{ 'selected' if sistema == 'sac' }}>SAC - parcela decrescente</option>
+            </select>
+        </div>
+        <div class="campo">
+            <label for="inicio">Primeiro vencimento</label>
+            <input type="date" id="inicio" name="inicio" required value="{{ inicio }}">
+        </div>
+    </div>
+    <div class="acoes-form">
+        <button type="submit" class="btn btn-primario">Simular</button>
+    </div>
+</form>
+
+{% if linhas %}
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Total a receber</div>
+        <div class="valor">R$ {{ resumo.total_previsto | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Total de juros</div>
+        <div class="valor aviso">R$ {{ resumo.total_juros | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">1a parcela</div>
+        <div class="valor">R$ {{ resumo.primeira_parcela | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Ultima parcela</div>
+        <div class="valor">R$ {{ resumo.ultima_parcela | moeda }}</div>
+    </div>
+</div>
+
+<div class="painel">
+    <h2>Tabela de amortizacao</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Vencimento</th>
+            <th class="num">Parcela</th>
+            <th class="num">Juros</th>
+            <th class="num">Amortizacao</th>
+            <th class="num">Saldo devedor</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for linha in linhas %}
+            <tr>
+                <td>{{ linha.numero }}</td>
+                <td>{{ linha.vencimento | data }}</td>
+                <td class="num">R$ {{ linha.valor_previsto | moeda }}</td>
+                <td class="num">R$ {{ linha.valor_juros | moeda }}</td>
+                <td class="num">R$ {{ linha.valor_amortizacao | moeda }}</td>
+                <td class="num">R$ {{ linha.saldo_devedor | moeda }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,89 @@
+Watching for file changes with StatReloader
+[21/Jul/2026 16:22:58] "GET /login/ HTTP/1.1" 200 1536
+[21/Jul/2026 16:23:18] "GET /login/ HTTP/1.1" 200 1536
+C:\Users\Micro\Documents\Scorpion\App_de_controle_parental\backend\config\settings.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+July 21, 2026 - 16:22:57
+Django version 5.2.16, using settings 'config.settings'
+Starting development server at http://127.0.0.1:7000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+C:\Users\Micro\Documents\Scorpion\App_de_controle_parental\backend\core\api.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+July 21, 2026 - 16:25:09
+Django version 5.2.16, using settings 'config.settings'
+Starting development server at http://127.0.0.1:7000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+C:\Users\Micro\Documents\Scorpion\App_de_controle_parental\backend\core\api.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+July 21, 2026 - 16:25:51
+Django version 5.2.16, using settings 'config.settings'
+Starting development server at http://127.0.0.1:7000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+C:\Users\Micro\Documents\Scorpion\App_de_controle_parental\backend\core\api_urls.py changed, reloading.
+Performing system checks...
+
+System check identified no issues (0 silenced).
+July 21, 2026 - 16:26:44
+Django version 5.2.16, using settings 'config.settings'
+Starting development server at http://127.0.0.1:7000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+Watching for file changes with StatReloader
+[21/Jul/2026 16:27:47] "GET /api/verify/ HTTP/1.1" 200 57
+[21/Jul/2026 16:41:07] "GET /login/ HTTP/1.1" 200 1536
+[21/Jul/2026 16:54:09] "GET /api/verify/ HTTP/1.1" 200 57
+[21/Jul/2026 16:54:20] "GET /api/verify/ HTTP/1.1" 200 57
+Unauthorized: /api/auth/login/
+[21/Jul/2026 16:56:32] "POST /api/auth/login/ HTTP/1.1" 401 40
+[21/Jul/2026 16:56:58] "POST /api/auth/register/ HTTP/1.1" 201 537
+[21/Jul/2026 16:56:58] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 16:56:58] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 16:56:58] "POST /api/heartbeat/ HTTP/1.1" 200 15
+[21/Jul/2026 16:58:14] "GET /login/ HTTP/1.1" 200 1536
+[21/Jul/2026 16:58:14] "GET /login/ HTTP/1.1" 200 1536
+[21/Jul/2026 16:58:15] "POST /login/ HTTP/1.1" 302 0
+[21/Jul/2026 16:58:15] "GET / HTTP/1.1" 200 1797
+[21/Jul/2026 16:59:38] "GET /login/ HTTP/1.1" 200 1536
+[21/Jul/2026 17:03:54] "GET /api/verify/ HTTP/1.1" 200 57
+[21/Jul/2026 17:10:29] "POST /api/auth/register/ HTTP/1.1" 201 537
+[21/Jul/2026 17:10:29] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 17:10:29] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 17:10:29] "POST /api/heartbeat/ HTTP/1.1" 200 15
+[21/Jul/2026 17:59:03] "GET /api/verify/ HTTP/1.1" 200 57
+[21/Jul/2026 18:01:32] "POST /api/auth/register/ HTTP/1.1" 201 537
+[21/Jul/2026 18:01:32] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:01:32] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:01:32] "POST /api/heartbeat/ HTTP/1.1" 200 15
+[21/Jul/2026 18:02:31] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:02:40] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:02:40] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:03:19] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:04:33] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:04:33] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:16:51] "POST /api/auth/login/ HTTP/1.1" 200 537
+[21/Jul/2026 18:16:52] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:16:52] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:16:52] "POST /api/heartbeat/ HTTP/1.1" 200 15
+[21/Jul/2026 18:17:19] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:17:19] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2
+[21/Jul/2026 18:20:00] "GET /api/rules/?device_identifier=d2a3cf09dbbba550 HTTP/1.1" 200 2

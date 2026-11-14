@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titulo %}Propostas{% endblock %}
+{% block cabecalho %}Propostas recebidas{% endblock %}
+{% block acoes %}
+<a href="/" class="btn" target="_blank" rel="noopener">Ver landing page</a>
+{% endblock %}
+
+{% block conteudo %}
+<form class="filtros" method="get" action="/solicitacoes">
+    <div class="campo">
+        <label for="status">Status</label>
+        <select id="status" name="status" onchange="this.form.submit()">
+            <option value="">Todas</option>
+            <option value="nova" {{ 'selected' if status == 'nova' }}>Novas ({{ contagens.get('nova', 0) }})</option>
+            <option value="em_analise" {{ 'selected' if status == 'em_analise' }}>Em analise ({{ contagens.get('em_analise', 0) }})</option>
+            <option value="aprovada" {{ 'selected' if status == 'aprovada' }}>Aprovadas ({{ contagens.get('aprovada', 0) }})</option>
+            <option value="recusada" {{ 'selected' if status == 'recusada' }}>Recusadas ({{ contagens.get('recusada', 0) }})</option>
+        </select>
+    </div>
+    <button type="submit" class="btn">Filtrar</button>
+    {% if status %}<a href="/solicitacoes" class="btn">Limpar</a>{% endif %}
+</form>
+
+<div class="painel">
+    <table>
+        <thead>
+        <tr>
+            <th>Protocolo</th>
+            <th>Recebida</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th class="num">Valor</th>
+            <th class="num">Prazo</th>
+            <th>Finalidade</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for s in solicitacoes %}
+            <tr>
+                <td>#{{ '%05d' % s.id }}</td>
+                <td>{{ s.criado_em | data }}</td>
+                <td><a href="/solicitacoes/{{ s.id }}">{{ s.nome }}</a></td>
+                <td>{{ s.telefone }}</td>
+                <td class="num">R$ {{ s.valor_desejado | moeda }}</td>
+                <td class="num">{{ s.parcelas_desejadas }}x</td>
+                <td>{{ s.finalidade or '-' }}</td>
+                <td>
+                    <span class="tag tag-{{ s.status.value }}">{{ s.status.rotulo }}</span>
+                    {% if s.convertida %}<span class="tag tag-quitado">Convertida</span>{% endif %}
+                </td>
+                <td class="num"><a href="/solicitacoes/{{ s.id }}" class="btn btn-mini">Analisar</a></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="9" class="vazio">Nenhuma proposta recebida ainda.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

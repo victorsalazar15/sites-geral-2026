@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Assinatura digital — {{ device.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'signature_list' device.id %}" class="small">&larr; Voltar para assinaturas de {{ device.name }}</a>
+<h1 class="h4 mt-2 mb-3">Assinatura digital — {{ signature.signed_at|date:"d/m/Y H:i" }}</h1>
+
+<div class="card mb-4" style="max-width: 640px;">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Nome completo</dt>
+            <dd class="col-sm-8">{{ signature.full_name }}</dd>
+
+            <dt class="col-sm-4">Data de nascimento</dt>
+            <dd class="col-sm-8">{{ signature.birth_date|date:"d/m/Y" }}</dd>
+
+            <dt class="col-sm-4">CPF</dt>
+            <dd class="col-sm-8">{{ signature.cpf }}</dd>
+
+            <dt class="col-sm-4">RG</dt>
+            <dd class="col-sm-8">{{ signature.rg }}</dd>
+
+            <dt class="col-sm-4">Órgão expedidor</dt>
+            <dd class="col-sm-8">{{ signature.issuing_agency }}</dd>
+
+            <dt class="col-sm-4">Assinado em</dt>
+            <dd class="col-sm-8">{{ signature.signed_at }}</dd>
+        </dl>
+    </div>
+</div>
+
+<h2 class="h6">Assinatura</h2>
+<img
+    src="data:image/png;base64,{{ signature.signature_image }}"
+    alt="Assinatura de {{ signature.full_name }}"
+    style="max-width: 480px; width: 100%; background: #f5f6f8; border: 1px solid #d1d5db; border-radius: 8px;"
+/>
+{% endblock %}

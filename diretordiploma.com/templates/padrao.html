@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="{{ (session.get('lang') or 'es') }}" data-default-lang="{{ (session.get('lang') or 'es') }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Título dinâmico (JS atualiza para cada idioma com keywords de busca) -->
+  <title>Diploma / Título Superior – Reconhecido</title>
+
+  <!-- Canonical & Hreflang (back-end pode preencher via ctx ou deixamos padrão) -->
+  <link rel="canonical" href="{{ canonical_url or 'https://www.diretordiploma.com/' }}" />
+  <link rel="alternate" hreflang="pt-BR" href="{{ alt_ptbr or 'https://www.diretordiploma.com/padrao-pt.html' }}" />
+  <link rel="alternate" hreflang="pt-PT" href="{{ alt_ptpt or 'https://www.diretordiploma.com/padrao-ptpt.html' }}" />
+  <link rel="alternate" hreflang="es"    href="{{ alt_es   or 'https://www.diretordiploma.com/padrao-es.html' }}" />
+  <link rel="alternate" hreflang="en"    href="{{ alt_en   or 'https://www.diretordiploma.com/padrao-en.html' }}" />
+  <link rel="alternate" hreflang="it"    href="{{ alt_it   or 'https://www.diretordiploma.com/padrao-it.html' }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ canonical_url or 'https://www.diretordiploma.com/padrao-es.html' }}" />
+
+  <!-- Meta SEO dinâmico (JS substitui o content conforme idioma) -->
+  <meta name="description" content="Diploma/Título Superior reconhecido. Informações oficiais por país e como verificar acreditação e equivalência.">
+  <meta name="keywords" content="diploma superior reconhecido, título superior, reconhecimento, equivalência, acreditação">
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Twitter (JS ajusta og:title/og:description) -->
+  <meta property="og:title" content="Diploma / Título Superior Reconhecido | 2025">
+  <meta property="og:description" content="Guia objetivo: reconhecimento oficial, acreditação e equivalência de diplomas por país.">
+  <meta property="og:url" content="{{ canonical_url or 'https://www.diretordiploma.com/' }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="{{ og_image or 'https://www.diretordiploma.com/static/images/og-cover.png' }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+<!-- ======================== -->
+<!-- FAVICON UNIVERSAL (Google + Apple + Bots) -->
+<!-- ======================== -->
+
+<!-- Favicon principal - PNG (mesmo arquivo para todos os domínios) -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon2.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon2.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon2.png">
+
+<!-- Fallback absoluto (garante exibição para Googlebot e proxies externos) -->
+<link rel="icon" type="image/png" href="https://diretordiploma.com/favicon2.png">
+
+<!-- Fallback opcional - se o mesmo arquivo existir também no domínio atual -->
+<link rel="icon" type="image/png" href="https://suaformacaoaqui.com/favicon2.png">
+
+<!-- Apple Touch Icon (usando o mesmo arquivo PNG compartilhado) -->
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon2.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://diretordiploma.com/favicon2.png">
+
+  <!-- Estilos essenciais (mantidos limpos; não alteram seu visual existente) -->
+  <style>
+    :root{
+      --bg:#ffffff; --text:#0b1220; --muted:#475569;
+      --brand:#0f6d3d; --brand-2:#12824a; --line:#e2e8f0; --surface:#f8fafc;
+      --shadow:0 20px 60px rgba(2,6,23,.10);
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+    header{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff}
+    .wrap{max-width:1200px;margin:0 auto;padding:14px 18px;display:flex;gap:16px;align-items:center}
+    .logo{display:flex;align-items:center;gap:10px} .logo img{height:40px}
+    nav ul{list-style:none;display:flex;gap:14px;margin:0;padding:0}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:.5rem .7rem;border-radius:.5rem}
+    nav a:hover{background:rgba(255,255,255,.14)}
+    .spacer{flex:1}
+    .lang, .submenu{position:relative}
+    .lang button, .submenu > button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);padding:.4rem .6rem;border-radius:.5rem;cursor:pointer}
+    .lang ul, .submenu ul {
+      position: absolute;
+      right: 0;
+      top: 110%;
+      background: #12824a;
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      box-shadow: var(--shadow);
+      min-width: 260px;
+      display: none;
+      z-index: 20;
+    }
+    .lang ul.show, .submenu ul.show{display:block}
+    .lang li, .submenu li{padding:.55rem .8rem;cursor:pointer} .lang li:hover, .submenu li:hover{background: #1faf67}
+    /* mobile */
+    @media (max-width:992px){
+      nav.desktop{display:none}
+      .hamb{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);padding:.35rem .55rem;border-radius:.5rem;cursor:pointer}
+      .drawer{position:fixed;inset:0 0 0 30%;background:#fff;transform:translateX(-110%);transition:.25s;z-index:30;box-shadow:var(--shadow)}
+      .drawer.open{transform:translateX(0)}
+      .drawer nav a{color:#0b1220;display:block;padding:.9rem 1rem;border-bottom:1px solid #f1f5f9}
+      .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.25s;z-index:25}
+      .overlay.show{opacity:1;pointer-events:auto}
+    }
+    @media (min-width:993px){
+      .hamb,.drawer,.overlay{display:none}
+      nav.desktop{display:block}
+    }
+    main{max-width:1200px;margin:0 auto;padding:28px 18px}
+    section{margin:28px 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+    h1{font-size:clamp(1.6rem,2.4vw,2.25rem);margin:.2rem 0 1rem}
+    h2{font-size:clamp(1.25rem,2vw,1.6rem);color:var(--brand);margin:.2rem 0 .6rem}
+    p.lead{color:var(--muted);max-width:80ch}
+    .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+    .list{margin:0;padding-left:18px}
+    .breadcrumbs{font-size:.9rem;color:var(--muted);margin:10px 0 16px}
+    footer{background:#0b1f16;color:#d9f7e5}
+    footer .wrap{padding:18px}
+  </style>
+
+  <!-- ============================= -->
+  <!-- CONSENT + TRACKING (adicionado) -->
+  <!-- ============================= -->
+
+  <!-- Template inerte com o pixel vindo do DB -->
+  <template id="tracking-template">
+    {{ tracking_snippet|safe }}
+  </template>
+
+  <!-- Flags vindas do backend -->
+  <script>
+    window.__IS_BOT__ = {{ 'true' if is_bot|default(false) else 'false' }};
+    window.__GDPR__   = {{ 'true' if gdpr_region|default(false) else 'false' }};
+    window.__CC__     = "{{ country_code|default('') }}";
+  </script>
+
+  <!-- Estilos encapsulados do banner -->
+  <style>
+    #cc-root{all:initial; position:fixed; left:16px; right:16px; bottom:16px; z-index:1100; display:none}
+    #cc-root, #cc-root *{box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    #cc-root #consent-banner{background:linear-gradient(45deg, #000, #0b00437a);border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16);overflow:hidden}
+    #cc-root .consent-header{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#12824a,#16a34a);color:#fff;padding:14px 16px}
+    #cc-root .consent-header .badge{background:rgba(255,255,255,.18);padding:.25rem .6rem;border-radius:999px;font-size:.78rem}
+    #cc-root .consent-title{font-weight:800}
+    #cc-root .consent-body{padding:14px 16px;color:#ffffff;line-height:1.45}
+    #cc-root .consent-categories{display:none;padding:0 16px 16px}
+    #cc-root .consent-categories.open{display:block}
+    #cc-root .toggle{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:.6rem;padding:.6rem .7rem;margin:.4rem 0}
+    #cc-root .toggle small{color:#64748b}
+    #cc-root .switch{position:relative;display:inline-block;width:50px;height:28px}
+    #cc-root .switch input{opacity:0;width:0;height:0}
+    #cc-root .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:#cbd5e1;transition:.2s;border-radius:999px}
+    #cc-root .slider:before{position:absolute;content:"";height:22px;width:22px;left:3px;top:3px;background:#fff;transition:.2s;border-radius:50%}
+    #cc-root .switch input:checked + .slider{background:#16a34a}
+    #cc-root .switch input:checked + .slider:before{transform:translateX(22px)}
+    #cc-root .consent-actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 16px}
+    #cc-root .btn{border:none;border-radius:.6rem;padding:.7rem 1rem;font-weight:800;cursor:pointer}
+    #cc-root .btn-accept-all{background:#12824a;color:#fff}
+    #cc-root .btn-accept-all:hover{background:#0f6d3d}
+    #cc-root .btn-reject-all{background:#f1f5f9;color:#0f172a}
+    #cc-root .btn-reject-all:hover{background:#e2e8f0}
+    #cc-root .btn-customize{background:#eafaf0;border:1px solid #86efac;color:#0f6d3d}
+    @media (min-width:900px){ #cc-root{left:calc(50% - 520px/2);right:auto;width:520px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="logo">
+        <img src="https://diretordiploma.com/static/images/favicon.svg" alt="Diretor Diploma">
+        <strong>Diretor Diploma</strong>
+      </div>
+
+      <!-- Menu Desktop -->
+      <nav class="desktop" aria-label="Principal">
+        <ul>
+          <li><a href="#intro" data-i18n="menu.home">Início</a></li>
+          <li class="submenu">
+            <button type="button" id="btnPaginas">Páginas (Idiomas) ▾</button>
+            <ul id="listaPaginas">
+              <li><a href="/padrao-pt.html">Português (Brasil)</a></li>
+              <li><a href="/padrao-ptpt.html">Português (Portugal)</a></li>
+              <li><a href="/padrao-es.html">Español</a></li>
+              <li><a href="/padrao-en.html">English</a></li>
+              <li><a href="/padrao-it.html">Italiano</a></li>
+            </ul>
+          </li>
+          <li><a href="#universidades" data-i18n="menu.universities">Universidades</a></li>
+          <li><a href="#orientacoes" data-i18n="menu.guidance">Orientações</a></li>
+          <li><a href="#faq" data-i18n="menu.faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <span class="spacer"></span>
+
+      <!-- Seletor de idioma -->
+      <div class="lang" aria-label="Alternar idioma">
+        <button id="langBtn" aria-expanded="false">ES ▾</button>
+        <ul id="langList" role="listbox" aria-label="Idiomas">
+          <li role="option" data-lang="pt-BR">Português (Brasil)</li>
+          <li role="option" data-lang="pt-PT">Português (Portugal)</li>
+          <li role="option" data-lang="es">Español</li>
+          <li role="option" data-lang="en">English</li>
+          <li role="option" data-lang="it">Italiano</li>
+        </ul>
+      </div>
+
+      <!-- Mobile: Hamburguer -->
+      <button class="hamb" id="btnHamb" aria-controls="drawer" aria-expanded="false">☰ Menu</button>
+    </div>
+
+    <!-- Mobile: Drawer -->
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <nav>
+        <a href="#intro">Início</a>
+        <a href="#universidades">Universidades</a>
+        <a href="#orientacoes">Orientações</a>
+        <a href="#faq">FAQ</a>
+        <div style="padding:10px 1rem; font-weight:700;">Páginas (Idiomas)</div>
+        <a href="/padrao-pt.html">Português (Brasil)</a>
+        <a href="/padrao-ptpt.html">Português (Portugal)</a>
+        <a href="/padrao-es.html">Español</a>
+        <a href="/padrao-en.html">English</a>
+        <a href="/padrao-it.html">Italiano</a>
+      </nav>
+    </div>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <nav class="breadcrumbs" aria-label="Trilha">
+      <span data-i18n="crumb.home">Início</span> › <span data-i18n="crumb.universities">Universidades</span> › <span>2025</span>
+    </nav>
+
+    <section id="intro">
+      <h1 data-i18n="h1">Diploma / Título Superior — Reconhecimento Oficial</h1>
+      <p class="lead" data-i18n="lead">
+        Verifique como funciona o reconhecimento oficial de diplomas/títulos superiores e a acreditação por país. Compare processos, requisitos e órgãos responsáveis.
+      </p>
+    </section>
+
+    <section id="universidades" aria-labelledby="universidades-title">
+      <h2 id="universidades-title" data-i18n="universities.title">Universidades e órgãos de acreditação</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Brasil — MEC</h3>
+          <ul class="list">
+            <li>Revalidação, equivalência e consulta ao e-MEC</li>
+            <li>Diretrizes de reconhecimento por curso e modalidade</li>
+            <li>Como verificar situação da instituição</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Portugal — DGES / A3ES</h3>
+          <ul class="list">
+            <li>Reconhecimento de graus e diplomas</li>
+            <li>Acreditação de ciclos de estudos</li>
+            <li>Procedimentos e prazos oficiais</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>España — ANECA</h3>
+          <ul class="list">
+            <li>Homologación y verificación de títulos oficiales</li>
+            <li>Agencias autonómicas y procedimientos</li>
+            <li>Compatibilidad internacional</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Italia — MUR</h3>
+          <ul class="list">
+            <li>Accreditamento di corsi e atenei</li>
+            <li>Equipollenza di titoli</li>
+            <li>Iter e documentazione</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>United States — Accreditation</h3>
+          <ul class="list">
+            <li>Regional accreditors & programmatic (e.g., ABET)</li>
+            <li>Evaluations & equivalency</li>
+            <li>Institutional look-ups</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="orientacoes">
+      <h2 data-i18n="guidance.title">Como checar reconhecimento e equivalência</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="guidance.step1">1) Verifique a acreditação</h3>
+          <p data-i18n="guidance.step1_text">Confirme no órgão responsável (MEC/ENADE; DGES/A3ES; ANECA; MUR; regional accreditors) se o curso e a instituição estão válidos.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="guidance.step2">2) Entenda o processo</h3>
+          <p data-i18n="guidance.step2_text">Conheça prazos, traduções, equivalências, estágios e exigências específicas do seu destino.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="guidance.step3">3) Guarde evidências</h3>
+          <p data-i18n="guidance.step3_text">Editais, portarias, páginas oficiais e certificados ajudam em futuras comprovações.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 data-i18n="faq.title">Perguntas frequentes</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 data-i18n="faq.q1">“Diploma reconhecido pelo MEC” é o que exatamente?</h3>
+          <p data-i18n="faq.a1">Significa que o curso e a instituição atendem a critérios oficiais. Consulte o e-MEC para confirmar a situação do seu curso.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="faq.q2">Em Portugal é “reconhecimento de graus”?</h3>
+          <p data-i18n="faq.a2">Sim. A DGES e a A3ES tratam do reconhecimento/acreditação. Veja os tipos de reconhecimento e documentação exigida.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="faq.q3">Na Espanha é “homologación”?</h3>
+          <p data-i18n="faq.a3">A homologación, verificación y equivalencias passam pela ANECA e, em alguns casos, por agencias autonómicas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>&copy; 2007–<span id="ano"></span> · Diretor Diploma · Conteúdo informativo/educativo.</p>
+    </div>
+  </footer>
+
+  <!-- Banner de Consentimento (HTML adicionado) -->
+  <div id="cc-root" role="dialog" aria-modal="true" aria-labelledby="consent-title" aria-describedby="consent-desc" style="display:none">
+    <div id="consent-banner">
+      <div class="consent-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffffff" d="M12 2l7 4v6c0 5-3.8 9.7-7 10c-3.2-.3-7-5-7-10V6l7-4zm0 6a1 1 0 00-1 1v4a1 1 0 002 0V9a1 1 0 00-1-1zm0 8a1.25 1.25 0 100 2.5A1.25 1.25 0 0012 16z"/></svg>
+        <div style="flex:1">
+          <strong id="consent-title" class="consent-title">Privacidade & Cookies</strong>
+          <span class="badge">LGPD / GDPR</span>
+        </div>
+      </div>
+
+      <div class="consent-body" id="consent-desc">
+        Usamos cookies/tecnologias para melhorar sua experiência, medir métricas (GA4) e mensurar campanhas (Google Ads/GTM).
+        Você pode aceitar tudo, personalizar por categoria, ou — onde a lei exige — recusar tudo.
+      </div>
+
+      <div class="consent-categories" id="consent-categories">
+        <div class="toggle">
+          <div>
+            <strong>Métricas (GA4)</strong><br/>
+            <small>Ajuda a entender acessos e melhorar o site.</small>
+          </div>
+          <label class="switch" aria-label="Ativar métricas">
+            <input type="checkbox" id="consent-metrics" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle">
+          <div>
+            <strong>Anúncios (Google Ads / GTM)</strong><br/>
+            <small>Mensuração de campanhas e conversões.</small>
+          </div>
+          <label class="switch" aria-label="Ativar anúncios">
+            <input type="checkbox" id="consent-ads" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="consent-actions">
+        <button class="btn btn-reject-all" id="btn-reject-all" style="display:none">Recusar tudo</button>
+        <button class="btn btn-customize" id="btn-customize">Personalizar</button>
+        <button class="btn btn-accept-all" id="btn-accept-all">Aceitar tudo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEO/i18n: dicionário de títulos/descrições e textos por idioma -->
+  <script>
+  (function(){
+    const Q = new URLSearchParams(location.search);
+    const doc = document.documentElement;
+    const lang = (Q.get('lang') || doc.getAttribute('lang') || doc.dataset.defaultLang || 'es').toLowerCase();
+
+    // Palavras-chave & títulos focados em busca real por idioma
+    const SEO = {
+      'pt-br': {
+        title: 'Diploma Superior Reconhecido pelo MEC | Revalidação & Equivalência | 2025',
+        desc:  'Entenda como confirmar um diploma superior reconhecido pelo MEC: acreditação, revalidação, equivalência e consulta no e-MEC.',
+        keys:  'diploma superior reconhecido pelo MEC, diploma reconhecido MEC, revalidação, equivalência, e-MEC, acreditação'
+      },
+      'pt-pt': {
+        title: 'Título Superior Reconhecido em Portugal | DGES & A3ES | 2025',
+        desc:  'Guia de reconhecimento de graus em Portugal: DGES, acreditação A3ES, tipos de reconhecimento, prazos e documentos.',
+        keys:  'título superior reconhecido em Portugal, reconhecimento de graus, DGES, A3ES, acreditação, equivalência'
+      },
+      'es': {
+        title: 'Título Superior Homologado en España | ANECA & Equivalencias | 2025',
+        desc:  'Cómo verificar la homologación o equivalencia de un título superior en España: ANECA, requisitos y procedimientos.',
+        keys:  'título superior homologado, homologación en España, ANECA, equivalencia de títulos, reconocimiento oficial'
+      },
+      'en': {
+        title: 'Recognized University Degree | Accredited & Evaluated | 2025',
+        desc:  'How to confirm a recognized, accredited university degree: institutional/programmatic accreditation and equivalency.',
+        keys:  'recognized degree, accredited degree, degree evaluation, equivalency, accreditation, recognized university'
+      },
+      'it': {
+        title: 'Titolo di Studio Riconosciuto | Accreditamento & Equipollenza | 2025',
+        desc:  'Come verificare il riconoscimento ufficiale di un titolo di studio: accreditamento dell’ateneo e equipollenza.',
+        keys:  'titolo di studio riconosciuto, accreditamento università, equipollenza, riconoscimento titoli'
+      }
+    };
+
+    // Textos de interface mínimos
+    const T = {
+      'pt-br': {
+        'menu.home':'Início','menu.universities':'Universidades','menu.guidance':'Orientações','menu.faq':'FAQ',
+        'crumb.home':'Início','crumb.universities':'Universidades',
+        'h1':'Diploma Superior Reconhecido pelo MEC',
+        'lead':'Como verificar reconhecimento MEC, revalidação e equivalência. Entenda critérios oficiais e consulte o e-MEC.',
+        'universities.title':'Órgãos e acreditação por país',
+        'guidance.title':'Como checar reconhecimento e equivalência',
+        'guidance.step1':'1) Verifique a acreditação',
+        'guidance.step1_text':'Confirme no órgão responsável (MEC/ENAD​E; DGES/A3ES; ANECA; MUR; accreditors regionais).',
+        'guidance.step2':'2) Entenda o processo',
+        'guidance.step2_text':'Conheça prazos, traduções, equivalências e exigências do destino.',
+        'guidance.step3':'3) Guarde evidências',
+        'guidance.step3_text':'Portarias, páginas oficiais e certificados ajudam em futuras comprovações.',
+        'faq.title':'Perguntas frequentes',
+        'faq.q1':'“Diploma reconhecido pelo MEC” é o que exatamente?','faq.a1':'Curso e instituição com critérios oficiais válidos; confirme no e-MEC.',
+        'faq.q2':'Em Portugal é “reconhecimento de graus”?','faq.a2':'Sim, pela DGES/A3ES, com tipos de reconhecimento e documentos.',
+        'faq.q3':'Na Espanha é “homologación”?','faq.a3':'Sim, pela ANECA e, em casos, agências autonômicas.'
+      },
+      'pt-pt': {
+        'menu.home':'Início','menu.universities':'Universidades','menu.guidance':'Orientações','menu.faq':'FAQ',
+        'crumb.home':'Início','crumb.universities':'Universidades',
+        'h1':'Título Superior Reconhecido em Portugal',
+        'lead':'Veja como funciona o reconhecimento de graus (DGES) e acreditação (A3ES), prazos e documentos.',
+        'universities.title':'Entidades e acreditação por país',
+        'guidance.title':'Como confirmar reconhecimento e equivalência',
+        'guidance.step1':'1) Verificar acreditação',
+        'guidance.step1_text':'Confirme em DGES/A3ES (PT), MEC (BR), ANECA (ES), MUR (IT), accreditors (US).',
+        'guidance.step2':'2) Compreender o processo',
+        'guidance.step2_text':'Prazos, traduções, equiparações e requisitos do destino.',
+        'guidance.step3':'3) Guardar evidências',
+        'guidance.step3_text':'Portarias e páginas oficiais ajudam na comprovação.',
+        'faq.title':'Perguntas frequentes',
+        'faq.q1':'O que é reconhecimento de graus?','faq.a1':'Validação oficial de graus pela DGES; a A3ES trata da acreditação.',
+        'faq.q2':'Como pedir equivalência?','faq.a2':'Siga o procedimento na DGES com a documentação exigida.',
+        'faq.q3':'Cursos online são aceites?','faq.a3':'Depende do curso e da acreditação vigente.'
+      },
+      'es': {
+        'menu.home':'Inicio','menu.universities':'Universidades','menu.guidance':'Guía','menu.faq':'FAQ',
+        'crumb.home':'Inicio','crumb.universities':'Universidades',
+        'h1':'Título Superior Homologado en España',
+        'lead':'Homologación, verificación y equivalencias: cómo confirmarlo con ANECA y agencias autonómicas.',
+        'universities.title':'Organismos y acreditación por país',
+        'guidance.title':'Cómo comprobar reconocimiento y equivalencia',
+        'guidance.step1':'1) Verifica la acreditación',
+        'guidance.step1_text':'Consulta ANECA (ES), DGES/A3ES (PT), MEC (BR), MUR (IT), accreditors (US).',
+        'guidance.step2':'2) Conoce el procedimiento',
+        'guidance.step2_text':'Plazos, traducciones y requisitos para tu destino.',
+        'guidance.step3':'3) Conserva evidencias',
+        'guidance.step3_text':'Resoluciones y páginas oficiales facilitan futuras comprobaciones.',
+        'faq.title':'Preguntas frecuentes',
+        'faq.q1':'¿Qué es la homologación?','faq.a1':'Reconocimiento oficial del título conforme a normativa española.',
+        'faq.q2':'¿Equivalencia vs homologación?','faq.a2':'Procesos distintos según objetivos profesionales o académicos.',
+        'faq.q3':'¿Programas online valen?','faq.a3':'Depende de la acreditación y normativa vigente.'
+      },
+      'en': {
+        'menu.home':'Home','menu.universities':'Universities','menu.guidance':'Guidance','menu.faq':'FAQ',
+        'crumb.home':'Home','crumb.universities':'Universities',
+        'h1':'Recognized University Degree',
+        'lead':'How recognition/accreditation works: institutional & programmatic checks, evaluations and equivalency.',
+        'universities.title':'Agencies & accreditation by country',
+        'guidance.title':'How to verify recognition & equivalency',
+        'guidance.step1':'1) Check accreditation',
+        'guidance.step1_text':'Look up ANECA (ES), DGES/A3ES (PT), MEC (BR), MUR (IT), regional accreditors (US).',
+        'guidance.step2':'2) Know the process',
+        'guidance.step2_text':'Timelines, translations and required documents.',
+        'guidance.step3':'3) Keep records',
+        'guidance.step3_text':'Official pages and orders help future checks.',
+        'faq.title':'FAQ',
+        'faq.q1':'What does “recognized degree” mean?','faq.a1':'Officially accredited institution/program per country rules.',
+        'faq.q2':'How equivalency works?','faq.a2':'Evaluation depends on purpose and destination.',
+        'faq.q3':'Are online programs accepted?','faq.a3':'Depends on current accreditation and regulations.'
+      },
+      'it': {
+        'menu.home':'Home','menu.universities':'Università','menu.guidance':'Guida','menu.faq':'FAQ',
+        'crumb.home':'Home','crumb.universities':'Università',
+        'h1':'Titolo di Studio Riconosciuto',
+        'lead':'Accreditamento dell’ateneo/corso, equipollenza e verifiche ufficiali per il tuo percorso.',
+        'universities.title':'Enti e accreditamento per paese',
+        'guidance.title':'Come verificare riconoscimento ed equipollenza',
+        'guidance.step1':'1) Controlla l’accreditamento',
+        'guidance.step1_text':'Verifica MUR (IT), ANECA (ES), DGES/A3ES (PT), MEC (BR) e accreditors (US).',
+        'guidance.step2':'2) Conosci l’iter',
+        'guidance.step2_text':'Tempistiche, traduzioni e documenti richiesti.',
+        'guidance.step3':'3) Conserva le prove',
+        'guidance.step3_text':'Pagine ufficiali e delibere aiutano nelle verifiche future.',
+        'faq.title':'Domande frequenti',
+        'faq.q1':'Cosa significa titolo riconosciuto?','faq.a1':'Ateneo/corso accreditato secondo le regole nazionali.',
+        'faq.q2':'Come funziona l’equipollenza?','faq.a2':'Dipende dallo scopo e dal paese di destinazione.',
+        'faq.q3':'I corsi online valgono?','faq.a3':'Dipende dall’accreditamento vigente.'
+      }
+    };
+
+    const key = SEO[lang] ? lang : 'es';
+    // Atualiza <title>, meta description, keywords, og:title/description
+    document.title = SEO[key].title;
+    const setMeta = (name, content) => {
+      let m = document.querySelector(`meta[name="${name}"]`);
+      if (!m) { m = document.createElement('meta'); m.setAttribute('name', name); document.head.appendChild(m); }
+      m.setAttribute('content', content);
+    };
+    const setOG   = (prop, content) => {
+      let m = document.querySelector(`meta[property="${prop}"]`);
+      if (!m) { m = document.createElement('meta'); m.setAttribute('property', prop); document.head.appendChild(m); }
+      m.setAttribute('content', content);
+    };
+    setMeta('description', SEO[key].desc);
+    setMeta('keywords', SEO[key].keys);
+    setOG('og:title', SEO[key].title);
+    setOG('og:description', SEO[key].desc);
+
+    // Aplica textos on-page
+    const dict = T[lang] || T['es'];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+
+    // Ajusta label do botão de idioma
+    const btn = document.getElementById('langBtn');
+    const SHORT = {'pt-br':'PT-BR','pt-pt':'PT-PT','es':'ES','en':'EN','it':'IT'};
+    btn.textContent = (SHORT[lang] || lang.toUpperCase()) + ' ▾';
+
+    // Menu: “Páginas (Idiomas)” abrir/fechar (desktop)
+    const subBtn = document.getElementById('btnPaginas');
+    const subList= document.getElementById('listaPaginas');
+    subBtn?.addEventListener('click', ()=>{
+      subList?.classList.toggle('show');
+      subBtn.setAttribute('aria-expanded', subList.classList.contains('show') ? 'true' : 'false');
+    });
+    document.addEventListener('click', (e)=>{
+      if (!subList || !subBtn) return;
+      if (!subList.contains(e.target) && !subBtn.contains(e.target)) subList.classList.remove('show');
+    });
+
+    // Seletor de idioma: muda apenas querystring (?lang=...), sem mexer em layout
+    const list = document.getElementById('langList');
+    document.getElementById('langBtn').addEventListener('click', ()=>{
+      list.classList.toggle('show');
+      btn.setAttribute('aria-expanded', list.classList.contains('show') ? 'true' : 'false');
+    });
+    list.addEventListener('click', (ev)=>{
+      const li = ev.target.closest('li[data-lang]');
+      if (!li) return;
+      const sel = li.getAttribute('data-lang');
+      const url = new URL(location.href);
+      url.searchParams.set('lang', sel);
+      location.href = url.toString();
+    });
+    document.addEventListener('click', (e)=>{
+      if (!list.contains(e.target) && !btn.contains(e.target)) list.classList.remove('show');
+    });
+
+    // Mobile: drawer simples
+    const hamb = document.getElementById('btnHamb');
+    const drawer = document.getElementById('drawer');
+    const overlay= document.getElementById('overlay');
+    const openDrawer = ()=>{ drawer.classList.add('open'); overlay.classList.add('show'); hamb.setAttribute('aria-expanded','true'); drawer.setAttribute('aria-hidden','false'); }
+    const closeDrawer= ()=>{ drawer.classList.remove('open'); overlay.classList.remove('show'); hamb.setAttribute('aria-expanded','false'); drawer.setAttribute('aria-hidden','true'); }
+    hamb?.addEventListener('click', openDrawer);
+    overlay?.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e)=>{ if (e.key==='Escape') closeDrawer(); });
+
+    // Ajuste automático dos <link rel="alternate"> para manter ?lang=code
+    const base = location.origin + location.pathname;
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(a=>{
+      const code = a.getAttribute('hreflang');
+      if (!code || code==='x-default') return;
+      const u = new URL(base, location.origin);
+      u.searchParams.set('lang', code);
+      a.setAttribute('href', u.toString());
+    });
+
+    // Ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  })();
+  </script>
+
+  <!-- Consentimento (JS adicionado) -->
+  <script>
+  (function(){
+    if ((String(window.__IS_BOT__)||'').toLowerCase()==='true') return;
+
+    const ROOT    = document.getElementById('cc-root');
+    const CATS    = document.getElementById('consent-categories');
+    const BTN_ALL = document.getElementById('btn-accept-all');
+    const BTN_REJ = document.getElementById('btn-reject-all');
+    const BTN_CUS = document.getElementById('btn-customize');
+    const KEY     = 'consent.v1';
+
+    const GDPR_SET = new Set(['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB']);
+    const CCPA_SET = new Set(['US']); // EUA (CCPA/CPRA) → também exibe "Recusar tudo"
+
+    function load(){ try {return JSON.parse(localStorage.getItem(KEY)||'null')} catch(_){ return null; } }
+    function save(v){ localStorage.setItem(KEY, JSON.stringify(v)); window.__CONSENT__ = v; }
+    function show(){ ROOT.style.display='block'; }
+    function hide(){ ROOT.style.display='none'; }
+
+function injectIfAllowed(){
+  const c = load(); if(!c) return;
+
+  // Se nada foi permitido, não injeta
+  if(!(c.metrics || c.ads)) return;
+
+  // 2.1) Prepara dataLayer/gtag e sinaliza consentimento v2 conforme a escolha
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+
+  gtag('consent', 'update', {
+    'ad_storage':          c.ads     ? 'granted' : 'denied',
+    'analytics_storage':   c.metrics ? 'granted' : 'denied',
+    'ad_user_data':        c.ads     ? 'granted' : 'denied',
+    'ad_personalization':  c.ads     ? 'granted' : 'denied'
+  });
+
+  // 2.2) Só então injeta o template com o gtag.js, configs, GTM e (no seu snippet) o event de conversão
+  const tpl = document.getElementById('tracking-template'); if (!tpl) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = tpl.innerHTML || '';
+
+  // scripts
+  tmp.querySelectorAll('script').forEach(s0=>{
+    const s = document.createElement('script');
+    for(const a of s0.attributes) s.setAttribute(a.name, a.value);
+    s.text = s0.text || '';
+    document.head.appendChild(s);
+  });
+
+  // noscript (GTM)
+  tmp.querySelectorAll('noscript').forEach(ns=>{
+    document.body.appendChild(ns.cloneNode(true));
+  });
+}
+
+    // Decide visibilidade do "Recusar tudo":
+    (function decideReject(){
+      try{
+        const cc  = (window.__CC__||'').toUpperCase();
+        const gdpr = String(window.__GDPR__||'').toLowerCase();
+        const isGDPR = (gdpr==='true' || gdpr==='1') || GDPR_SET.has(cc);
+        const isUS   = CCPA_SET.has(cc);
+        BTN_REJ.style.display = (isGDPR || isUS) ? '' : 'none';
+      }catch(_){}
+    })();
+
+      // Consent Mode v2 - default denied quando ainda não há escolha (GDPR/US)
+(function setDefaultConsentIfNeeded(){
+  try {
+    const hasChoice = !!localStorage.getItem(KEY);
+    if (hasChoice) return; // só aplica para primeira visita
+    const cc  = (window.__CC__||'').toUpperCase();
+    const gdpr = String(window.__GDPR__||'').toLowerCase();
+    const isGDPR = (gdpr==='true' || gdpr==='1') || GDPR_SET.has(cc);
+    const isUS   = CCPA_SET.has(cc);
+
+    if (isGDPR || isUS) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    }
+  } catch(_){}
+})();
+
+    const existing = load();
+    if (!existing){ show(); } else { injectIfAllowed(); }
+
+    BTN_CUS?.addEventListener('click', ()=>{ CATS.classList.toggle('open'); });
+    BTN_ALL?.addEventListener('click', ()=>{ save({metrics:true, ads:true, ts:Date.now()}); hide(); injectIfAllowed(); });
+    BTN_REJ?.addEventListener('click', ()=>{ if (getComputedStyle(BTN_REJ).display!=='none'){ save({metrics:false, ads:false, ts:Date.now()}); hide(); } });
+
+    CATS?.addEventListener('change', (ev)=>{
+      if (ev.target && (ev.target.id==='consent-metrics' || ev.target.id==='consent-ads')){
+        const m = document.getElementById('consent-metrics')?.checked;
+        const a = document.getElementById('consent-ads')?.checked;
+        save({metrics:!!m, ads:!!a, ts:Date.now()});
+      }
+    });
+  })();
+  </script>
+
+
+  <!-- Ping para registrar acesso da PÁGINA PADRÃO e, se preciso, mandar pro alternativo -->
+  <script>
+  (async () => {
+    try {
+      const resp = await fetch('/ping_padrao', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          page: location.pathname || '/',
+          ts: Date.now(),
+          origem: 'padrao_html'   // só pra você enxergar no log se quiser
+        }),
+        cache: 'no-store',
+        credentials: 'include'
+      });
+
+      if (!resp.ok) return;
+
+      const data = await resp.json();
+
+      // Se o back-end disser que o destino correto é "alternativo",
+      // manda o usuário pra lá.
+      if (data.destino === 'alternativo' && data.url_alternativo) {
+        // Proteção básica pra evitar loop maluco
+        if (location.pathname !== '/' && !location.pathname.startsWith('/alternativo')) {
+          window.location.href = data.url_alternativo;
+        }
+      }
+    } catch (e) {
+      console.error('Erro ao pingar /ping_padrao a partir da página padrão:', e);
+      // Se der erro, só ignora. Melhor do que quebrar a página.
+    }
+  })();
+  </script>
+  <!-- JS que registra o IP no blog/padrão -->
+<script src="/static/js/blog.js"></script>
+
+</body>
+</html>

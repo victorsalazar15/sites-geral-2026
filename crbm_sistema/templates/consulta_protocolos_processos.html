@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}"/>
+  <title>Protocolos, Processos e Recursos — CRBM Serviços Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-logo" href="{{ url_for('auth.index') }}">
+      <div class="logo-icon">
+        <img src="{{ url_for('static', filename='img/logo-crbm.png') }}" alt="CRBM 1ª Região" class="logo-cruz-img"/>
+      </div>
+      <div class="logo-text">
+        <span class="logo-sigla">crbm</span><span class="logo-num">1</span>
+      </div>
+    </a>
+    <nav class="navbar-links">
+      <a href="{{ url_for('main.validar_documentos') }}"                  class="nav-link">Validar Documentos</a>
+      <a href="{{ url_for('main.pre_cadastro') }}"                        class="nav-link">Pré-Cadastro</a>
+      <a href="{{ url_for('main.consulta_publica') }}"                    class="nav-link">Consulta Pública</a>
+      <a href="{{ url_for('main.denuncias') }}"                           class="nav-link">Denúncias</a>
+      <a href="{{ url_for('main.consulta_protocolos_processos') }}"       class="nav-link active nav-link--split">Consulta protocolos<br>e processos</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ url_for('main.validar_documentos') }}"                class="nav-link">Validar Documentos</a>
+    <a href="{{ url_for('main.pre_cadastro') }}"                      class="nav-link">Pré-Cadastro</a>
+    <a href="{{ url_for('main.consulta_publica') }}"                  class="nav-link">Consulta Pública</a>
+    <a href="{{ url_for('main.denuncias') }}"                         class="nav-link">Denúncias</a>
+    <a href="{{ url_for('main.consulta_protocolos_processos') }}"     class="nav-link">Consulta protocolos e processos</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="cpp-hero">
+  <div class="cpp-hero-watermark" aria-hidden="true">CRBM</div>
+  <div class="cpp-shape cpp-shape--1" aria-hidden="true"></div>
+  <div class="cpp-shape cpp-shape--2" aria-hidden="true"></div>
+  <div class="cpp-shape cpp-shape--3" aria-hidden="true"></div>
+
+  <div class="cpp-hero-icon">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="8" y="6" width="26" height="34" rx="3" stroke="white" stroke-width="2.2" fill="rgba(255,255,255,.12)"/>
+      <path d="M14 16h14M14 22h14M14 28h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="38" cy="36" r="8" fill="rgba(255,255,255,.18)" stroke="white" stroke-width="2"/>
+      <path d="M35 36l2 2 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h1 class="cpp-hero-title">Protocolos, Processos e Recursos</h1>
+  <p class="cpp-hero-subtitle">Utilize as opções abaixo para consultar protocolos, acompanhar processos ou entrar com uma manifestação/recurso junto ao CRBM 1ª Região</p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTEÚDO
+════════════════════════════════════════ -->
+<main class="cpp-main">
+
+  <div class="cpp-grid">
+
+    <!-- ── Card 1: Consulta de Protocolos ── -->
+    <div class="cpp-card cpp-card--protocol">
+      <span class="cpp-card-num">01</span>
+
+      <div class="cpp-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="2" width="14" height="18" rx="2"/>
+          <path d="M8 7h6M8 11h6M8 15h4" stroke-linecap="round"/>
+          <circle cx="17" cy="17" r="5" fill="currentColor" opacity=".15"/>
+          <circle cx="17" cy="17" r="5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M15 17h4M17 15v4" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <span class="cpp-card-tag">
+        <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+        Protocolos
+      </span>
+
+      <h2 class="cpp-card-title">Consulta de Protocolos</h2>
+      <p class="cpp-card-desc">
+        Acompanhe protocolos cadastrados no conselho. Localize pelo número do protocolo, documento, nome do titular ou CPF/CNPJ.
+      </p>
+
+      <a href="{{ url_for('main.consultar_protocolos') }}" class="cpp-card-btn">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+        Consultar Protocolos
+      </a>
+    </div>
+
+    <!-- ── Card 2: Consulta de Processos ── -->
+    <div class="cpp-card cpp-card--process">
+      <span class="cpp-card-num">02</span>
+
+      <div class="cpp-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7a2 2 0 012-2h4l2 3h8a2 2 0 012 2v7a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/>
+          <path d="M9 14l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <span class="cpp-card-tag">
+        <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+        Processos
+      </span>
+
+      <h2 class="cpp-card-title">Consulta de Processos</h2>
+      <p class="cpp-card-desc">
+        Acompanhe processos cadastrados no conselho. Verifique o andamento de processos administrativos relacionados ao seu registro.
+      </p>
+
+      <a href="{{ url_for('main.consultar_processos') }}" class="cpp-card-btn">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+        Consultar Processos
+      </a>
+    </div>
+
+    <!-- ── Card 3: Manifestação/Recurso ── -->
+    <div class="cpp-card cpp-card--manifestation">
+      <span class="cpp-card-num">03</span>
+
+      <div class="cpp-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7l3-7z" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <span class="cpp-card-tag">
+        <svg viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="6"/></svg>
+        Recurso
+      </span>
+
+      <h2 class="cpp-card-title">Manifestação / Recurso</h2>
+      <p class="cpp-card-desc">
+        Acompanhe manifestações e recursos de processos utilizando sua chave de acesso fornecida no momento da abertura.
+      </p>
+
+      <a href="{{ url_for('main.manifestacao_recurso') }}" class="cpp-card-btn">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/></svg>
+        Entrar com Manifestação
+      </a>
+    </div>
+
+  </div>
+
+  <div class="cpp-info-note">
+    <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+    <span>Por questões de segurança, cada consulta retorna no máximo <strong>100 registros</strong>. Utilize os filtros para refinar sua busca. Dúvidas? <a href="{{ url_for('auth.index') }}" style="color:var(--teal-dark);font-weight:700;text-decoration:underline">Entre em contato com o CRBM</a>.</span>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <p>© {{ 2025 }} CRBM — Conselho Regional de Biomedicina. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  const hamburger  = document.getElementById("hamburger");
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (hamburger && mobileMenu) hamburger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+</script>
+
+</body>
+</html>

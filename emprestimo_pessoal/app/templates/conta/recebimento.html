@@ -1,0 +1,160 @@
+{% extends "conta/base_conta.html" %}
+{% block titulo %}Dados de recebimento - {{ empresa.nome }}{% endblock %}
+
+{% block conteudo %}
+<div class="saudacao">
+    <h1>Dados de recebimento</h1>
+    <p>Cadastre para onde o saldo deve ser transferido quando voce sacar.</p>
+</div>
+
+<div class="aviso-acao aviso-info">
+    <p>
+        <strong>A conta precisa ser sua</strong>
+        Por seguranca, so aceitamos chave PIX ou conta bancaria em nome de
+        {{ cliente.nome }}, CPF {{ cliente.cpf }}.
+    </p>
+</div>
+
+{% if contas %}
+<div class="bloco">
+    <h2>Destinos cadastrados</h2>
+    {% for c in contas %}
+        <div class="destino {{ 'principal' if c.principal }}">
+            <div class="info-destino">
+                <strong>{{ c.apelido or c.tipo.rotulo }}</strong>
+                {{ c.resumo }}
+                {% if c.principal %}
+                    <span class="etiqueta et-ativo" style="margin-left:6px">Principal</span>
+                {% endif %}
+            </div>
+            <div class="acoes-destino">
+                {% if not c.principal %}
+                    <form method="post" action="/conta/recebimento/{{ c.id }}/principal">
+                        <button type="submit" class="botao botao-contorno botao-pequeno">
+                            Tornar principal
+                        </button>
+                    </form>
+                {% endif %}
+                <form method="post" action="/conta/recebimento/{{ c.id }}/excluir"
+                      onsubmit="return confirm('Remover este destino?');">
+                    <button type="submit" class="botao botao-contorno botao-pequeno">Remover</button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="bloco">
+    <h2>{{ 'Adicionar outro destino' if contas else 'Cadastrar destino' }}</h2>
+
+    <form method="post" action="/conta/recebimento" id="form-recebimento">
+        <div class="escolha-tipo">
+            <label>
+                <input type="radio" name="tipo" value="pix" checked onchange="alternarTipo()">
+                Chave PIX
+            </label>
+            <label>
+                <input type="radio" name="tipo" value="bancaria" onchange="alternarTipo()">
+                Conta bancaria
+            </label>
+        </div>
+
+        <div id="campos-pix">
+            <div class="grade-form">
+                <div class="campo-form">
+                    <label for="tipo_chave">Tipo da chave</label>
+                    <select id="tipo_chave" name="tipo_chave" onchange="ajustarMascaraChave()">
+                        {% for t in tipos_chave %}
+                            <option value="{{ t.value }}">{{ t.rotulo }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="campo-form">
+                    <label for="chave_pix">Chave PIX</label>
+                    <input type="text" id="chave_pix" name="chave_pix" maxlength="140">
+                </div>
+            </div>
+        </div>
+
+        <div id="campos-banco" style="display:none">
+            <div class="grade-form">
+                <div class="campo-form">
+                    <label for="banco">Banco</label>
+                    <input type="text" id="banco" name="banco" maxlength="80"
+                           placeholder="Nome ou numero do banco">
+                </div>
+                <div class="campo-form">
+                    <label for="tipo_conta">Tipo de conta</label>
+                    <select id="tipo_conta" name="tipo_conta">
+                        <option value="corrente">Conta corrente</option>
+                        <option value="poupanca">Conta poupanca</option>
+                        <option value="pagamento">Conta de pagamento</option>
+                    </select>
+                </div>
+                <div class="campo-form">
+                    <label for="agencia">Agencia</label>
+                    <input type="text" id="agencia" name="agencia" data-mascara="agencia"
+                           maxlength="15" placeholder="Sem digito">
+                </div>
+                <div class="campo-form">
+                    <label for="conta">Conta com digito</label>
+                    <input type="text" id="conta" name="conta" maxlength="25" placeholder="00000-0">
+                </div>
+            </div>
+        </div>
+
+        <div class="campo-form" style="margin-top:16px">
+            <label for="apelido">Apelido deste destino</label>
+            <input type="text" id="apelido" name="apelido" maxlength="60"
+                   placeholder="Ex: minha conta principal">
+            <span class="ajuda">Opcional, so para voce se organizar.</span>
+        </div>
+
+        <div style="margin-top:22px">
+            <button type="submit" class="botao botao-principal">Salvar destino</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function alternarTipo() {
+        var pix = document.querySelector('input[name="tipo"]:checked').value === "pix";
+        document.getElementById("campos-pix").style.display = pix ? "" : "none";
+        document.getElementById("campos-banco").style.display = pix ? "none" : "";
+        document.getElementById("chave_pix").required = pix;
+        ["banco", "agencia", "conta"].forEach(function (id) {
+            document.getElementById(id).required = !pix;
+        });
+    }
+
+    function ajustarMascaraChave() {
+        var tipo = document.getElementById("tipo_chave").value;
+        var campo = document.getElementById("chave_pix");
+        var novo = campo.cloneNode(true);
+        novo.value = "";
+        novo.removeAttribute("data-mascara");
+        novo.placeholder = "";
+
+        if (tipo === "cpf") {
+            novo.setAttribute("data-mascara", "cpf");
+            novo.placeholder = "000.000.000-00";
+        } else if (tipo === "telefone") {
+            novo.setAttribute("data-mascara", "telefone");
+            novo.placeholder = "(00) 00000-0000";
+        } else if (tipo === "email") {
+            novo.placeholder = "seu@email.com";
+        } else {
+            novo.placeholder = "Chave aleatoria fornecida pelo banco";
+        }
+
+        campo.parentNode.replaceChild(novo, campo);
+        if (window.aplicarMascaras) window.aplicarMascaras();
+    }
+
+    alternarTipo();
+    ajustarMascaraChave();
+</script>
+{% endblock %}

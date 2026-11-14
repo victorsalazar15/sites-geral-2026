@@ -1,0 +1,12 @@
+Coloque o arquivo do seu logo nesta pasta com o nome exato:
+
+    logo.png
+
+A tela de login carrega automaticamente static/img/logo.png.
+Enquanto o arquivo nao existir, o nome "ReclameLocal" em texto
+aparece no lugar do logo.
+
+Tamanho recomendado: ate 400 x 240 px (ele e redimensionado
+proporcionalmente para caber em 200 x 120 px na tela).
+Prefira PNG com fundo transparente, pois o painel atras do
+logo e verde escuro.

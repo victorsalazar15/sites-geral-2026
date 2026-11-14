@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block titulo %}Painel da empresa - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<div class="cabecalho-empresa">
+    <div>
+        <span class="selo {{ reputacao.selo_classe }}">{{ reputacao.selo }}</span>
+        <h1>{{ empresa['nome'] }}</h1>
+        <p class="empresa-meta">{{ empresa['categoria'] }} - {{ empresa['cidade'] }}</p>
+    </div>
+    <a href="{{ url_for('pagina_empresa', empresa_id=empresa['id']) }}" class="btn btn-contorno">Ver página pública</a>
+</div>
+
+<div class="indicadores">
+    <div class="indicador">
+        <strong>{{ reputacao.total }}</strong>
+        <span>Reclamações recebidas</span>
+    </div>
+    <div class="indicador">
+        <strong>{% if reputacao.pct_respondidas is not none %}{{ reputacao.pct_respondidas }}%{% else %}-{% endif %}</strong>
+        <span>Respondidas</span>
+    </div>
+    <div class="indicador">
+        <strong>{% if reputacao.pct_resolvidas is not none %}{{ reputacao.pct_resolvidas }}%{% else %}-{% endif %}</strong>
+        <span>Problemas resolvidos</span>
+    </div>
+    <div class="indicador">
+        <strong>{% if reputacao.media_nota is not none %}{{ reputacao.media_nota }}{% else %}-{% endif %}</strong>
+        <span>Nota média (1 a 5)</span>
+    </div>
+</div>
+
+<section class="secao">
+    <h2 class="secao-titulo">Reclamações recebidas</h2>
+
+    <form class="filtros" method="get" action="{{ url_for('painel_empresa') }}">
+        <select name="status">
+            <option value="">Todos os status</option>
+            {% for valor, rotulo in STATUS_LABELS.items() %}
+                <option value="{{ valor }}" {% if filtro == valor %}selected{% endif %}>{{ rotulo }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primario">Filtrar</button>
+    </form>
+
+    {% if reclamacoes %}
+        <div class="grade">
+            {% for r in reclamacoes %}
+                <article class="cartao reclamacao-item">
+                    <span class="status status-{{ r['status'] }}">{{ STATUS_LABELS[r['status']] }}</span>
+                    <h3><a href="{{ url_for('ver_reclamacao', reclamacao_id=r['id']) }}">{{ r['titulo'] }}</a></h3>
+                    <p class="reclamacao-meta">Por {{ r['consumidor_nome'].split(' ')[0] }} em {{ r['criado_em'][:10] }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="vazio">Nenhuma reclamação com esse filtro.</p>
+    {% endif %}
+</section>
+{% endblock %}

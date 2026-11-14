@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.seo_title }} | {{ site.brand }}{% endblock %}
+{% block meta_description %}{{ page.seo_desc }}{% endblock %}
+
+{% block head_extra %}
+<script type="application/ld+json">{{ page_jsonld|safe }}</script>
+<script type="application/ld+json">{{ crumb_jsonld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Trilha de navegação">
+      <a href="{{ url_for('index') }}">Início</a> <span>/</span> <span>{{ page.h1 }}</span>
+    </nav>
+    <h1>{{ page.h1 }}</h1>
+    <p class="hero-lead">{{ page.lead }}</p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('contato') }}">Solicitar análise do caso</a>
+      <a class="btn btn-ghost" href="{{ whatsapp_link }}" rel="noopener" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    {% for p in page.intro %}<p class="lead-text">{{ p }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <header class="section-head"><h2>Como podemos ajudar</h2></header>
+    <div class="cards">
+      {% for titulo, desc in page.topics %}
+      <div class="card card-static">
+        <h3>{{ titulo }}</h3>
+        <p>{{ desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <header class="section-head"><h2>Perguntas frequentes</h2></header>
+    <div class="faq">
+      {% for q, a in page.faq %}
+      <details>
+        <summary>{{ q }}</summary>
+        <p>{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

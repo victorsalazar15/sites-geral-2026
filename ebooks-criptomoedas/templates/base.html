@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {% if analytics.google_tag_id %}
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ analytics.google_tag_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ analytics.google_tag_id }}');
+    {% if analytics.ga4_id and analytics.ga4_id != analytics.google_tag_id %}gtag('config', '{{ analytics.ga4_id }}');{% endif %}
+  </script>
+  {% endif %}
+  {% if analytics.conv_whatsapp or analytics.conv_form %}<script>window.SITE_CONV = {whatsapp: {{ analytics.conv_whatsapp|tojson }}, form: {{ analytics.conv_form|tojson }}};</script>{% endif %}
+
+  <title>{% block title %}{{ site.brand }} | Advocacia especializada em criptoativos{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Assessoria jurídica especializada em criptoativos: imposto de renda, herança e sucessão, proteção patrimonial e defesa em casos envolvendo criptomoedas.{% endblock %}">
+  <link rel="canonical" href="{{ site.domain }}{{ request.path }}">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.brand }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.meta_description() }}">
+  <meta property="og:url" content="{{ site.domain }}{{ request.path }}">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v=assets_version) }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico', v=assets_version) }}" sizes="any">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon-32.png', v=assets_version) }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon-192.png', v=assets_version) }}" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png', v=assets_version) }}">
+
+  <script type="application/ld+json">{{ legal_jsonld|safe }}</script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="{{ site.brand }} - início">
+        <img class="brand-logo" src="{{ url_for('static', filename='img/fotos/logo-raphael-souza.png', v=assets_version) }}" alt="{{ site.brand }}" width="180" height="88">
+      </a>
+
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" id="navToggle">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('imposto') }}">Imposto de Renda</a>
+        <a href="{{ url_for('heranca') }}">Herança</a>
+        <a href="{{ url_for('protecao') }}">Proteção Patrimonial</a>
+        <a href="{{ url_for('recuperacao') }}">Defesa</a>
+        <a href="{{ url_for('sobre') }}">Sobre</a>
+        <a class="btn btn-sm nav-cta" href="{{ url_for('contato') }}">Falar com especialista</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="container">
+        {% for cat, msg in messages %}
+          <div class="flash flash-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div>
+        <h2>Precisa de orientação sobre criptoativos?</h2>
+        <p>Fale com um especialista e entenda os próximos passos para o seu caso.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn" href="{{ url_for('contato') }}">Solicitar contato</a>
+        <a class="btn btn-ghost" href="{{ whatsapp_link }}" rel="noopener" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <img class="brand-logo brand-logo-footer" src="{{ url_for('static', filename='img/fotos/logo-raphael-souza.png', v=assets_version) }}" alt="{{ site.brand }}" width="200" height="98">
+        <p class="muted">Assessoria jurídica especializada em criptoativos em todo o Brasil.</p>
+        {% if site.linkedin or site.youtube or site.tiktok %}
+        <div class="footer-social">
+          {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9Z"/></svg></a>{% endif %}
+          {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 4.9 12 4.9 12 4.9s-7 0-8.9.5A3 3 0 0 0 1 7.5 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 16.5 31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.5ZM9.8 15.3V8.7l5.7 3.3-5.7 3.3Z"/></svg></a>{% endif %}
+          {% if site.tiktok %}<a href="{{ site.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.8v2.4c-1.2.1-2.3-.3-3.5-1v6.3c0 3.3-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.4 14c0-3.4 3.1-6 6.6-5.3v2.6c-.4-.1-.9-.2-1.4-.2-1.7 0-2.9 1.4-2.7 3.1.2 1.3 1.3 2.2 2.6 2.2 1.5 0 2.6-1.2 2.6-2.8V3h3.4Z"/></svg></a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="footer-col">
+        <h3>Áreas</h3>
+        <ul>
+          <li><a href="{{ url_for('imposto') }}">Imposto de renda de criptomoedas</a></li>
+          <li><a href="{{ url_for('heranca') }}">Herança e sucessão de criptoativos</a></li>
+          <li><a href="{{ url_for('protecao') }}">Proteção patrimonial e holding</a></li>
+          <li><a href="{{ url_for('recuperacao') }}">Defesa e recuperação em casos cripto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="{{ url_for('index') }}">Início</a></li>
+          <li><a href="{{ url_for('sobre') }}">Sobre o escritório</a></li>
+          <li><a href="{{ url_for('contato') }}">Contato</a></li>
+          <li><a href="{{ whatsapp_link }}" rel="noopener" target="_blank">WhatsApp</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-contact">
+        <h3>Contato</h3>
+        {% for a in addresses %}
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <div>
+            <strong>{{ a.city }}/{{ a.state }}</strong>
+            <p class="muted small">{{ a.street }} &mdash; {{ a.room }} &mdash; {{ a.neighborhood }}</p>
+          </div>
+        </div>
+        {% endfor %}
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 20 20 0 0 1-8.7-3.1 19.6 19.6 0 0 1-6-6A20 20 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L7.9 9.8a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9Z"/></svg>
+          </span>
+          <div>
+            <strong>Tel / WhatsApp</strong>
+            <p class="small"><a href="{{ whatsapp_link }}" rel="noopener" target="_blank">{{ site.phone }}</a></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="contact-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="m22 6-10 7L2 6"/></svg>
+          </span>
+          <div>
+            <strong>E-mail</strong>
+            <p class="small"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div class="footer-bottom-info">
+        <span class="muted small">&copy; {{ current_year }} {{ site.brand }}</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span class="muted small">{{ site.lawyer }}</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span class="muted small">{{ site.oab }}</span>
+        {% if site.cnpj %}<span class="footer-sep" aria-hidden="true">&middot;</span>
+        <span class="muted small">CNPJ {{ site.cnpj }}</span>{% endif %}
+      </div>
+      <p class="muted small disclaimer">
+        Conteúdo de caráter meramente informativo, em conformidade com o Código
+        de Ética e Disciplina da OAB. Não constitui oferta de serviço, captação
+        de clientela ou garantia de resultado. Cada caso deve ser analisado
+        individualmente. Os dados enviados são tratados conforme a LGPD, apenas
+        para fins de contato.
+      </p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="{{ whatsapp_link }}" rel="noopener" target="_blank" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.74.46 3.44 1.32 4.94L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2Zm5.8 14.02c-.24.68-1.42 1.3-1.95 1.34-.52.05-1 .24-3.37-.7-2.84-1.12-4.64-4.02-4.78-4.2-.14-.19-1.14-1.52-1.14-2.9 0-1.38.72-2.06.98-2.34.24-.26.53-.33.71-.33.18 0 .36 0 .51.01.17.01.39-.06.6.46.24.56.79 1.94.86 2.08.07.14.12.3.02.49-.09.19-.14.3-.28.46-.14.16-.29.36-.42.48-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.28.14.44.12.6-.07.17-.19.69-.8.87-1.08.18-.28.36-.23.6-.14.24.09 1.53.72 1.79.85.26.14.43.2.5.31.07.12.07.68-.17 1.36Z"/>
+    </svg>
+  </a>
+
+  <script src="{{ url_for('static', filename='js/main.js', v=assets_version) }}" defer></script>
+</body>
+</html>

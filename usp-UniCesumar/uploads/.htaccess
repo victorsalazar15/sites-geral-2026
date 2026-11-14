@@ -1,0 +1,9 @@
+# Arquivos de diploma/certificado: só saem pela rota download.php,
+# nunca por acesso direto à URL.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

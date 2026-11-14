@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>CRBM — Conselho Regional de Biomedicina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #00969f;
+      --teal-dark:  #006f76;
+      --teal-light: #e0f5f6;
+      --font-body:  'Nunito', sans-serif;
+      --font-disp:  'Raleway', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #f0fbfc 0%, #e8f4f5 60%, #d4eef0 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    /* ── Card principal ── */
+    .blq-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(0,110,120,.12), 0 1px 4px rgba(0,0,0,.04);
+      padding: 52px 48px 48px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* ── Logo ── */
+    .blq-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      text-decoration: none;
+    }
+    .blq-logo-icon {
+      width: 52px; height: 52px;
+      background: var(--teal);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .blq-logo-icon img { width: 32px; height: 32px; object-fit: contain; }
+    .blq-logo-text {
+      font-family: var(--font-disp);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+    .blq-logo-text span { color: var(--teal); }
+
+    /* ── Ícone de aviso ── */
+    .blq-icon {
+      width: 72px; height: 72px;
+      background: var(--teal-light);
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .blq-icon svg { width: 36px; height: 36px; }
+
+    /* ── Título ── */
+    .blq-title {
+      font-family: var(--font-disp);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    /* ── Texto ── */
+    .blq-text {
+      font-size: .95rem;
+      color: #4a6a71;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+    .blq-text strong { color: var(--teal-dark); }
+
+    /* ── Divider ── */
+    .blq-divider {
+      border: none;
+      border-top: 1.5px solid #e0f0f2;
+      margin: 0 0 28px;
+    }
+
+    /* ── Botão principal ── */
+    .blq-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: .95rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background .18s, transform .12s, box-shadow .18s;
+      box-shadow: 0 4px 16px rgba(0,150,160,.22);
+      letter-spacing: .02em;
+    }
+    .blq-btn:hover {
+      background: var(--teal-dark);
+      box-shadow: 0 6px 22px rgba(0,110,120,.3);
+      transform: translateY(-1px);
+    }
+    .blq-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── Rodapé ── */
+    .blq-footer {
+      margin-top: 40px;
+      font-size: .75rem;
+      color: #9bb3b8;
+      text-align: center;
+    }
+    .blq-footer a { color: var(--teal); text-decoration: none; }
+    .blq-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 540px) {
+      .blq-card { padding: 36px 24px 32px; }
+      .blq-title { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blq-card">
+
+  <!-- Logo CRBM -->
+  <a class="blq-logo" href="https://crbm1.gov.br/" target="_blank" rel="noopener">
+    <div class="blq-logo-icon">
+      <img src="/static/img/cruz-crbm.png" alt="CRBM" onerror="this.style.display='none'"/>
+    </div>
+    <div class="blq-logo-text">crbm<span>1</span></div>
+  </a>
+
+  <!-- Ícone informativo -->
+  <div class="blq-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+  </div>
+
+  <h1 class="blq-title">Serviço temporariamente indisponível</h1>
+
+  <p class="blq-text">
+    Este serviço online está em <strong>manutenção programada</strong> no momento.<br/>
+    Para acessar informações sobre registros, consultas e serviços do
+    <strong>Conselho Regional de Biomedicina — 1ª Região</strong>,
+    acesse o nosso portal oficial:
+  </p>
+
+  <hr class="blq-divider"/>
+
+  <a class="blq-btn" href="https://crbm1.gov.br/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+    Acessar crbm1.gov.br
+  </a>
+
+</div>
+
+<div class="blq-footer">
+  Conselho Regional de Biomedicina — 1ª Região &nbsp;·&nbsp;
+  <a href="https://crbm1.gov.br/" target="_blank" rel="noopener">crbm1.gov.br</a>
+</div>
+
+</body>
+</html>

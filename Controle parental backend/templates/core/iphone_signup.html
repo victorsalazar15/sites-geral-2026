@@ -1,0 +1,35 @@
+{% extends "core/iphone_base.html" %}
+{% block title %}Criar conta{% endblock %}
+{% block container_class %}page-narrow{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="mark">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3.5h7l5 5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5V8a1 1 0 0 0 1 1h4.3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.3 14.2 2.1 2.1 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1 style="font-size:20px;">Cadastrar iPhone</h1>
+        <p class="subtitle" style="margin:4px 0 0;">Crie sua conta e gere o acesso do aparelho em menos de um minuto.</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label>Nome do aparelho (opcional)</label>
+            <input type="text" name="device_name" value="{{ device_name }}" placeholder="iPhone da Julia">
+        </div>
+        <div class="field">
+            <label>E-mail</label>
+            <input type="email" name="email" value="{{ email }}" required>
+            {% if errors.email %}<div class="error">{{ errors.email }}</div>{% endif %}
+        </div>
+        <div class="field">
+            <label>Senha</label>
+            <input type="password" name="password" required>
+            {% if errors.password %}<div class="error">{{ errors.password }}</div>{% endif %}
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Criar conta e gerar acesso</button>
+    </form>
+
+    <p class="auth-footer">Já tem conta (inclusive no app Android)? <a href="{% url 'iphone_login' %}">Entrar</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Agendamento confirmado - CRF/MG{% endblock %}
+
+{% block head %}
+<style>
+    .status-summary__label {
+        display: block;
+        font-size: .72rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--muted, #667085);
+        font-weight: 700;
+        margin-bottom: .2rem;
+    }
+    .status-summary__value { font-weight: 600; word-break: break-word; }
+
+    .status-notice {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+        background: #eef2ff;
+        color: #26326e;
+        border-radius: .75rem;
+        padding: 1rem 1.25rem;
+        font-size: .92rem;
+    }
+    .status-notice i { margin-top: .2rem; color: var(--wizard-active, #1e2a6f); }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page py-4 py-md-5">
+<div class="container container-narrow">
+    <header class="mb-4 mb-md-5 inscricao-pf-header text-center">
+        <h1 class="inscricao-pf-header__title fw-bold mb-2">
+            <span class="inscricao-pf-header__icon" aria-hidden="true"><i class="fas fa-circle-check"></i></span>
+            <span>Agendamento confirmado!</span>
+        </h1>
+        <p class="inscricao-pf-header__lead mb-0">
+            Anote o protocolo abaixo. Compareça no local, dia e horário escolhidos, com os documentos necessários.
+        </p>
+    </header>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row g-4">
+                <div class="col-sm-6">
+                    <span class="status-summary__label d-block">Protocolo</span>
+                    <span class="status-summary__value">{{ agendamento.protocolo }}</span>
+                </div>
+                <div class="col-sm-6">
+                    <span class="status-summary__label d-block">Serviço</span>
+                    <span class="status-summary__value">{{ servico.nome if servico else agendamento.servico_codigo }}</span>
+                </div>
+                <div class="col-sm-6">
+                    <span class="status-summary__label d-block">Local</span>
+                    <span class="status-summary__value">{{ local.nome if local else agendamento.local_codigo }}</span>
+                    <span class="d-block text-muted small">{{ local.endereco if local else '' }}</span>
+                </div>
+                <div class="col-sm-6">
+                    <span class="status-summary__label d-block">Data e horário</span>
+                    <span class="status-summary__value">{{ data_fmt }} às {{ agendamento.horario }}</span>
+                    <span class="d-block text-muted small">{{ agendamento.guiche }}</span>
+                </div>
+            </div>
+
+            {% if servico and servico.aviso %}
+            <div class="status-notice mt-4">
+                <i class="fas fa-circle-info" aria-hidden="true"></i>
+                <p class="mb-0">{{ servico.aviso }}</p>
+            </div>
+            {% endif %}
+
+            <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 mt-4">
+                <a href="{{ url_for('agendamento.meus') }}" class="btn btn-outline-secondary flex-fill">MEUS AGENDAMENTOS</a>
+                <a href="{{ url_for('inscricao.passo00') }}" class="btn btn-continuar text-white flex-fill">VOLTAR AO INÍCIO</a>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+{% endblock %}

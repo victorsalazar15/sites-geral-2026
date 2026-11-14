@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resultado da Consulta - Certificado Técnico UNINOVE</title>
+    <link rel="shortcut icon" href="https://cdn.awsli.com.br/2167/2167030/favicon/e0d1697c42.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resultado.css') }}">
+    <meta name="robots" content="noindex,nofollow">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container">
+        <a href="#" class="logo">
+            <img src="/static/img/logo-uninove.svg" alt="UNINOVE">
+        </a>
+    </div>
+</header>
+
+<div class="container result-container">
+
+    {% if error %}
+
+    <div class="error-message">
+        <h2>Erro na Consulta</h2>
+        <p>{{ error }}</p>
+        <a href="{{ url_for('consulta_diploma') }}" class="btn">Voltar</a>
+    </div>
+
+    {% elif aluno is none %}
+
+    <div class="error-message">
+        <h2>Registro não encontrado</h2>
+        <p>O código informado não corresponde a nenhum certificado registrado.</p>
+        <a href="{{ url_for('consulta_diploma') }}" class="btn">Consultar novamente</a>
+    </div>
+
+    {% else %}
+
+    <div class="student-info">
+
+        <div class="student-details">
+            <h1>{{ aluno.nome }}</h1>
+            <p><strong>CPF:</strong> {{ aluno.cpf or '—' }}</p>
+            <p><strong>Data de Nascimento:</strong> {{ aluno.data_nascimento | strftime('%d/%m/%Y') or '—' }}</p>
+            <p><strong>Naturalidade:</strong> {{ aluno.naturalidade or '—' }}</p>
+            <p><strong>RG:</strong> {{ aluno.rg or '—' }}</p>
+            <p><strong>Sexo:</strong> {{ aluno.sexo or '—' }}</p>
+        </div>
+
+        <div class="status-diploma {% if aluno.status_registro == 'Ativo' %}ativo{% else %}inativo{% endif %}">
+            Status do certificado: <strong>{{ aluno.status_registro or '—' }}</strong>
+        </div>
+
+    </div>
+
+    <div class="buttons-section">
+
+        {% if aluno.arquivo_diploma %}
+        <a href="{{ url_for('download', arquivo=aluno.arquivo_diploma, tipo='certificado') }}" class="rvdd-button">Baixar Certificado</a>
+        {% else %}
+        <button class="rvdd-button" onclick="mostrarAlerta('O certificado ainda não está disponível.')">Baixar Certificado</button>
+        {% endif %}
+
+    </div>
+
+    <button class="details-button toggle-button" data-target="dados-ies">Dados da Instituição</button>
+
+    <div id="dados-ies" class="details-content">
+        <h3>Instituição Emissora</h3>
+        <p><strong>Nome:</strong> {{ aluno.nome_instituicao or '—' }}</p>
+        <p><strong>Endereço:</strong> {{ aluno.endereco_instituicao or '—' }}</p>
+    </div>
+
+    <button class="details-button toggle-button" data-target="dados-curso">Dados do Curso Técnico</button>
+
+    <div id="dados-curso" class="details-content">
+        <h3>Curso Técnico</h3>
+        <p><strong>Nome:</strong> {{ aluno.nome_curso or '—' }}</p>
+        <p><strong>Início:</strong> {{ aluno.data_inicio | strftime('%d/%m/%Y') or '—' }}</p>
+        <p><strong>Conclusão:</strong> {{ aluno.data_fim | strftime('%d/%m/%Y') or '—' }}</p>
+        <p><strong>Expedição:</strong> {{ aluno.data_expedicao | strftime('%d/%m/%Y') or '—' }}</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/resultado.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+/* =====================================================
+   🔹 ESTILOS GERAIS
+   ===================================================== */
+   body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* 🔹 Cabeçalho */
+.header {
+    background-color: #004a99;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header img {
+    max-width: 100px;
+}
+
+/* 🔹 Container Principal */
+.result-container {
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 10%;
+}
+
+h1 {
+    display: block;
+    font-size: 25px;
+    margin-block-start: 0.67em;
+    margin-block-end: 0.67em;
+    font-weight: bold;
+}
+
+h3 {
+    color: #007bff;
+}
+
+p {
+    display: block;
+    margin-block-start: 5px;
+    margin-block-end: 10px;
+}
+
+/* 🔹 Informações do Aluno */
+.student-info {
+    text-align: center;
+    display: flex;
+    align-content: flex-start;
+    justify-content: space-between;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+}
+
+.student-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+}
+
+.buttons-section button, 
+.buttons-section a {
+    flex: 1 1 48%;
+    margin: 10px;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* 🔹 Botões de Download */
+.xml-button {
+    background-color: orange;
+    color: white;
+}
+
+.rvdd-button {
+    background-color: #252525;
+    color: white;
+    max-width: -webkit-fill-available;
+}
+
+.validate-button {
+    background-color: #007bff;
+    color: white;
+    max-width: -webkit-fill-available;
+}
+
+/* 🔹 Botões Desativados */
+.buttons-section button[disabled] {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* 🔹 Contêiner para os botões e os conteúdos */
+.details-container {
+    width: 100%;
+    text-align: center;
+    margin-top: 15px;
+}
+
+/* 🔹 Botões de detalhes */
+.details-button {
+    background-color: #6c757d;
+    color: white;
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out;
+    padding: 12px;
+}
+
+.details-button:hover {
+    background-color: #555b61;
+    transform: scale(1.01);
+}
+
+/* 🔹 Efeito quando ativo */
+.details-button.active {
+    background-color: #343a40;
+}
+
+/* 🔹 Caixa de detalhes (inicialmente escondida) */
+.details-content {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 15px;
+    border-radius: 5px;
+    background: #f9f9f9;
+    text-align: left;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* 🔹 Quando a caixa estiver visível */
+.details-content.open {
+    display: block;
+    max-height: 1000px;
+    opacity: 1;
+}
+
+/* 🔹 Status do Diploma */
+.status-diploma {
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.status-diploma.ativo {
+    background-color: #28a745;
+    color: white;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.status-diploma.inativo {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* 🔹 Diploma */
+.diploma-section img {
+    max-width: 500px;
+    margin-top: 10px;
+}
+
+/* 🔹 Alerta Personalizado */
+.custom-alert {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 0, 0, 0.9);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🔹 Efeito de fade-out */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   🔹 RESPONSIVIDADE PARA MOBILE (MAX 768px)
+   ===================================================== */
+/* Estilos gerais para garantir responsividade */
+.result-container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Ajustes para telas maiores */
+@media (min-width: 1024px) {
+    .result-container {
+        width: 80%;
+        padding: 30px;
+        margin-top: 10%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-content: space-around;
+        align-items: stretch;
+    }
+}
+
+/* Ajustes para telas médias (tablets, 768px a 1023px) */
+@media (max-width: 1023px) {
+    .result-container {
+        width: 90%;
+        padding: 25px;
+        margin-top: 18%;
+    }
+
+    .student-info {
+        text-align: center;
+        display: flex;
+        align-content: flex-start;
+        justify-content: space-between;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+    }
+
+    .buttons-section {
+        flex-direction: row;
+        align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-around;
+        gap: 7px;
+        width: 100%;
+    }
+}
+
+/* Ajustes para celulares (480px a 767px) */
+@media (max-width: 767px) {
+    .result-container {
+        width: 90%;
+        padding: 20px;
+        margin-top: 25%;
+    }
+
+    .student-info {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
+    }
+
+    .status-diploma.ativo {
+        background-color: #28a745;
+        color: white;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .buttons-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    p {
+        font-size: 14px;
+    }
+}
+
+/* Ajustes para telas muito pequenas (300px a 480px) */
+@media (max-width: 480px) {
+    .result-container {
+        width: 95%;
+        padding: 15px;
+        margin-top: 45%;
+    }
+
+    .student-info {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
+    }
+
+    .status-diploma.ativo {
+        background-color: #28a745;
+        color: white;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .buttons-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+    }
+
+    h1 {
+        font-size: 1.3em;
+    }
+
+    p {
+        font-size: 13px;
+    }
+
+    button, a {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+    .validate-button {
+        background-color: #007bff;
+        color: white;
+        max-width: -webkit-fill-available;
+    }
+
+    .buttons-section {
+        flex-direction: row;
+        align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-around;
+        gap: 7px;
+        width: 100%;
+    }
+
+    .header img {
+        max-width: 80px;
+    }
+
+
+
+    .buttons-section {
+        flex-direction: row;
+        align-items: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        align-content: space-around;
+        gap: 7px;
+    }
+
+    .buttons-section button, 
+    .buttons-section a {
+        width: 100%;
+        margin: 5px 0;
+        font-size: 14px;
+    }
+
+    .details-content {
+        max-width: 90%;
+    }
+
+    .diploma-section img {
+        max-width: 100%;
+    }
+

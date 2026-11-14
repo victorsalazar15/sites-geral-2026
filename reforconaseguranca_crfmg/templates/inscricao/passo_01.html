@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% from "partials/_wizard_stepper.html" import wizard_stepper %}
+{% block title %}Formulário de Inscrição - CRF/MG{% endblock %}
+
+{% block content %}
+<main class="inscricao-pf-page py-4 py-md-5">
+<div class="container container-narrow">
+    <header class="mb-4 mb-md-5 inscricao-pf-header">
+        <h1 class="inscricao-pf-header__title fw-bold mb-2">
+            <span class="inscricao-pf-header__icon" aria-hidden="true"><i class="fas fa-file-signature"></i></span>
+            <span>Formulario de Inscricao</span>
+        </h1>
+        <p class="inscricao-pf-header__lead mb-0">Complete os dados necessarios para sua inscricao no CRF/MG</p>
+    </header>
+
+    {{ wizard_stepper(1) }}
+
+    <form class="wizard-form card border-0 shadow-sm" id="formInscricaoPfPasso01" method="post" enctype="multipart/form-data" novalidate>
+        {{ form.hidden_tag() }}
+        <div class="card-body p-3 p-md-4 p-lg-5">
+            <p class="inscricao-pf-step-lead mb-4">Preencha seus dados pessoais conforme documento oficial.</p>
+
+            <div class="row g-3">
+                <div class="col-md-4 col-xl-3">
+                    <label for="cpf" class="form-label">CPF <span class="req">(campo obrigatório)</span></label>
+                    <input type="text" class="form-control" id="cpf" name="cpf_display" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" disabled value="{{ cpf }}">
+                </div>
+
+                <div class="col-md-8 col-xl-9">
+                    <label for="NomePF" class="form-label">Nome <span class="req">(campo obrigatório)</span></label>
+                    {{ form.nome(class="form-control" + (" is-invalid" if form.nome.errors else ""), id="NomePF", autocomplete="name") }}
+                    <div class="invalid-feedback">{{ form.nome.errors[0] if form.nome.errors }}</div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <label for="DataNascimento" class="form-label">Data de Nascimento <span class="req">(campo obrigatório)</span></label>
+                    {{ form.data_nascimento(class="form-control" + (" is-invalid" if form.data_nascimento.errors else ""), id="DataNascimento", type="text", inputmode="numeric", autocomplete="bday", placeholder="dd/mm/aaaa", maxlength="10") }}
+                    <div class="invalid-feedback">{{ form.data_nascimento.errors[0] if form.data_nascimento.errors }}</div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <label for="Sexo" class="form-label">Sexo <span class="req">(campo obrigatório)</span></label>
+                    {{ form.sexo(class="form-select" + (" is-invalid" if form.sexo.errors else ""), id="Sexo") }}
+                    <div class="invalid-feedback">{{ form.sexo.errors[0] if form.sexo.errors }}</div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <label for="Nacionalidade" class="form-label">Nacionalidade <span class="req">(campo obrigatório)</span></label>
+                    {{ form.nacionalidade(class="form-select" + (" is-invalid" if form.nacionalidade.errors else ""), id="Nacionalidade") }}
+                    <div class="invalid-feedback">{{ form.nacionalidade.errors[0] if form.nacionalidade.errors }}</div>
+                </div>
+
+                <div class="col-md-6 col-xl-4 d-none" id="campoUFNaturalidade">
+                    <label for="UFNaturalidade" class="form-label">UF Naturalidade <span class="req">(campo obrigatório)</span></label>
+                    {{ form.uf_naturalidade(class="form-select select2-naturalidade" + (" is-invalid" if form.uf_naturalidade.errors else ""), id="UFNaturalidade") }}
+                    <div class="invalid-feedback">{{ form.uf_naturalidade.errors[0] if form.uf_naturalidade.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-8 d-none" id="campoNaturalidadeBrasil">
+                    <label for="Naturalidade" class="form-label">Cidade de Naturalidade <span class="req">(campo obrigatório)</span></label>
+                    {{ form.naturalidade(class="form-select select2-naturalidade" + (" is-invalid" if form.naturalidade.errors else ""), id="Naturalidade") }}
+                    <div class="invalid-feedback">{{ form.naturalidade.errors[0] if form.naturalidade.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-3 d-none" id="campoPassaporte">
+                    <label for="Passaporte" class="form-label">Passaporte <span class="req">(campo obrigatório)</span></label>
+                    {{ form.passaporte(class="form-control", id="Passaporte", autocomplete="off") }}
+                </div>
+                <div class="col-md-6 col-xl-4 d-none" id="campoPaisOrigem">
+                    <label for="PaisOrigem" class="form-label">País de Origem <span class="req">(campo obrigatório)</span></label>
+                    {{ form.pais_origem(class="form-control", id="PaisOrigem", autocomplete="country-name") }}
+                </div>
+                <div class="col-md-6 col-xl-5 d-none" id="campoNaturalidadeEstrangeira">
+                    <label for="NaturalidadeEstrangeira" class="form-label">Cidade de Naturalidade <span class="req">(campo obrigatório)</span></label>
+                    {{ form.naturalidade_estrangeira(class="form-control", id="NaturalidadeEstrangeira", autocomplete="address-level2") }}
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <label for="Identidade" class="form-label">RG <span class="req req-documento-brasileiro">(campo obrigatório)</span></label>
+                    {{ form.identidade_rg(class="form-control" + (" is-invalid" if form.identidade_rg.errors else ""), id="Identidade", autocomplete="off") }}
+                    <div class="invalid-feedback">{{ form.identidade_rg.errors[0] if form.identidade_rg.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <label for="IdentidadeDataEmis" class="form-label">Data Expedição <span class="req req-documento-brasileiro">(campo obrigatório)</span></label>
+                    {{ form.identidade_data_emissao(class="form-control" + (" is-invalid" if form.identidade_data_emissao.errors else ""), id="IdentidadeDataEmis", type="text", inputmode="numeric", autocomplete="off", placeholder="dd/mm/aaaa", maxlength="10") }}
+                    <div class="invalid-feedback">{{ form.identidade_data_emissao.errors[0] if form.identidade_data_emissao.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <label for="UFIdentidade" class="form-label">UF Expedição <span class="req req-documento-brasileiro">(campo obrigatório)</span></label>
+                    {{ form.uf_identidade(class="form-select" + (" is-invalid" if form.uf_identidade.errors else ""), id="UFIdentidade") }}
+                    <div class="invalid-feedback">{{ form.uf_identidade.errors[0] if form.uf_identidade.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-8">
+                    <label for="IdentidadeOrgaoEmis" class="form-label">Órgão Expedidor <span class="req req-documento-brasileiro">(campo obrigatório)</span></label>
+                    {{ form.orgao_emissor(class="form-select" + (" is-invalid" if form.orgao_emissor.errors else ""), id="IdentidadeOrgaoEmis") }}
+                    <div class="invalid-feedback">{{ form.orgao_emissor.errors[0] if form.orgao_emissor.errors }}</div>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <label for="EstadoCivilCod" class="form-label">Estado Civil <span class="req">(campo obrigatório)</span></label>
+                    {{ form.estado_civil(class="form-select" + (" is-invalid" if form.estado_civil.errors else ""), id="EstadoCivilCod") }}
+                    <div class="invalid-feedback">{{ form.estado_civil.errors[0] if form.estado_civil.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-6">
+                    <label for="SangueRH" class="form-label">Grupo Sanguíneo e Fator RH <span class="req">(campo obrigatório)</span></label>
+                    {{ form.tipo_sanguineo(class="form-select" + (" is-invalid" if form.tipo_sanguineo.errors else ""), id="SangueRH") }}
+                    <div class="invalid-feedback">{{ form.tipo_sanguineo.errors[0] if form.tipo_sanguineo.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-6">
+                    <label for="CertificadoMilitar" class="form-label">Certificado Reservista <span class="req req-certificado-reservista d-none">(campo obrigatório)</span></label>
+                    {{ form.certificado_militar(class="form-control" + (" is-invalid" if form.certificado_militar.errors else ""), id="CertificadoMilitar", autocomplete="off") }}
+                    <div class="invalid-feedback">{{ form.certificado_militar.errors[0] if form.certificado_militar.errors }}</div>
+                </div>
+
+                <div class="col-md-6 col-xl-3">
+                    <label for="TituloEleitoral" class="form-label">Título Eleitoral <span class="req">(campo obrigatório)</span></label>
+                    {{ form.titulo_eleitoral(class="form-control" + (" is-invalid" if form.titulo_eleitoral.errors else ""), id="TituloEleitoral", inputmode="numeric", autocomplete="off", maxlength="12", placeholder="000000000000") }}
+                    <div class="invalid-feedback">{{ form.titulo_eleitoral.errors[0] if form.titulo_eleitoral.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <label for="TituloEleitoralZona" class="form-label">Zona Eleitoral <span class="req">(campo obrigatório)</span></label>
+                    {{ form.titulo_eleitoral_zona(class="form-control" + (" is-invalid" if form.titulo_eleitoral_zona.errors else ""), id="TituloEleitoralZona", inputmode="numeric", autocomplete="off", maxlength="3", placeholder="000") }}
+                    <div class="invalid-feedback">{{ form.titulo_eleitoral_zona.errors[0] if form.titulo_eleitoral_zona.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <label for="TituloEleitoralSecao" class="form-label">Seção Eleitoral <span class="req">(campo obrigatório)</span></label>
+                    {{ form.titulo_eleitoral_secao(class="form-control" + (" is-invalid" if form.titulo_eleitoral_secao.errors else ""), id="TituloEleitoralSecao", inputmode="numeric", autocomplete="off", maxlength="4", placeholder="0000") }}
+                    <div class="invalid-feedback">{{ form.titulo_eleitoral_secao.errors[0] if form.titulo_eleitoral_secao.errors }}</div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <label for="UFTituloEleitoral" class="form-label">UF Título Eleitoral <span class="req">(campo obrigatório)</span></label>
+                    {{ form.uf_titulo_eleitoral(class="form-select" + (" is-invalid" if form.uf_titulo_eleitoral.errors else ""), id="UFTituloEleitoral") }}
+                    <div class="invalid-feedback">{{ form.uf_titulo_eleitoral.errors[0] if form.uf_titulo_eleitoral.errors }}</div>
+                </div>
+
+                <div class="col-12">
+                    <label for="NomeMae" class="form-label">Nome da Mãe <span class="req">(campo obrigatório)</span></label>
+                    {{ form.nome_mae(class="form-control" + (" is-invalid" if form.nome_mae.errors else ""), id="NomeMae", autocomplete="off") }}
+                    <div class="invalid-feedback">{{ form.nome_mae.errors[0] if form.nome_mae.errors }}</div>
+                </div>
+
+                <div class="col-12">
+                    <label for="NomePai" class="form-label">Nome do Pai</label>
+                    {{ form.nome_pai(class="form-control", id="NomePai", autocomplete="off") }}
+                </div>
+
+                <div class="col-md-6">
+                    <label for="Email" class="form-label">Email <span class="req">(campo obrigatório)</span></label>
+                    {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), id="Email", autocomplete="email", placeholder="seu@email.com") }}
+                    <div class="invalid-feedback">{{ form.email.errors[0] if form.email.errors }}</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="Celular" class="form-label">Celular <span class="req">(campo obrigatório)</span></label>
+                    {{ form.celular(class="form-control" + (" is-invalid" if form.celular.errors else ""), id="Celular", type="tel", inputmode="tel", autocomplete="tel-national", placeholder="(00) 00000-0000") }}
+                    <div class="invalid-feedback">{{ form.celular.errors[0] if form.celular.errors }}</div>
+                </div>
+                <div class="col-md-3">
+                    <label for="Telefone" class="form-label">Telefone</label>
+                    {{ form.telefone(class="form-control", id="Telefone", type="tel", inputmode="tel", autocomplete="tel", placeholder="(00) 0000-0000") }}
+                </div>
+
+                <div class="col-md-6 inscricao-pf-password-field">
+                    <label for="Senha" class="form-label">Senha</label>
+                    <div class="input-group has-validation">
+                        {{ form.senha(class="form-control" + (" is-invalid" if form.senha.errors else ""), id="Senha", autocomplete="new-password", placeholder="Digite sua senha", **{"aria-describedby": "senhaRegras"}) }}
+                        <button type="button" class="inscricao-pf-password-toggle" data-password-toggle="Senha" aria-label="Mostrar senha" title="Mostrar senha">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                        <div class="invalid-feedback">{{ form.senha.errors[0] if form.senha.errors }}</div>
+                    </div>
+                </div>
+                <div class="col-md-6 inscricao-pf-password-field">
+                    <label for="SenhaConfirmacao" class="form-label">Confirme a senha</label>
+                    <div class="input-group has-validation">
+                        {{ form.senha_confirmacao(class="form-control" + (" is-invalid" if form.senha_confirmacao.errors else ""), id="SenhaConfirmacao", autocomplete="new-password", placeholder="Confirme a senha") }}
+                        <button type="button" class="inscricao-pf-password-toggle" data-password-toggle="SenhaConfirmacao" aria-label="Mostrar confirmação da senha" title="Mostrar senha">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
+                        <div class="invalid-feedback">{{ form.senha_confirmacao.errors[0] if form.senha_confirmacao.errors }}</div>
+                    </div>
+                </div>
+
+                <div class="inscricao-pf-senha-regras" id="senhaRegras">
+                    A senha deve conter:
+                    <ul class="mb-0 ps-3">
+                        <li data-password-rule="length">Pelo menos 6 caracteres</li>
+                        <li data-password-rule="upper">Uma letra maiúscula (A-Z)</li>
+                        <li data-password-rule="lower">Uma letra minúscula (a-z)</li>
+                        <li data-password-rule="number">Um número (0-9)</li>
+                        <li data-password-rule="special">Um caractere especial</li>
+                        <li data-password-rule="match">Confirmação igual à senha</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-3 justify-content-end align-items-stretch align-items-sm-center pt-4 mt-2 wizard-actions-bar">
+                <button type="submit" class="btn btn-success px-4 col-12">Salvar e Continuar</button>
+            </div>
+        </div>
+    </form>
+</div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/inscricao_passo01.js') }}"></script>
+{% endblock %}

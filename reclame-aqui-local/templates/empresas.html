@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block titulo %}Empresas - Reclame Aqui Local{% endblock %}
+
+{% block conteudo %}
+<h1 class="secao-titulo">Empresas</h1>
+
+<form class="filtros" method="get" action="{{ url_for('listar_empresas') }}">
+    <input type="text" name="q" placeholder="Buscar por nome ou cidade" value="{{ busca }}">
+    <select name="categoria">
+        <option value="">Todas as categorias</option>
+        {% for c in categorias %}
+            <option value="{{ c }}" {% if c == categoria %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primario">Filtrar</button>
+</form>
+
+{% if empresas_info %}
+    <div class="grade grade-2">
+        {% for item in empresas_info %}
+            <article class="cartao empresa-cartao">
+                <span class="selo {{ item.reputacao.selo_classe }}">{{ item.reputacao.selo }}</span>
+                <h3><a href="{{ url_for('pagina_empresa', empresa_id=item.empresa['id']) }}">{{ item.empresa['nome'] }}</a></h3>
+                <p class="empresa-meta">{{ item.empresa['categoria'] }} - {{ item.empresa['cidade'] }}</p>
+                <p class="empresa-stats">
+                    {{ item.reputacao.total }} reclamação(ões)
+                    {% if item.reputacao.pct_respondidas is not none %}
+                        - {{ item.reputacao.pct_respondidas }}% respondidas
+                    {% endif %}
+                </p>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="vazio">Nenhuma empresa encontrada com esses filtros.</p>
+{% endif %}
+{% endblock %}

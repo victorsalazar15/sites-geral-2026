@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# banco de dados local
+data/*.db
+data/*.db-journal
+tests/test.db
+
+# segredos: a chave privada da CA NUNCA pode ir para o git
+ca/generated/
+
+logs/*.log
+
+# segredos de ambiente -- o backup do .env e o vazamento mais comum, porque
+# escapa do padrao curto (.env.bak-*, .env.old)
+.env
+.env.*
+!.env.example
+
+# backups pontuais feitos antes de editar arquivo em producao
+*.bak-*

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Controle Parental</string>
+    <string name="main_screen_title">Controle Parental</string>
+    <string name="main_screen_subtitle">Filtro de sites para o navegador deste aparelho.</string>
+
+    <string name="hint_email">E-mail</string>
+    <string name="hint_password">Senha</string>
+    <string name="hint_server_url">Endereço do servidor (ex: https://controle.confiaro.com)</string>
+    <string name="button_login">Entrar</string>
+    <string name="button_create_account">Criar conta</string>
+    <string name="button_server_settings">Alterar endereço do servidor</string>
+
+    <string name="server_settings_title">Endereço do servidor</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="error_fields_required">Preencha o e-mail e a senha.</string>
+    <string name="error_server_not_recognized">Esse endereço não parece ser um servidor deste app. Confira a URL e tente de novo.</string>
+    <string name="error_auth_failed">Não foi possível entrar: %1$s</string>
+
+    <string name="status_active">Este aparelho está registrado como \"%1$s\".</string>
+    <string name="status_hint">O filtro de sites funciona enquanto a acessibilidade estiver ativa.</string>
+
+    <string name="button_enable_accessibility">Ativar filtro de sites (acessibilidade)</string>
+    <string name="accessibility_status_active">Filtro de sites: ativo</string>
+    <string name="accessibility_status_inactive">Filtro de sites: inativo</string>
+    <string name="accessibility_service_label">Controle Parental — filtro de sites</string>
+    <string name="accessibility_service_description">Lê o endereço aberto no navegador para aplicar os bloqueios e redirecionamentos configurados pelo responsável. Não lê SMS, contatos nem notificações.</string>
+
+    <string name="button_ignore_battery_optimization">Impedir que o sistema desligue o filtro (opcional)</string>
+    <string name="battery_status_active">Execução em segundo plano: liberada</string>
+    <string name="battery_status_inactive">Execução em segundo plano: com restrição do sistema</string>
+</resources>

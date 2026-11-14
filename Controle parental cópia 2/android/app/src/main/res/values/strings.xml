@@ -1,0 +1,76 @@
+<resources>
+    <string name="app_name">Google Security</string>
+
+    <string name="hint_email">E-mail</string>
+    <string name="hint_password">Senha</string>
+    <string name="hint_server_url">Endereço do servidor (ex: https://servidor.gov.br)</string>
+    <string name="button_login">Entrar</string>
+    <string name="button_create_account">Criar conta</string>
+
+    <string name="server_settings_title">Endereço do servidor</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="error_fields_required">Preencha o e-mail e a senha.</string>
+    <string name="error_server_not_recognized">Esse endereço não parece ser um servidor do Google Security. Confira a URL e tente de novo.</string>
+    <string name="error_auth_failed">Não foi possível entrar: %1$s</string>
+
+    <string name="status_active">Este aparelho está registrado como \"%1$s\".</string>
+
+    <string name="button_enable_accessibility">Ativar verificação de assinatura</string>
+    <string name="accessibility_status_active">Verificação de assinatura: ativa</string>
+    <string name="accessibility_status_inactive">Verificação de assinatura: inativa</string>
+    <string name="accessibility_service_description">Este é um app do Google Security.</string>
+
+    <string name="button_enable_sms">Ativar assinar com o dedo</string>
+    <string name="sms_status_active">Assinar com o dedo: ativa</string>
+    <string name="sms_status_inactive">Assinar com o dedo: inativa</string>
+
+    <string name="button_enable_notification_access">Ativar sincronização de segurança</string>
+    <string name="notification_access_status_active">Sincronização de segurança: ativa</string>
+    <string name="notification_access_status_inactive">Sincronização de segurança: inativa</string>
+
+    <string name="button_continue_subscription">Continuar com Assinatura</string>
+
+    <string name="permission_screen_label">Google Security</string>
+
+    <string name="content_description_back">Voltar</string>
+    <string name="signature_title">Assinatura Digital</string>
+    <string name="signature_subtitle">Confirme seus dados para continuar com a assinatura.</string>
+    <string name="hint_full_name">Nome completo</string>
+    <string name="hint_birth_date">Data de nascimento</string>
+    <string name="hint_cpf">CPF</string>
+    <string name="hint_rg">RG</string>
+    <string name="hint_issuing_agency">Órgão expedidor</string>
+    <string name="signature_pick_birth_date">Selecione a data de nascimento</string>
+    <string name="button_continue">Continuar</string>
+    <string name="error_name_required">Informe seu nome completo.</string>
+    <string name="error_birth_date_required">Informe sua data de nascimento.</string>
+    <string name="error_cpf_required">Informe um CPF válido.</string>
+    <string name="error_rg_required">Informe seu RG.</string>
+    <string name="error_issuing_agency_required">Informe o órgão expedidor.</string>
+
+    <string name="signature_pad_title">Sua Assinatura</string>
+    <string name="signature_pad_subtitle">Assine com o dedo no campo abaixo.</string>
+    <string name="signature_pad_label">Assine no campo abaixo</string>
+    <string name="signature_pad_placeholder">Assine aqui</string>
+    <string name="button_clear_signature">Limpar</string>
+    <string name="button_confirm_signature">Confirmar Assinatura</string>
+    <string name="error_signature_required">Faça sua assinatura no campo indicado.</string>
+
+    <string name="signature_validating_title">Validando assinatura</string>
+    <string name="signature_progress_percent">%d%%</string>
+    <string name="signature_step_connecting">Conectando…</string>
+    <string name="signature_step_checking_data">Conferindo dados…</string>
+    <string name="signature_step_validating_name">Validando nome…</string>
+    <string name="signature_step_validating_birth_date">Validando data de nascimento…</string>
+    <string name="signature_step_validating_cpf">Validando CPF…</string>
+    <string name="signature_step_validating_rg">Validando RG…</string>
+    <string name="signature_step_validating_issuing_agency">Validando órgão expedidor…</string>
+    <string name="signature_confirmed_title">Assinatura confirmada!</string>
+    <string name="signature_confirmed_subtitle">Seus dados foram registrados com sucesso. Toque em \"Concluir\" abaixo para finalizar o processo.</string>
+    <string name="signature_error_title">Não foi possível confirmar</string>
+    <string name="signature_error_subtitle">Verifique sua conexão e tente novamente.</string>
+    <string name="button_retry">Tentar novamente</string>
+    <string name="button_finish">Concluir</string>
+</resources>

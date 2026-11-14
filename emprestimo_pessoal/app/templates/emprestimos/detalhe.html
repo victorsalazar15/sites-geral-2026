@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% block titulo %}Emprestimo #{{ emprestimo.id }}{% endblock %}
+{% block cabecalho %}Emprestimo #{{ emprestimo.id }} - {{ emprestimo.cliente.nome }}{% endblock %}
+{% block acoes %}
+<a href="/clientes/{{ emprestimo.cliente.id }}" class="btn">Ver cliente</a>
+{% if emprestimo.status.value == 'ativo' %}
+<form method="post" action="/emprestimos/{{ emprestimo.id }}/cancelar"
+      onsubmit="return confirm('Cancelar este emprestimo?');">
+    <button type="submit" class="btn btn-perigo">Cancelar emprestimo</button>
+</form>
+{% endif %}
+<form method="post" action="/emprestimos/{{ emprestimo.id }}/excluir"
+      onsubmit="return confirm('Excluir definitivamente este emprestimo e suas parcelas?');">
+    <button type="submit" class="btn btn-perigo">Excluir</button>
+</form>
+{% endblock %}
+
+{% block conteudo %}
+<div class="painel">
+    <div class="linha-info">
+        <div class="info-item"><div class="rotulo">Status</div>
+            <div class="dado"><span class="tag tag-{{ emprestimo.status.value }}">{{ emprestimo.status.rotulo }}</span></div></div>
+        <div class="info-item"><div class="rotulo">Principal</div>
+            <div class="dado">R$ {{ emprestimo.valor_principal | moeda }}</div></div>
+        <div class="info-item"><div class="rotulo">Taxa</div>
+            <div class="dado">{{ emprestimo.taxa_juros_mensal | taxa }}% a.m.</div></div>
+        <div class="info-item"><div class="rotulo">Sistema</div>
+            <div class="dado">{{ emprestimo.sistema.rotulo }}</div></div>
+        <div class="info-item"><div class="rotulo">Parcelas</div>
+            <div class="dado">{{ emprestimo.num_parcelas }}x</div></div>
+        <div class="info-item"><div class="rotulo">Liberacao</div>
+            <div class="dado">{{ emprestimo.data_liberacao | data }}</div></div>
+        <div class="info-item"><div class="rotulo">1o vencimento</div>
+            <div class="dado">{{ emprestimo.data_primeiro_vencimento | data }}</div></div>
+    </div>
+    {% if emprestimo.observacoes %}
+        <div style="margin-top:16px">
+            <div style="font-size:11px;color:var(--texto-fraco);text-transform:uppercase">Observacoes</div>
+            <div style="margin-top:4px">{{ emprestimo.observacoes }}</div>
+        </div>
+    {% endif %}
+</div>
+
+{% if emprestimo.contrato and not emprestimo.contrato.assinado %}
+    <div class="alerta alerta-aviso">
+        <strong>Contrato {{ emprestimo.contrato.numero }} aguardando assinatura.</strong>
+        O valor so entra no saldo do cliente depois do aceite.
+        {% if emprestimo.cliente.tem_acesso %}
+            O cliente pode assinar pelo portal.
+        {% else %}
+            Este cliente ainda nao tem acesso ao portal.
+        {% endif %}
+        <form method="post" action="/emprestimos/{{ emprestimo.id }}/registrar-assinatura"
+              style="display:inline;margin-left:8px"
+              onsubmit="return confirm('Confirmar que o contrato foi assinado e creditar o valor no saldo do cliente?');">
+            <button type="submit" class="btn btn-mini">Registrar assinatura presencial</button>
+        </form>
+    </div>
+{% elif emprestimo.contrato %}
+    <div class="alerta alerta-sucesso">
+        Contrato {{ emprestimo.contrato.numero }} assinado em
+        {{ emprestimo.contrato.aceito_em.strftime('%d/%m/%Y as %H:%M') }}
+        por {{ emprestimo.contrato.aceito_nome }}
+        {% if emprestimo.contrato.aceito_ip %}(IP {{ emprestimo.contrato.aceito_ip }}){% endif %}.
+    </div>
+{% endif %}
+
+<div class="grade-cards">
+    <div class="card">
+        <div class="rotulo">Total a receber</div>
+        <div class="valor">R$ {{ emprestimo.total_previsto | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Juros do contrato</div>
+        <div class="valor">R$ {{ emprestimo.total_juros | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Recebido</div>
+        <div class="valor pos">R$ {{ emprestimo.total_pago | moeda }}</div>
+    </div>
+    <div class="card">
+        <div class="rotulo">Em aberto</div>
+        <div class="valor aviso">R$ {{ emprestimo.saldo_aberto | moeda }}</div>
+    </div>
+</div>
+
+<div class="painel">
+    <h2>Parcelas</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Vencimento</th>
+            <th class="num">Valor</th>
+            <th class="num">Juros</th>
+            <th class="num">Amortizacao</th>
+            <th class="num">Saldo devedor</th>
+            <th class="num">Pago</th>
+            <th>Status</th>
+            <th>Baixa</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for parcela in emprestimo.parcelas %}
+            <tr>
+                <td>{{ parcela.numero }}</td>
+                <td>{{ parcela.vencimento | data }}</td>
+                <td class="num">R$ {{ parcela.valor_previsto | moeda }}</td>
+                <td class="num">R$ {{ parcela.valor_juros | moeda }}</td>
+                <td class="num">R$ {{ parcela.valor_amortizacao | moeda }}</td>
+                <td class="num">R$ {{ parcela.saldo_devedor | moeda }}</td>
+                <td class="num">R$ {{ parcela.valor_pago | moeda }}</td>
+                <td>
+                    {% if parcela.em_atraso %}
+                        <span class="tag tag-atrasada">Atrasada {{ parcela.dias_atraso }}d</span>
+                    {% else %}
+                        <span class="tag tag-{{ parcela.status.value }}">{{ parcela.status.rotulo }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if parcela.status.value != 'paga' %}
+                        <form method="post" action="/parcelas/{{ parcela.id }}/pagar" class="form-inline">
+                            <input type="hidden" name="emprestimo_id" value="{{ emprestimo.id }}">
+                            <input type="number" name="valor" step="0.01" min="0.01"
+                                   value="{{ parcela.saldo_a_pagar }}" style="width:110px" required>
+                            <input type="date" name="data_pagamento" value="{{ hoje().isoformat() }}"
+                                   style="width:145px" required>
+                            <button type="submit" class="btn btn-mini btn-primario">Baixar</button>
+                        </form>
+                    {% else %}
+                        <span style="color:var(--texto-fraco)">{{ parcela.data_pagamento | data }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="painel">
+    <h2>Historico de pagamentos</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Parcela</th>
+            <th class="num">Valor</th>
+            <th>Forma</th>
+            <th>Observacoes</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for pag in pagamentos %}
+            <tr>
+                <td>{{ pag.data_pagamento | data }}</td>
+                <td>{{ pag.parcela.numero }}/{{ emprestimo.num_parcelas }}</td>
+                <td class="num">R$ {{ pag.valor | moeda }}</td>
+                <td>{{ pag.forma or '-' }}</td>
+                <td>{{ pag.observacoes or '-' }}</td>
+                <td class="num">
+                    <form method="post" action="/pagamentos/{{ pag.id }}/estornar"
+                          onsubmit="return confirm('Estornar este pagamento?');">
+                        <input type="hidden" name="emprestimo_id" value="{{ emprestimo.id }}">
+                        <button type="submit" class="btn btn-mini btn-perigo">Estornar</button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="6" class="vazio">Nenhum pagamento registrado.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

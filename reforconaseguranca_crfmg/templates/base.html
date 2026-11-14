@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CRF/MG{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo_crfmg.png') }}">
+
+    <!-- Bibliotecas de terceiros: servidas localmente (static/vendor), sem dependencia de CDN -->
+    <link href="{{ url_for('static', filename='vendor/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/all.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/select2.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/jquery.growl.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/sweetalert2.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='vendor/css/bootstrap-icons.css') }}" rel="stylesheet">
+
+    <!-- Estilo proprio do site (extraido fielmente do layout original do CRF/MG) -->
+    <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
+
+    {% block head %}{% endblock %}
+</head>
+<body>
+{% include "partials/_header.html" %}
+
+<div class="conteudo">
+{% block content %}{% endblock %}
+</div>
+
+{% include "partials/_footer.html" %}
+
+<!-- JS de bibliotecas (base) -->
+<script src="{{ url_for('static', filename='vendor/js/jquery-4.0.0.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/select2.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/btn-loading.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/jquery.growl.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/sweetalert2.all.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/js/cidadesEstados.js') }}"></script>
+
+<!-- Comportamento proprio do site (menu mobile, cookie banner, botao voltar ao topo, toast) -->
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

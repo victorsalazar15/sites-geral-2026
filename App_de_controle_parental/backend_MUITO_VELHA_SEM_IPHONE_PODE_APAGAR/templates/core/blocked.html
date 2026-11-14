@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Site bloqueado</title>
+    <style>
+        body {
+            font-family: -apple-system, Roboto, Arial, sans-serif;
+            text-align: center;
+            padding-top: 15vh;
+            background: #f8f9fa;
+            color: #333;
+        }
+        h1 { font-size: 1.6rem; }
+        p { color: #666; }
+        .icon { font-size: 3rem; }
+    </style>
+</head>
+<body>
+    <div class="icon">&#128274;</div>
+    <h1>Site bloqueado</h1>
+    <p>O Controle Parental bloqueou o acesso{% if domain %} a <strong>{{ domain }}{{ path }}</strong>{% endif %}.</p>
+</body>
+</html>

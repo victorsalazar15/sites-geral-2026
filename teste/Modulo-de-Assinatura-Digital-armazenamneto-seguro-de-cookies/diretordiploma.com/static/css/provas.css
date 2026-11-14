@@ -1,0 +1,423 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,system-ui,Arial,sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body{
+background:#0a0c11;
+color:#ffffff;
+height:100vh;
+overflow:hidden;
+}
+
+
+/* =========================================================
+   APP CONTAINER
+========================================================= */
+
+.app{
+display:flex;
+flex-direction:column;
+height:100vh;
+}
+
+
+/* =========================================================
+   TOPO
+========================================================= */
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 22px;
+background:#12151c;
+border-bottom:1px solid #232734;
+}
+
+.brand{
+font-size:18px;
+font-weight:600;
+letter-spacing:.3px;
+}
+
+.vendedor{
+font-size:14px;
+color:#8b93a7;
+}
+
+
+/* =========================================================
+   AREA DE MIDIA
+========================================================= */
+
+.media{
+flex:1;
+overflow-y:auto;
+padding:20px;
+}
+
+
+/* =========================================================
+   BLOCO DE COLUNA
+========================================================= */
+
+.bloco-coluna{
+position:relative;
+margin-bottom:36px;
+}
+
+
+/* =========================================================
+   TITULO
+========================================================= */
+
+.titulo-coluna{
+font-size:20px;
+font-weight:600;
+margin-bottom:14px;
+color:#ffffff;
+}
+
+
+/* =========================================================
+   LINHA DE MIDIAS
+========================================================= */
+
+.linha-coluna{
+display:flex;
+gap:16px;
+overflow-x:auto;
+overflow-y:hidden;
+padding-bottom:10px;
+scroll-behavior:smooth;
+}
+
+
+/* SCROLLBAR */
+
+.linha-coluna::-webkit-scrollbar{
+height:6px;
+}
+
+.linha-coluna::-webkit-scrollbar-thumb{
+background:#3a3f4f;
+border-radius:6px;
+}
+
+.linha-coluna::-webkit-scrollbar-track{
+background:transparent;
+}
+
+
+/* =========================================================
+   CARD MIDIA
+========================================================= */
+
+.card{
+flex:0 0 auto;
+width:220px;
+height:300px;
+background:#12151c;
+border:1px solid #232734;
+border-radius:12px;
+overflow:hidden;
+position:relative;
+transition:transform .15s ease;
+cursor:pointer;
+}
+
+.card:hover{
+transform:scale(1.02);
+}
+
+
+/* =========================================================
+   MIDIA
+========================================================= */
+
+.card img,
+.card video{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+
+/* =========================================================
+   CONTATOS
+========================================================= */
+
+.contatos{
+padding:20px;
+background:#12151c;
+border-top:1px solid #232734;
+}
+
+
+/* =========================================================
+   BOTÕES
+========================================================= */
+
+.buttons{
+display:flex;
+gap:12px;
+margin-top:12px;
+}
+
+.btn{
+flex:1;
+text-align:center;
+padding:14px;
+border-radius:8px;
+text-decoration:none;
+font-weight:600;
+transition:opacity .2s;
+}
+
+.btn:hover{
+opacity:.9;
+}
+
+.whatsapp{
+background:#22c55e;
+color:#fff;
+}
+
+.telegram{
+background:#2b7cff;
+color:#fff;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.loading{
+opacity:.6;
+text-align:center;
+padding:30px;
+font-size:14px;
+}
+
+
+/* =========================================================
+   SETAS DE SCROLL
+========================================================= */
+
+.seta-scroll{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:42px;
+height:42px;
+border-radius:50%;
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(4px);
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+z-index:5;
+transition:.2s;
+}
+
+.seta-scroll:hover{
+background:rgba(0,0,0,.65);
+}
+
+.seta-scroll span{
+font-size:22px;
+color:#fff;
+}
+
+.seta-esquerda{
+left:-10px;
+}
+
+.seta-direita{
+right:-10px;
+}
+
+@media (hover:hover){
+.seta-scroll{
+opacity:.6;
+}
+}
+
+
+/* =========================================================
+   MEDIA VIEWER
+========================================================= */
+
+.viewer{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+}
+
+.viewer.hidden{
+display:none;
+}
+
+.viewer-overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(4px);
+}
+
+.viewer-content{
+position:relative;
+width:90%;
+max-width:1000px;
+max-height:90vh;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:2;
+}
+
+.viewer-media img,
+.viewer-media video{
+max-width:100%;
+max-height:85vh;
+border-radius:10px;
+box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+
+
+/* =========================================================
+   BOTÕES VIEWER
+========================================================= */
+
+.viewer-close{
+position:absolute;
+top:-40px;
+right:0;
+background:none;
+border:none;
+font-size:28px;
+color:#fff;
+cursor:pointer;
+}
+
+.viewer-prev,
+.viewer-next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(255,255,255,.15);
+border:none;
+width:50px;
+height:50px;
+border-radius:50%;
+font-size:28px;
+color:white;
+cursor:pointer;
+backdrop-filter:blur(6px);
+}
+
+.viewer-prev:hover,
+.viewer-next:hover{
+background:rgba(255,255,255,.3);
+}
+
+.viewer-prev{
+left:-60px;
+}
+
+.viewer-next{
+right:-60px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:700px){
+
+.card{
+width:180px;
+height:260px;
+}
+
+.titulo-coluna{
+font-size:18px;
+}
+
+.viewer-prev{
+left:10px;
+}
+
+.viewer-next{
+right:10px;
+}
+
+.viewer-close{
+top:10px;
+right:10px;
+}
+
+}
+
+
+/* =========================================================
+   MOBILE PEQUENO
+========================================================= */
+
+@media(max-width:420px){
+
+.card{
+width:160px;
+height:240px;
+}
+
+}
+
+/* =========================================================
+   LOGO TOPO
+========================================================= */
+
+.logo-area{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.logo{
+height:42px;
+width:auto;
+object-fit:contain;
+filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));
+}
+
+/* mobile */
+
+@media(max-width:700px){
+
+.logo{
+height:34px;
+}
+
+}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Contato | Fale com um especialista em criptoativos | {{ site.brand }}{% endblock %}
+{% block meta_description %}Fale com um advogado especializado em criptoativos. Deixe seu contato e explique o seu caso: imposto de renda, herança, proteção patrimonial ou defesa em casos com criptomoedas.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Trilha de navegação">
+      <a href="{{ url_for('index') }}">Início</a> <span>/</span> <span>Contato</span>
+    </nav>
+    <h1>Fale com um especialista</h1>
+    <p class="hero-lead">Deixe seus dados e um resumo do seu caso. O contato é
+    tratado com sigilo e usado apenas para retornar a você.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div class="contact-form-wrap">
+      <form method="post" action="{{ url_for('contato') }}" class="lead-form" novalidate>
+        <input type="hidden" name="form_token" value="{{ form_token }}">
+        <!-- Honeypot: deve permanecer vazio. Preenchido = bot. -->
+        <div class="hp" aria-hidden="true">
+          <label>Não preencha este campo
+            <input type="text" name="empresa_site" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" value="{{ values.nome or '' }}"
+                 required maxlength="120" autocomplete="name">
+          {% if errors.nome %}<span class="err">{{ errors.nome }}</span>{% endif %}
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" value="{{ values.email or '' }}"
+                   required maxlength="160" autocomplete="email">
+            {% if errors.email %}<span class="err">{{ errors.email }}</span>{% endif %}
+          </div>
+          <div class="field">
+            <label for="telefone">WhatsApp / Telefone</label>
+            <input type="tel" id="telefone" name="telefone" value="{{ values.telefone or '' }}"
+                   required maxlength="40" placeholder="(11) 99999-9999" autocomplete="tel">
+            {% if errors.telefone %}<span class="err">{{ errors.telefone }}</span>{% endif %}
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="servico">Assunto</label>
+          <select id="servico" name="servico">
+            {% for op in servicos %}
+            <option value="{{ op }}" {% if values.servico == op %}selected{% endif %}>{{ op }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="mensagem">Resumo do seu caso (opcional)</label>
+          <textarea id="mensagem" name="mensagem" rows="4" maxlength="4000"
+                    placeholder="Conte brevemente a sua situação.">{{ values.mensagem or '' }}</textarea>
+        </div>
+
+        <div class="field field-consent">
+          <label class="consent">
+            <input type="checkbox" name="consent" value="1" {% if values.consent %}checked{% endif %}>
+            <span>Autorizo o uso dos meus dados para retorno do contato, conforme a
+            LGPD e a Política de Privacidade.</span>
+          </label>
+          {% if errors.consent %}<span class="err">{{ errors.consent }}</span>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-lg btn-block">Enviar e solicitar contato</button>
+        <p class="muted small form-note">Resposta em até 1 dia útil. Seus dados não
+        são compartilhados com terceiros.</p>
+      </form>
+    </div>
+
+    <aside class="contact-aside">
+      <div class="aside-card">
+        <h3>Outras formas de contato</h3>
+        <p><a class="btn btn-ghost btn-block" href="{{ whatsapp_link }}" rel="noopener" target="_blank">Falar no WhatsApp</a></p>
+        <ul class="contact-list">
+          <li><span class="muted small">E-mail</span><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><span class="muted small">Telefone</span><br><a href="tel:+{{ site.whatsapp }}">{{ site.phone }}</a></li>
+          <li><span class="muted small">Atendimento</span><br>Todo o Brasil, à distância</li>
+        </ul>
+      </div>
+      <div class="aside-card aside-trust">
+        <p><span class="tick" aria-hidden="true">&#10003;</span> Sigilo profissional garantido</p>
+        <p><span class="tick" aria-hidden="true">&#10003;</span> Dados protegidos pela LGPD</p>
+        <p><span class="tick" aria-hidden="true">&#10003;</span> {{ site.lawyer }} &middot; {{ site.oab }}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

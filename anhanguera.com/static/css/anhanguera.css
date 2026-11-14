@@ -1,0 +1,149 @@
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --primary: #F94D12;
+            --text: #1D1D1D;
+            --gray: #383838;
+            --light: #FCFCFC;
+            --bg: #FAFAFA;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo img {
+            max-height: 60px;
+        }
+        .top-nav a {
+            margin-left: 24px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .top-nav a.highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        main {
+            padding-top: 140px;
+        }
+        .banner {
+            padding: 60px 0;
+            background: white;
+        }
+        .banner-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .banner-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .banner-text p {
+            font-size: 1.25rem;
+            max-width: 600px;
+        }
+        .banner-image img {
+            max-width: 100%;
+            height: auto;
+        }
+        .consulta {
+            padding: 60px 0;
+        }
+        .card {
+            background: var(--light);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(29,29,29,0.12);
+            padding: 40px;
+            margin-bottom: 48px;
+        }
+        .card h2 {
+            font-size: 2.25rem;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+        .card p {
+            margin-bottom: 32px;
+            font-size: 1.125rem;
+        }
+        .form-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+        input, select {
+            flex: 1;
+            min-width: 280px;
+            padding: 16px 20px;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+        .btn.outlined {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        .btn.outlined:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .result {
+            margin-top: 32px;
+            padding: 24px;
+            border-radius: 12px;
+            font-weight: 500;
+            border: 1px solid;
+        }
+        .success { background: #e8f5e9; color: #2e7d32; border-color: #a5d6a7; }
+        .error   { background: #ffebee; color: #c62828; border-color: #ef9a9a; }
+        footer {
+            background: #EDEDED;
+            padding: 60px 0 40px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 992px) {
+            .banner-content { flex-direction: column; text-align: center; }
+            .form-group { flex-direction: column; }
+            input, select { min-width: auto; }
+        }
+
+        nav.top-nav {
+            display: flex;
+            flex-direction: column;
+        }

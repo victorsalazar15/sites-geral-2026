@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Painel — Controle Parental{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Meus aparelhos</h1>
+
+{% if not devices %}
+    <p class="text-muted">
+        Nenhum aparelho vinculado ainda. Instale o app Controle Parental no celular da criança e
+        faça login com esta mesma conta — o aparelho aparece aqui automaticamente.
+    </p>
+{% else %}
+<div class="row g-3">
+    {% for device in devices %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5 card-title">{{ device.name }}</h2>
+                {% if device.is_online %}
+                    <span class="badge bg-success mb-2">Online</span>
+                {% else %}
+                    <span class="badge bg-secondary mb-2">Offline</span>
+                {% endif %}
+                <p class="card-text small text-muted mb-1">Última atividade: {{ device.last_seen|default:"nunca" }}</p>
+                <a href="{% url 'device_detail' device.id %}" class="btn btn-outline-primary btn-sm mt-2">Gerenciar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

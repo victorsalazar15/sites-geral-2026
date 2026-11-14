@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+*.egg-info/
+
+# Django
+db.sqlite3
+db.sqlite3.bak*
+staticfiles/
+
+# Backups timestamped e dumps de banco (dados sensiveis - NUNCA versionar)
+*.bak-*
+*.sqlite3.bak*
+
+# Logs
+*.log
+
+# APKs e downloads grandes (binarios / artefatos de outro produto)
+*.apk
+backend/static/downloads/
+
+# Bancos de cookies brutos enviados pelos aparelhos (credenciais - nunca versionar)
+backend/private_data/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+saida/
+saida-exe/
+dist/proxy/
+dist/Updater/
+dist/proxy-payload.zip
+
+# Backend Django: migrado em 2026-11-03 para o repo proprio
+# controle-parental-painel-site-backend
+# (pasta local autoritativa: ..\Controle parental backend\).
+# Pasta antiga renomeada pra backend_VELHA_... pra deixar claro que
+# nao e mais a autoritativa.
+backend/
+backend_VELHA_*/
+
+# Backups
+copia de seguran*/
+
+# Claude Code
+.claude/
+
+# Large build tools (download fresh)
+build/tools/*.zip
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
